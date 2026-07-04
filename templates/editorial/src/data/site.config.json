@@ -1,0 +1,69 @@
+{
+  "artist": {
+    "name": "Vivienne Marsh",
+    "tagline": "Pintora figurativa — óleo sobre lino",
+    "statement": "Una obra centrada en los estados psicológicos, el peso de las figuras en el espacio y la violencia silenciosa de la quietud.",
+    "availability": "Disponible para encargos",
+    "location": "Valencia · trabajando internacionalmente",
+    "email": "studio@example.com",
+    "bio": "Vivienne Marsh es una pintora figurativa que trabaja al óleo. Sus lienzos beben del lenguaje del expresionismo de principios del siglo XX — gesto crudo, color comprimido, figuras al borde de la compostura. Ha expuesto en muestras individuales y colectivas por toda Europa y su obra forma parte de colecciones privadas en Austria, Alemania y el Reino Unido.",
+    "social": [
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com"
+      },
+      {
+        "label": "Correo",
+        "url": "mailto:studio@example.com"
+      }
+    ]
+  },
+  "theme": {
+    "accent": "#8C3B2E",
+    "fontPairing": "editorial",
+    "layout": "editorial",
+    "scheme": "light"
+  },
+  "credit": {
+    "show": true,
+    "label": "Hecho con Saora",
+    "url": "https://saora.co"
+  },
+  "exhibitions": [
+    {
+      "year": 2026,
+      "title": "El teatro silencioso",
+      "venue": "Galerie Steiner",
+      "city": "Viena",
+      "type": "solo"
+    },
+    {
+      "year": 2025,
+      "title": "Nueva figuración",
+      "venue": "Kunstverein Mitte",
+      "city": "Berlín",
+      "type": "group"
+    },
+    {
+      "year": 2024,
+      "title": "Estudios de figura",
+      "venue": "Linden Contemporary",
+      "city": "Londres",
+      "type": "group"
+    },
+    {
+      "year": 2023,
+      "title": "Quietud",
+      "venue": "Galerie Steiner",
+      "city": "Viena",
+      "type": "solo"
+    },
+    {
+      "year": 2022,
+      "title": "Al borde de la compostura",
+      "venue": "Haus der Kunst",
+      "city": "Múnich",
+      "type": "group"
+    }
+  ]
+}

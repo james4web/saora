@@ -1,0 +1,75 @@
+---
+import config from '../data/site.config.json';
+const { name, email, social } = config.artist;
+const { credit } = config;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-footer__top">
+    <span class="site-footer__name">{name}</span>
+    <nav class="site-footer__links" aria-label="Social">
+      {social.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
+    </nav>
+  </div>
+  <div class="site-footer__bottom">
+    <span>© {year} {name}. Todos los derechos reservados.</span>
+    <a href={`mailto:${email}`}>{email}</a>
+    {credit.show && <a class="site-footer__credit" href={credit.url} rel="noopener">{credit.label}</a>}
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-section);
+    padding: var(--space-6) var(--gutter) var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .site-footer__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+  }
+
+  .site-footer__name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--text-2);
+  }
+
+  .site-footer__links {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  .site-footer__links a {
+    font-size: var(--text--1);
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: color var(--speed) var(--ease);
+  }
+
+  .site-footer__links a:hover {
+    color: var(--ink);
+    box-shadow: 0 1px 0 var(--accent);
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .site-footer__bottom a:hover {
+    color: var(--ink);
+  }
+</style>

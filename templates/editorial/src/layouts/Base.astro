@@ -1,0 +1,54 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import config from '../data/site.config.json';
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/newsreader';
+import '@fontsource-variable/archivo';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { artist, theme } = config;
+const {
+  title = `${artist.name} — ${artist.tagline}`,
+  description = artist.statement,
+} = Astro.props;
+---
+
+<html
+  lang="es"
+  data-pairing={theme.fontPairing}
+  data-scheme={theme.scheme}
+  style={`--accent: ${theme.accent};`}
+>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      import { initLightbox } from '../scripts/lightbox';
+      import { initContactForm } from '../scripts/forms';
+
+      // Delegated one-time setup
+      initLightbox();
+      initContactForm();
+      // Re-runs per page (fires on first load too, via ClientRouter)
+      document.addEventListener('astro:page-load', initMotion);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "artist": {
+    "name": "Vivienne Marsh",
+    "tagline": "Figurative painter — oil on linen",
+    "statement": "Contemporary figurative painting concerned with memory, stillness and the quiet theatre of the everyday.",
+    "availability": "Available for commissions",
+    "location": "Melbourne, Australia",
+    "email": "studio@example.com",
+    "bio": "Vivienne Marsh is a contemporary figurative painter working in oil. Her recent work examines the psychology of the sitter — portraits held at the moment just before speech, where posture and costume carry as much of the story as the face. She has shown in group and solo exhibitions across Australia and Europe, and her paintings are held in private collections internationally.",
+    "social": [
+      { "label": "Instagram", "url": "https://instagram.com" },
+      { "label": "Email", "url": "mailto:studio@example.com" }
+    ]
+  },
+  "theme": {
+    "accent": "#8C3B2E",
+    "fontPairing": "editorial",
+    "layout": "editorial",
+    "scheme": "light"
+  },
+  "credit": {
+    "show": true,
+    "label": "Site by websitesforartists",
+    "url": "https://websitesforartists.com"
+  },
+  "exhibitions": [
+    { "year": 2026, "title": "The Quiet Theatre", "venue": "Harlow & Co", "city": "Melbourne", "type": "solo" },
+    { "year": 2025, "title": "Recent Portraits", "venue": "Gallery Aurelia", "city": "Sydney", "type": "solo" },
+    { "year": 2024, "title": "Figure Studies", "venue": "Linden Contemporary", "city": "Melbourne", "type": "group" },
+    { "year": 2023, "title": "Australian Portraiture Now", "venue": "Castlemaine Art Space", "city": "Castlemaine", "type": "group" },
+    { "year": 2022, "title": "Stillness", "venue": "Harlow & Co", "city": "Melbourne", "type": "solo" }
+  ]
+}
