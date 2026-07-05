@@ -102,14 +102,14 @@ function parseFilename(filename: string): Parsed {
 
 /* ---------------- placeholder generation ---------------- */
 
-const MEDIUMS = ['Oil on linen', 'Oil on canvas', 'Oil on board'];
+const MEDIUMS = ['Watercolour on paper', 'Watercolour and gouache on paper', 'Ink and watercolour on paper'];
 const STATUS_CYCLE: ArtworkStatus[] = [
   'available', 'available', 'sold', 'available', 'poa', 'available', 'sold', 'available',
 ];
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 function placeholderDimensions(ratio: number): string {
-  const h = ratio > 1.2 ? 90 : 130; // wide works hang smaller
+  const h = ratio > 1.2 ? 36 : 52; // small formats, painted on location
   const w = Math.round((h * ratio) / 5) * 5;
   return `${h} × ${w} cm`;
 }
@@ -149,6 +149,13 @@ export async function getArtworks(): Promise<Artwork[]> {
   });
   while (w < wides.length) ordered.push(wides[w++]!);
 
+  // Demo persona is a living artist — shift filename-derived years into the recent past
+  const knownYears = ordered.map((e) => e.year).filter((y): y is number => y !== null);
+  if (knownYears.length) {
+    const shift = 2026 - Math.max(...knownYears);
+    if (shift > 0) ordered.forEach((e) => { if (e.year) e.year += shift; });
+  }
+
   const slugs = new Set<string>();
   cache = ordered.map((e, i) => {
     const ratio = e.image.width / e.image.height;
@@ -166,12 +173,12 @@ export async function getArtworks(): Promise<Artwork[]> {
       year: e.year,
       medium,
       dimensions: e.dims ?? placeholderDimensions(ratio),
-      price: status === 'available' ? `$${(4800 + (i % 6) * 900).toLocaleString('en-US')}` : '',
+      price: status === 'available' ? `€${(900 + (i % 6) * 260).toLocaleString('en-US')}` : '',
       status,
       series: seriesFor(e.title),
       description:
-        `${e.title} is a recent work in ${medium.toLowerCase()}. ` +
-        'Placeholder description for the design prototype — real text arrives with the CSV in Phase 2.',
+        `${e.title} was painted on location, from direct observation — part of an ongoing ` +
+        'series of works on light, water and the geometry of southern towns.',
       order: i,
       image: e.image,
     };

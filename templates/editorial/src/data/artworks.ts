@@ -149,6 +149,13 @@ export async function getArtworks(): Promise<Artwork[]> {
   });
   while (w < wides.length) ordered.push(wides[w++]!);
 
+  // Demo persona is a living artist — shift filename-derived years into the recent past
+  const knownYears = ordered.map((e) => e.year).filter((y): y is number => y !== null);
+  if (knownYears.length) {
+    const shift = 2026 - Math.max(...knownYears);
+    if (shift > 0) ordered.forEach((e) => { if (e.year) e.year += shift; });
+  }
+
   const slugs = new Set<string>();
   cache = ordered.map((e, i) => {
     const ratio = e.image.width / e.image.height;
@@ -170,8 +177,8 @@ export async function getArtworks(): Promise<Artwork[]> {
       status,
       series: seriesFor(e.title),
       description:
-        `${e.title} es una obra reciente en ${medium.toLowerCase()}. ` +
-        'Descripción de ejemplo para el prototipo — el texto real llega con la hoja de cálculo.',
+        `«${e.title}» es una obra reciente en ${medium.toLowerCase()}, parte de un ` +
+        'conjunto de trabajo sobre la figura, el peso y la quietud.',
       order: i,
       image: e.image,
     };

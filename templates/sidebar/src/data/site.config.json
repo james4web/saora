@@ -8,8 +8,14 @@
     "email": "studio@example.com",
     "bio": "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town. Her work has been exhibited in Copenhagen, Edinburgh and Marseille.",
     "social": [
-      { "label": "Instagram", "url": "https://instagram.com" },
-      { "label": "Email", "url": "mailto:studio@example.com" }
+      {
+        "label": "Instagram",
+        "url": "https://instagram.com"
+      },
+      {
+        "label": "Email",
+        "url": "mailto:studio@example.com"
+      }
     ]
   },
   "theme": {
@@ -20,14 +26,44 @@
   },
   "credit": {
     "show": true,
-    "label": "Site by websitesforartists",
-    "url": "https://websitesforartists.com"
+    "label": "Made with Saora",
+    "url": "https://saora.co"
   },
   "exhibitions": [
-    { "year": 2026, "title": "Slow Looking", "venue": "Galleri Nord", "city": "Copenhagen", "type": "solo" },
-    { "year": 2025, "title": "Southern Light", "venue": "Open Eye Gallery", "city": "Edinburgh", "type": "group" },
-    { "year": 2024, "title": "Ports & Harbours", "venue": "Galerie du Midi", "city": "Marseille", "type": "solo" },
-    { "year": 2023, "title": "Painted from Life", "venue": "Albany Street Projects", "city": "London", "type": "group" },
-    { "year": 2022, "title": "First Sightings", "venue": "Galleri Sofiehof", "city": "Copenhagen", "type": "group" }
+    {
+      "year": 2026,
+      "title": "Slow Looking",
+      "venue": "Galleri Nord",
+      "city": "Copenhagen",
+      "type": "solo"
+    },
+    {
+      "year": 2025,
+      "title": "Southern Light",
+      "venue": "Open Eye Gallery",
+      "city": "Edinburgh",
+      "type": "group"
+    },
+    {
+      "year": 2024,
+      "title": "Ports & Harbours",
+      "venue": "Galerie du Midi",
+      "city": "Marseille",
+      "type": "solo"
+    },
+    {
+      "year": 2023,
+      "title": "Painted from Life",
+      "venue": "Albany Street Projects",
+      "city": "London",
+      "type": "group"
+    },
+    {
+      "year": 2022,
+      "title": "First Sightings",
+      "venue": "Galleri Sofiehof",
+      "city": "Copenhagen",
+      "type": "group"
+    }
   ]
 }
