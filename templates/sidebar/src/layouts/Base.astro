@@ -36,6 +36,13 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <ClientRouter />
+    <script is:inline>
+      // Reveal elements start hidden only when JS + motion are available —
+      // set before first paint so content never flashes visible→hidden→visible.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
   </head>
   <body>
     <slot />
@@ -47,8 +54,23 @@ const {
       // Delegated one-time setup
       initLightbox();
       initContactForm();
+      // The router swaps <html> attributes on client-side navs — re-assert the
+      // pre-paint reveal gate before the new page renders (astro:after-swap
+      // fires before paint), so internal navigations don't flash either.
+      document.addEventListener('astro:after-swap', () => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-reveal');
+        }
+      });
       // Re-runs per page (fires on first load too, via ClientRouter)
-      document.addEventListener('astro:page-load', initMotion);
+      document.addEventListener('astro:page-load', () => {
+        try {
+          initMotion();
+        } catch {
+          // if motion ever fails, never leave content hidden
+          document.documentElement.classList.remove('js-reveal');
+        }
+      });
     </script>
   </body>
 </html>

@@ -82,10 +82,16 @@ a {
   }
 }
 
-/* Reveal elements start visible; GSAP hides + animates them only when
-   motion is allowed (prefers-reduced-motion honored in scripts/motion.ts) */
+/* Reveals: html.js-reveal is set by an inline <head> script before first
+   paint (only when JS runs and motion is allowed), so revealed content is
+   hidden from the very first frame — no visible→hidden→visible flash.
+   Without JS the class never appears and everything stays visible. */
 .reveal {
   will-change: transform, opacity;
+}
+
+html.js-reveal .reveal {
+  opacity: 0;
 }
 
 html.reduced-motion .reveal {
