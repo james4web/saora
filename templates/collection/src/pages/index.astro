@@ -33,7 +33,7 @@ const series = seriesWithWorks(await getArtworks());
 
         {
           series.map((s, i) => (
-            <a class="series-tile reveal" href={`/series/${s.slug}/`}>
+            <a class="series-tile reveal" id={s.slug} href={`/series/${s.slug}/`}>
               <div class="series-tile__media">
                 <Image
                   transition:name={`series-${s.slug}`}

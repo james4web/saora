@@ -85,7 +85,7 @@ function sizeFor(kind: RowKind, index: number): string {
   <Shell>
     <main class="series">
       <header class="series__head">
-        <a class="series__back reveal" href="/#series">
+        <a class="series__back reveal" href={`/#${series.slug}`}>
           <svg class="series__back-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.allSeries}
         </a>
         <h1 class="series__title reveal">{series.title}</h1>

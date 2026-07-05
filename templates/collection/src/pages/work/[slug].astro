@@ -31,7 +31,8 @@ const idx = pool.findIndex((w) => w.slug === work.slug);
 const prev = pool[(idx - 1 + pool.length) % pool.length]!;
 const next = pool[(idx + 1) % pool.length]!;
 
-const backHref = `/series/${work.seriesSlug || 'other-works'}/`;
+// Anchor back to the exact card that was clicked (WorkCard sets id={slug})
+const backHref = `/series/${work.seriesSlug || 'other-works'}/#${work.slug}`;
 const backLabel = work.series || t.otherWorks;
 
 const priceLine =

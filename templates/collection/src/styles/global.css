@@ -43,7 +43,8 @@ a {
 /* Native fallback when smooth scroll is off (reduced motion, JS failure) */
 #series,
 #contact,
-.work-card {
+.work-card,
+.series-tile {
   scroll-margin-top: 80px;
 }
 
