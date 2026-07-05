@@ -3,10 +3,18 @@
 ## Site
 - **Domain:**
 - **Netlify site ID:** (full ID — never the site name)
-- **Template:** editorial | sidebar
+- **Template:** editorial | sidebar | collection
 - **Template copied on:** YYYY-MM-DD (so we know which fixes they're behind on)
 - **Language:** en | es
 - **Scheme / accent:** light | white | dark / #hex
+
+## Launch checklist (MUST before go-live)
+- [ ] **Wire the contact form** — template forms are STUBS (fake success, nothing sent!). Replace the stub in `scripts/forms.ts` with a POST to Netlify Forms; add `data-netlify="true"` + `netlify-honeypot="bot-field"` + hidden bot-field input + hidden `form-name` input (copy the working pattern from `site/index.html`). Test a real submission after deploy.
+- [ ] Real artist email in `site.config.json` (enquiry mailto links + form notifications)
+- [ ] Netlify form notification email → artist (Netlify site settings → Forms → notifications)
+- [ ] GA4 or no analytics? (ask client)
+- [ ] Custom domain connected + HTTPS
+- [ ] Test on a real phone
 
 ## Content
 - **Google Sheet:** (link)
