@@ -25,14 +25,14 @@ interface Props {
 const { work } = Astro.props;
 
 const all = await getArtworks();
-// Neighbours within the same series when the work belongs to one
-const pool = work.seriesSlug ? all.filter((w) => w.seriesSlug === work.seriesSlug) : all;
+// Neighbours within the same series ('' groups the unmapped works together)
+const pool = all.filter((w) => w.seriesSlug === work.seriesSlug);
 const idx = pool.findIndex((w) => w.slug === work.slug);
 const prev = pool[(idx - 1 + pool.length) % pool.length]!;
 const next = pool[(idx + 1) % pool.length]!;
 
-const backHref = work.seriesSlug ? `/series/${work.seriesSlug}/` : '/';
-const backLabel = work.series || t.allSeries;
+const backHref = `/series/${work.seriesSlug || 'other-works'}/`;
+const backLabel = work.series || t.otherWorks;
 
 const priceLine =
   work.status === 'sold'

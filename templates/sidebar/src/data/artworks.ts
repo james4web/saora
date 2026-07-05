@@ -89,7 +89,7 @@ function parseFilename(filename: string): Parsed {
 
   // Trailing/embedded year
   let year: number | null = null;
-  base = base.replace(/\b((?:19|20)\d{2})\b/, (_m, y) => {
+  base = base.replace(/\b((?:18|19|20)\d{2})\b/, (_m, y) => {
     year = +y;
     return '';
   });

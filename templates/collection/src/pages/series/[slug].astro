@@ -92,7 +92,7 @@ function sizeFor(kind: RowKind, index: number): string {
         <p class="series__meta reveal">
           {series.yearsLabel} · {worksCount(series.works.length)}
         </p>
-        <p class="series__intro reveal">{series.intro}</p>
+        {series.intro && <p class="series__intro reveal">{series.intro}</p>}
       </header>
 
       <section class="series__works">

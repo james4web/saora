@@ -20,6 +20,7 @@ const STRINGS = {
     work_one: 'work',
     // series page
     allSeries: 'All series',
+    otherWorks: 'Other works',
     previousSeries: 'Previous series',
     nextSeries: 'Next series',
     // work detail
@@ -72,6 +73,7 @@ const STRINGS = {
     works: 'obras',
     work_one: 'obra',
     allSeries: 'Todas las series',
+    otherWorks: 'Otras obras',
     previousSeries: 'Serie anterior',
     nextSeries: 'Serie siguiente',
     backTo: 'Volver a',

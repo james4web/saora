@@ -51,7 +51,7 @@ const series = seriesWithWorks(await getArtworks());
                 <p class="series-tile__meta">
                   {s.yearsLabel} · {worksCount(s.works.length)}
                 </p>
-                <p class="series-tile__intro">{s.intro}</p>
+                {s.intro && <p class="series-tile__intro">{s.intro}</p>}
                 <span class="series-tile__cta">
                   {t.viewSeries}
                   <span class="series-tile__arrow" aria-hidden="true">→</span>

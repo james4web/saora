@@ -9,6 +9,7 @@
  * tab + the per-work Series column) — the shape below stays the same.
  */
 import type { Artwork } from './artworks';
+import { t } from '../i18n';
 
 export interface SeriesMeta {
   slug: string;
@@ -101,14 +102,30 @@ function yearsLabel(works: Artwork[]): string {
   return min === max ? `${min}` : `${min} — ${max}`;
 }
 
+/** Works with no (or an unknown) series never disappear — they land here. */
+export const OTHER_SLUG = 'other-works';
+
 /** Join series metadata with the artwork list (call with getArtworks() result). */
 export function seriesWithWorks(all: Artwork[]): Series[] {
-  return SERIES.map((meta) => {
+  const listed = SERIES.map((meta) => {
     const works = all.filter((w) => w.seriesSlug === meta.slug);
     if (!works.length) return null;
     const coverWork = works.find((w) => w.filename === meta.cover) ?? works[0]!;
     return { ...meta, works, yearsLabel: yearsLabel(works), coverWork };
   }).filter((s): s is Series => s !== null);
+
+  const unmapped = all.filter((w) => !w.seriesSlug);
+  if (unmapped.length) {
+    listed.push({
+      slug: OTHER_SLUG,
+      title: t.otherWorks,
+      intro: '',
+      works: unmapped,
+      yearsLabel: yearsLabel(unmapped),
+      coverWork: unmapped[0]!,
+    });
+  }
+  return listed;
 }
 
 export function seriesFor(slug: string, all: Artwork[]): Series | undefined {
