@@ -25,6 +25,17 @@
   body { margin: 0; }
   ::selection { background: rgba(176,80,43,.18); }
   @keyframes saoraRise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  .hero-art { position: absolute; inset: 0; pointer-events: none; opacity: 0; animation: saoraRise 1.3s ease .2s both; }
+  .hero-art img { position: absolute; height: auto; display: block; box-shadow: 0 30px 60px -28px rgba(0,0,0,.8); animation: saoraFloat 12s ease-in-out infinite alternate; }
+  @keyframes saoraFloat { from { translate: 0 0; } to { translate: 0 -12px; } }
+  @media (max-width: 700px) {
+    #top { padding-top: 126px !important; }
+    .hero-art img { width: 74px !important; }
+    .hero-art img:nth-child(1) { top: 24px !important; left: 5.5% !important; }
+    .hero-art img:nth-child(2) { top: 30px !important; right: 5.5% !important; }
+    .hero-art img:nth-child(n+3) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-art img { animation: none; } }
   @keyframes saoraPulse { 0% { box-shadow: 0 0 0 0 rgba(176,80,43,.45); } 100% { box-shadow: 0 0 0 16px rgba(176,80,43,0); } }
   @keyframes saoraMarquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   .saora-marquee:hover { animation-play-state: paused; }
@@ -116,8 +127,17 @@
   </header>
 
   <!-- ============ HERO (dark band) ============ -->
-  <div style="background: var(--dark);">
-  <section class="px" id="top" style="max-width: 1260px; margin: 0 auto; padding: clamp(56px,8vw,104px) 40px clamp(150px,17vw,220px);">
+  <div style="position: relative; overflow: hidden; background: radial-gradient(120% 95% at 84% -12%, #322A21 0%, rgba(22,20,18,0) 56%), radial-gradient(80% 60% at -8% 62%, #241F1A 0%, rgba(22,20,18,0) 50%), var(--dark);">
+    <!-- floating artworks -->
+    <div class="hero-art" aria-hidden="true">
+      <img src="img/study.jpg" alt="" style="top: 9%; left: 4%; width: clamp(90px,10vw,160px); transform: rotate(-3deg); animation-delay: -2s;">
+      <img src="img/memory.jpg" alt="" style="top: 7%; right: 4.5%; width: clamp(100px,11vw,180px); transform: rotate(2deg); animation-delay: -7s;">
+      <img src="img/nyx.jpg" alt="" style="top: 44%; left: 2.5%; width: clamp(80px,8.5vw,145px); transform: rotate(2deg); animation-delay: -4s;">
+      <img src="img/luna.jpg" alt="" style="top: 40%; right: 3%; width: clamp(85px,9vw,150px); transform: rotate(-2deg); animation-delay: -9s;">
+      <img src="img/wally.jpg" alt="" style="top: 74%; left: 6.5%; width: clamp(80px,8.5vw,140px); transform: rotate(-2deg); animation-delay: -5s;">
+      <img src="img/roma.jpg" alt="" style="top: 71%; right: 6%; width: clamp(90px,10vw,165px); transform: rotate(3deg); animation-delay: -11s;">
+    </div>
+  <section class="px" id="top" style="position: relative; z-index: 1; max-width: 1260px; margin: 0 auto; padding: clamp(56px,8vw,104px) 40px clamp(150px,17vw,220px);">
     <!-- centered message -->
     <div style="text-align: center; max-width: 50rem; margin: 0 auto; opacity: 0; animation: saoraRise .9s ease both;">
       <div style="display: inline-flex; align-items: center; gap: 14px; margin-bottom: 26px;">
@@ -125,7 +145,7 @@
         <span class="hero-eyebrow" style="font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--dark-muted);">Portfolio websites for fine artists</span>
         <span style="width: 24px; height: 1px; background: var(--rust); display: block;"></span>
       </div>
-      <h1 style="margin: 0; font: 400 clamp(46px,6.4vw,86px)/1.02 var(--serif); letter-spacing: -.018em; color: #F4EEE3;" data-tkey="hero_h1">A gallery-grade website you run from a <em style="font-style: italic; color: var(--rust-light);">spreadsheet</em>.</h1>
+      <h1 style="margin: 0; font: 400 clamp(36px,4.9vw,66px)/1.12 var(--serif); letter-spacing: .03em; text-transform: uppercase; color: #F4EEE3;" data-tkey="hero_h1">A portfolio website you run from a spreadsheet.</h1>
       <p style="margin: 26px auto 0; max-width: 46rem; font: 400 18px/1.62 var(--sans); color: var(--dark-soft);">Hand-finished portfolio sites for painters and fine artists — composed like an exhibition. You update every price, sale and new work from a spreadsheet and folder you already know.</p>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin-top: 32px;">
         <a href="#contact" style="text-decoration: none; font: 600 14px/1 var(--sans); letter-spacing: .02em; color: var(--paper); background: var(--rust); padding: 16px 28px; border-radius: 2px; transition: background .25s ease, transform .25s ease;" style-hover="background: var(--rust-deep); transform: translateY(-2px);">Get a free preview with your work</a>
@@ -881,7 +901,7 @@
       'Name': 'Nombre', 'Email': 'Correo', 'Send →': 'Enviar →'
     };
   var H = {
-      hero_h1: 'Una web con acabado de galería que gestionas desde una <em style="font-style: italic; color: var(--rust-light);">hoja de cálculo</em>.',
+      hero_h1: 'Una web de porfolio que gestionas desde una hoja de cálculo.',
       h2_art: 'Dedica tu tiempo a hacer <em style="font-style: italic; color: var(--rust);">arte</em>, no a mantener una web.',
       p_easel: 'Sin editor que aprender, sin desarrollador al que esperar, sin panel de ajustes en el que perderse. La web se cuida sola — así tus horas van al <em style="color: var(--rust);">caballete</em>, no a la administración.',
       li_left: 'Lo que queda: <em style="font-style: normal; color: var(--rust)">Una hoja de cálculo y una carpeta de obra.</em>',
