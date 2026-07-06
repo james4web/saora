@@ -115,41 +115,46 @@
     </div>
   </header>
 
-  <!-- ============ HERO ============ -->
-  <section class="px" id="top" style="max-width: 1260px; margin: 0 auto; padding: clamp(56px,8vw,104px) 40px 0;">
+  <!-- ============ HERO (dark band) ============ -->
+  <div style="background: var(--dark);">
+  <section class="px" id="top" style="max-width: 1260px; margin: 0 auto; padding: clamp(56px,8vw,104px) 40px clamp(150px,17vw,220px);">
     <!-- centered message -->
     <div style="text-align: center; max-width: 50rem; margin: 0 auto; opacity: 0; animation: saoraRise .9s ease both;">
       <div style="display: inline-flex; align-items: center; gap: 14px; margin-bottom: 26px;">
         <span style="width: 24px; height: 1px; background: var(--rust); display: block;"></span>
-        <span class="hero-eyebrow" style="font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--muted);">Portfolio websites for fine artists</span>
+        <span class="hero-eyebrow" style="font: 600 12px/1 var(--sans); letter-spacing: .24em; text-transform: uppercase; color: var(--dark-muted);">Portfolio websites for fine artists</span>
         <span style="width: 24px; height: 1px; background: var(--rust); display: block;"></span>
       </div>
-      <h1 style="margin: 0; font: 400 clamp(46px,6.4vw,86px)/1.02 var(--serif); letter-spacing: -.018em; color: var(--ink);" data-tkey="hero_h1">A gallery-grade website you run from a <em style="font-style: italic; color: var(--rust);">spreadsheet</em>.</h1>
-      <p style="margin: 26px auto 0; max-width: 46rem; font: 400 18px/1.62 var(--sans); color: var(--soft);">Hand-finished portfolio sites for painters and fine artists — composed like an exhibition. You update every price, sale and new work from a spreadsheet and folder you already know.</p>
+      <h1 style="margin: 0; font: 400 clamp(46px,6.4vw,86px)/1.02 var(--serif); letter-spacing: -.018em; color: #F4EEE3;" data-tkey="hero_h1">A gallery-grade website you run from a <em style="font-style: italic; color: var(--rust-light);">spreadsheet</em>.</h1>
+      <p style="margin: 26px auto 0; max-width: 46rem; font: 400 18px/1.62 var(--sans); color: var(--dark-soft);">Hand-finished portfolio sites for painters and fine artists — composed like an exhibition. You update every price, sale and new work from a spreadsheet and folder you already know.</p>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 26px; margin-top: 32px;">
         <a href="#contact" style="text-decoration: none; font: 600 14px/1 var(--sans); letter-spacing: .02em; color: var(--paper); background: var(--rust); padding: 16px 28px; border-radius: 2px; transition: background .25s ease, transform .25s ease;" style-hover="background: var(--rust-deep); transform: translateY(-2px);">Get a free preview with your work</a>
-        <a href="#demos" style="text-decoration: none; font: 600 14px/1 var(--sans); color: var(--ink); border-bottom: 1px solid var(--ink); padding-bottom: 3px; transition: color .25s ease, border-color .25s ease;" style-hover="color: var(--rust); border-color: var(--rust);">See the templates →</a>
+        <a href="#demos" style="text-decoration: none; font: 600 14px/1 var(--sans); color: #F4EEE3; border-bottom: 1px solid rgba(244,238,227,.45); padding-bottom: 3px; transition: color .25s ease, border-color .25s ease;" style-hover="color: var(--rust-light); border-color: var(--rust-light);">See the templates →</a>
       </div>
     </div>
 
     <!-- three selling points: boxed grid -->
-    <div class="hero-points" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 46px auto 0; opacity: 0; animation: saoraRise 1.0s ease both;">
-      <div style="background: #fff; padding: 26px 28px;">
-        <div style="font: 600 16px/1.3 var(--sans); color: var(--ink); margin-bottom: 7px;">Designed around your work</div>
-        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--soft);">Not a template you wrestle into shape.</p>
+    <div class="hero-points" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(244,238,227,.14); border: 1px solid rgba(244,238,227,.14); border-radius: 8px; overflow: hidden; margin: 46px auto 0; opacity: 0; animation: saoraRise 1.0s ease both;">
+      <div style="background: #1F1B17; padding: 26px 28px;">
+        <div style="font: 600 16px/1.3 var(--sans); color: #F4EEE3; margin-bottom: 7px;">Designed around your work</div>
+        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--dark-soft);">Not a template you wrestle into shape.</p>
       </div>
-      <div style="background: #fff; padding: 26px 28px;">
-        <div style="font: 600 16px/1.3 var(--sans); color: var(--ink); margin-bottom: 7px;">One click to publish</div>
-        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--soft);">No website builder, no developer, ever.</p>
+      <div style="background: #1F1B17; padding: 26px 28px;">
+        <div style="font: 600 16px/1.3 var(--sans); color: #F4EEE3; margin-bottom: 7px;">One click to publish</div>
+        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--dark-soft);">No website builder, no developer, ever.</p>
       </div>
-      <div style="background: #fff; padding: 26px 28px;">
-        <div style="font: 600 16px/1.3 var(--sans); color: var(--ink); margin-bottom: 7px;">From €120 / year + setup</div>
-        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--soft);">A fraction of a custom developer.</p>
+      <div style="background: #1F1B17; padding: 26px 28px;">
+        <div style="font: 600 16px/1.3 var(--sans); color: #F4EEE3; margin-bottom: 7px;">From €120 / year + setup</div>
+        <p style="margin: 0; font: 400 14.5px/1.5 var(--sans); color: var(--dark-soft);">A fraction of a custom developer.</p>
       </div>
     </div>
 
-    <!-- product hero: browser + floating sheet -->
-    <div style="position: relative; margin: 60px auto 0; max-width: 860px; opacity: 0; animation: saoraRise 1.1s ease both;">
+  </section>
+  </div>
+
+  <!-- product hero: browser + floating sheet (straddles the dark band) -->
+  <section class="px" style="max-width: 1260px; margin: 0 auto; padding: 0 40px;">
+    <div style="position: relative; margin: calc(-1 * clamp(105px,12vw,155px)) auto 0; max-width: 860px; opacity: 0; animation: saoraRise 1.1s ease both;">
       <div style="border-radius: 12px; overflow: hidden; background: #fff; border: 1px solid var(--line); box-shadow: 0 60px 100px -50px rgba(28,24,21,.55);">
         <div style="display: flex; align-items: center; gap: 7px; padding: 13px 18px; background: #F5F4F1; border-bottom: 1px solid var(--line);">
           <span style="width: 9px; height: 9px; border-radius: 50%; background: #DAD7D1; display: block;"></span>
@@ -876,7 +881,7 @@
       'Name': 'Nombre', 'Email': 'Correo', 'Send →': 'Enviar →'
     };
   var H = {
-      hero_h1: 'Una web con acabado de galería que gestionas desde una <em style="font-style: italic; color: var(--rust);">hoja de cálculo</em>.',
+      hero_h1: 'Una web con acabado de galería que gestionas desde una <em style="font-style: italic; color: var(--rust-light);">hoja de cálculo</em>.',
       h2_art: 'Dedica tu tiempo a hacer <em style="font-style: italic; color: var(--rust);">arte</em>, no a mantener una web.',
       p_easel: 'Sin editor que aprender, sin desarrollador al que esperar, sin panel de ajustes en el que perderse. La web se cuida sola — así tus horas van al <em style="color: var(--rust);">caballete</em>, no a la administración.',
       li_left: 'Lo que queda: <em style="font-style: normal; color: var(--rust)">Una hoja de cálculo y una carpeta de obra.</em>',
