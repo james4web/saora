@@ -79,6 +79,6 @@
 
 ## Deploy
 ```
-npm run build --prefix /Users/jamesdoran/Desktop/saora/clients/adele
-netlify deploy --dir=/Users/jamesdoran/Desktop/saora/clients/adele/dist --prod --no-build --site bb10f85d-6b20-4610-9a06-5818438fa573
+npm run build --prefix /Users/jamesdoran/Desktop/claude-webflow/saora/clients/adele
+netlify deploy --dir=/Users/jamesdoran/Desktop/claude-webflow/saora/clients/adele/dist --prod --no-build --site bb10f85d-6b20-4610-9a06-5818438fa573
 ```

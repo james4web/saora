@@ -76,6 +76,6 @@
 
 ## Deploy
 ```
-npm run build --prefix /Users/jamesdoran/Desktop/saora/clients/SLUG
-netlify deploy --dir=/Users/jamesdoran/Desktop/saora/clients/SLUG/dist --prod --no-build --site FULL-SITE-ID
+npm run build --prefix /Users/jamesdoran/Desktop/claude-webflow/saora/clients/SLUG
+netlify deploy --dir=/Users/jamesdoran/Desktop/claude-webflow/saora/clients/SLUG/dist --prod --no-build --site FULL-SITE-ID
 ```
