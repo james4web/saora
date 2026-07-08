@@ -43,12 +43,23 @@ const priceLine =
       : work.price;
 
 const alt = `${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`;
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VisualArtwork',
+  name: work.title,
+  creator: { '@type': 'Person', name: config.artist.name },
+  ...(work.year ? { dateCreated: String(work.year) } : {}),
+  artMedium: work.medium,
+  description: work.description,
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+};
 const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
   `${t.enquirySubject}: ${work.title}${work.year ? ` (${work.year})` : ''}`
 )}`;
 ---
 
-<Base title={`${work.title}${work.year ? `, ${work.year}` : ''} — ${config.artist.name}`} description={work.description}>
+<Base title={`${work.title}${work.year ? `, ${work.year}` : ''} — ${config.artist.name}`} description={work.description} image={work.image} schema={[workSchema]}>
   <Shell>
     <main class="detail">
     <div class="detail__layout">

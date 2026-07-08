@@ -1,5 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import config from '../data/site.config.json';
 import { lang } from '../i18n';
 import '../styles/tokens.css';
@@ -14,6 +16,10 @@ import '@fontsource-variable/archivo';
 interface Props {
   title?: string;
   description?: string;
+  /** Social share image (og:image) — pass the page's key artwork */
+  image?: ImageMetadata;
+  /** Extra JSON-LD blocks (already-plain objects) rendered into <head> */
+  schema?: Record<string, unknown>[];
 }
 
 const { artist, theme } = config;
@@ -26,7 +32,20 @@ const colorOverrides = Object.entries(
 const {
   title = `${artist.name} — ${artist.tagline}`,
   description = artist.statement,
+  image,
+  schema = [],
 } = Astro.props;
+
+// Canonical + share URLs derive from `site` in astro.config.mjs
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = image
+  ? await getImage({ src: image, width: 1200, format: 'jpeg', quality: 80 })
+  : undefined;
+const ogImageUrl =
+  ogImage && Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage?.src;
+const schemaBlocks = schema.map((b) =>
+  ogImageUrl && !('image' in b) ? { ...b, image: ogImageUrl } : b
+);
 ---
 
 <html
@@ -41,8 +60,19 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={artist.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    {ogImageUrl && <meta name="twitter:card" content="summary_large_image" />}
+    {
+      schemaBlocks.map((block) => (
+        <script type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
     <ClientRouter />
     <script is:inline>
       // Reveal elements start hidden only when JS + motion are available —

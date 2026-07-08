@@ -27,6 +27,8 @@
 - [ ] Netlify form notification email → Adele (Netlify site settings → Forms → notifications)
 - [ ] GA4 or no analytics? (ask client)
 - [ ] Custom domain connected + HTTPS
+- [ ] **Swap `site` in astro.config.mjs to her custom domain** + rebuild (canonical/og:url/sitemap derive from it)
+- [ ] Register domain in Google Search Console + submit sitemap-index.xml
 - [ ] Test on a real phone
 
 ## Deploy

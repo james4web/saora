@@ -29,6 +29,14 @@ interface Props {
 
 const { series, prevS, nextS } = Astro.props;
 
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${series.title} — ${config.artist.name}`,
+  ...(series.intro ? { description: series.intro } : {}),
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+};
+
 type RowKind = 'duo-a' | 'duo-b' | 'solo' | 'wide';
 interface Row {
   kind: RowKind;
@@ -81,6 +89,8 @@ function sizeFor(kind: RowKind, index: number): string {
 <Base
   title={`${series.title} — ${config.artist.name}`}
   description={series.intro}
+  image={series.coverWork.image}
+  schema={[collectionSchema]}
 >
   <Shell>
     <main class="series">

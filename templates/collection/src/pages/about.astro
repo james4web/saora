@@ -9,16 +9,27 @@ import Shell from '../components/Shell.astro';
 import Exhibitions from '../components/Exhibitions.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/site.config.json';
+import { getArtworks } from '../data/artworks';
 import { t } from '../i18n';
 
 const { artist } = config;
+const firstWork = (await getArtworks())[0];
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: artist.name,
+  description: artist.bio,
+  ...(Astro.site ? { url: new URL('/about/', Astro.site).href } : {}),
+  sameAs: artist.social.map((s) => s.url).filter((u) => !u.startsWith('mailto:')),
+};
 const paragraphs: string[] = artist.aboutLong ?? [artist.bio];
 const press = (config as Record<string, unknown>).press as
   | { year: number; outlet: string; title: string; url?: string }[]
   | undefined;
 ---
 
-<Base title={`${t.about} — ${artist.name}`} description={artist.bio}>
+<Base title={`${t.about} — ${artist.name}`} description={artist.bio} image={firstWork?.image} schema={[personSchema]}>
   <Shell>
     <main class="about-page">
       <header class="about-page__head">

@@ -11,9 +11,18 @@ import { t, worksCount } from '../i18n';
 
 const { artist } = config;
 const series = seriesWithWorks(await getArtworks());
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: artist.name,
+  description: artist.statement,
+  ...(Astro.site ? { url: Astro.site.href } : {}),
+  sameAs: artist.social.map((s) => s.url).filter((u) => !u.startsWith('mailto:')),
+};
 ---
 
-<Base>
+<Base image={series[0]?.coverWork.image} schema={[personSchema]}>
   <Shell>
     <main>
       <section class="home-hero">
