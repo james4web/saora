@@ -4,7 +4,7 @@ One line per client. Full details live in each client's `CLIENT.md`.
 
 | Client | Domain | Template | Language | Status | Renewal |
 |--------|--------|----------|----------|--------|---------|
-| Adele (`clients/adele/`) | TBD | Collection (teal/gold colourway) | en (confirm) | Signed Jul 2026 — colourway built, awaiting content | TBD |
+| Adele (`clients/adele/`) | TBD · preview saora-adele.netlify.app (`bb10f85d-6b20-4610-9a06-5818438fa573`) | Collection (teal/gold colourway) | en (confirm) | Signed Jul 2026 — preview live, awaiting content | TBD |
 
 ## Demo sites (not clients)
 

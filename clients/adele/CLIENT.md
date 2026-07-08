@@ -2,7 +2,7 @@
 
 ## Site
 - **Domain:** TBD
-- **Netlify site ID:** TBD (create as `saora-adele` preview first; full ID — never the site name)
+- **Netlify site ID:** `bb10f85d-6b20-4610-9a06-5818438fa573` (preview: https://saora-adele.netlify.app)
 - **Template:** collection
 - **Template copied on:** 2026-07-08
 - **Language:** en (CONFIRM — Valencia-based, may want es)
