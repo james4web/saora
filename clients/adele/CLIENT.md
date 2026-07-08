@@ -5,13 +5,13 @@
 - **Netlify site ID:** `bb10f85d-6b20-4610-9a06-5818438fa573` (preview: https://saora-adele.netlify.app)
 - **Template:** collection
 - **Template copied on:** 2026-07-08 (SEO pass synced 2026-07-08)
-- **Language:** es likely — her Drive sheet is the SPANISH template (obras/imágenes), though her bio is written in English. CONFIRM which language the site chrome should be.
+- **Language:** en ✅ CONFIRMED (she switched; her sheet rebuilt on the ENGLISH template — `content/Adele Mohsenin - works.xlsx`)
 - **Scheme / accent:** dark / gold `#C49A5A`
 - **Palette (if custom, via theme.colors):** teal ground `#0D4A45`, raised `#12534D`, ink `#EAE7DD`, muted `#A9BFB6`, display headings gold `#C49A5A`
 
 ## Content
 - **Drive folder:** My Drive > Saora > saora-example-folders > saora-Adele
-- **Her sheet:** `Adele Mohsenin - obras.xlsx` (Drive id `1kKGtkGXirnKgD8f4W8-yNkcPA9ixeEiA`) — PARTIALLY FILLED (Jul 7): real name, full real bio (Persian-born, Petgar Art School Tehran, Persian Miniature; Fine Arts Madrid; portraits/miniatures/landscapes), email adele@yahoo.com, template=Collection. Works/exhibitions/Instagram still example placeholders. Rebuilt copy on NEW structure (Series tab + Look & feel pre-filled with approved palette) archived in `content/` — upload to Drive replacing the old one.
+- **Her sheet:** `Adele Mohsenin - obras.xlsx` (superseded by the EN rebuild) (Drive id `1kKGtkGXirnKgD8f4W8-yNkcPA9ixeEiA`) — PARTIALLY FILLED (Jul 7): real name, full real bio (Persian-born, Petgar Art School Tehran, Persian Miniature; Fine Arts Madrid; portraits/miniatures/landscapes), email adele@yahoo.com, template=Collection. Works/exhibitions/Instagram still example placeholders. Rebuilt copy on NEW structure (Series tab + Look & feel pre-filled with approved palette) archived in `content/` — upload to Drive replacing the old one.
 - **⚠️ imágenes folder:** EMPTY — her artwork photos are the blocker. Nudge her.
 - **⚠️ Site still shows Maren Holt PLACEHOLDER content**
 - **Drive images folder:** TBD
