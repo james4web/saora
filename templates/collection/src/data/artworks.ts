@@ -33,7 +33,7 @@ export interface Artwork {
 }
 
 const modules = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/artwork/*.{webp,jpg,jpeg,png,JPG,PNG}',
+  '../assets/artwork/*.{webp,jpg,jpeg,png,avif,JPG,JPEG,PNG,AVIF,WEBP}',
   { eager: true }
 );
 
@@ -66,7 +66,7 @@ interface Parsed {
 }
 
 function parseFilename(filename: string): Parsed {
-  let base = filename.replace(/\.(webp|jpg|jpeg|png)$/i, '');
+  let base = filename.replace(/\.(webp|jpg|jpeg|png|avif)$/i, '');
 
   // Camera dumps / UUID exports → untitled
   if (/^[0-9a-f]{8}-[0-9a-f]{4}/i.test(base) || /^IMG[-_]?\d+/i.test(base)) {
