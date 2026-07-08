@@ -1,0 +1,412 @@
+---
+/**
+ * Per-work detail view — every piece gets a real, shareable URL.
+ * Opens from the series page via a view-transition morph; the image opens
+ * a fullscreen lightbox (native <dialog>, wired in scripts/lightbox.ts).
+ * Prev/next stay within the work's series; the back link returns to it.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Shell from '../../components/Shell.astro';
+import Footer from '../../components/Footer.astro';
+import config from '../../data/site.config.json';
+import { getArtworks, type Artwork } from '../../data/artworks';
+import { t } from '../../i18n';
+
+export async function getStaticPaths() {
+  const works = await getArtworks();
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+interface Props {
+  work: Artwork;
+}
+
+const { work } = Astro.props;
+
+const all = await getArtworks();
+// Neighbours within the same series ('' groups the unmapped works together)
+const pool = all.filter((w) => w.seriesSlug === work.seriesSlug);
+const idx = pool.findIndex((w) => w.slug === work.slug);
+const prev = pool[(idx - 1 + pool.length) % pool.length]!;
+const next = pool[(idx + 1) % pool.length]!;
+
+// Anchor back to the exact card that was clicked (WorkCard sets id={slug})
+const backHref = `/series/${work.seriesSlug || 'other-works'}/#${work.slug}`;
+const backLabel = work.series || t.otherWorks;
+
+const priceLine =
+  work.status === 'sold'
+    ? t.sold
+    : work.status === 'poa' || !work.price
+      ? t.poa
+      : work.price;
+
+const alt = `${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`;
+const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
+  `${t.enquirySubject}: ${work.title}${work.year ? ` (${work.year})` : ''}`
+)}`;
+---
+
+<Base title={`${work.title}${work.year ? `, ${work.year}` : ''} — ${config.artist.name}`} description={work.description}>
+  <Shell>
+    <main class="detail">
+    <div class="detail__layout">
+      <figure class="detail__media">
+        <button
+          class="detail__zoom"
+          data-lightbox-open
+          aria-label={t.viewLarger}
+        >
+          <Image
+            transition:name={`work-${work.slug}`}
+            src={work.image}
+            alt={alt}
+            widths={[480, 800, 1200, 1600]}
+            sizes="(max-width: 980px) 92vw, 62vw"
+            loading="eager"
+            fetchpriority="high"
+            quality={75}
+          />
+        </button>
+        <figcaption class="detail__hint" aria-hidden="true">{t.clickToEnlarge}</figcaption>
+      </figure>
+
+      <aside class="detail__info">
+        <a class="detail__back" href={backHref}><svg class="detail__back-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{backLabel}</a>
+        <h1 class="detail__title">
+          {work.title}{work.year && <span class="detail__year">, {work.year}</span>}
+        </h1>
+
+        <dl class="detail__facts">
+          <div>
+            <dt>{t.medium}</dt>
+            <dd>{work.medium}</dd>
+          </div>
+          <div>
+            <dt>{t.dimensions}</dt>
+            <dd>{work.dimensions}</dd>
+          </div>
+          {
+            work.series && (
+              <div>
+                <dt>{t.seriesLabel}</dt>
+                <dd><a class="detail__series-link" href={backHref}>{work.series}</a></dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>{work.status === 'sold' ? t.status : t.price}</dt>
+            <dd class:list={['detail__price', { 'is-sold': work.status === 'sold' }]}>
+              {work.status === 'sold' && <span class="detail__sold-dot" aria-hidden="true"></span>}
+              {priceLine}
+            </dd>
+          </div>
+        </dl>
+
+        <p class="detail__desc">{work.description}</p>
+
+        {
+          work.status !== 'sold' && (
+            <a class="detail__enquire" href={enquiry}>
+              {t.enquire} →
+            </a>
+          )
+        }
+      </aside>
+    </div>
+
+    <nav class="detail__pn" aria-label={t.moreWork}>
+      <a href={`/work/${prev.slug}/`} rel="prev">
+        <span class="detail__pn-label">← {t.previous}</span>
+        <span class="detail__pn-title">{prev.title}</span>
+      </a>
+      <a href={`/work/${next.slug}/`} rel="next" class="detail__pn-next">
+        <span class="detail__pn-label">{t.next} →</span>
+        <span class="detail__pn-title">{next.title}</span>
+      </a>
+    </nav>
+    </main>
+    <Footer />
+  </Shell>
+
+  <dialog class="lightbox" id="lightbox" aria-label={`${work.title} — ${t.enlargedView}`}>
+    <button class="lightbox__close" data-lightbox-close aria-label={t.close}>×</button>
+    <Image
+      data-lightbox-close
+      src={work.image}
+      alt={alt}
+      widths={[1200, 1600]}
+      sizes="100vw"
+      loading="lazy"
+      quality={80}
+    />
+  </dialog>
+</Base>
+
+<style>
+  .detail {
+    padding: var(--space-8) var(--gutter) 0;
+  }
+
+  .detail__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+    gap: var(--space-6) var(--space-7);
+    align-items: start;
+  }
+
+  /* ---- image ---- */
+  .detail__media {
+    text-align: center;
+  }
+
+  .detail__zoom {
+    display: inline-block;
+    border: 0;
+    padding: 0;
+    background: var(--paper-raised);
+    cursor: zoom-in;
+  }
+
+  .detail__zoom img {
+    max-height: 82svh;
+    width: auto;
+    max-width: 100%;
+  }
+
+  .detail__hint {
+    margin-top: var(--space-2);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  /* ---- caption rail ---- */
+  .detail__info {
+    position: sticky;
+    top: var(--space-7);
+  }
+
+  .detail__back {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-5);
+    transition: color var(--speed) var(--ease);
+  }
+
+  .detail__back-arrow {
+    width: 1.4em;
+    height: 1.4em;
+    flex: none;
+    display: block;
+  }
+
+  .detail__back:hover {
+    color: var(--ink);
+  }
+
+  .detail__title {
+    font-size: var(--text-2);
+    margin-bottom: var(--space-5);
+  }
+
+  .detail__year {
+    color: var(--ink-muted);
+  }
+
+  .detail__facts {
+    border-top: 1px solid var(--line);
+    margin-bottom: var(--space-5);
+  }
+
+  .detail__facts > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+    font-size: var(--text--1);
+  }
+
+  .detail__facts dt {
+    color: var(--ink-muted);
+  }
+
+  .detail__facts dd {
+    text-align: right;
+  }
+
+  .detail__series-link {
+    box-shadow: 0 1px 0 var(--line);
+    transition: color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+  }
+
+  .detail__series-link:hover {
+    color: var(--accent);
+    box-shadow: 0 1px 0 var(--accent);
+  }
+
+  .detail__price.is-sold {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+  }
+
+  .detail__sold-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .detail__desc {
+    font-size: var(--text--1);
+    line-height: 1.7;
+    color: var(--ink-muted);
+    max-width: 44ch;
+    margin-bottom: var(--space-5);
+  }
+
+  .detail__enquire {
+    display: inline-block;
+    font-size: var(--text--1);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 2px;
+    box-shadow: 0 1px 0 var(--accent);
+    transition: color var(--speed) var(--ease);
+  }
+
+  .detail__enquire:hover {
+    color: var(--accent);
+  }
+
+  /* ---- prev / next ---- */
+  .detail__pn {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-section);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+
+  .detail__pn a {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .detail__pn-next {
+    text-align: right;
+  }
+
+  .detail__pn-label {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .detail__pn-title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-1);
+    transition: color var(--speed) var(--ease);
+  }
+
+  .detail__pn a:hover .detail__pn-title {
+    color: var(--accent);
+  }
+
+  /* ---- lightbox ---- */
+  .lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox[open] {
+    display: flex;
+  }
+
+  .lightbox::backdrop {
+    background: rgba(12, 11, 10, 0.92);
+  }
+
+  .lightbox img {
+    max-width: min(94vw, 1600px);
+    max-height: 94vh;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+  }
+
+  .lightbox__close {
+    position: fixed;
+    top: var(--space-3);
+    right: var(--space-3);
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--speed) var(--ease);
+  }
+
+  .lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] {
+      animation: lightbox-in 0.25s var(--ease);
+    }
+
+    @keyframes lightbox-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 980px) {
+    .detail__layout {
+      grid-template-columns: 1fr;
+    }
+
+    .detail__info {
+      position: static;
+    }
+
+    .detail__media {
+      text-align: left;
+    }
+
+    .detail__zoom img {
+      max-height: none;
+    }
+  }
+</style>

@@ -40,6 +40,9 @@
   --display-weight: 460;
   --display-tracking: -0.015em;
 
+  /* Display headings (artist name, series titles) — override per artist */
+  --display-ink: var(--ink);
+
   /* Motion */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --speed: 0.45s;

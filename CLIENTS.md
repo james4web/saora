@@ -4,7 +4,7 @@ One line per client. Full details live in each client's `CLIENT.md`.
 
 | Client | Domain | Template | Language | Status | Renewal |
 |--------|--------|----------|----------|--------|---------|
-| _none yet_ | | | | | |
+| Adele (`clients/adele/`) | TBD | Collection (teal/gold colourway) | en (confirm) | Signed Jul 2026 — colourway built, awaiting content | TBD |
 
 ## Demo sites (not clients)
 

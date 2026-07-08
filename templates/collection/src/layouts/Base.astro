@@ -17,6 +17,12 @@ interface Props {
 }
 
 const { artist, theme } = config;
+// Optional per-artist palette overrides: theme.colors = { "paper": "#0D4A45", ... }
+const colorOverrides = Object.entries(
+  ((theme as Record<string, unknown>).colors as Record<string, string> | undefined) ?? {}
+)
+  .map(([k, v]) => `--${k}: ${v};`)
+  .join(' ');
 const {
   title = `${artist.name} — ${artist.tagline}`,
   description = artist.statement,
@@ -27,7 +33,7 @@ const {
   lang={lang}
   data-pairing={theme.fontPairing}
   data-scheme={theme.scheme}
-  style={`--accent: ${theme.accent};`}
+  style={`--accent: ${theme.accent}; ${colorOverrides}`}
 >
   <head>
     <meta charset="utf-8" />
