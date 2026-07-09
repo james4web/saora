@@ -24,7 +24,7 @@
     ]
   },
   "theme": {
-    "accent": "#762613",
+    "accent": "#484E76",
     "fontPairing": "classic",
     "layout": "collection",
     "scheme": "light",
@@ -34,7 +34,7 @@
       "ink": "#0C1F1D",
       "ink-muted": "#124A44",
       "line": "rgba(12,31,29,0.25)",
-      "display-ink": "#762613"
+      "display-ink": "#484E76"
     }
   },
   "credit": {

@@ -6,8 +6,8 @@
 - **Template:** collection
 - **Template copied on:** 2026-07-08 (SEO pass synced 2026-07-08)
 - **Language:** en ✅ CONFIRMED (she switched; her sheet rebuilt on the ENGLISH template — `content/Adele Mohsenin - works.xlsx`)
-- **Scheme / accent:** light / vermillion `#762613`
-- **Palette v2 (Jul 9, her request "turquoise + black text", AWAITING her sign-off):** turquoise ground `#47C4B8`, raised `#3BB2A6`, ink `#0C1F1D`, muted `#124A44`, display headings + accent Persian vermillion `#762613` (gold failed contrast on turquoise; vermillion = classic Persian-miniature pairing, 4.79:1). Scheme now `light`.
+- **Scheme / accent:** light / indigo `#484E76`
+- **Palette v2 (Jul 9, her request "turquoise + black text", AWAITING her sign-off):** turquoise ground `#47C4B8`, raised `#3BB2A6`, ink `#0C1F1D`, muted `#124A44`, display headings + accent indigo `#484E76` (James's pick after trying vermillion `#762613` and dark indigo `#2D3047`; 3.75:1 = fine for display-size headings, slightly under AA for small text — decorative uses only). Scheme now `light`.
 - **Palette v1 (superseded):** dark teal `#0D4A45` / gold `#C49A5A`
 - **⚠️ Her sheet's Look & feel cells still say the old teal/gold "(approved)"** — update them once she approves v2, so the sheet stays the source of truth.
 
