@@ -100,7 +100,7 @@ function sizeFor(kind: RowKind, index: number): string {
         </a>
         <h1 class="series__title reveal">{series.title}</h1>
         <p class="series__meta reveal">
-          {series.yearsLabel} · {worksCount(series.works.length)}
+          {[series.yearsLabel, worksCount(series.works.length)].filter(Boolean).join(' · ')}
         </p>
         {series.intro && <p class="series__intro reveal">{series.intro}</p>}
       </header>

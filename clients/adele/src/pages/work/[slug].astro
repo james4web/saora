@@ -38,9 +38,11 @@ const backLabel = work.series || t.otherWorks;
 const priceLine =
   work.status === 'sold'
     ? t.sold
-    : work.status === 'poa' || !work.price
-      ? t.poa
-      : work.price;
+    : work.status === 'nfs'
+      ? t.nfs
+      : work.status === 'poa' || !work.price
+        ? t.poa
+        : work.price;
 
 const alt = `${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`;
 
@@ -94,10 +96,14 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
             <dt>{t.medium}</dt>
             <dd>{work.medium}</dd>
           </div>
-          <div>
-            <dt>{t.dimensions}</dt>
-            <dd>{work.dimensions}</dd>
-          </div>
+          {
+            work.dimensions && (
+              <div>
+                <dt>{t.dimensions}</dt>
+                <dd>{work.dimensions}</dd>
+              </div>
+            )
+          }
           {
             work.series && (
               <div>
@@ -107,7 +113,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
             )
           }
           <div>
-            <dt>{work.status === 'sold' ? t.status : t.price}</dt>
+            <dt>{work.status === 'sold' || work.status === 'nfs' ? t.status : t.price}</dt>
             <dd class:list={['detail__price', { 'is-sold': work.status === 'sold' }]}>
               {work.status === 'sold' && <span class="detail__sold-dot" aria-hidden="true"></span>}
               {priceLine}
@@ -118,7 +124,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
         <p class="detail__desc">{work.description}</p>
 
         {
-          work.status !== 'sold' && (
+          work.status !== 'sold' && work.status !== 'nfs' && (
             <a class="detail__enquire" href={enquiry}>
               {t.enquire} →
             </a>

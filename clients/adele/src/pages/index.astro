@@ -58,7 +58,7 @@ const personSchema = {
                 <span class="series-tile__num">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="series-tile__title">{s.title}</h3>
                 <p class="series-tile__meta">
-                  {s.yearsLabel} · {worksCount(s.works.length)}
+                  {[s.yearsLabel, worksCount(s.works.length)].filter(Boolean).join(' · ')}
                 </p>
                 {s.intro && <p class="series-tile__intro">{s.intro}</p>}
                 <span class="series-tile__cta">

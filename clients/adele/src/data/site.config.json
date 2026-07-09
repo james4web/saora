@@ -1,26 +1,26 @@
 {
   "artist": {
-    "name": "Maren Holt",
-    "tagline": "Watercolourist — landscape & place",
-    "statement": "Paintings made from direct observation — light on water, the geometry of southern towns, the particular silence of a harbour at midday.",
-    "availability": "Prints available · commissions open",
-    "location": "Copenhagen · travels extensively",
-    "email": "studio@example.com",
-    "bio": "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town. Her work has been exhibited in Copenhagen, Edinburgh and Marseille.",
+    "name": "Adele Mohsenin",
+    "tagline": "Painter · Valencia",
+    "statement": "Portraits, Persian miniatures and landscapes — blending Persian and Spanish influences, painted in Valencia.",
+    "availability": "Portrait commissions open",
+    "location": "Valencia, Spain",
+    "email": "adele@yahoo.com",
+    "bio": "Adele Mohsenin is a painter of Persian origin, born in Tehran, whose artistic journey began at the age of fourteen when she trained at the Petgar Art School. There, she specialized in Persian Miniature, developing a deep appreciation for its rich colors, intricate compositions, and expressive landscapes. After emigrating to Spain, she continued her studies at the School of Arts and Crafts in Madrid, completing five years of training in Fine Arts and Graphic Design. Today, Adele creates portraits, Persian miniatures, and landscapes, with portraiture remaining at the heart of her practice. Her work blends Persian and Spanish influences, balancing realism and abstraction, tradition and modernity, to create vibrant, harmonious paintings that are both deeply personal and imaginative. Every portrait is approached with care and thoughtful research, ensuring each piece is as unique as the individual it represents.",
+    "aboutLong": [
+      "Adele Mohsenin is a painter of Persian origin, born in Tehran, whose artistic journey began at the age of fourteen when she trained at the Petgar Art School. There, she specialized in Persian Miniature, developing a deep appreciation for its rich colors, intricate compositions, and expressive landscapes.",
+      "After emigrating to Spain, she continued her studies at the School of Arts and Crafts in Madrid, completing five years of training in Fine Arts and Graphic Design.",
+      "Today, Adele creates portraits, Persian miniatures, and landscapes, with portraiture remaining at the heart of her practice. Her work blends Persian and Spanish influences, balancing realism and abstraction, tradition and modernity, to create vibrant, harmonious paintings that are both deeply personal and imaginative. Every portrait is approached with care and thoughtful research, ensuring each piece is as unique as the individual it represents."
+    ],
     "social": [
       {
         "label": "Instagram",
-        "url": "https://instagram.com"
+        "url": "https://www.instagram.com/adeleart2018"
       },
       {
         "label": "Email",
-        "url": "mailto:studio@example.com"
+        "url": "mailto:adele@yahoo.com"
       }
-    ],
-    "aboutLong": [
-      "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town seen from the road below.",
-      "Her practice is organised in series: sustained bodies of work made by returning to the same places across seasons and years. A series may take three summers to finish; some are never finished, only paused. The paintings are made on location and rarely touched afterwards — what the day gave is what remains.",
-      "Her work has been exhibited in Copenhagen, Edinburgh and Marseille, and is held in private collections across Europe. She works from Copenhagen and is usually somewhere else."
     ]
   },
   "theme": {
@@ -42,54 +42,6 @@
     "label": "Made with Saora",
     "url": "https://saora.co"
   },
-  "exhibitions": [
-    {
-      "year": 2026,
-      "title": "Slow Looking",
-      "venue": "Galleri Nord",
-      "city": "Copenhagen",
-      "type": "solo"
-    },
-    {
-      "year": 2025,
-      "title": "Southern Light",
-      "venue": "Open Eye Gallery",
-      "city": "Edinburgh",
-      "type": "group"
-    },
-    {
-      "year": 2024,
-      "title": "Ports & Harbours",
-      "venue": "Galerie du Midi",
-      "city": "Marseille",
-      "type": "solo"
-    },
-    {
-      "year": 2023,
-      "title": "Painted from Life",
-      "venue": "Albany Street Projects",
-      "city": "London",
-      "type": "group"
-    },
-    {
-      "year": 2022,
-      "title": "First Sightings",
-      "venue": "Galleri Sofiehof",
-      "city": "Copenhagen",
-      "type": "group"
-    }
-  ],
-  "language": "en",
-  "press": [
-    {
-      "year": 2026,
-      "outlet": "Kunstavisen",
-      "title": "The slow eye — Maren Holt's harbours"
-    },
-    {
-      "year": 2024,
-      "outlet": "Watercolour Quarterly",
-      "title": "Painting the heat: southern towns in small formats"
-    }
-  ]
+  "exhibitions": [],
+  "language": "en"
 }
