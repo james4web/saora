@@ -16,7 +16,18 @@ const { name } = config.artist;
 
     <div class="contact__form-wrap reveal">
       <!-- Phase 2: point this at Netlify Forms / Formspree (see README) -->
-      <form data-contact method="post" novalidate>
+      <form
+        data-contact
+        name="contact"
+        method="post"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        novalidate
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="contact__hp" hidden>
+          <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+        </p>
         <div class="field">
           <label for="cf-name">{t.name}</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required />

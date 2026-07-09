@@ -49,7 +49,11 @@
 - [ ] Build + deploy preview → client review round (collect all tweaks in one pass, apply, redeploy)
 
 ## Phase 3 — Pre-launch (after client approves the preview)
-- [ ] **Wire the contact form** — template forms are STUBS (fake success, nothing sent!). Replace the stub in `scripts/forms.ts` with a POST to Netlify Forms; add `data-netlify="true"` + `netlify-honeypot="bot-field"` + hidden bot-field input + hidden `form-name` input (copy the working pattern from `site/index.html`)
+- [ ] **Contact form → artist email.** The form is now PRE-WIRED for Netlify Forms in the template (data-netlify + honeypot + AJAX submit in `scripts/forms.ts`). Per client, 3 Netlify-side steps:
+  1. Enable detection (new sites default to IGNORE forms): `netlify api updateSite --data '{"site_id":"SITE","body":{"processing_settings":{"html":{"pretty_urls":true},"ignore_html_forms":false}}}'`
+  2. Redeploy so Netlify scans the HTML, then get FORM_ID: `netlify api listSiteForms --data '{"site_id":"SITE"}'`
+  3. Email notification: `netlify api createHookBySiteId --data '{"site_id":"SITE","body":{"type":"email","event":"submission-created","form_id":"FORM_ID","data":{"email":"artist@email"}}}'`
+  - Then test-POST (`curl -X POST https://SITE/ -d "form-name=contact&name=..&email=..&message=.."` → expect **200**) and confirm it reaches the artist (⚠️ check spam, esp. Yahoo). Delete test submissions via `deleteSubmission`.
 - [ ] Real artist email in `site.config.json` (enquiry mailto links + form)
 - [ ] Netlify form notifications → artist's email (site settings → Forms → notifications)
 - [ ] Analytics? (ask client; GA4 property in their name if yes)

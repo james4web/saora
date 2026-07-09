@@ -20,7 +20,8 @@
 ## Business
 - **Setup fee paid:** TBD
 - **Renewal:** €120/yr — due TBD (calendar reminder set: no)
-- **Notes:** Chose Collection. Requested teal bg + gold display headings (her inspector mockups, Jul 2026) — built via theme.colors.
+- **Notes:** ✅ CONTACT FORM WIRED (Jul 9): Netlify form `contact` id `6a4f6497dc719e00070dd6f3`, email notification -> adele@yahoo.com (hook `6a4f6996f55bb500dfc05b1e`), ignore_html_forms=false. Enquire mailto buttons already worked. **Custom domain coming in a few days — Netlify Forms + notification carry over automatically, no re-wiring.**
+- **Prev notes:** Chose Collection. Requested teal bg + gold display headings (her inspector mockups, Jul 2026) — built via theme.colors.
 
 ---
 
@@ -51,9 +52,9 @@
 - [x] Build + deploy preview → client review round (collect all tweaks in one pass, apply, redeploy)
 
 ## Phase 3 — Pre-launch (after client approves the preview)
-- [ ] **Wire the contact form** — template forms are STUBS (fake success, nothing sent!). Replace the stub in `scripts/forms.ts` with a POST to Netlify Forms; add `data-netlify="true"` + `netlify-honeypot="bot-field"` + hidden bot-field input + hidden `form-name` input (copy the working pattern from `site/index.html`)
-- [ ] Real artist email in `site.config.json` (enquiry mailto links + form)
-- [ ] Netlify form notifications → artist's email (site settings → Forms → notifications)
+- [x] **Wire the contact form** — template forms are STUBS (fake success, nothing sent!). Replace the stub in `scripts/forms.ts` with a POST to Netlify Forms; add `data-netlify="true"` + `netlify-honeypot="bot-field"` + hidden bot-field input + hidden `form-name` input (copy the working pattern from `site/index.html`)
+- [x] Real artist email in `site.config.json` (enquiry mailto links + form)
+- [x] Netlify form notifications → artist's email (site settings → Forms → notifications)
 - [ ] Analytics? (ask client; GA4 property in their name if yes)
 - [ ] Custom domain connected + HTTPS (they own the domain — that's the promise)
 - [ ] **Swap `site` in astro.config.mjs to the custom domain** + rebuild (canonical/og:url/sitemap derive from it)
