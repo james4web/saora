@@ -29,11 +29,11 @@
     "layout": "collection",
     "scheme": "light",
     "colors": {
-      "paper": "#47C4B8",
-      "paper-raised": "#3BB2A6",
+      "paper": "#B5F9F3",
+      "paper-raised": "#9FE9E2",
       "ink": "#0C1F1D",
       "ink-muted": "#124A44",
-      "line": "rgba(12,31,29,0.25)",
+      "line": "rgba(12,31,29,0.2)",
       "display-ink": "#484E76"
     }
   },

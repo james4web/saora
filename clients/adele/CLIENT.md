@@ -7,7 +7,7 @@
 - **Template copied on:** 2026-07-08 (SEO pass synced 2026-07-08)
 - **Language:** en ✅ CONFIRMED (she switched; her sheet rebuilt on the ENGLISH template — `content/Adele Mohsenin - works.xlsx`)
 - **Scheme / accent:** light / indigo `#484E76`
-- **Palette v2 (Jul 9, her request "turquoise + black text", AWAITING her sign-off):** turquoise ground `#47C4B8`, raised `#3BB2A6`, ink `#0C1F1D`, muted `#124A44`, display headings + accent indigo `#484E76` (James's pick after trying vermillion `#762613` and dark indigo `#2D3047`; 3.75:1 = fine for display-size headings, slightly under AA for small text — decorative uses only). Scheme now `light`.
+- **Palette v2 (Jul 9, her request "turquoise + black text", AWAITING her sign-off):** pale-aqua ground `#B5F9F3` (v3 — `#47C4B8` felt too intense), raised `#9FE9E2`, ink `#0C1F1D`, muted `#124A44`, display headings + accent indigo `#484E76` (James's pick after vermillion `#762613` and dark indigo `#2D3047`; on the pale ground it's 6.78:1 — passes everywhere). Scheme now `light`.
 - **Palette v1 (superseded):** dark teal `#0D4A45` / gold `#C49A5A`
 - **⚠️ Her sheet's Look & feel cells still say the old teal/gold "(approved)"** — update them once she approves v2, so the sheet stays the source of truth.
 
