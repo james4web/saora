@@ -35,11 +35,6 @@ export const SERIES: SeriesMeta[] = [
       'In my landscape work, I explore the dynamic relationship between nature, architecture, and open skies. Through rich oil textures and sweeping brushstrokes, I aim to capture the breathtaking beauty of the world around us and the quiet moments that take our breath away.',
     cover: 'Two-boats.avif',
   },
-  {
-    slug: 'early-paintings',
-    title: 'Early Paintings',
-    intro: '',
-  },
 ];
 
 function yearsLabel(works: Artwork[]): string {
