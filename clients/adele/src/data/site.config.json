@@ -24,17 +24,17 @@
     ]
   },
   "theme": {
-    "accent": "#C49A5A",
+    "accent": "#762613",
     "fontPairing": "classic",
     "layout": "collection",
-    "scheme": "dark",
+    "scheme": "light",
     "colors": {
-      "paper": "#0D4A45",
-      "paper-raised": "#12534D",
-      "ink": "#EAE7DD",
-      "ink-muted": "#A9BFB6",
-      "line": "rgba(234,231,221,0.16)",
-      "display-ink": "#C49A5A"
+      "paper": "#47C4B8",
+      "paper-raised": "#3BB2A6",
+      "ink": "#0C1F1D",
+      "ink-muted": "#124A44",
+      "line": "rgba(12,31,29,0.25)",
+      "display-ink": "#762613"
     }
   },
   "credit": {

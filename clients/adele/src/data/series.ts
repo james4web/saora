@@ -26,7 +26,7 @@ export const SERIES: SeriesMeta[] = [
     title: 'Portraits',
     intro:
       'From rich, evocative oil paintings to delicate watercolors accented with gold leaf, I blend classical artistry with deep emotional resonance. Each custom portrait I paint is a unique, heartfelt celebration of your loved ones, your pets, and the moments that connect them.',
-    cover: 'Angel-of-Summer.webp',
+    cover: 'Alejandra-II.avif',
   },
   {
     slug: 'landscapes',
