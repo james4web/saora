@@ -92,10 +92,14 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
         </h1>
 
         <dl class="detail__facts">
-          <div>
-            <dt>{t.medium}</dt>
-            <dd>{work.medium}</dd>
-          </div>
+          {
+            work.medium && (
+              <div>
+                <dt>{t.medium}</dt>
+                <dd>{work.medium}</dd>
+              </div>
+            )
+          }
           {
             work.dimensions && (
               <div>

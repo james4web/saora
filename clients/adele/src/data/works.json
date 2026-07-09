@@ -142,5 +142,17 @@
     "description": "",
     "series": "Portraits",
     "seriesSlug": "portraits"
+  },
+  {
+    "title": "Covered window",
+    "year": null,
+    "medium": "",
+    "dimensions": "",
+    "price": "",
+    "status": "available",
+    "filename": "Covered-window.avif",
+    "description": "",
+    "series": "",
+    "seriesSlug": ""
   }
 ]

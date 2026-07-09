@@ -47,6 +47,8 @@ function yearsLabel(works: Artwork[]): string {
 
 /** Works with no (or an unknown) series never disappear — they land here. */
 export const OTHER_SLUG = 'other-works';
+/** Which work fronts the Other-works tile (by image filename). */
+export const OTHER_COVER = 'Covered-window.avif';
 
 export function seriesWithWorks(all: Artwork[]): Series[] {
   const listed = SERIES.map((meta) => {
@@ -64,7 +66,7 @@ export function seriesWithWorks(all: Artwork[]): Series[] {
       intro: '',
       works: unmapped,
       yearsLabel: yearsLabel(unmapped),
-      coverWork: unmapped[0]!,
+      coverWork: unmapped.find((w) => w.filename === OTHER_COVER) ?? unmapped[0]!,
     });
   }
   return listed;
