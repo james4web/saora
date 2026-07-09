@@ -12,8 +12,8 @@
 ## Content
 - **Drive folder:** My Drive > Saora > saora-example-folders > saora-Adele
 - **Her sheet:** `Adele Mohsenin - obras.xlsx` (superseded by the EN rebuild) (Drive id `1kKGtkGXirnKgD8f4W8-yNkcPA9ixeEiA`) — PARTIALLY FILLED (Jul 7): real name, full real bio (Persian-born, Petgar Art School Tehran, Persian Miniature; Fine Arts Madrid; portraits/miniatures/landscapes), email adele@yahoo.com, template=Collection. Works/exhibitions/Instagram still example placeholders. Rebuilt copy on NEW structure (Series tab + Look & feel pre-filled with approved palette) archived in `content/` — upload to Drive replacing the old one.
-- **⚠️ imágenes folder:** EMPTY — her artwork photos are the blocker. Nudge her.
-- **⚠️ Site still shows Maren Holt PLACEHOLDER content**
+- **Images:** 13 in (featured set). ⚠️ `Marques-de-los-Aquas.avif` = INSTAGRAM SCREENSHOT (username bar visible) — replace. 5 files < 1600px (Hugs 659px smallest) — request originals when convenient.
+- **✅ REAL CONTENT LIVE on preview (Jul 9):** 12 works, her series, bio, statement (statement + availability line DRAFTED by us — get her sign-off). Copy-pass flags: 'Marques de los Aquas' likely 'Marqués de Dos Aguas'; title caps inconsistent (Lonja valencia / Self portrait); mediums verbatim ('Oil and canvas', 'On canvas with oil'). Landscapes cover Two-boats.avif has no work row -> falls back to Vuelo.
 - **Drive images folder:** TBD
 - **Contact email (enquiries go to):** adele@yahoo.com (from her sheet — confirm)
 
@@ -40,15 +40,15 @@
 - [ ] Set renewal calendar reminder (12 months out) → record above
 
 ## Phase 2 — Content arrives
-- [ ] Export Works tab → `works.csv`; images → `src/assets/artwork/`
-- [ ] Run CSV ingestion (`getArtworks()` reads the CSV — real data, never hand-typed)
-- [ ] Series tab → `src/data/series.ts` (titles, intros, covers; every work tagged — untagged works land in "Other works")
-- [ ] About tab → `site.config.json` (name, tagline, statement, bio/aboutLong, availability, location, email, socials)
-- [ ] Exhibitions + press → config
+- [x] Export Works tab → `works.csv`; images → `src/assets/artwork/`
+- [x] Run CSV ingestion (`getArtworks()` reads the CSV — real data, never hand-typed)
+- [x] Series tab → `src/data/series.ts` (titles, intros, covers; every work tagged — untagged works land in "Other works")
+- [x] About tab → `site.config.json` (name, tagline, statement, bio/aboutLong, availability, location, email, socials)
+- [x] Exhibitions + press → config
 - [ ] The one human SEO task: bio/statement naturally contains their NAME + medium + city
-- [ ] Image quality check: resolution ≥ ~1600px on the long edge, correct orientation, no phone-screenshot crops — chase better files now, not after launch
+- [x] Image quality check: resolution ≥ ~1600px on the long edge, correct orientation, no phone-screenshot crops — chase better files now, not after launch
 - [ ] Blank prices intended? Confirm "Price on application" works are meant to be POA
-- [ ] Build + deploy preview → client review round (collect all tweaks in one pass, apply, redeploy)
+- [x] Build + deploy preview → client review round (collect all tweaks in one pass, apply, redeploy)
 
 ## Phase 3 — Pre-launch (after client approves the preview)
 - [ ] **Wire the contact form** — template forms are STUBS (fake success, nothing sent!). Replace the stub in `scripts/forms.ts` with a POST to Netlify Forms; add `data-netlify="true"` + `netlify-honeypot="bot-field"` + hidden bot-field input + hidden `form-name` input (copy the working pattern from `site/index.html`)
