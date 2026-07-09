@@ -39,6 +39,7 @@
 ## Phase 2 — Content arrives
 - [ ] Export Works tab → `works.csv`; images → `src/assets/artwork/`
 - [ ] Run CSV ingestion (`getArtworks()` reads the CSV — real data, never hand-typed)
+- [ ] Status mapping (sheet → code): **Enquire / Consultar → `available`** (shows price, or "Price on application" if blank, + enquire button) · **Sold / Vendido → `sold`** · **Not for sale / No en venta → `nfs`** (shows label, no enquire) · **Reserved / Reservado → NOT yet in base-template code** — add a `reserved` status the first time a client uses it (~10 min, mirror `nfs`)
 - [ ] Series tab → `src/data/series.ts` (titles, intros, covers; every work tagged — untagged works land in "Other works")
 - [ ] About tab → `site.config.json` (name, tagline, statement, bio/aboutLong, availability, location, email, socials)
 - [ ] Exhibitions + press → config
