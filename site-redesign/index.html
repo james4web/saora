@@ -73,6 +73,7 @@
     color: var(--paper) !important; background: var(--ink);
     padding: 12px 18px; border-radius: 999px; transition: opacity .2s ease;
   }
+  .nav-links a.nav-cta{ text-transform: none; letter-spacing: normal; }
   .nav-cta:hover{ opacity: .82; }
 
   /* ---------- hero ---------- */
@@ -93,14 +94,14 @@
   .hero-sub strong{ color: var(--ink); font-weight: 700; }
   .hero-ctas{ display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
   .btn{
-    font: 500 13px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase;
+    font: 500 15px/1 var(--disp); letter-spacing: normal; text-transform: none;
     color: var(--paper); background: var(--ink);
-    padding: 17px 28px; border-radius: 999px; transition: opacity .2s ease;
+    padding: 15px 26px; border-radius: 999px; transition: opacity .2s ease;
     border: 0; cursor: pointer; display: inline-block;
   }
   .btn:hover{ opacity: .82; }
   .link-quiet{
-    font: 500 13px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+    font: 500 15px/1 var(--disp); letter-spacing: normal; text-transform: none; color: var(--ink);
     border-bottom: 1px solid var(--line); padding-bottom: 5px;
     transition: border-color .2s ease;
   }
@@ -222,11 +223,21 @@
   .step h4{ font: 500 22px/1.25 var(--disp); margin-bottom: 8px; }
   .step p{ font: 300 14.5px/1.75 var(--body); color: var(--muted); max-width: 44ch; }
 
-  /* ---------- founder ---------- */
-  .founder{ display: grid; grid-template-columns: 180px 1fr; gap: clamp(36px, 5vw, 80px); align-items: start; }
-  .founder img{ width: 100%; border-radius: 2px; filter: grayscale(1); }
-  .founder blockquote{ font: 300 clamp(19px, 2vw, 26px)/1.65 var(--body); font-style: italic; max-width: 34ch; }
-  .founder .sig{ margin-top: 26px; font: 500 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  /* ---------- process red band ---------- */
+  .proc-band{ background: #9c0202; }
+  .proc-band .eyebrow{ color: rgba(255,255,255,.6); }
+  .proc-band .sec-title{ color: #fff; }
+  .proc-band .step{ border-bottom-color: rgba(255,255,255,.2); }
+  .proc-band .step .n{ color: rgba(255,255,255,.55); }
+  .proc-band .step h4{ color: #fff; }
+  .proc-band .step p{ color: rgba(255,255,255,.75); }
+
+  /* ---------- founder (centered testimonial on grey) ---------- */
+  .founder-band{ background: #eee; }
+  .founder{ max-width: 800px; margin: 0 auto; text-align: center; }
+  .founder img{ width: 92px; height: 92px; border-radius: 50%; object-fit: cover; margin: 0 auto 30px; filter: grayscale(1); }
+  .founder blockquote{ font: italic 300 clamp(21px, 2.6vw, 32px)/1.55 var(--body); max-width: 24ch; margin: 0 auto; }
+  .founder .sig{ margin-top: 28px; font: 500 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
   /* ---------- pricing ---------- */
   .price-wrap{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 120px); align-items: start; }
@@ -287,7 +298,7 @@
       <a href="#templates">Templates</a>
       <a href="#speed">Speed</a>
       <a href="#pricing">Pricing</a>
-      <a class="nav-cta" href="#contact">Get a free preview</a>
+      <a class="nav-cta" href="#contact">Get a Free Preview</a>
     </div>
   </nav>
 
@@ -299,8 +310,8 @@
       You update everything from <strong>a spreadsheet and a folder of photos</strong> —
       we handle the rest, automatically.</p>
     <div class="hero-ctas rv">
-      <a class="btn" href="#contact">Get a free preview with your work</a>
-      <a class="link-quiet" href="#templates">See the templates</a>
+      <a class="btn" href="#contact">Get a Free Preview With Your Work</a>
+      <a class="link-quiet" href="#templates">See the Templates</a>
     </div>
   </section>
 
@@ -473,7 +484,8 @@
   </section>
 
   <!-- ============ PROCESS ============ -->
-  <section class="sec">
+  <section class="proc-band">
+   <div class="sec">
     <p class="eyebrow rv">The process</p>
     <h2 class="sec-title split">Four simple steps, <span class="lt">a few days.</span></h2>
     <div class="steps">
@@ -510,19 +522,20 @@
         </div>
       </div>
     </div>
+   </div>
   </section>
 
   <!-- ============ FOUNDER ============ -->
-  <section class="sec">
+  <section class="founder-band">
+   <div class="sec">
     <div class="founder rv">
       <img src="img/founder.jpg" alt="James, founder of Saora">
-      <div>
-        <blockquote>“As a designer, I lost too many days to builders, plugins and settings —
-          on sites that were meant to be simple. Saora is the version I always wanted:
-          the artist sends the work, everything else just happens.”</blockquote>
-        <p class="sig">James — designer &amp; founder, Valencia</p>
-      </div>
+      <blockquote>“As a designer, I lost too many days to builders, plugins and settings —
+        on sites that were meant to be simple. Saora is the version I always wanted:
+        the artist sends the work, everything else just happens.”</blockquote>
+      <p class="sig">James — designer &amp; founder, Valencia</p>
     </div>
+   </div>
   </section>
 
   <!-- ============ PRICING ============ -->
@@ -590,7 +603,7 @@
     <p class="rv">Send six to eight images and a line about your work. We’ll build a private
        preview with your actual paintings — free, no obligation.</p>
     <div class="hero-ctas rv">
-      <a class="btn" href="mailto:hello@saora.co?subject=Free%20preview">Request your free preview</a>
+      <a class="btn" href="mailto:hello@saora.co?subject=Free%20preview">Request Your Free Preview</a>
       <a class="link-quiet" href="mailto:hello@saora.co">hello@saora.co</a>
     </div>
   </section>
