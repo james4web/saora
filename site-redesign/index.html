@@ -16,6 +16,8 @@
     --faint: #a3a39e;
     --line: #e8e8e5;
     --accent: #9c0202;
+    --accent-tint: #e08b85;   /* lighter #9c0202 variant — readable red on dark backgrounds */
+    --accent-wash: #f9f0f0;   /* faint warm red wash for light-section highlights */
     --dark: #111110;
     --dark-soft: #b9b9b4;
     --dark-faint: #7c7c78;
@@ -28,11 +30,12 @@
     --ease: cubic-bezier(.22,.61,.36,1);
   }
   * { box-sizing: border-box; margin: 0; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 58px; }
   body{
     background: var(--paper); color: var(--ink);
     font: 400 16px/1.75 var(--body);
     -webkit-font-smoothing: antialiased;
+    padding-top: 58px; /* clears the fixed nav */
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
@@ -48,11 +51,45 @@
     html.js .rv, html.js .split .w{ opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 
+  /* ---------- intro: wordmark resolves over the blurred page, then flies into the header ---------- */
+  .intro{ display: none; }
+  html.js .intro{
+    position: fixed; inset: 0; z-index: 60; display: grid; place-items: center;
+    pointer-events: none;
+  }
+  .intro-veil{
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,.45);
+    -webkit-backdrop-filter: blur(26px) saturate(1.1);
+    backdrop-filter: blur(26px) saturate(1.1);
+    transition: opacity 1.01s var(--ease);
+  }
+  html.js .intro.done .intro-veil{ opacity: 0; }
+  .intro-word{
+    position: relative; /* rides above the veil; JS flies it onto the nav wordmark */
+    font: 500 clamp(64px, 9vw, 120px)/1 var(--wordmark); letter-spacing: .01em;
+    color: var(--ink); display: flex;
+    transform-origin: 0 0; will-change: transform;
+  }
+  .intro-word .il{ opacity: 0; filter: blur(16px); }
+  .intro.play .il{
+    animation: introLetter 1.6s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 260ms + 250ms); /* sequential, heavily overlapped = one soft wave */
+  }
+  @keyframes introLetter{
+    from{ opacity: 0; filter: blur(16px); }
+    to{ opacity: 1; filter: blur(0); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    html.js .intro{ display: none; }
+  }
+
   .eyebrow{
     font: 600 13px/1 var(--disp); letter-spacing: .22em; text-transform: uppercase;
-    color: var(--faint); margin-bottom: 26px;
+    color: var(--accent); margin-bottom: 26px;
   }
   .sec{ padding: clamp(90px, 13vh, 170px) var(--gutter); max-width: 1500px; margin: 0 auto; }
+  .sec.roomy{ padding-top: clamp(130px, 19vh, 250px); padding-bottom: clamp(130px, 19vh, 250px); }
   .sec-title{
     font: 600 clamp(34px, 4vw, 56px)/1.06 var(--disp);
     letter-spacing: -0.02em; text-transform: none; max-width: 24ch;
@@ -62,19 +99,21 @@
 
   /* ---------- nav ---------- */
   nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
     display: flex; align-items: center; justify-content: space-between;
     height: 58px; padding: 0 var(--gutter);
+    background: #f5f5f5; border-bottom: 1px solid #e5e5e5;
   }
   .wordmark{ font: 500 25px/1 var(--wordmark); letter-spacing: .01em; }
   .nav-links{ display: flex; gap: 34px; align-items: center; }
   .nav-links a{
-    font: 600 13px/1 var(--disp); letter-spacing: .1em; text-transform: uppercase;
-    color: var(--muted); transition: color .2s ease;
+    font: 600 13px/1 var(--disp); letter-spacing: .02em; text-transform: none;
+    color: var(--ink); transition: color .2s ease;
   }
-  .nav-links a:hover{ color: var(--ink); }
+  .nav-links a:hover{ color: var(--muted); }
   .nav-cta{
     color: var(--paper) !important; background: var(--accent);
-    padding: 12px 18px; border-radius: 999px; transition: opacity .2s ease;
+    padding: 12px 18px; border-radius: 0; transition: opacity .2s ease;
   }
   .nav-links a.nav-cta{ text-transform: none; letter-spacing: normal; }
   .nav-cta:hover{ opacity: .85; }
@@ -83,6 +122,7 @@
   .hero{
     display: flex; flex-direction: column; position: relative;
     min-height: calc(100svh - 58px);
+    background: #f5f5f5;
   }
   .hero-main{
     flex: 1; position: relative; overflow: hidden;
@@ -108,12 +148,11 @@
     display: inline-block; margin-left: .08em;
     transform: rotate(-6deg) translateY(-.1em);
   }
-  .script .sl{ display: inline-block; }
   .hero-ctas{ display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
   .btn{
     font: 600 15px/1 var(--disp); letter-spacing: normal; text-transform: none;
     color: var(--paper); background: var(--accent);
-    padding: 15px 26px; border-radius: 999px; transition: opacity .2s ease;
+    padding: 15px 26px; border-radius: 0; transition: opacity .2s ease;
     border: 0; cursor: pointer; display: inline-block;
   }
   .btn:hover{ opacity: .85; }
@@ -122,7 +161,7 @@
     border-bottom: 1px solid var(--line); padding-bottom: 5px;
     transition: border-color .2s ease;
   }
-  .link-quiet:hover{ border-color: var(--ink); }
+  .link-quiet:hover{ border-color: var(--accent); }
 
   /* hero art collage — two gently scrolling columns.
      Columns are absolute so their (tall, looping) content never drives the hero's height. */
@@ -142,19 +181,6 @@
   .tile{ overflow: hidden; margin-bottom: 16px; }
   .tile img{ width: 100%; height: auto; }
   @keyframes colScroll{ to{ transform: translateY(-50%); } }
-  /* entrance: zoomed-in → zoom out, staggered per tile */
-  html.js .tile img{ opacity: 0; transform: scale(1.4); }
-  .hero.go .tile img{
-    opacity: 1; transform: scale(1);
-    transition: opacity .8s var(--ease), transform 1.5s var(--ease);
-    transition-delay: var(--td, 0ms);
-  }
-  /* script entrance rides on the h1 reveal — letters draw in one at a time, no rotate/scale */
-  html.js .script .sl{ opacity: 0; transform: translateY(.3em); }
-  html.js .hero h1.in .script .sl{
-    opacity: 1; transform: none;
-    transition: opacity .4s var(--ease) var(--sd, 0ms), transform .45s var(--ease) var(--sd, 0ms);
-  }
 
   /* ---------- ticker (selling points, constant slow scroll) ---------- */
   .ticker{
@@ -177,7 +203,6 @@
 
   @media (prefers-reduced-motion: reduce){
     .art-track, .ticker-track{ animation: none; }
-    html.js .tile img, html.js .script .sl{ opacity: 1 !important; transform: none !important; transition: none !important; }
   }
 
   /* ---------- how it works ---------- */
@@ -190,11 +215,12 @@
     color: var(--faint); padding-bottom: 18px; border-bottom: 1px solid var(--ink);
     margin-bottom: 8px;
   }
+  #how .col-label{ color: var(--ink); }
   .row{
     display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline;
     padding: 26px 0; border-bottom: 1px solid var(--line);
   }
-  .row .n{ font: 300 14px/1 var(--disp); color: var(--faint); }
+  .row .n{ font: 300 14px/1 var(--disp); color: var(--accent); }
   .row h4{ font: 600 20px/1.3 var(--disp); margin-bottom: 8px; }
   .row p{ font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 46ch; }
   .you-note{ margin-top: 26px; font: 400 14px/1.8 var(--body); color: var(--muted); max-width: 40ch; }
@@ -207,15 +233,15 @@
     padding-bottom: 14px;
   }
   .tpl-head .left{ display: flex; align-items: baseline; gap: 14px; }
-  .tpl-head .n{ font: 300 13px/1 var(--disp); color: var(--faint); }
+  .tpl-head .n{ font: 300 13px/1 var(--disp); color: var(--accent); }
   .tpl-head h3{ font: 600 21px/1.1 var(--disp); }
   .tpl-head .open{
     font: 600 11px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase;
     color: var(--ink); white-space: nowrap;
     border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .2s ease;
   }
-  .tpl-head .open:hover{ border-color: var(--ink); }
-  .tpl-shot{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 3.4; }
+  .tpl-head .open:hover{ border-color: var(--accent); }
+  .tpl-shot{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 3; }
   .tpl-shot img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
   .tpl:hover .tpl-shot img{ transform: scale(1.03); }
   .tpl-desc{ margin-top: 14px; font: 400 14px/1.7 var(--body); color: var(--muted); }
@@ -224,7 +250,7 @@
   /* ---------- speed (the one dark section) ---------- */
   .speed{ background: var(--dark); color: #fff; }
   .speed-inner{ padding: clamp(90px, 13vh, 170px) var(--gutter); max-width: 1500px; margin: 0 auto; }
-  .speed .eyebrow{ color: var(--dark-faint); }
+  .speed .eyebrow{ color: var(--accent-tint); }
   .speed h2{
     font: 600 clamp(34px, 4vw, 56px)/1.06 var(--disp); letter-spacing: -0.02em; max-width: 20ch; margin-bottom: 20px;
   }
@@ -265,55 +291,129 @@
     vertical-align: top; color: var(--muted);
   }
   td.opt{ color: var(--ink); font-weight: 600; font-family: var(--disp); font-size: 15px; }
-  tr.hi td{ background: #f6f6f4; color: var(--ink); }
+  tr.hi td{ background: var(--accent-wash); color: var(--ink); }
   tr.hi td:first-child{ font: 600 17px/1.4 var(--disp); }
   .tag{
     display: inline-block; font: 600 9px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase;
-    color: var(--paper); background: var(--ink); border-radius: 999px; padding: 4px 8px; margin-left: 8px;
+    color: var(--paper); background: var(--accent); border-radius: 999px; padding: 4px 8px; margin-left: 8px;
     position: relative; top: -2px;
   }
 
-  /* ---------- process ---------- */
-  .steps{ display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(48px, 6vw, 110px); }
-  .step{
-    display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: baseline;
-    padding: 30px 0; border-bottom: 1px solid var(--line);
+  /* ---------- process timeline (numbered rail + per-step visual) ---------- */
+  .tl{ max-width: 1240px; }
+  .tl-step{
+    display: grid; grid-template-columns: 64px 1fr clamp(240px, 26vw, 340px);
+    gap: 0 clamp(28px, 4vw, 64px); align-items: start;
+    position: relative; padding-bottom: clamp(52px, 8vh, 96px);
   }
-  .step .n{ font: 300 14px/1 var(--disp); color: var(--faint); }
-  .step h4{ font: 600 21px/1.25 var(--disp); margin-bottom: 8px; }
-  .step p{ font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 44ch; }
+  .tl-step:last-child{ padding-bottom: 0; }
+  .tl-rail{ position: relative; }
+  /* connector spans the whole step box (incl. its bottom padding) → circle edge to circle edge */
+  .tl-step:not(:last-child)::before{
+    content: ''; position: absolute; left: 28px; top: 56px; bottom: 0;
+    width: 1.5px; transform: translateX(-50%); background: rgba(255,255,255,.28);
+  }
+  .tl-n{
+    width: 56px; height: 56px; border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,.55);
+    display: grid; place-items: center;
+    font: 300 22px/1 var(--disp); color: #fff;
+  }
+  .tl-step:last-child .tl-n{ background: #fff; border-color: #fff; color: var(--accent); font-weight: 600; }
+  .tl-body h4{ font: 600 22px/1.25 var(--disp); color: #fff; margin: 14px 0 12px; }
+  .tl-body p{ font: 400 15px/1.85 var(--body); color: rgba(255,255,255,.78); max-width: 54ch; }
+  .tl-tag{
+    display: inline-block; margin-top: 18px;
+    font: 600 10px/1 var(--disp); letter-spacing: .16em; text-transform: uppercase;
+    color: rgba(255,255,255,.9); border: 1px solid rgba(255,255,255,.4); padding: 5px 9px;
+  }
+  .tl-visual{ align-self: start; }
+  .vis-card{ background: #fff; }
+  .vis-templates{ display: flex; gap: 10px; padding: 14px; }
+  .vis-templates img{ width: calc(50% - 5px); height: 150px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
+  .sheet-head{
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px; border-bottom: 1px solid var(--line);
+    font: 600 12.5px/1 var(--disp); color: var(--ink);
+  }
+  .sheet-head i{ width: 10px; height: 10px; background: #188038; } /* sheets green */
+  .vis-sheet table{ width: 100%; min-width: 0; border-collapse: collapse; }
+  .vis-sheet th{
+    font: 600 10px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase;
+    color: var(--faint); text-align: left; padding: 11px 16px 9px;
+  }
+  .vis-sheet td{
+    font: 400 13px/1 var(--body); color: var(--ink);
+    padding: 11px 16px; border-top: 1px solid var(--line);
+  }
+  .vis-live{ position: relative; }
+  .vis-live img{ width: 100%; height: auto; }
+  .vis-live .chip{
+    position: absolute; top: 12px; left: 12px;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: rgba(17,17,16,.72); color: #fff; border-radius: 999px; padding: 7px 13px;
+    font: 600 11px/1 var(--disp); letter-spacing: .06em;
+  }
+  .vis-live .chip i{ width: 7px; height: 7px; border-radius: 50%; background: #46b04a; }
+  .vis-domain{ padding: 30px 26px; display: grid; justify-items: center; gap: 16px; }
+  .dom-pill{
+    display: inline-flex; align-items: center; gap: 9px;
+    background: #f2f1ee; border-radius: 999px; padding: 13px 22px;
+    font: 600 14px/1 var(--disp); color: var(--ink);
+  }
+  .dom-mail{ font: 400 13px/1.5 var(--body); color: var(--muted); }
+  .dom-mail span{ color: var(--accent); font-weight: 700; }
 
-  /* ---------- process red band ---------- */
+  /* ---------- brush-stroke band edges (unique stroke per band) ---------- */
   .proc-band{ background: var(--accent); }
+  .brush-band{ position: relative; }
+  .brush-band::before, .brush-band::after{
+    content: ''; position: absolute; left: 0; right: 0; height: 90px;
+    background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none;
+  }
+  .brush-band::before{ top: -89px; }
+  .brush-band::after{ bottom: -89px; transform: scale(-1); }
+  .proc-band::before, .proc-band::after{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cg fill='%239c0202'%3E%3Cpath d='M0,90 L0,46 Q12,46 24,45 Q36,45 47,41 Q59,41 71,45 Q78,45 85,39 Q100,39 115,33 Q131,33 148,35 Q161,35 174,28 Q186,28 197,22 Q210,22 223,22 Q235,22 248,22 Q257,22 266,34 Q277,34 287,40 Q294,40 301,43 Q312,43 324,27 Q335,27 345,26 Q361,26 378,22 Q386,22 395,22 Q411,22 428,22 Q441,22 454,22 Q461,22 468,28 Q482,28 497,22 Q503,22 509,22 Q522,22 536,22 Q553,22 570,22 Q580,22 590,29 Q596,29 602,36 Q615,36 627,29 Q635,29 643,30 Q656,30 668,43 Q677,43 686,40 Q695,40 704,28 Q710,28 716,30 Q724,30 731,35 Q739,35 746,36 Q756,36 765,38 Q779,38 793,40 Q805,40 817,38 Q828,38 840,27 Q846,27 853,23 Q866,23 880,28 Q893,28 905,23 Q919,23 933,22 Q942,22 951,22 Q957,22 964,22 Q970,22 977,22 Q989,22 1002,36 Q1018,36 1035,39 Q1048,39 1060,32 Q1066,32 1072,35 Q1089,35 1106,52 Q1112,52 1119,47 Q1126,47 1133,45 Q1139,45 1146,48 Q1153,48 1160,46 Q1167,46 1174,40 Q1190,40 1205,34 Q1217,34 1228,51 Q1241,51 1253,45 Q1266,45 1279,50 Q1293,50 1307,53 Q1319,53 1332,58 Q1339,58 1346,51 Q1358,51 1371,48 Q1385,48 1398,49 Q1414,49 1431,42 Q1440,42 1449,38 Q1457,38 1465,41 Q1476,41 1487,38 Q1500,38 1513,37 Q1528,37 1543,42 Q1553,42 1563,40 Q1571,40 1578,45 Q1589,45 1600,51 L1600,90 Z'/%3E%3Cpath d='M393,27 q58,-3.5 115,0 q-58,3.5 -115,0 z'/%3E%3Cpath d='M310,31 q76,-4.2 152,0 q-76,4.2 -152,0 z'/%3E%3Cpath d='M443,40 q108,-4.1 216,0 q-108,4.1 -216,0 z'/%3E%3Cpath d='M128,37 q47,-2.6 95,0 q-47,2.6 -95,0 z'/%3E%3Cpath d='M958,23 q88,-5.3 176,0 q-88,5.3 -176,0 z'/%3E%3Cpath d='M55,27 q55,-2.6 110,0 q-55,2.6 -110,0 z'/%3E%3Cpath d='M1117,19 q63,-2.7 126,0 q-63,2.7 -126,0 z'/%3E%3Cpath d='M854,31 q78,-4.8 157,0 q-78,4.8 -157,0 z'/%3E%3Cellipse cx='1271' cy='41' rx='4.1' ry='1.9'/%3E%3Cellipse cx='756' cy='17' rx='2.0' ry='1.1'/%3E%3Cellipse cx='1127' cy='17' rx='2.8' ry='1.4'/%3E%3Cellipse cx='1101' cy='28' rx='3.8' ry='2.4'/%3E%3Cellipse cx='630' cy='36' rx='4.7' ry='2.0'/%3E%3Cellipse cx='1466' cy='34' rx='2.4' ry='1.3'/%3E%3Cellipse cx='990' cy='39' rx='3.1' ry='1.8'/%3E%3Cellipse cx='1383' cy='36' rx='4.8' ry='2.6'/%3E%3Cellipse cx='1030' cy='18' rx='4.2' ry='2.7'/%3E%3Cellipse cx='1015' cy='34' rx='2.6' ry='1.8'/%3E%3Cellipse cx='1540' cy='41' rx='3.6' ry='2.3'/%3E%3Cellipse cx='517' cy='39' rx='4.6' ry='2.3'/%3E%3C/g%3E%3C/svg%3E"); }
+  .speed::before, .speed::after{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cg fill='%23111110'%3E%3Cpath d='M0,90 L0,49 Q22,49 45,43 Q62,43 79,43 Q90,43 101,42 Q113,42 125,35 Q135,35 145,33 Q162,33 178,31 Q188,31 197,33 Q216,33 234,40 Q248,40 262,38 Q279,38 296,35 Q306,35 316,39 Q334,39 351,41 Q362,41 374,38 Q394,38 415,32 Q425,32 436,44 Q456,44 477,41 Q490,41 503,46 Q519,46 536,40 Q556,40 576,45 Q588,45 601,52 Q618,52 635,46 Q658,46 681,34 Q692,34 703,26 Q715,26 727,22 Q750,22 772,22 Q781,22 790,22 Q800,22 809,23 Q829,23 848,22 Q859,22 869,24 Q888,24 906,22 Q917,22 927,22 Q947,22 966,22 Q978,22 989,27 Q999,27 1009,33 Q1028,33 1048,32 Q1061,32 1074,34 Q1084,34 1094,26 Q1105,26 1116,30 Q1131,30 1146,33 Q1159,33 1173,26 Q1194,26 1216,31 Q1239,31 1262,29 Q1271,29 1280,33 Q1295,33 1309,25 Q1328,25 1346,32 Q1361,32 1376,34 Q1398,34 1421,29 Q1438,29 1454,37 Q1466,37 1479,52 Q1498,52 1518,54 Q1531,54 1545,51 Q1558,51 1571,49 Q1585,49 1600,54 Q1600,54 1600,50 L1600,90 Z'/%3E%3Cpath d='M394,20 q47,-3.1 94,0 q-47,3.1 -94,0 z'/%3E%3Cpath d='M1146,17 q80,-3.9 160,0 q-80,3.9 -160,0 z'/%3E%3Cpath d='M188,25 q85,-5.4 171,0 q-85,5.4 -171,0 z'/%3E%3Cpath d='M370,20 q108,-5.9 216,0 q-108,5.9 -216,0 z'/%3E%3Cpath d='M861,35 q43,-3.1 87,0 q-43,3.1 -87,0 z'/%3E%3Cpath d='M505,36 q52,-2.4 103,0 q-52,2.4 -103,0 z'/%3E%3Cellipse cx='1164' cy='23' rx='3.5' ry='1.7'/%3E%3Cellipse cx='141' cy='39' rx='3.5' ry='1.6'/%3E%3Cellipse cx='1533' cy='39' rx='2.0' ry='0.8'/%3E%3Cellipse cx='967' cy='14' rx='3.7' ry='2.0'/%3E%3Cellipse cx='1119' cy='28' rx='3.8' ry='2.5'/%3E%3Cellipse cx='955' cy='29' rx='2.5' ry='1.1'/%3E%3Cellipse cx='163' cy='37' rx='2.1' ry='1.1'/%3E%3Cellipse cx='511' cy='30' rx='3.1' ry='2.0'/%3E%3C/g%3E%3C/svg%3E"); }
+  @media (max-width: 900px){
+    .brush-band::before, .brush-band::after{ height: 48px; background-size: 800px 100%; background-position: left center; }
+    .brush-band::before{ top: -47px; }
+    .brush-band::after{ bottom: -47px; }
+  }
   .proc-band .eyebrow{ color: rgba(255,255,255,.6); }
   .proc-band .sec-title{ color: #fff; }
-  .proc-band .step{ border-bottom-color: rgba(255,255,255,.2); }
-  .proc-band .step .n{ color: rgba(255,255,255,.55); }
-  .proc-band .step h4{ color: #fff; }
-  .proc-band .step p{ color: rgba(255,255,255,.75); }
 
   /* ---------- founder (centered testimonial on grey) ---------- */
-  .founder-band{ background: #eee; }
+  .founder-band{ background: var(--paper); }
   .founder{ max-width: 800px; margin: 0 auto; text-align: center; }
   .founder img{ width: 92px; height: 92px; border-radius: 50%; object-fit: cover; margin: 0 auto 30px; filter: grayscale(1); }
   .founder blockquote{ font: italic 400 clamp(20px, 2.5vw, 30px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
   .founder .sig{ margin-top: 28px; font: 600 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
-  /* ---------- pricing ---------- */
+  /* ---------- pricing (warm wash band) ---------- */
+  .price-band{ background: var(--accent-wash); }
   .price-wrap{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 120px); align-items: start; }
-  .price-big{ font: 600 clamp(48px, 6vw, 96px)/1 var(--disp); letter-spacing: -0.02em; }
-  .price-big span{ font-size: .34em; color: var(--faint); font-weight: 300; letter-spacing: .04em; }
-  .price-note{ margin-top: 22px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 36ch; }
+  .price-big{ font: 600 clamp(48px, 6vw, 96px)/1 var(--disp); letter-spacing: -0.02em; color: var(--accent); }
+  .price-big .pg{ white-space: nowrap; }
+  .price-big .pg span{ font-size: .34em; color: var(--muted); font-weight: 300; letter-spacing: .04em; }
+  .price-month{ margin-top: 18px; font: 600 16px/1.5 var(--disp); color: var(--ink); }
+  .price-note{ margin-top: 14px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 36ch; }
+  .price-cta{ display: inline-block; margin-top: 30px; }
+  .inc-card{ background: var(--paper); border: 1px solid var(--line); padding: 30px 36px 14px; }
+  .inc-card .col-label{ padding-bottom: 14px; }
   .inc{ list-style: none; padding: 0; }
   .inc li{
     padding: 16px 0; border-bottom: 1px solid var(--line);
     font: 400 14.5px/1.6 var(--body); color: var(--ink);
     display: grid; grid-template-columns: 24px 1fr; gap: 12px;
   }
-  .inc li::before{ content: '✓'; color: var(--faint); font-size: 13px; }
+  .inc li:last-child{ border-bottom: 0; }
+  .inc li::before{ content: '✓'; color: var(--accent); font-size: 13px; }
 
   /* ---------- faq ---------- */
-  .faq{ max-width: 880px; }
+  .faq-sec{ text-align: center; }
+  .faq-sec .sec-title{ margin-left: auto; margin-right: auto; }
+  .faq{ max-width: 880px; margin: 0 auto; text-align: left; }
   details{ border-bottom: 1px solid var(--line); }
   summary{
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px;
@@ -321,38 +421,64 @@
     font: 600 18px/1.4 var(--disp);
   }
   summary::-webkit-details-marker{ display: none; }
-  summary .ic{ color: var(--faint); font-weight: 300; transition: transform .3s var(--ease); flex: none; }
+  summary .ic{ color: var(--accent); font-weight: 300; transition: transform .3s var(--ease); flex: none; }
   details[open] summary .ic{ transform: rotate(45deg); }
   details p{ padding: 0 0 26px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 66ch; }
 
-  /* ---------- final cta + footer ---------- */
+  /* ---------- final cta (dark band) + footer ---------- */
+  .cta-band{ background: var(--dark); color: #fff; }
+  .cta-band .eyebrow{ color: var(--accent-tint); }
+  .cta-grid{
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(48px, 6vw, 110px); align-items: center;
+  }
   .cta-final h2{
     font: 600 clamp(40px, 5.5vw, 80px)/1.02 var(--disp); letter-spacing: -0.02em;
     max-width: 13ch; margin-bottom: 34px;
   }
-  .cta-final p{ font: 400 15px/1.8 var(--body); color: var(--muted); max-width: 48ch; margin-bottom: 40px; }
+  .cta-final p{ font: 400 15px/1.8 var(--body); color: var(--dark-soft); max-width: 48ch; margin-bottom: 40px; }
+  .cta-band .link-quiet{ color: #fff; border-color: var(--dark-line); }
+  .cta-band .link-quiet:hover{ border-color: var(--accent-tint); }
+  .cta-art img{ width: 100%; max-width: 420px; height: auto; margin-left: auto; }
   footer{
-    border-top: 1px solid var(--line);
+    background: var(--dark); border-top: 1px solid var(--dark-line);
     padding: 44px var(--gutter) 56px;
     display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;
   }
-  footer .fine{ font: 400 12.5px/1.7 var(--body); color: var(--faint); }
+  footer .wordmark{ color: #fff; }
+  footer .fine{ font: 400 12.5px/1.7 var(--body); color: var(--dark-faint); }
   footer .links{ display: flex; gap: 26px; }
-  footer .links a{ font: 600 12px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-  footer .links a:hover{ color: var(--ink); }
+  footer .links a{ font: 600 12px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--dark-soft); }
+  footer .links a:hover{ color: #fff; }
 
   @media (max-width: 900px){
     .nav-links a:not(.nav-cta){ display: none; }
     .hero-main{ grid-template-columns: 1fr; padding-right: var(--gutter); align-items: start; }
     .hero-copy{ padding: 40px 0 36px; }
     .hero-art{ height: 46vh; margin-top: 12px; margin-right: calc(var(--gutter) * -1); margin-left: calc(var(--gutter) * -1 + 20px); }
-    .how-grid, .speed-grid, .steps, .price-wrap{ grid-template-columns: 1fr; }
+    .how-grid, .speed-grid, .price-wrap, .cta-grid{ grid-template-columns: 1fr; }
+    .tl-step{ grid-template-columns: 44px 1fr; }
+    .tl-n{ width: 40px; height: 40px; font-size: 15px; }
+    .tl-step:not(:last-child)::before{ left: 20px; top: 40px; }
+    .tl-visual{ grid-column: 2; margin-top: 22px; max-width: 340px; }
+    .cta-art img{ margin: 0; max-width: 320px; }
     .tpl-grid{ grid-template-columns: 1fr; gap: 44px; }
     .how-grid{ gap: 64px; }
   }
 </style>
 </head>
 <body>
+
+  <div class="intro" aria-hidden="true">
+    <div class="intro-veil"></div>
+    <div class="intro-word">
+      <span class="il" style="--i:0">S</span>
+      <span class="il" style="--i:1">a</span>
+      <span class="il" style="--i:2">o</span>
+      <span class="il" style="--i:3">r</span>
+      <span class="il" style="--i:4">a</span>
+    </div>
+  </div>
 
   <nav>
     <a class="wordmark" href="#top">Saora</a>
@@ -368,11 +494,11 @@
   <section class="hero" id="top">
     <div class="hero-main">
       <div class="hero-copy">
-        <p class="hero-intro rv">Gallery-grade websites, designed and run for you.
+        <p class="hero-intro">Gallery-grade websites, designed and run for you.
           You update everything from a spreadsheet and a folder of photos —
           we handle the rest, automatically.</p>
-        <h1 class="split">The Artist&rsquo;s<br><span class="l2">Portfolio. <span class="script">Reinvented</span></span></h1>
-        <div class="hero-ctas rv">
+        <h1>The Artist&rsquo;s<br><span class="l2">Portfolio. <span class="script">Reinvented</span></span></h1>
+        <div class="hero-ctas">
           <a class="btn" href="#contact">Get A Free Preview With Your Work</a>
           <a class="link-quiet" href="#templates">View Templates</a>
         </div>
@@ -515,7 +641,7 @@
   </section>
 
   <!-- ============ SPEED (dark) ============ -->
-  <section class="speed" id="speed">
+  <section class="speed brush-band" id="speed">
     <div class="speed-inner">
       <p class="eyebrow rv">The invisible feature</p>
       <h2 class="split">Send us 8&nbsp;MB files. <span class="lt">Your visitors get half a second.</span></h2>
@@ -543,7 +669,7 @@
   </section>
 
   <!-- ============ COMPARISON ============ -->
-  <section class="sec">
+  <section class="sec roomy">
     <p class="eyebrow rv">How it compares</p>
     <h2 class="sec-title split">The done-for-you middle, <span class="lt">at a fraction of the cost.</span></h2>
     <div class="cmp-scroll rv">
@@ -568,41 +694,76 @@
   </section>
 
   <!-- ============ PROCESS ============ -->
-  <section class="proc-band">
+  <section class="proc-band brush-band">
    <div class="sec">
     <p class="eyebrow rv">The process</p>
     <h2 class="sec-title split">Four simple steps, <span class="lt">a few days.</span></h2>
-    <div class="steps">
-      <div class="step rv">
-        <span class="n">01</span>
-        <div>
+    <div class="tl">
+      <div class="tl-step rv">
+        <div class="tl-rail"><span class="tl-n">1</span></div>
+        <div class="tl-body">
           <h4>Choose your template</h4>
-          <p>Pick the look that suits your work — three templates today, more being added.
-             Switch once a year, free.</p>
+          <p>Start by picking the look that suits your work — three templates today,
+             with more being added. You can switch to a different one once a year, free.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+          <div class="vis-card vis-templates">
+            <img src="img/tpl-editorial.jpg" alt="">
+            <img src="img/tpl-collection.jpg" alt="">
+          </div>
         </div>
       </div>
-      <div class="step rv">
-        <span class="n">02</span>
-        <div>
+
+      <div class="tl-step rv">
+        <div class="tl-rail"><span class="tl-n">2</span></div>
+        <div class="tl-body">
           <h4>Fill in your spreadsheet</h4>
-          <p>We send a Google Sheet — title, year, medium, size, price per work.
-             Photos go in a shared folder.</p>
+          <p>We send you a Google Sheet — title, year, medium, size, price for each work.
+             Your photos go into a shared folder, named so the sheet points to the right
+             piece. No software to install.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+          <div class="vis-card vis-sheet">
+            <div class="sheet-head"><i></i>works · Google Sheet</div>
+            <table>
+              <tr><th>Title</th><th>Image</th></tr>
+              <tr><td>Luna</td><td>luna.jpg</td></tr>
+              <tr><td>Nyx</td><td>nyx.jpg</td></tr>
+              <tr><td>Roma</td><td>roma.jpg</td></tr>
+            </table>
+          </div>
         </div>
       </div>
-      <div class="step rv">
-        <span class="n">03</span>
-        <div>
+
+      <div class="tl-step rv">
+        <div class="tl-rail"><span class="tl-n">3</span></div>
+        <div class="tl-body">
           <h4>We build &amp; launch it</h4>
-          <p>Your sheet and images become your finished site, live and optimised
-             for every device.</p>
+          <p>Your sheet and images become your finished site — live, optimised for every
+             device, composed like an exhibition. New work later? Update the sheet, email
+             us, and it’s live within days.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+          <div class="vis-live">
+            <img src="img/roma.jpg" alt="">
+            <span class="chip"><i></i>live</span>
+          </div>
         </div>
       </div>
-      <div class="step rv">
-        <span class="n">04</span>
-        <div>
+
+      <div class="tl-step rv">
+        <div class="tl-rail"><span class="tl-n">4</span></div>
+        <div class="tl-body">
+          <span class="tl-tag">Optional</span>
           <h4>Your own domain &amp; email</h4>
-          <p>your-name.com, connected by us. Existing domain or email? Nothing
-             about it changes.</p>
+          <p>Want your-name.com? We connect it for you. Already have a domain, or an
+             email address on it? Keep both — nothing about them changes.</p>
+        </div>
+        <div class="tl-visual" aria-hidden="true">
+          <div class="vis-card vis-domain">
+            <div class="dom-pill">🔒 your-name.com</div>
+            <p class="dom-mail"><span>@</span> hello@your-name.com — kept</p>
+          </div>
         </div>
       </div>
     </div>
@@ -611,7 +772,7 @@
 
   <!-- ============ FOUNDER ============ -->
   <section class="founder-band">
-   <div class="sec">
+   <div class="sec roomy">
     <div class="founder rv">
       <img src="img/founder.jpg" alt="James, founder of Saora">
       <blockquote>“As a designer, I lost too many days to builders, plugins and settings —
@@ -623,29 +784,37 @@
   </section>
 
   <!-- ============ PRICING ============ -->
-  <section class="sec" id="pricing">
+  <section class="price-band" id="pricing">
+   <div class="sec">
     <p class="eyebrow rv">Pricing</p>
     <h2 class="sec-title split">One honest price.</h2>
     <div class="price-wrap">
       <div class="rv">
-        <p class="price-big">€200 <span>setup</span> + €120 <span>/ year</span></p>
-        <p class="price-note">Everything included. No per-change invoices, no subscriptions
-          that creep up, no commission on your sales — ever.</p>
+        <p class="price-big"><span class="pg">€200 <span>setup</span></span> <span class="pg">+ €120 <span>/ year</span></span></p>
+        <p class="price-month">That works out to €10 a month — less than a tube of paint.</p>
+        <p class="price-note">No per-change invoices, no subscriptions that creep up,
+          no commission on your sales — ever.</p>
+        <a class="link-quiet price-cta" href="#contact">See it with your work first →</a>
       </div>
-      <ul class="inc rv">
-        <li>Design tuned to your work — typography, colour, layout</li>
-        <li>Hosting, SSL and domain connection included</li>
-        <li>Automatic image optimisation, every device</li>
-        <li>Spreadsheet &amp; folder updates — prices, sold works, new pieces</li>
-        <li>New artwork additions through the year</li>
-        <li>Email support from a real person</li>
-      </ul>
+      <div class="inc-card rv">
+        <h3 class="col-label">Everything included</h3>
+        <ul class="inc">
+          <li>Design tuned to your work — typography, colour, layout</li>
+          <li>Hosting, SSL and domain connection included</li>
+          <li>Automatic image optimisation, every device</li>
+          <li>Spreadsheet &amp; folder updates — prices, sold works, new pieces</li>
+          <li>New artwork additions through the year</li>
+          <li>Email support from a real person</li>
+        </ul>
+      </div>
     </div>
+   </div>
   </section>
 
   <!-- ============ FAQ ============ -->
-  <section class="sec">
-    <p class="eyebrow rv">Questions artists ask</p>
+  <section class="sec faq-sec">
+    <p class="eyebrow rv">FAQ</p>
+    <h2 class="sec-title split">Questions artists ask.</h2>
     <div class="faq rv">
       <details open>
         <summary>Who owns the domain and the website? <span class="ic">+</span></summary>
@@ -680,15 +849,24 @@
     </div>
   </section>
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="sec cta-final" id="contact">
-    <p class="eyebrow rv">Free preview</p>
-    <h2 class="split">See your paintings in it — <span class="lt">before you decide.</span></h2>
-    <p class="rv">Send six to eight images and a line about your work. We’ll build a private
-       preview with your actual paintings — free, no obligation.</p>
-    <div class="hero-ctas rv">
-      <a class="btn" href="mailto:hello@saora.co?subject=Free%20preview">Request Your Free Preview</a>
-      <a class="link-quiet" href="mailto:hello@saora.co">hello@saora.co</a>
+  <!-- ============ FINAL CTA (dark) ============ -->
+  <section class="cta-band" id="contact">
+    <div class="sec cta-final">
+      <div class="cta-grid">
+        <div>
+          <p class="eyebrow rv">Free preview</p>
+          <h2 class="split">See your paintings in it — <span class="lt">before you decide.</span></h2>
+          <p class="rv">Send six to eight images and a line about your work. We’ll build a private
+             preview with your actual paintings — free, no obligation.</p>
+          <div class="hero-ctas rv">
+            <a class="btn" href="mailto:hello@saora.co?subject=Free%20preview">Request Your Free Preview</a>
+            <a class="link-quiet" href="mailto:hello@saora.co">hello@saora.co</a>
+          </div>
+        </div>
+        <div class="cta-art rv" aria-hidden="true">
+          <img src="img/memory.jpg" alt="">
+        </div>
+      </div>
     </div>
   </section>
 
@@ -743,40 +921,42 @@
     });
   }
 
-  // ---- letter-split the script flourish ("Reinvented") — draws in one letter at a time
-  document.querySelectorAll('.script').forEach((el) => {
-    const letters = el.textContent.split('');
-    el.innerHTML = '';
-    letters.forEach((ch, i) => {
-      const l = document.createElement('span');
-      l.className = 'sl';
-      l.style.setProperty('--sd', (i * 45) + 'ms');
-      l.textContent = ch;
-      el.appendChild(l);
-    });
-  });
-
-  // ---- hero entrance choreography: art zooms out first, text follows
-  const hero = document.querySelector('.hero');
-  // stagger tiles in visual order (row by row across the two columns)
-  document.querySelectorAll('.hero .art-col').forEach((col, ci) => {
-    col.querySelectorAll('.tile img').forEach((im, ti) => {
-      im.style.setProperty('--td', Math.min(ti * 2 + ci, 7) * 90 + 'ms');
-    });
-  });
-  let revealed = false;
-  const heroReveal = () => {
-    if (revealed) return; revealed = true;
-    hero.classList.add('go');                                              // t=0: tiles zoom out, staggered
-    const at = (ms, fn) => setTimeout(fn, reduced ? 0 : ms);
-    at(500,  () => document.querySelector('.hero-intro').classList.add('in'));
-    at(680,  () => document.querySelector('.hero h1').classList.add('in')); // words stagger; script rides +400ms
-    at(1250, () => document.querySelector('.hero .hero-ctas').classList.add('in'));
+  // ---- intro: wordmark resolves over the blurred page, then the veil lifts
+  //      (hero itself is static — the columns' gentle scroll + parallax carry the motion)
+  const intro = document.querySelector('.intro');
+  const runIntro = () => {
+    const begin = () => {
+      const navMark = document.querySelector('nav .wordmark');
+      navMark.style.opacity = '0';            // the flying word IS the logo until handoff
+      intro.classList.add('play');            // letters resolve in sequence: last ends ~2.9s
+      const FLY = 3000;
+      const FLIGHT = 950;                      // matches the transform transition below
+      const HOLD = 0;                          // veil lifts the instant the word lands
+      setTimeout(() => {
+        // shared-element flight: send the resolved wordmark onto the nav logo (over the still-up blur)
+        const word = intro.querySelector('.intro-word');
+        const r1 = word.getBoundingClientRect();
+        const r2 = navMark.getBoundingClientRect();
+        word.style.transition = 'transform .95s cubic-bezier(.72, 0, .26, 1)';
+        word.style.transform = 'translate(' + (r2.left - r1.left).toFixed(1) + 'px,'
+                                            + (r2.top - r1.top).toFixed(1) + 'px)'
+                             + ' scale(' + (r2.width / r1.width).toFixed(4) + ')';
+      }, FLY);
+      setTimeout(() => intro.classList.add('done'), FLY + FLIGHT + HOLD);     // veil lifts, logo already docked
+      setTimeout(() => { navMark.style.opacity = ''; intro.remove(); }, FLY + FLIGHT + HOLD + 1150);
+    };
+    // wait for the serif so the letters resolve in the right face (900ms cap)
+    Promise.race([
+      document.fonts.load('500 120px "Cormorant Garamond"'),
+      new Promise(r => setTimeout(r, 900))
+    ]).then(begin, begin);
   };
-  if (document.hidden){ // opened in a background tab: play the entrance on arrival
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(heroReveal); }, { once: true });
+  if (reduced){
+    intro.remove();
+  } else if (document.hidden){ // opened in a background tab: play the sequence on arrival
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(runIntro); }, { once: true });
   } else {
-    requestAnimationFrame(() => requestAnimationFrame(heroReveal));
+    requestAnimationFrame(() => requestAnimationFrame(runIntro));
   }
 
   // ---- mouse parallax on the collage columns (eased, desktop pointers only)
