@@ -3,24 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saora — redesign prototype v3</title>
+<title>Saora — redesign prototype v4</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;500;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <style>
-  /* ---------- Saora v3 — Oswald display / Merriweather body / white ---------- */
+  /* ---------- Saora v4 — Nunito everywhere / Square Peg accent / white ---------- */
   :root{
     --paper: #ffffff;
     --ink: #101010;
     --muted: #5f5f5c;
     --faint: #a3a39e;
     --line: #e8e8e5;
+    --accent: #9c0202;
     --dark: #111110;
     --dark-soft: #b9b9b4;
     --dark-faint: #7c7c78;
     --dark-line: #2c2c2a;
-    --disp: 'Oswald', 'Arial Narrow', sans-serif;
-    --body: 'Merriweather', Georgia, serif;
+    --disp: 'Nunito', 'Helvetica Neue', Arial, sans-serif;
+    --body: 'Nunito', 'Helvetica Neue', Arial, sans-serif;
+    --script: 'Square Peg', cursive;
     --wordmark: 'Cormorant Garamond', Georgia, serif; /* brand accent */
     --gutter: clamp(20px, 4.5vw, 72px);
     --ease: cubic-bezier(.22,.61,.36,1);
@@ -34,6 +36,7 @@
   }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; }
+  a:focus-visible, button:focus-visible, summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
 
   /* block reveal — hidden only when JS runs */
   html.js .rv{ opacity: 0; transform: translateY(22px); }
@@ -46,12 +49,12 @@
   }
 
   .eyebrow{
-    font: 500 13px/1 var(--disp); letter-spacing: .22em; text-transform: uppercase;
+    font: 600 13px/1 var(--disp); letter-spacing: .22em; text-transform: uppercase;
     color: var(--faint); margin-bottom: 26px;
   }
   .sec{ padding: clamp(90px, 13vh, 170px) var(--gutter); max-width: 1500px; margin: 0 auto; }
   .sec-title{
-    font: 700 clamp(34px, 4vw, 56px)/1.04 var(--disp);
+    font: 600 clamp(34px, 4vw, 56px)/1.06 var(--disp);
     letter-spacing: -0.02em; text-transform: none; max-width: 24ch;
     margin-bottom: clamp(48px, 7vh, 96px);
   }
@@ -65,59 +68,102 @@
   .wordmark{ font: 500 25px/1 var(--wordmark); letter-spacing: .01em; }
   .nav-links{ display: flex; gap: 34px; align-items: center; }
   .nav-links a{
-    font: 500 13px/1 var(--disp); letter-spacing: .1em; text-transform: uppercase;
+    font: 600 13px/1 var(--disp); letter-spacing: .1em; text-transform: uppercase;
     color: var(--muted); transition: color .2s ease;
   }
   .nav-links a:hover{ color: var(--ink); }
   .nav-cta{
-    color: var(--paper) !important; background: var(--ink);
+    color: var(--paper) !important; background: var(--accent);
     padding: 12px 18px; border-radius: 999px; transition: opacity .2s ease;
   }
   .nav-links a.nav-cta{ text-transform: none; letter-spacing: normal; }
-  .nav-cta:hover{ opacity: .82; }
+  .nav-cta:hover{ opacity: .85; }
 
   /* ---------- hero ---------- */
-  .hero{ padding: clamp(64px, 9vh, 120px) var(--gutter) clamp(56px, 8vh, 96px); }
-  .hero-meta{
-    font: 500 13px/1.6 var(--disp); letter-spacing: .22em; text-transform: uppercase;
-    color: #9c0202; margin-bottom: 30px;
+  .hero{
+    display: flex; flex-direction: column;
+    min-height: calc(100svh - 70px);
+  }
+  .hero-main{
+    flex: 1; position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(28px, 3.5vw, 56px);
+    align-items: center;
+    padding-left: var(--gutter);
+  }
+  .hero-copy{ padding: clamp(36px, 6vh, 80px) 0; max-width: 760px; }
+  .hero-intro{
+    font: italic 400 clamp(16px, 1.3vw, 19px)/1.75 var(--body);
+    color: #333330; max-width: 42ch; margin-bottom: clamp(28px, 4.5vh, 52px);
   }
   h1{
-    font: 700 clamp(52px, 8.5vw, 128px)/0.99 var(--disp);
-    letter-spacing: -0.02em; margin: 0 0 40px; max-width: 11ch;
+    font: 600 clamp(48px, 6.8vw, 118px)/1.02 var(--disp);
+    letter-spacing: -0.02em; margin: 0 0 clamp(30px, 5vh, 54px);
   }
-  h1 .lt{ display: block; }
-  .hero-sub{
-    font: 300 clamp(16px, 1.35vw, 19px)/1.8 var(--body);
-    color: var(--muted); max-width: 46ch; margin-bottom: 42px;
+  .l2{ white-space: nowrap; } /* keep "Portfolio. Reinvented" on one line */
+  @media (max-width: 600px){ .l2{ white-space: normal; } }
+  .script{
+    font: 400 .78em/1 var(--script); color: var(--accent); letter-spacing: 0;
+    display: inline-block; margin-left: .08em;
+    transform: rotate(-6deg) translateY(-.1em);
   }
-  .hero-sub strong{ color: var(--ink); font-weight: 700; }
   .hero-ctas{ display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
   .btn{
-    font: 500 15px/1 var(--disp); letter-spacing: normal; text-transform: none;
-    color: var(--paper); background: var(--ink);
+    font: 600 15px/1 var(--disp); letter-spacing: normal; text-transform: none;
+    color: var(--paper); background: var(--accent);
     padding: 15px 26px; border-radius: 999px; transition: opacity .2s ease;
     border: 0; cursor: pointer; display: inline-block;
   }
-  .btn:hover{ opacity: .82; }
+  .btn:hover{ opacity: .85; }
   .link-quiet{
-    font: 500 15px/1 var(--disp); letter-spacing: normal; text-transform: none; color: var(--ink);
+    font: 600 15px/1 var(--disp); letter-spacing: normal; text-transform: none; color: var(--ink);
     border-bottom: 1px solid var(--line); padding-bottom: 5px;
     transition: border-color .2s ease;
   }
   .link-quiet:hover{ border-color: var(--ink); }
 
-  /* ---------- art strip (marquee) ---------- */
-  .strip{ overflow: hidden; padding: clamp(20px, 4vh, 44px) 0; }
-  .strip-track{
-    display: flex; align-items: flex-end; gap: 14px; width: max-content;
-    animation: stripScroll 70s linear infinite;
+  /* hero art collage — two gently scrolling columns.
+     Columns are absolute so their (tall, looping) content never drives the hero's height. */
+  .hero-art{
+    align-self: stretch; position: relative;
+    margin-right: -28px; /* bleed past the right edge so parallax never shows a gap */
   }
-  .strip img{ height: clamp(220px, 36vh, 360px); width: auto; flex: 0 0 auto; }
-  @keyframes stripScroll{ to{ transform: translateX(-50%); } }
+  .art-col{
+    position: absolute; top: -32px; bottom: -32px; width: calc(50% - 8px);
+    overflow: hidden; will-change: transform;
+  }
+  .art-col:first-child{ left: 0; }
+  .art-col:nth-child(2){ right: 0; }
+  .art-track{ display: flex; flex-direction: column; animation: colScroll 110s linear infinite; }
+  .art-col:nth-child(2) .art-track{ animation-duration: 150s; animation-direction: reverse; animation-delay: -60s; }
+  .tile{ overflow: hidden; margin-bottom: 16px; }
+  .tile img{ width: 100%; height: auto; }
+  @keyframes colScroll{ to{ transform: translateY(-50%); } }
+  /* entrance: zoomed-in → zoom out, staggered per tile */
+  html.js .tile img{ opacity: 0; transform: scale(1.4); }
+  .hero.go .tile img{
+    opacity: 1; transform: scale(1);
+    transition: opacity .8s var(--ease), transform 1.5s var(--ease);
+    transition-delay: var(--td, 0ms);
+  }
+  /* script entrance rides on the h1 reveal */
+  html.js .hero .script{ opacity: 0; transform: rotate(-14deg) scale(.7) translateY(-.1em); }
+  html.js .hero h1.in .script{
+    opacity: 1; transform: rotate(-6deg) scale(1) translateY(-.1em);
+    transition: opacity .5s var(--ease) .4s, transform .65s var(--ease) .4s;
+  }
+
+  /* ---------- ticker (selling points, constant slow scroll) ---------- */
+  .ticker{ border-top: 1px solid var(--line); overflow: hidden; padding: 17px 0; background: var(--paper); position: relative; z-index: 1; }
+  .ticker-track{ display: flex; align-items: center; gap: 44px; width: max-content; animation: tick 60s linear infinite; }
+  .ticker .ti{ font: 600 12.5px/1 var(--disp); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; }
+  .ticker .td{ width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+  @keyframes tick{ to{ transform: translateX(-50%); } }
+
   @media (prefers-reduced-motion: reduce){
-    .strip{ overflow-x: auto; }
-    .strip-track{ animation: none; }
+    .art-track, .ticker-track{ animation: none; }
+    html.js .tile img, html.js .hero .script{ opacity: 1 !important; transform: none !important; transition: none !important; }
+    .hero .script{ transform: rotate(-6deg) translateY(-.1em) !important; }
   }
 
   /* ---------- how it works ---------- */
@@ -126,7 +172,7 @@
     align-items: start;
   }
   .col-label{
-    font: 500 13px/1 var(--disp); letter-spacing: .22em; text-transform: uppercase;
+    font: 600 13px/1 var(--disp); letter-spacing: .22em; text-transform: uppercase;
     color: var(--faint); padding-bottom: 18px; border-bottom: 1px solid var(--ink);
     margin-bottom: 8px;
   }
@@ -135,9 +181,9 @@
     padding: 26px 0; border-bottom: 1px solid var(--line);
   }
   .row .n{ font: 300 14px/1 var(--disp); color: var(--faint); }
-  .row h4{ font: 500 21px/1.3 var(--disp); margin-bottom: 8px; }
-  .row p{ font: 300 14.5px/1.75 var(--body); color: var(--muted); max-width: 46ch; }
-  .you-note{ margin-top: 26px; font: 300 14px/1.8 var(--body); color: var(--muted); max-width: 40ch; }
+  .row h4{ font: 600 20px/1.3 var(--disp); margin-bottom: 8px; }
+  .row p{ font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 46ch; }
+  .you-note{ margin-top: 26px; font: 400 14px/1.8 var(--body); color: var(--muted); max-width: 40ch; }
   .you-note strong{ color: var(--ink); font-weight: 700; }
 
   /* ---------- templates (compact 3-up) ---------- */
@@ -148,9 +194,9 @@
   }
   .tpl-head .left{ display: flex; align-items: baseline; gap: 14px; }
   .tpl-head .n{ font: 300 13px/1 var(--disp); color: var(--faint); }
-  .tpl-head h3{ font: 500 22px/1.1 var(--disp); }
+  .tpl-head h3{ font: 600 21px/1.1 var(--disp); }
   .tpl-head .open{
-    font: 500 11px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase;
+    font: 600 11px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase;
     color: var(--ink); white-space: nowrap;
     border-bottom: 1px solid var(--line); padding-bottom: 3px; transition: border-color .2s ease;
   }
@@ -158,17 +204,17 @@
   .tpl-shot{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 3.4; }
   .tpl-shot img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
   .tpl:hover .tpl-shot img{ transform: scale(1.03); }
-  .tpl-desc{ margin-top: 14px; font: 300 14px/1.7 var(--body); color: var(--muted); }
-  .tpl-note{ margin-top: 48px; font: 300 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
+  .tpl-desc{ margin-top: 14px; font: 400 14px/1.7 var(--body); color: var(--muted); }
+  .tpl-note{ margin-top: 48px; font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
 
   /* ---------- speed (the one dark section) ---------- */
   .speed{ background: var(--dark); color: #fff; }
   .speed-inner{ padding: clamp(90px, 13vh, 170px) var(--gutter); max-width: 1500px; margin: 0 auto; }
   .speed .eyebrow{ color: var(--dark-faint); }
   .speed h2{
-    font: 700 clamp(34px, 4vw, 56px)/1.04 var(--disp); letter-spacing: -0.02em; max-width: 20ch; margin-bottom: 20px;
+    font: 600 clamp(34px, 4vw, 56px)/1.06 var(--disp); letter-spacing: -0.02em; max-width: 20ch; margin-bottom: 20px;
   }
-  .speed-sub{ font: 300 15px/1.8 var(--body); color: var(--dark-soft); max-width: 54ch; margin-bottom: clamp(44px, 6vh, 80px); }
+  .speed-sub{ font: 400 15px/1.8 var(--body); color: var(--dark-soft); max-width: 54ch; margin-bottom: clamp(44px, 6vh, 80px); }
   .speed-grid{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); }
   .lane-img{ background: #1b1b19; overflow: hidden; aspect-ratio: 16 / 10; margin-bottom: 20px; }
   .lane-img img{ width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 100% 0); }
@@ -176,18 +222,18 @@
   .speed.play .lane-img.fast img{ transition: clip-path .5s var(--ease); clip-path: inset(0); }
   .lane-label{
     display: flex; justify-content: space-between; align-items: baseline;
-    font: 500 12px/1 var(--disp); letter-spacing: .18em; text-transform: uppercase;
+    font: 600 12px/1 var(--disp); letter-spacing: .18em; text-transform: uppercase;
     color: var(--dark-faint); margin-bottom: 14px;
   }
-  .lane-label b{ color: #fff; font-weight: 500; letter-spacing: .02em; text-transform: none; font-size: 13px; }
+  .lane-label b{ color: #fff; font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: 13px; }
   .track{ height: 4px; background: var(--dark-line); overflow: hidden; margin-bottom: 12px; }
   .fill{ height: 100%; width: 0; background: #6b6b66; }
   .fill.fast{ background: #fff; }
   .speed.play .fill.slow{ transition: width 6s linear; width: 100%; }
   .speed.play .fill.fast{ transition: width .5s var(--ease); width: 100%; }
-  .lane-time{ font: 500 30px/1 var(--disp); }
-  .lane-time small{ font: 300 13px/1.6 var(--body); color: var(--dark-faint); display: block; margin-top: 8px; }
-  .speed-note{ margin-top: clamp(36px, 5vh, 64px); font: 300 13px/1.7 var(--body); color: var(--dark-faint); max-width: 62ch; }
+  .lane-time{ font: 600 30px/1 var(--disp); }
+  .lane-time small{ font: 400 13px/1.6 var(--body); color: var(--dark-faint); display: block; margin-top: 8px; }
+  .speed-note{ margin-top: clamp(36px, 5vh, 64px); font: 400 13px/1.7 var(--body); color: var(--dark-faint); max-width: 62ch; }
   @media (prefers-reduced-motion: reduce){
     .fill{ width: 100% !important; transition: none !important; }
     .lane-img img{ clip-path: inset(0) !important; transition: none !important; }
@@ -197,18 +243,18 @@
   .cmp-scroll{ overflow-x: auto; }
   table{ width: 100%; border-collapse: collapse; min-width: 760px; }
   th{
-    font: 500 12px/1.4 var(--disp); letter-spacing: .16em; text-transform: uppercase;
+    font: 600 12px/1.4 var(--disp); letter-spacing: .16em; text-transform: uppercase;
     color: var(--faint); text-align: left; padding: 0 18px 14px;
   }
   td{
-    font: 300 14.5px/1.6 var(--body); padding: 20px 18px; border-top: 1px solid var(--line);
+    font: 400 14.5px/1.6 var(--body); padding: 20px 18px; border-top: 1px solid var(--line);
     vertical-align: top; color: var(--muted);
   }
-  td.opt{ color: var(--ink); font-weight: 400; font-family: var(--disp); font-size: 16px; }
+  td.opt{ color: var(--ink); font-weight: 600; font-family: var(--disp); font-size: 15px; }
   tr.hi td{ background: #f6f6f4; color: var(--ink); }
-  tr.hi td:first-child{ font: 500 17px/1.4 var(--disp); }
+  tr.hi td:first-child{ font: 600 17px/1.4 var(--disp); }
   .tag{
-    display: inline-block; font: 500 9px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase;
+    display: inline-block; font: 600 9px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase;
     color: var(--paper); background: var(--ink); border-radius: 999px; padding: 4px 8px; margin-left: 8px;
     position: relative; top: -2px;
   }
@@ -220,11 +266,11 @@
     padding: 30px 0; border-bottom: 1px solid var(--line);
   }
   .step .n{ font: 300 14px/1 var(--disp); color: var(--faint); }
-  .step h4{ font: 500 22px/1.25 var(--disp); margin-bottom: 8px; }
-  .step p{ font: 300 14.5px/1.75 var(--body); color: var(--muted); max-width: 44ch; }
+  .step h4{ font: 600 21px/1.25 var(--disp); margin-bottom: 8px; }
+  .step p{ font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 44ch; }
 
   /* ---------- process red band ---------- */
-  .proc-band{ background: #9c0202; }
+  .proc-band{ background: var(--accent); }
   .proc-band .eyebrow{ color: rgba(255,255,255,.6); }
   .proc-band .sec-title{ color: #fff; }
   .proc-band .step{ border-bottom-color: rgba(255,255,255,.2); }
@@ -236,18 +282,18 @@
   .founder-band{ background: #eee; }
   .founder{ max-width: 800px; margin: 0 auto; text-align: center; }
   .founder img{ width: 92px; height: 92px; border-radius: 50%; object-fit: cover; margin: 0 auto 30px; filter: grayscale(1); }
-  .founder blockquote{ font: italic 300 clamp(21px, 2.6vw, 32px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
-  .founder .sig{ margin-top: 28px; font: 500 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .founder blockquote{ font: italic 400 clamp(20px, 2.5vw, 30px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
+  .founder .sig{ margin-top: 28px; font: 600 13px/1 var(--disp); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 
   /* ---------- pricing ---------- */
   .price-wrap{ display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 6vw, 120px); align-items: start; }
-  .price-big{ font: 700 clamp(48px, 6vw, 96px)/1 var(--disp); }
+  .price-big{ font: 600 clamp(48px, 6vw, 96px)/1 var(--disp); letter-spacing: -0.02em; }
   .price-big span{ font-size: .34em; color: var(--faint); font-weight: 300; letter-spacing: .04em; }
-  .price-note{ margin-top: 22px; font: 300 14.5px/1.8 var(--body); color: var(--muted); max-width: 36ch; }
+  .price-note{ margin-top: 22px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 36ch; }
   .inc{ list-style: none; padding: 0; }
   .inc li{
     padding: 16px 0; border-bottom: 1px solid var(--line);
-    font: 300 14.5px/1.6 var(--body); color: var(--ink);
+    font: 400 14.5px/1.6 var(--body); color: var(--ink);
     display: grid; grid-template-columns: 24px 1fr; gap: 12px;
   }
   .inc li::before{ content: '✓'; color: var(--faint); font-size: 13px; }
@@ -258,35 +304,37 @@
   summary{
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px;
     align-items: baseline; padding: 24px 0;
-    font: 500 19px/1.4 var(--disp);
+    font: 600 18px/1.4 var(--disp);
   }
   summary::-webkit-details-marker{ display: none; }
   summary .ic{ color: var(--faint); font-weight: 300; transition: transform .3s var(--ease); flex: none; }
   details[open] summary .ic{ transform: rotate(45deg); }
-  details p{ padding: 0 0 26px; font: 300 14.5px/1.8 var(--body); color: var(--muted); max-width: 66ch; }
+  details p{ padding: 0 0 26px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 66ch; }
 
   /* ---------- final cta + footer ---------- */
   .cta-final h2{
-    font: 700 clamp(40px, 5.5vw, 80px)/1.0 var(--disp); letter-spacing: -0.02em;
+    font: 600 clamp(40px, 5.5vw, 80px)/1.02 var(--disp); letter-spacing: -0.02em;
     max-width: 13ch; margin-bottom: 34px;
   }
-  .cta-final p{ font: 300 15px/1.8 var(--body); color: var(--muted); max-width: 48ch; margin-bottom: 40px; }
+  .cta-final p{ font: 400 15px/1.8 var(--body); color: var(--muted); max-width: 48ch; margin-bottom: 40px; }
   footer{
     border-top: 1px solid var(--line);
     padding: 44px var(--gutter) 56px;
     display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;
   }
-  footer .fine{ font: 300 12.5px/1.7 var(--body); color: var(--faint); }
+  footer .fine{ font: 400 12.5px/1.7 var(--body); color: var(--faint); }
   footer .links{ display: flex; gap: 26px; }
-  footer .links a{ font: 500 12px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  footer .links a{ font: 600 12px/1 var(--disp); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   footer .links a:hover{ color: var(--ink); }
 
   @media (max-width: 900px){
     .nav-links a:not(.nav-cta){ display: none; }
+    .hero-main{ grid-template-columns: 1fr; padding-right: var(--gutter); align-items: start; }
+    .hero-copy{ padding: 40px 0 8px; }
+    .hero-art{ height: 46vh; margin-right: calc(var(--gutter) * -1); margin-left: calc(var(--gutter) * -1 + 20px); }
     .how-grid, .speed-grid, .steps, .price-wrap{ grid-template-columns: 1fr; }
     .tpl-grid{ grid-template-columns: 1fr; gap: 44px; }
     .how-grid{ gap: 64px; }
-    .founder{ grid-template-columns: 120px 1fr; gap: 24px; }
   }
 </style>
 </head>
@@ -298,34 +346,56 @@
       <a href="#templates">Templates</a>
       <a href="#speed">Speed</a>
       <a href="#pricing">Pricing</a>
-      <a class="nav-cta" href="#contact">Get a Free Preview</a>
+      <a class="nav-cta" href="#contact">Get A Free Preview</a>
     </div>
   </nav>
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
-    <p class="hero-meta rv">Portfolio websites for artists — from €120/yr</p>
-    <h1 class="split">The Artist’s Portfolio, <span class="lt">Reinvented.</span></h1>
-    <p class="hero-sub rv">Gallery-grade websites, designed and run for you.
-      You update everything from <strong>a spreadsheet and a folder of photos</strong> —
-      we handle the rest, automatically.</p>
-    <div class="hero-ctas rv">
-      <a class="btn" href="#contact">Get a Free Preview With Your Work</a>
-      <a class="link-quiet" href="#templates">See the Templates</a>
+    <div class="hero-main">
+      <div class="hero-copy">
+        <p class="hero-intro rv">Gallery-grade websites, designed and run for you.
+          You update everything from a spreadsheet and a folder of photos —
+          we handle the rest, automatically.</p>
+        <h1 class="split">The Artist&rsquo;s<br><span class="l2">Portfolio. <span class="script">Reinvented</span></span></h1>
+        <div class="hero-ctas rv">
+          <a class="btn" href="#contact">Get A Free Preview With Your Work</a>
+          <a class="link-quiet" href="#templates">View Templates</a>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-col">
+          <div class="art-track">
+            <div class="tile"><img src="img/study.jpg" alt=""></div>
+            <div class="tile"><img src="img/luna.jpg" alt=""></div>
+            <div class="tile"><img src="img/nyx.jpg" alt=""></div>
+            <div class="tile"><img src="img/listen.jpg" alt=""></div>
+            <div class="tile"><img src="img/study.jpg" alt=""></div>
+            <div class="tile"><img src="img/luna.jpg" alt=""></div>
+            <div class="tile"><img src="img/nyx.jpg" alt=""></div>
+            <div class="tile"><img src="img/listen.jpg" alt=""></div>
+          </div>
+        </div>
+        <div class="art-col">
+          <div class="art-track">
+            <div class="tile"><img src="img/roma.jpg" alt=""></div>
+            <div class="tile"><img src="img/memory.jpg" alt=""></div>
+            <div class="tile"><img src="img/wally.jpg" alt=""></div>
+            <div class="tile"><img src="img/obreath.jpg" alt=""></div>
+            <div class="tile"><img src="img/roma.jpg" alt=""></div>
+            <div class="tile"><img src="img/memory.jpg" alt=""></div>
+            <div class="tile"><img src="img/wally.jpg" alt=""></div>
+            <div class="tile"><img src="img/obreath.jpg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track"><!-- populated by JS: 2 identical halves for a seamless -50% loop --></div>
     </div>
   </section>
-
-  <!-- ============ ART STRIP ============ -->
-  <div class="strip" aria-hidden="true">
-    <div class="strip-track">
-      <img src="img/study.jpg" alt=""><img src="img/roma.jpg" alt=""><img src="img/luna.jpg" alt="">
-      <img src="img/memory.jpg" alt=""><img src="img/nyx.jpg" alt=""><img src="img/wally.jpg" alt="">
-      <img src="img/listen.jpg" alt=""><img src="img/obreath.jpg" alt="">
-      <img src="img/study.jpg" alt=""><img src="img/roma.jpg" alt=""><img src="img/luna.jpg" alt="">
-      <img src="img/memory.jpg" alt=""><img src="img/nyx.jpg" alt=""><img src="img/wally.jpg" alt="">
-      <img src="img/listen.jpg" alt=""><img src="img/obreath.jpg" alt="">
-    </div>
-  </div>
 
   <!-- ============ YOU / AUTOMATIC ============ -->
   <section class="sec" id="how">
@@ -622,7 +692,17 @@
   document.documentElement.classList.add('js');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // split display titles into word spans (preserves <span class="lt"> weight runs)
+  // ---- ticker: build two identical halves so translateX(-50%) loops seamlessly
+  (function(){
+    const items = ['Gallery Grade Websites','Designed And Run For You','Update From A Spreadsheet',
+                   'No Code Ever','Launch In Days','From €120 / Year'];
+    const track = document.querySelector('.ticker-track');
+    let half = '';
+    for (let r = 0; r < 2; r++) items.forEach(t => { half += '<span class="ti">' + t + '</span><span class="td"></span>'; });
+    track.innerHTML = half + half;
+  })();
+
+  // ---- split display titles into word spans (skips <br> and the script flourish)
   if (!reduced){
     document.querySelectorAll('.split').forEach((el) => {
       let idx = 0;
@@ -640,7 +720,7 @@
               frag.appendChild(w);
             });
             node.replaceChild(frag, child);
-          } else if (child.nodeType === 1 && child.tagName !== 'BR'){
+          } else if (child.nodeType === 1 && child.tagName !== 'BR' && !child.classList.contains('script')){
             wrapWords(child);
           }
         });
@@ -649,15 +729,61 @@
     });
   }
 
+  // ---- hero entrance choreography: art zooms out first, text follows
+  const hero = document.querySelector('.hero');
+  // stagger tiles in visual order (row by row across the two columns)
+  document.querySelectorAll('.hero .art-col').forEach((col, ci) => {
+    col.querySelectorAll('.tile img').forEach((im, ti) => {
+      im.style.setProperty('--td', Math.min(ti * 2 + ci, 7) * 90 + 'ms');
+    });
+  });
+  let revealed = false;
+  const heroReveal = () => {
+    if (revealed) return; revealed = true;
+    hero.classList.add('go');                                              // t=0: tiles zoom out, staggered
+    const at = (ms, fn) => setTimeout(fn, reduced ? 0 : ms);
+    at(500,  () => document.querySelector('.hero-intro').classList.add('in'));
+    at(680,  () => document.querySelector('.hero h1').classList.add('in')); // words stagger; script rides +400ms
+    at(1250, () => document.querySelector('.hero .hero-ctas').classList.add('in'));
+  };
+  if (document.hidden){ // opened in a background tab: play the entrance on arrival
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(heroReveal); }, { once: true });
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(heroReveal));
+  }
+
+  // ---- mouse parallax on the collage columns (eased, desktop pointers only)
+  if (!reduced && matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const cols = [...document.querySelectorAll('.art-col')];
+    const main = document.querySelector('.hero-main');
+    let tx = 0, ty = 0, cx = 0, cy = 0;
+    main.addEventListener('mousemove', (e) => {
+      const r = main.getBoundingClientRect();
+      tx = (e.clientX - r.left) / r.width - .5;
+      ty = (e.clientY - r.top) / r.height - .5;
+    });
+    main.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+    (function loop(){
+      cx += (tx - cx) * .05; cy += (ty - cy) * .05;
+      cols.forEach((c, i) => {
+        const d = i === 0 ? 14 : -24; // opposing depths = parallax
+        c.style.transform = 'translate(' + (cx * d).toFixed(2) + 'px,' + (cy * d).toFixed(2) + 'px)';
+      });
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // ---- scroll reveals for the rest of the page (hero handles its own timing)
   const io = new IntersectionObserver((es) => {
     es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   document.querySelectorAll('.rv, .split').forEach((el, i) => {
+    if (el.closest('.hero')) return;
     if (el.classList.contains('rv')) el.style.transitionDelay = Math.min(i % 6, 3) * 60 + 'ms';
     io.observe(el);
   });
 
-  // speed lanes: play once when the section enters
+  // ---- speed lanes: play once when the section enters
   const speed = document.querySelector('.speed');
   new IntersectionObserver((es, o) => {
     es.forEach(e => { if (e.isIntersecting){ speed.classList.add('play'); o.disconnect(); } });
