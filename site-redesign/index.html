@@ -130,6 +130,7 @@
     gap: clamp(28px, 3.5vw, 56px);
     align-items: center;
     padding-left: var(--gutter);
+    padding-right: 16px; /* matches --cgap: collage sits one gap in from the page edge */
     padding-bottom: 56px; /* keeps copy clear of the glass ticker overlaid at the bottom */
   }
   .hero-copy{ padding: clamp(36px, 6vh, 80px) 0; max-width: 760px; }
@@ -164,21 +165,27 @@
   .link-quiet:hover{ border-color: var(--accent); }
 
   /* hero art collage — two gently scrolling columns.
-     Columns are absolute so their (tall, looping) content never drives the hero's height. */
+     Columns are absolute so their (tall, looping) content never drives the hero's height.
+     --cgap drives row + column spacing identically; columns overshoot outward by --cbleed
+     (clipped by hero-art) so mouse-parallax never opens a gap at the edges. */
   .hero-art{
+    --cgap: 16px; --cbleed: 22px;
     align-self: stretch; position: relative;
-    margin-right: -28px; /* bleed past the right edge so parallax never shows a gap */
+    /* clip ONLY left/right (parallax overshoot); leave top/bottom open so the columns'
+       bottom overhang still runs under the frosted ticker (clipped there by .hero-main) */
+    clip-path: inset(-1000px 0 -1000px 0);
   }
   .art-col{
-    position: absolute; top: -32px; bottom: -140px; width: calc(50% - 8px);
+    position: absolute; top: -32px; bottom: -140px;
+    width: calc(50% - var(--cgap) / 2 + var(--cbleed));
     overflow: hidden; will-change: transform;
     /* bottom overhang runs the collage under the glass ticker (clipped at the hero edge) */
   }
-  .art-col:first-child{ left: 0; }
-  .art-col:nth-child(2){ right: 0; }
+  .art-col:first-child{ left: calc(-1 * var(--cbleed)); }   /* overshoot left, clipped */
+  .art-col:nth-child(2){ right: calc(-1 * var(--cbleed)); }  /* overshoot right, clipped */
   .art-track{ display: flex; flex-direction: column; animation: colScroll 110s linear infinite; }
   .art-col:nth-child(2) .art-track{ animation-duration: 150s; animation-direction: reverse; animation-delay: -60s; }
-  .tile{ overflow: hidden; margin-bottom: 16px; }
+  .tile{ overflow: hidden; margin-bottom: var(--cgap); }
   .tile img{ width: 100%; height: auto; }
   @keyframes colScroll{ to{ transform: translateY(-50%); } }
 
@@ -267,8 +274,8 @@
   }
   .lane-label b{ color: #fff; font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: 13px; }
   .track{ height: 4px; background: var(--dark-line); overflow: hidden; margin-bottom: 12px; }
-  .fill{ height: 100%; width: 0; background: #6b6b66; }
-  .fill.fast{ background: #fff; }
+  .fill{ height: 100%; width: 0; background: #d6493f; }        /* typical artist site — red */
+  .fill.fast{ background: #3faa54; }                           /* built by Saora — green */
   .speed.play .fill.slow{ transition: width 6s linear; width: 100%; }
   .speed.play .fill.fast{ transition: width .5s var(--ease); width: 100%; }
   .lane-time{ font: 600 30px/1 var(--disp); }
