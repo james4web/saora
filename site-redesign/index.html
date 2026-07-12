@@ -421,6 +421,9 @@
   .faq-sec{ text-align: center; }
   .faq-sec .sec-title{ margin-left: auto; margin-right: auto; }
   .faq{ max-width: 880px; margin: 0 auto; text-align: left; }
+  /* smoothly animate native <details> open/close (interpolate-size unlocks the auto height;
+     ::details-content is the wrapper around everything after <summary>) */
+  :root{ interpolate-size: allow-keywords; }
   details{ border-bottom: 1px solid var(--line); }
   summary{
     list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 24px;
@@ -430,6 +433,11 @@
   summary::-webkit-details-marker{ display: none; }
   summary .ic{ color: var(--accent); font-weight: 300; transition: transform .3s var(--ease); flex: none; }
   details[open] summary .ic{ transform: rotate(45deg); }
+  details::details-content{
+    block-size: 0; overflow: hidden; opacity: 0;
+    transition: block-size .38s var(--ease), opacity .38s var(--ease), content-visibility .38s allow-discrete;
+  }
+  details[open]::details-content{ block-size: auto; opacity: 1; }
   details p{ padding: 0 0 26px; font: 400 14.5px/1.8 var(--body); color: var(--muted); max-width: 66ch; }
 
   /* ---------- final cta (dark band) + footer ---------- */
@@ -678,7 +686,7 @@
   <!-- ============ COMPARISON ============ -->
   <section class="sec roomy">
     <p class="eyebrow rv">How it compares</p>
-    <h2 class="sec-title split">The done-for-you middle, <span class="lt">at a fraction of the cost.</span></h2>
+    <h2 class="sec-title split">Better than templates. <span class="lt">Cheaper than custom.</span></h2>
     <div class="cmp-scroll rv">
       <table>
         <thead>
