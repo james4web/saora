@@ -6,6 +6,6 @@ import sitemap from '@astrojs/sitemap';
 // `site` = this deployment's public URL — swap to Adele's custom domain
 // at launch (canonical URLs, og:url, sitemap all derive from it).
 export default defineConfig({
-  site: 'https://saora-adele.netlify.app',
+  site: 'https://adele-mohsenin.com',
   integrations: [sitemap()],
 });

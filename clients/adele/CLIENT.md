@@ -1,8 +1,8 @@
 # Adele Mohsenin — CLIENT #1
 
 ## Site
-- **Domain:** TBD
-- **Netlify site ID:** `bb10f85d-6b20-4610-9a06-5818438fa573` (preview: https://saora-adele.netlify.app)
+- **Domain:** adele-mohsenin.com (bought via Squarespace Domains) — Netlify custom_domain + www alias set (Jul 15 2026); astro.config.mjs `site` swapped + rebuilt/deployed (canonical/og/sitemap all now point to it). **DNS NOT YET SWITCHED** — Squarespace still holds the old A/CNAME records pointing at Squarespace hosting; James needs to: delete the 4 `@` A records (198.49.23.14x/198.185.159.14x) → add one A record `@` → `75.2.60.5`; change `www` CNAME target from `ext-sq.squarespace.com` → `saora-adele.netlify.app`. Leave `_domainconnect` + email-security TXT records (`_domainkey`/`_dmarc`/SPF) untouched. `ssl:false` on Netlify until DNS resolves — auto-issues once it does. **TODO once DNS live:** resubmit sitemap in GSC (site now has a real domain).
+- **Netlify site ID:** `bb10f85d-6b20-4610-9a06-5818438fa573` (fallback: https://saora-adele.netlify.app)
 - **Template:** collection
 - **Template copied on:** 2026-07-08 (SEO pass synced 2026-07-08)
 - **Language:** en ✅ CONFIRMED (she switched; her sheet rebuilt on the ENGLISH template — `content/Adele Mohsenin - works.xlsx`)
