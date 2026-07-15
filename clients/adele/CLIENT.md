@@ -6,8 +6,9 @@
 - **Template:** collection
 - **Template copied on:** 2026-07-08 (SEO pass synced 2026-07-08)
 - **Language:** en ✅ CONFIRMED (she switched; her sheet rebuilt on the ENGLISH template — `content/Adele Mohsenin - works.xlsx`)
-- **Scheme / accent:** light / indigo `#484E76`
-- **Palette v2 (Jul 9, her request "turquoise + black text", AWAITING her sign-off):** pale-aqua ground `#B5F9F3` (v3 — `#47C4B8` felt too intense), raised `#9FE9E2`, ink `#0C1F1D`, muted `#124A44`, display headings + accent indigo `#484E76` (James's pick after vermillion `#762613` and dark indigo `#2D3047`; on the pale ground it's 6.78:1 — passes everywhere). Scheme now `light`.
+- **Scheme / accent:** dark / sand-gold `#E6BC85`
+- **Palette v4 (Jul 15, CURRENT — James's request "bg #04556f incl. header, light text, Claude picks accent"):** deep petrol ground `#04556f`, raised `#0A627D`, ink `#EEF6F8` (7.6:1), muted `#B8D3DB` (5.3:1), line `rgba(238,246,248,0.18)`, display headings + accent warm sand-gold `#E6BC85` (4.7:1 — passes small text; petrol+gold pairing, nods to Persian-miniature gold and her v1 gold). Scheme `dark`. Verified in preview: home/series/work/footer all clean, no stray light surfaces.
+- **Palette v2/v3 (superseded):** pale-aqua ground `#B5F9F3` (v3 — `#47C4B8` felt too intense), raised `#9FE9E2`, ink `#0C1F1D`, muted `#124A44`, display headings + accent indigo `#484E76` (James's pick after vermillion `#762613` and dark indigo `#2D3047`; on the pale ground 6.78:1). Scheme was `light`.
 - **Palette v1 (superseded):** dark teal `#0D4A45` / gold `#C49A5A`
 - **⚠️ Her sheet's Look & feel cells still say the old teal/gold "(approved)"** — update them once she approves v2, so the sheet stays the source of truth.
 

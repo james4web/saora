@@ -24,17 +24,17 @@
     ]
   },
   "theme": {
-    "accent": "#484E76",
+    "accent": "#E6BC85",
     "fontPairing": "classic",
     "layout": "collection",
-    "scheme": "light",
+    "scheme": "dark",
     "colors": {
-      "paper": "#B5F9F3",
-      "paper-raised": "#9FE9E2",
-      "ink": "#0C1F1D",
-      "ink-muted": "#124A44",
-      "line": "rgba(12,31,29,0.2)",
-      "display-ink": "#484E76"
+      "paper": "#04556f",
+      "paper-raised": "#0A627D",
+      "ink": "#EEF6F8",
+      "ink-muted": "#B8D3DB",
+      "line": "rgba(238,246,248,0.18)",
+      "display-ink": "#E6BC85"
     }
   },
   "credit": {
@@ -42,6 +42,35 @@
     "label": "Made with Saora",
     "url": "https://saora.co"
   },
-  "exhibitions": [],
+  "exhibitions": [
+    {
+      "year": 2026,
+      "title": "Top Selection Barcelona",
+      "venue": "Picasso Museum",
+      "city": "Barcelona, Spain",
+      "type": "group"
+    },
+    {
+      "year": 2026,
+      "title": "Russafart Coto Público De Arte",
+      "venue": "7th Art Gallery",
+      "city": "Valencia, Spain",
+      "type": "group"
+    },
+    {
+      "year": 2026,
+      "title": "Vuelo",
+      "venue": "Saya Cultural de Abasto",
+      "city": "Valencia, Spain",
+      "type": "solo"
+    },
+    {
+      "year": 2025,
+      "title": "Premio Artista D'Europa",
+      "venue": "Scuola Grande San Jovvani Venezia",
+      "city": "Venice, Italy",
+      "type": "group"
+    }
+  ],
   "language": "en"
 }
