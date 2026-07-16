@@ -35,6 +35,7 @@ const PALETTES = [
     <svg class="sp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
   </button>
 
+  <div class="sp-collapse">
   <div class="sp-body" id="spBody">
     <p class="sp-hint">Try a look. Nothing here changes the artwork &mdash; only the room it hangs in.</p>
 
@@ -73,22 +74,28 @@ const PALETTES = [
       <button type="button" class="sp-reset" id="spReset">Reset</button>
     </div>
   </div>
+  </div>
 </aside>
 
 <style>
   .sp {
+    /* Panel chrome stays sans regardless of the active pairing —
+       only the pairing-name previews change font. */
+    --sp-sans: 'Inter Variable', system-ui, -apple-system, sans-serif;
     position: fixed;
     right: 18px;
     bottom: 18px;
     z-index: 90;
     width: min(300px, calc(100vw - 32px));
-    font-family: var(--font-text);
+    font-family: var(--sp-sans);
     color: var(--ink);
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 14px;
     box-shadow: 0 14px 44px rgba(0, 0, 0, 0.2);
     overflow: hidden;
+    interpolate-size: allow-keywords; /* lets width animate to auto where supported */
+    transition: width 0.35s var(--ease), border-radius 0.35s var(--ease);
   }
   .sp[data-collapsed='1'] {
     width: auto;
@@ -101,7 +108,7 @@ const PALETTES = [
     gap: 9px;
     width: 100%;
     padding: 13px 16px;
-    font: 600 0.82rem/1 var(--font-text);
+    font: 600 0.82rem/1 var(--sp-sans);
     letter-spacing: 0.04em;
     color: var(--ink);
     background: none;
@@ -110,11 +117,33 @@ const PALETTES = [
   }
   .sp-head svg { width: 17px; height: 17px; flex: none; }
   .sp-title { flex: 1; text-align: left; }
-  .sp-chev { transition: transform 0.25s var(--ease); }
+  .sp-chev { transition: transform 0.35s var(--ease); }
   .sp[data-collapsed='1'] .sp-chev { transform: rotate(180deg); }
-  .sp[data-collapsed='1'] .sp-body { display: none; }
 
-  .sp-body { padding: 0 16px 15px; }
+  /* Open/close: grid-rows 1fr→0fr animates height; padding + opacity ride along */
+  .sp-collapse {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.35s var(--ease);
+  }
+  .sp[data-collapsed='1'] .sp-collapse { grid-template-rows: 0fr; }
+  .sp-body {
+    padding: 0 16px 15px;
+    min-height: 0;
+    overflow: hidden;
+    opacity: 1;
+    visibility: visible;
+    transition: padding-bottom 0.35s var(--ease), opacity 0.28s ease, visibility 0s;
+  }
+  .sp[data-collapsed='1'] .sp-body {
+    padding-bottom: 0;
+    opacity: 0;
+    visibility: hidden; /* unfocusable once closed; delay matches the fade */
+    transition: padding-bottom 0.35s var(--ease), opacity 0.28s ease, visibility 0s 0.35s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sp, .sp-chev, .sp-collapse, .sp-body { transition: none; }
+  }
 
   .sp-hint {
     margin: 0 0 14px;
@@ -125,7 +154,7 @@ const PALETTES = [
 
   .sp-label {
     margin: 0 0 8px;
-    font: 600 0.64rem/1 var(--font-text);
+    font: 600 0.64rem/1 var(--sp-sans);
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--ink-muted);
@@ -139,6 +168,7 @@ const PALETTES = [
     justify-content: space-between;
     gap: 10px;
     padding: 9px 12px;
+    font-family: var(--sp-sans); /* buttons don't inherit font by default */
     text-align: left;
     color: var(--ink);
     background: var(--paper-raised);
@@ -169,6 +199,7 @@ const PALETTES = [
     display: grid;
     gap: 5px;
     padding: 0;
+    font-family: var(--sp-sans); /* buttons don't inherit font by default */
     background: none;
     border: 0;
     cursor: pointer;
@@ -222,7 +253,7 @@ const PALETTES = [
   .sp-copy,
   .sp-reset {
     padding: 0;
-    font: 500 0.72rem/1 var(--font-text);
+    font: 500 0.72rem/1 var(--sp-sans);
     background: none;
     border: 0;
     cursor: pointer;
