@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import config from '../data/site.config.json';
+import StylePanel from '../components/StylePanel.astro';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '@fontsource-variable/fraunces';
@@ -8,6 +9,9 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/schibsted-grotesk';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/archivo';
+import '@fontsource-variable/hanken-grotesk';
+import '@fontsource-variable/bodoni-moda';
+import '@fontsource-variable/lora';
 
 interface Props {
   title?: string;
@@ -15,6 +19,10 @@ interface Props {
 }
 
 const { artist, theme } = config;
+// Demo-only personalise panel (StylePanel) — off unless the config opts in,
+// so client builds never ship it.
+const demoPanel = 'demoPanel' in theme && (theme as { demoPanel?: boolean }).demoPanel === true;
+const spDefaults = { pairing: theme.fontPairing, scheme: theme.scheme, accent: theme.accent };
 const {
   title = `${artist.name} — ${artist.tagline}`,
   description = artist.statement,
@@ -43,9 +51,94 @@ const {
         document.documentElement.classList.add('js-reveal');
       }
     </script>
+    {demoPanel && (
+      <script is:inline define:vars={{ spDefaults }}>
+        // Style-panel state owner. Runs pre-paint so a shared look URL
+        // (?pairing=…&palette=…) never flashes the default theme first.
+        (function () {
+          var PAL = {
+            gesso: { p: '#F6F1E7', r: '#EFE7D8', i: '#1C1814', m: '#6E675C', l: 'rgba(28,24,20,.12)', a: '#B0502B', s: 'light' },
+            limestone: { p: '#EFEFED', r: '#E6E6E3', i: '#141414', m: '#6E6E6E', l: 'rgba(20,20,20,.11)', a: '#46605E', s: 'light' },
+            umber: { p: '#14120F', r: '#1D1A16', i: '#E9E2D6', m: '#9B968D', l: 'rgba(233,226,214,.14)', a: '#BE9057', s: 'dark' },
+            porcelain: { p: '#FFFFFF', r: '#F4F4F3', i: '#101010', m: '#6E6E6E', l: 'rgba(16,16,16,.10)', a: '#2F4A8C', s: 'light' },
+          };
+          var PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
+
+          function read() {
+            var q = new URLSearchParams(location.search);
+            var s = {};
+            try { s = JSON.parse(sessionStorage.getItem('sp-style') || '{}'); } catch (e) {}
+            var st = {
+              pairing: q.get('pairing') || s.pairing || null,
+              palette: q.get('palette') || s.palette || null,
+            };
+            if (st.pairing && PAIRS.indexOf(st.pairing) < 0) st.pairing = null;
+            if (st.palette && !PAL[st.palette]) st.palette = null;
+            return st;
+          }
+
+          function apply(st) {
+            var h = document.documentElement;
+            if (st.pairing) h.setAttribute('data-pairing', st.pairing);
+            if (st.palette) {
+              var c = PAL[st.palette];
+              h.style.setProperty('--paper', c.p);
+              h.style.setProperty('--paper-raised', c.r);
+              h.style.setProperty('--ink', c.i);
+              h.style.setProperty('--ink-muted', c.m);
+              h.style.setProperty('--line', c.l);
+              h.style.setProperty('--accent', c.a);
+              h.setAttribute('data-scheme', c.s);
+            }
+            try { sessionStorage.setItem('sp-style', JSON.stringify(st)); } catch (e) {}
+          }
+
+          function writeUrl(st) {
+            var q = new URLSearchParams(location.search);
+            ['pairing', 'palette'].forEach(function (k) {
+              if (st[k]) q.set(k, st[k]); else q.delete(k);
+            });
+            var qs = q.toString();
+            history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+          }
+
+          window.__sp = {
+            state: read(),
+            set: function (patch) {
+              var st = window.__sp.state;
+              for (var k in patch) st[k] = patch[k];
+              apply(st);
+              writeUrl(st);
+            },
+            reset: function () {
+              var h = document.documentElement;
+              window.__sp.state = { pairing: null, palette: null };
+              try { sessionStorage.removeItem('sp-style'); } catch (e) {}
+              ['--paper', '--paper-raised', '--ink', '--ink-muted', '--line'].forEach(function (v) {
+                h.style.removeProperty(v);
+              });
+              h.style.setProperty('--accent', spDefaults.accent);
+              h.setAttribute('data-pairing', spDefaults.pairing);
+              h.setAttribute('data-scheme', spDefaults.scheme);
+              writeUrl(window.__sp.state);
+            },
+          };
+
+          apply(window.__sp.state);
+          // The router swaps <html> attributes on client-side navs —
+          // re-assert the chosen look before the new page paints, and
+          // re-append the look params so "Copy link" works from any page.
+          document.addEventListener('astro:after-swap', function () {
+            apply(window.__sp.state);
+            writeUrl(window.__sp.state);
+          });
+        })();
+      </script>
+    )}
   </head>
   <body>
     <slot />
+    {demoPanel && <StylePanel />}
     <script>
       import { initMotion } from '../scripts/motion';
       import { initLightbox } from '../scripts/lightbox';

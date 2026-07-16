@@ -60,6 +60,35 @@
   --display-tracking: -0.01em;
 }
 
+/* ---- Named pairings (the curated client-facing menu; see StylePanel) ---- */
+[data-pairing='white-cube'] {
+  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-text: 'Inter Variable', system-ui, sans-serif;
+  --display-weight: 540;
+  --display-tracking: -0.025em;
+}
+
+[data-pairing='print-room'] {
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-text: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --display-weight: 460;
+  --display-tracking: -0.015em;
+}
+
+[data-pairing='reading-room'] {
+  --font-display: 'Newsreader Variable', Georgia, serif;
+  --font-text: 'Archivo Variable', system-ui, sans-serif;
+  --display-weight: 420;
+  --display-tracking: -0.01em;
+}
+
+[data-pairing='catalogue'] {
+  --font-display: 'Bodoni Moda Variable', 'Didot', Georgia, serif;
+  --font-text: 'Lora Variable', Georgia, serif;
+  --display-weight: 560;
+  --display-tracking: 0;
+}
+
 /* White scheme — pure gallery white, neutral inks (no warm cast) */
 [data-scheme='white'] {
   --paper: #ffffff;

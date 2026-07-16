@@ -22,7 +22,8 @@
     "accent": "#8C3B2E",
     "fontPairing": "editorial",
     "layout": "editorial",
-    "scheme": "light"
+    "scheme": "light",
+    "demoPanel": true
   },
   "credit": {
     "show": true,
