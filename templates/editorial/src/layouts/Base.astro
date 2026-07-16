@@ -22,7 +22,6 @@ const { artist, theme } = config;
 // Demo-only personalise panel (StylePanel) — off unless the config opts in,
 // so client builds never ship it.
 const demoPanel = 'demoPanel' in theme && (theme as { demoPanel?: boolean }).demoPanel === true;
-const spDefaults = { pairing: theme.fontPairing, scheme: theme.scheme, accent: theme.accent };
 const {
   title = `${artist.name} — ${artist.tagline}`,
   description = artist.statement,
@@ -30,7 +29,7 @@ const {
 ---
 
 <html
-  lang="es"
+  lang={(config as { language?: string }).language === 'es' ? 'es' : 'en'}
   data-pairing={theme.fontPairing}
   data-scheme={theme.scheme}
   style={`--accent: ${theme.accent};`}
@@ -52,10 +51,17 @@ const {
       }
     </script>
     {demoPanel && (
-      <script is:inline define:vars={{ spDefaults }}>
+      <script is:inline>
         // Style-panel state owner. Runs pre-paint so a shared look URL
         // (?pairing=…&palette=…) never flashes the default theme first.
         (function () {
+          var h = document.documentElement;
+          // Captured before any mutation: the SSR'd default look, used by Reset.
+          var DEF = {
+            style: h.getAttribute('style') || '',
+            pairing: h.getAttribute('data-pairing'),
+            scheme: h.getAttribute('data-scheme'),
+          };
           var PAL = {
             gesso: { p: '#F6F1E7', r: '#EFE7D8', i: '#1C1814', m: '#6E675C', l: 'rgba(28,24,20,.12)', a: '#B0502B', s: 'light' },
             limestone: { p: '#EFEFED', r: '#E6E6E3', i: '#141414', m: '#6E6E6E', l: 'rgba(20,20,20,.11)', a: '#46605E', s: 'light' },
@@ -78,7 +84,6 @@ const {
           }
 
           function apply(st) {
-            var h = document.documentElement;
             if (st.pairing) h.setAttribute('data-pairing', st.pairing);
             if (st.palette) {
               var c = PAL[st.palette];
@@ -111,15 +116,11 @@ const {
               writeUrl(st);
             },
             reset: function () {
-              var h = document.documentElement;
               window.__sp.state = { pairing: null, palette: null };
               try { sessionStorage.removeItem('sp-style'); } catch (e) {}
-              ['--paper', '--paper-raised', '--ink', '--ink-muted', '--line'].forEach(function (v) {
-                h.style.removeProperty(v);
-              });
-              h.style.setProperty('--accent', spDefaults.accent);
-              h.setAttribute('data-pairing', spDefaults.pairing);
-              h.setAttribute('data-scheme', spDefaults.scheme);
+              h.setAttribute('style', DEF.style);
+              h.setAttribute('data-pairing', DEF.pairing);
+              h.setAttribute('data-scheme', DEF.scheme);
               writeUrl(window.__sp.state);
             },
           };

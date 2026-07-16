@@ -27,7 +27,8 @@
     "accent": "#BE9057",
     "fontPairing": "classic",
     "layout": "collection",
-    "scheme": "dark"
+    "scheme": "dark",
+    "demoPanel": true
   },
   "credit": {
     "show": true,

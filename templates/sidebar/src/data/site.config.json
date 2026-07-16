@@ -22,7 +22,8 @@
     "accent": "#2F4A8C",
     "fontPairing": "modern",
     "layout": "sidebar",
-    "scheme": "white"
+    "scheme": "white",
+    "demoPanel": true
   },
   "credit": {
     "show": true,
