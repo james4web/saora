@@ -35,7 +35,7 @@ const personSchema = {
       </section>
 
       <section class="series-index" id="series">
-        <header class="series-index__head reveal">
+        <header class="series-index__head">
           <h2 class="eyebrow">{t.bodiesOfWork}</h2>
           <span class="series-index__count">{series.length} {t.series.toLowerCase()}</span>
         </header>
@@ -259,6 +259,17 @@ const personSchema = {
 
     .series-tile__intro {
       max-width: 48ch;
+    }
+  }
+
+  /* phone: larger artist name, tighter statement */
+  @media (max-width: 640px) {
+    .home-hero__name {
+      font-size: calc(var(--text-display) * 1.2);
+    }
+
+    .home-hero__statement {
+      font-size: calc(var(--text-2) * 0.8);
     }
   }
 </style>
