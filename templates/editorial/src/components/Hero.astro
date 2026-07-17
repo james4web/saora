@@ -57,14 +57,10 @@ const { name, statement, availability, location } = config.artist;
     max-width: 38ch;
   }
 
-  /* phone: larger artist name, tighter statement */
+  /* phone: larger artist name */
   @media (max-width: 640px) {
     .hero__name {
       font-size: calc(var(--text-display) * 1.1);
-    }
-
-    .hero__statement {
-      font-size: calc(var(--text-1) * 0.9);
     }
   }
 </style>
