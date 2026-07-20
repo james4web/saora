@@ -43,6 +43,20 @@ const {
   schema = [],
 } = Astro.props;
 
+// Favicon: the artist's initial in their palette (rounded tile), as an inline SVG.
+// Config-driven so every client site gets one automatically.
+const themeColors = ((theme as Record<string, unknown>).colors as Record<string, string> | undefined) ?? {};
+const favInitial = (artist.name.trim()[0] || 'A').toUpperCase();
+const favBg = themeColors.paper ?? '#111110';
+const favFg = themeColors['display-ink'] ?? theme.accent ?? '#ffffff';
+const faviconSvg =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+  `<rect width="100" height="100" rx="18" fill="${favBg}"/>` +
+  `<text x="50" y="54" text-anchor="middle" dominant-baseline="central" ` +
+  `font-family="Georgia, 'Times New Roman', serif" font-weight="500" font-size="60" fill="${favFg}">${favInitial}</text>` +
+  `</svg>`;
+const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+
 // Canonical + share URLs derive from `site` in astro.config.mjs
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 const ogImage = image
@@ -67,6 +81,7 @@ const schemaBlocks = schema.map((b) =>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={faviconHref} type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={artist.name} />
