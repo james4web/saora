@@ -272,6 +272,7 @@
 
   /* ---------- templates (compact 3-up) ---------- */
   .tpl-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 40px); }
+  .tpl{ display: block; color: inherit; text-decoration: none; }
   .tpl-head{
     display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
     padding-bottom: 14px;
@@ -284,7 +285,7 @@
     color: var(--ink); white-space: nowrap;
     border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: opacity .2s ease;
   }
-  .tpl-head .open:hover{ opacity: .6; }
+  .tpl:hover .open{ opacity: .6; }
   .tpl-shot{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 3; }
   .tpl-shot img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
   .tpl:hover .tpl-shot img{ transform: scale(1.03); }
@@ -690,32 +691,32 @@
     <h2 class="sec-title split" data-tkey="tpl_h2">Different looks. <span class="lt">The same effortless experience.</span></h2>
 
     <div class="tpl-grid">
-      <div class="tpl rv">
+      <a class="tpl rv" href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">
         <div class="tpl-head">
           <div class="left"><h3>Editorial</h3></div>
-          <a class="open" href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">Open</a>
+          <span class="open">Open</span>
         </div>
         <div class="tpl-shot"><img src="img/tpl-editorial.jpg" alt="Editorial template"></div>
         <p class="tpl-desc">Warm, serif, classic — a quiet gallery feel for figurative and traditional work.</p>
-      </div>
+      </a>
 
-      <div class="tpl rv">
+      <a class="tpl rv" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">
         <div class="tpl-head">
           <div class="left"><h3>Gallery</h3></div>
-          <a class="open" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">Open</a>
+          <span class="open">Open</span>
         </div>
         <div class="tpl-shot"><img src="img/tpl-gallery.jpg" alt="Gallery template"></div>
         <p class="tpl-desc">Pure white, modern, side navigation — the room disappears, the art stays.</p>
-      </div>
+      </a>
 
-      <div class="tpl rv">
+      <a class="tpl rv" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">
         <div class="tpl-head">
           <div class="left"><h3>Collection</h3></div>
-          <a class="open" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">Open</a>
+          <span class="open">Open</span>
         </div>
         <div class="tpl-shot"><img src="img/tpl-collection.jpg" alt="Collection template"></div>
         <p class="tpl-desc">Dark, dramatic, organised in series — made for a career’s worth of work.</p>
-      </div>
+      </a>
     </div>
 
     <p class="tpl-note rv">Every template runs on the same system with different settings —
