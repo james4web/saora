@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<!--
+DIRECTION CONTRACT
+THESIS: Saora's homepage is a contemporary gallery space, and the first work hung is a real client's website.
+OWN-WORLD: Pure white wall, near-black ink, one deep signal red used only as gallery signage. Hanken Grotesk at museum-label sizes, going large only for wall text. Wall labels are the page's information system: templates, pricing, FAQ and the testimonial are all labels.
+STORY: The visitor walks the gallery. Entrance: Adele's live site hung and labelled with her verbatim quote. Wall text: what Saora does. The rooms: three templates at architectural scale. The process. A conservation note on speed. A note on running it yourself. Admission: pricing. Visitor notes: FAQ. Finally the front desk: arrange a viewing, the free preview form.
+FIRST VIEWPORT: White wall, one hung work with its label, tiny wordmark, one quiet CTA, one plain line naming the service.
+FORM: Long white walls, hairline labels, walking-pace reveals, reduced motion respected.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saora, done-for-you portfolio websites for painters</title>
+<meta name="description" content="Saora builds and runs portfolio websites for painters. Fill a spreadsheet, drop photos in a folder, and your site stays current. Free private preview built with your own work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wall:#fcfcfa;          /* gallery white */
+    --card:#ffffff;
+    --ink:#131311;           /* 18.1:1 on wall */
+    --muted:#5a5a57;         /* 6.7:1 on wall */
+    --hairline:#e6e4e0;
+    --accent:#a8231a;        /* signage red, 7.0:1 on wall */
+    --shadow-work: 0 30px 70px -30px rgba(19,19,17,.35), 0 6px 18px -6px rgba(19,19,17,.12);
+    --shadow-label: 0 10px 24px -14px rgba(19,19,17,.18), 0 2px 6px rgba(19,19,17,.05);
+    --ease-walk: cubic-bezier(.16,1,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    font-family:'Hanken Grotesk',system-ui,sans-serif;
+    background:var(--wall);
+    color:var(--ink);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  .skip{
+    position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;
+    padding:12px 20px;z-index:200;font-size:14px;text-decoration:none;
+  }
+  .skip:focus{left:16px;top:16px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  /* ---------- header ---------- */
+  .bar{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    background:var(--wall);
+    border-bottom:1px solid var(--hairline);
+    display:flex;align-items:center;justify-content:space-between;
+    padding:0 clamp(16px,4vw,44px);height:58px;
+  }
+  .wordmark{
+    font-weight:700;font-size:15px;letter-spacing:.22em;text-transform:uppercase;
+    text-decoration:none;display:inline-flex;align-items:center;min-height:44px;
+  }
+  .bar-right{display:flex;align-items:center;gap:clamp(8px,2vw,20px)}
+  .bar-btn{
+    font:inherit;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;
+    background:none;border:none;cursor:pointer;color:var(--ink);
+    display:inline-flex;align-items:center;min-height:44px;padding:0 8px;
+    text-decoration:none;
+  }
+  .bar-btn:hover{color:var(--accent)}
+  .bar-cta{color:var(--accent);text-decoration:none}
+  .bar-cta:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* ---------- floor plan overlay ---------- */
+  .floorplan{
+    position:fixed;inset:0;z-index:150;background:var(--wall);
+    overflow-y:auto;padding:0 clamp(16px,4vw,44px) 48px;
+  }
+  .fp-head{
+    display:flex;align-items:center;justify-content:space-between;
+    height:58px;border-bottom:1px solid var(--hairline);margin-bottom:clamp(24px,5vh,56px);
+  }
+  .fp-title{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+  .fp-list{list-style:none;max-width:640px;margin:0 auto;width:100%}
+  .fp-list li{border-bottom:1px solid var(--hairline)}
+  .fp-list a{
+    display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+    text-decoration:none;padding:18px 4px;min-height:44px;
+  }
+  .fp-room{font-size:clamp(1.25rem,3.5vw,1.7rem);font-weight:600;letter-spacing:-.01em}
+  .fp-what{font-size:13px;color:var(--muted)}
+  .fp-list a:hover .fp-room{color:var(--accent)}
+
+  /* ---------- shared wall structure ---------- */
+  .wall{max-width:1280px;margin:0 auto;padding:0 clamp(16px,4vw,44px)}
+  section{padding:clamp(72px,12vh,150px) 0}
+  h2.sign{
+    display:flex;align-items:center;gap:20px;
+    font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:clamp(32px,6vh,64px);
+  }
+  h2.sign::after{content:"";flex:1;height:1px;background:var(--hairline)}
+  .statement{
+    font-size:clamp(1.65rem,3.4vw,2.8rem);
+    font-weight:300;line-height:1.28;letter-spacing:-.015em;
+    max-width:24ch;text-wrap:balance;
+  }
+  .statement strong{font-weight:600}
+  .aside-note{font-size:14px;color:var(--muted);max-width:52ch}
+
+  /* ---------- wall label component ---------- */
+  .label{
+    background:var(--card);
+    border:1px solid var(--hairline);
+    box-shadow:var(--shadow-label);
+    padding:22px 24px 18px;
+    max-width:330px;
+    font-size:13.5px;line-height:1.55;
+  }
+  .label-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+  .label-title{font-style:italic;font-size:15px;margin-bottom:8px}
+  .label-medium{color:var(--muted);margin-bottom:4px}
+  .label-quote{font-style:italic;margin:12px 0 4px;color:var(--ink)}
+  .label-attr{font-size:12.5px;color:var(--muted)}
+  .label-link{
+    display:inline-flex;align-items:center;min-height:44px;
+    color:var(--accent);font-weight:600;font-size:13px;text-decoration:none;
+  }
+  .label-link:hover{text-decoration:underline;text-underline-offset:4px}
+
+  /* hung artwork */
+  .work{
+    background:var(--card);
+    border:1px solid var(--hairline);
+    box-shadow:var(--shadow-work);
+  }
+
+  /* walking-pace reveal (only if JS + motion allowed) */
+  .walk .hang{opacity:0;transform:translateY(26px);
+    transition:opacity 1.15s var(--ease-walk),transform 1.15s var(--ease-walk)}
+  .walk .hang.hung{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .walk .hang{opacity:1;transform:none;transition:none}
+  }
+
+  /* ---------- entrance ---------- */
+  .entrance{
+    min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:calc(58px + clamp(32px,6vh,72px)) 0 clamp(40px,7vh,80px);
+  }
+  .entrance-grid{
+    display:grid;grid-template-columns:minmax(0,1fr) 330px;
+    gap:clamp(28px,4vw,72px);align-items:end;
+  }
+  .entrance-note{
+    margin-top:clamp(36px,7vh,84px);
+    display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;justify-content:space-between;
+  }
+  .entrance h1{
+    font-size:clamp(1.05rem,2vw,1.3rem);font-weight:400;letter-spacing:-.005em;
+    color:var(--ink);max-width:40ch;
+  }
+  .cta{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:48px;padding:0 26px;
+    background:var(--accent);color:#fff;
+    font-weight:600;font-size:14px;letter-spacing:.02em;
+    text-decoration:none;border:none;cursor:pointer;font-family:inherit;
+  }
+  .cta:hover{background:#8f1d15}
+  .cta:active{background:#7c1912}
+  .cta.ghost{background:none;color:var(--accent);border:1px solid currentColor}
+  .cta.ghost:hover{background:rgba(168,35,26,.06)}
+
+  /* ---------- wall text ---------- */
+  .walltext .statement{max-width:26ch}
+  .walltext-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+
+  /* ---------- rooms ---------- */
+  .room{
+    display:grid;gap:clamp(24px,3.5vw,64px);
+    margin-top:clamp(64px,11vh,130px);
+    align-items:end;
+  }
+  .room-tall{grid-template-columns:minmax(0,7fr) minmax(0,4fr)}
+  .room-tall.flip{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}
+  .room-tall.flip .room-work{order:2}
+  .room-tall.flip .room-side{order:1;justify-self:end;text-align:left}
+  .room-side{display:flex;flex-direction:column;gap:24px;padding-bottom:8px}
+  .room-wide .room-side{flex-direction:row;align-items:end;justify-content:space-between;flex-wrap:wrap;gap:24px}
+  .room-blurb{font-size:14.5px;color:var(--muted);max-width:34ch}
+
+  /* ---------- process ---------- */
+  .process-row{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(20px,3vw,44px);margin-top:clamp(36px,6vh,64px);
+  }
+  .process-row .label{max-width:none}
+  .process-after{margin-top:clamp(32px,6vh,56px);font-size:15px;max-width:56ch;color:var(--ink)}
+
+  /* ---------- conservation / simulation ---------- */
+  .sim{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+    gap:clamp(32px,5vw,80px);align-items:start;
+  }
+  .sim-bars{display:flex;flex-direction:column;gap:26px;padding-top:6px}
+  .sim-row{display:grid;grid-template-columns:150px minmax(0,1fr) 54px;gap:14px;align-items:center;font-size:13px}
+  .sim-name{color:var(--muted);line-height:1.35}
+  .sim-name b{display:block;color:var(--ink);font-weight:600;font-size:13.5px}
+  .sim-track{height:10px;background:#efede9;overflow:hidden}
+  .sim-fill{height:100%;width:0;background:var(--ink)}
+  .sim-fill.fast{background:var(--accent)}
+  .sim-time{font-weight:700;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+  .sim-actions{display:flex;align-items:center;gap:18px;margin-top:6px}
+  .sim-caption{font-size:12.5px;color:var(--muted)}
+  .sim-btn{
+    font-family:inherit;font-size:13px;font-weight:600;letter-spacing:.04em;
+    background:none;border:1px solid var(--ink);color:var(--ink);
+    min-height:44px;padding:0 20px;cursor:pointer;
+  }
+  .sim-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .sim-btn:disabled{opacity:.45;cursor:default}
+
+  /* ---------- running it yourself ---------- */
+  .compare{margin-top:clamp(36px,6vh,60px);border-top:1px solid var(--hairline)}
+  .compare-head,.compare-row{
+    display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.9fr);
+    gap:16px;padding:18px 4px;border-bottom:1px solid var(--hairline);align-items:baseline;
+  }
+  .compare-head{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+  .compare-row{font-size:14.5px}
+  .compare-row .c-name{font-weight:600}
+  .compare-row .c-cell{color:var(--muted)}
+  .compare-row.is-saora{background:#f7f5f1}
+  .compare-row.is-saora .c-name{color:var(--accent)}
+  .compare-row.is-saora .c-cell{color:var(--ink)}
+  .c-cell::before{content:none}
+  .compare-note{margin-top:20px;font-size:13px;color:var(--muted);max-width:60ch}
+
+  /* ---------- admission ---------- */
+  .admission-label{
+    background:var(--card);border:1px solid var(--hairline);box-shadow:var(--shadow-label);
+    max-width:760px;margin:0 auto;padding:clamp(32px,5vw,56px);
+  }
+  .admission-price{
+    font-size:clamp(1.9rem,4.5vw,3.1rem);font-weight:300;letter-spacing:-.02em;line-height:1.15;
+    margin-bottom:14px;text-wrap:balance;
+  }
+  .admission-sub{font-size:15px;color:var(--muted);max-width:52ch;margin-bottom:8px}
+  .admission-never{font-size:15px;font-weight:600;margin:18px 0 30px}
+  .included{list-style:none;border-top:1px solid var(--hairline);margin-bottom:30px}
+  .included li{
+    border-bottom:1px solid var(--hairline);padding:12px 4px;font-size:14.5px;
+    display:flex;gap:12px;align-items:baseline;
+  }
+  .included li::before{content:"";width:7px;height:7px;background:var(--accent);flex:none;transform:translateY(-1px)}
+  .ownership{font-size:14px;color:var(--muted);max-width:56ch;margin-bottom:30px}
+
+  /* ---------- visitor notes ---------- */
+  .notes-list{max-width:760px}
+  .note{border-bottom:1px solid var(--hairline);padding:26px 0}
+  .note:first-of-type{border-top:1px solid var(--hairline)}
+  .note h3{font-size:15.5px;font-weight:700;margin-bottom:8px;letter-spacing:-.005em}
+  .note p{font-size:14.5px;color:var(--muted);max-width:62ch}
+
+  /* ---------- viewing / form ---------- */
+  .viewing-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,100px);align-items:start}
+  .viewing-left p{font-size:15px;color:var(--muted);max-width:46ch;margin-top:20px}
+  .viewing-left .statement{max-width:18ch}
+  .form{display:flex;flex-direction:column;gap:22px}
+  .field label{
+    display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    margin-bottom:8px;
+  }
+  .field .opt{color:var(--muted);font-weight:400;letter-spacing:.06em;text-transform:none;font-size:12px}
+  .field input,.field textarea{
+    width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:var(--card);border:1px solid #cfcdc8;padding:13px 14px;min-height:48px;
+  }
+  .field textarea{min-height:110px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:#6f6e6a}
+  .field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  .form .cta{align-self:flex-start;min-width:220px}
+  .form .cta:disabled{background:#b5b3ae;cursor:default}
+  .form-note{font-size:12.5px;color:var(--muted)}
+  .form-success{
+    border:1px solid var(--hairline);background:var(--card);box-shadow:var(--shadow-label);
+    padding:32px;font-size:15px;line-height:1.6;
+  }
+  .form-success b{display:block;font-size:17px;margin-bottom:8px}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--hairline);padding:40px 0 56px;font-size:13px;color:var(--muted)}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:20px 56px;justify-content:space-between;align-items:baseline}
+  .foot-links{display:flex;flex-wrap:wrap;gap:4px 28px;list-style:none}
+  .foot-links a{
+    color:var(--muted);text-decoration:none;
+    display:inline-flex;align-items:center;min-height:44px;
+  }
+  .foot-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .entrance-grid{grid-template-columns:1fr;align-items:start}
+    .entrance-grid .label{max-width:420px}
+    .walltext-cols{grid-template-columns:1fr}
+    .room-tall,.room-tall.flip{grid-template-columns:1fr}
+    .room-tall.flip .room-work{order:1}
+    .room-tall.flip .room-side{order:2;justify-self:start}
+    .sim{grid-template-columns:1fr}
+    .viewing-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .process-row{grid-template-columns:1fr;max-width:420px}
+    .compare-head{display:none}
+    .compare-row{grid-template-columns:1fr;gap:6px;padding:20px 4px}
+    .c-cell{display:flex;gap:8px;font-size:14px}
+    .c-cell::before{
+      content:attr(data-k);display:inline-block;min-width:96px;
+      font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--muted);
+      transform:translateY(1px);
+    }
+    .compare-row.is-saora .c-cell::before{color:var(--muted)}
+    .sim-row{grid-template-columns:110px minmax(0,1fr) 48px}
+    .entrance{min-height:auto}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <a class="wordmark" href="#top">Saora</a>
+  <div class="bar-right">
+    <button class="bar-btn" id="fpOpen" aria-haspopup="true" aria-expanded="false" aria-controls="floorplan">Floor plan</button>
+    <a class="bar-btn bar-cta" href="#viewing">Free preview</a>
+  </div>
+</header>
+
+<div class="floorplan" id="floorplan" hidden>
+  <div class="fp-head">
+    <span class="fp-title">Saora, floor plan</span>
+    <button class="bar-btn" id="fpClose">Close</button>
+  </div>
+  <nav aria-label="Sections of this page">
+    <ul class="fp-list">
+      <li><a href="#entrance"><span class="fp-room">Entrance</span><span class="fp-what">A client's site, hung</span></a></li>
+      <li><a href="#walltext"><span class="fp-room">Wall text</span><span class="fp-what">What Saora does</span></a></li>
+      <li><a href="#rooms"><span class="fp-room">The rooms</span><span class="fp-what">Three templates</span></a></li>
+      <li><a href="#process"><span class="fp-room">The process</span><span class="fp-what">Sheet, folder, build</span></a></li>
+      <li><a href="#conservation"><span class="fp-room">Conservation</span><span class="fp-what">Image speed</span></a></li>
+      <li><a href="#yourself"><span class="fp-room">Running it yourself</span><span class="fp-what">The honest comparison</span></a></li>
+      <li><a href="#admission"><span class="fp-room">Admission</span><span class="fp-what">Pricing</span></a></li>
+      <li><a href="#notes"><span class="fp-room">Visitor notes</span><span class="fp-what">Questions, answered</span></a></li>
+      <li><a href="#viewing"><span class="fp-room">Arrange a viewing</span><span class="fp-what">Your free preview</span></a></li>
+    </ul>
+  </nav>
+</div>
+
+<main id="main">
+
+  <!-- ENTRANCE -->
+  <section class="entrance wall" id="entrance" aria-label="Entrance">
+    <div class="entrance-grid">
+      <figure class="work hang" style="margin:0">
+        <img src="../homepage-lab/assets/adele-site.webp" width="1494" height="840"
+             alt="The live website of painter Adele Mohsenin, built by Saora on the Collection template: dark ground, teal and gold paintings arranged in series." fetchpriority="high">
+      </figure>
+      <div class="label hang">
+        <p class="label-name">Adele Mohsenin</p>
+        <p class="label-title">adele-mohsenin.com, 2026</p>
+        <p class="label-medium">Painter. Collection template. Built from a spreadsheet and a folder of photos. Launched in days.</p>
+        <p class="label-quote">&ldquo;Superb work. I love the design and all my friends love it.&rdquo;</p>
+        <p class="label-attr">Adele Mohsenin, painter</p>
+        <a class="label-link" href="https://adele-mohsenin.com" target="_blank" rel="noopener">Visit the live site &rarr;</a>
+      </div>
+    </div>
+    <div class="entrance-note">
+      <h1>Saora builds and runs portfolio websites for painters. The work above is our first client's site, live today.</h1>
+      <a class="cta" href="#viewing">Arrange a free preview</a>
+    </div>
+  </section>
+
+  <!-- WALL TEXT -->
+  <section id="walltext" aria-labelledby="walltext-h">
+    <div class="wall">
+      <h2 class="sign" id="walltext-h">Wall text</h2>
+      <div class="walltext-cols">
+        <p class="statement">You fill a Google Sheet. You drop photos in a folder. <strong>Saora designs, builds, hosts and updates your site.</strong></p>
+        <div>
+          <p class="aside-note" style="font-size:16px;color:var(--ink);margin-bottom:16px">No builder. No dashboard. No code. Ever.</p>
+          <p class="aside-note">Title, year, medium, size, price: one row per painting. New work appears on your site when you add a row and a photo. Design, hosting and every update are handled for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE ROOMS -->
+  <section id="rooms" aria-labelledby="rooms-h">
+    <div class="wall">
+      <h2 class="sign" id="rooms-h">The rooms</h2>
+      <p class="statement">Three templates. Your work decides which.</p>
+      <p class="aside-note" style="margin-top:18px">Each one is a live site you can walk through now. You can switch templates once a year, free.</p>
+
+      <div class="room room-tall">
+        <figure class="work hang room-work" style="margin:0">
+          <img src="../homepage-lab/assets/template-editorial.webp" width="737" height="920" loading="lazy"
+               alt="The Editorial template: warm paper ground, classic serif type, a single painting given room to breathe.">
+        </figure>
+        <div class="room-side">
+          <div class="label hang">
+            <p class="label-name">Editorial</p>
+            <p class="label-title">Warm, serif, classic</p>
+            <p class="label-medium">Quiet type on warm paper. Reads like a well printed catalogue.</p>
+            <a class="label-link" href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">View room &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room room-tall flip">
+        <figure class="work hang room-work" style="margin:0">
+          <img src="../homepage-lab/assets/template-gallery.webp" width="737" height="920" loading="lazy"
+               alt="The Gallery template: pure white ground, modern side navigation, paintings hung with generous space.">
+        </figure>
+        <div class="room-side">
+          <div class="label hang">
+            <p class="label-name">Gallery</p>
+            <p class="label-title">Pure white, modern, side navigation</p>
+            <p class="label-medium">The white cube. Nothing between the visitor and the work.</p>
+            <a class="label-link" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">View room &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="room room-wide">
+        <figure class="work hang room-work" style="margin:0">
+          <img src="../homepage-lab/assets/template-collection.webp" width="1494" height="840" loading="lazy"
+               alt="The Collection template: dark dramatic ground with paintings organised in named series.">
+        </figure>
+        <div class="room-side">
+          <div class="label hang">
+            <p class="label-name">Collection</p>
+            <p class="label-title">Dark, dramatic, organised in series</p>
+            <p class="label-medium">For bodies of work that belong together. The template Adele chose.</p>
+            <a class="label-link" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">View room &rarr;</a>
+          </div>
+          <p class="room-blurb">Every room is tuned to the paintings that hang in it: colour, spacing and type adjusted to your work, not a preset.</p>
+        </div>
+      </div>
+
+      <div class="room room-tall" style="align-items:center">
+        <figure class="work hang room-work" style="margin:0">
+          <img src="../homepage-lab/assets/style-editor.webp" width="1494" height="840" loading="lazy"
+               alt="Saora's live style editor: curated font pairings and colour palettes previewed on an artist's own paintings.">
+        </figure>
+        <div class="room-side">
+          <div class="label hang">
+            <p class="label-name">The style editor</p>
+            <p class="label-title">Included with every preview</p>
+            <p class="label-medium">Curated font pairings and palettes, tried live on your own paintings. The look you choose becomes a shareable link.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROCESS -->
+  <section id="process" aria-labelledby="process-h">
+    <div class="wall">
+      <h2 class="sign" id="process-h">The process</h2>
+      <p class="statement">A spreadsheet and a folder. That is the whole job.</p>
+      <div class="process-row">
+        <div class="label hang">
+          <h3 class="label-name" style="margin-bottom:6px">The sheet</h3>
+          <p class="label-title">Google Sheet, ongoing</p>
+          <p class="label-medium">Title, year, medium, size, price. One row per painting. Edit it whenever you like.</p>
+        </div>
+        <div class="label hang">
+          <h3 class="label-name" style="margin-bottom:6px">The folder</h3>
+          <p class="label-title">Shared folder, your photos</p>
+          <p class="label-medium">Drop in photos straight from your phone or camera. Sizing and optimisation are handled for you.</p>
+        </div>
+        <div class="label hang">
+          <h3 class="label-name" style="margin-bottom:6px">The build</h3>
+          <p class="label-title">Saora, launched in days</p>
+          <p class="label-medium">Design tuned to your work. Hosting, SSL and your domain connected. Then kept current for you.</p>
+        </div>
+      </div>
+      <p class="process-after">New painting finished? Add a row, drop a photo, and it appears on your site. No per-change invoices, no ticket queue, no software to learn.</p>
+    </div>
+  </section>
+
+  <!-- CONSERVATION -->
+  <section id="conservation" aria-labelledby="conservation-h">
+    <div class="wall">
+      <h2 class="sign" id="conservation-h">Conservation</h2>
+      <div class="sim">
+        <div>
+          <p class="statement" style="font-size:clamp(1.4rem,2.6vw,2.1rem);max-width:26ch">Heavy files lose visitors before they ever see the painting.</p>
+          <p class="aside-note" style="margin-top:18px">A photo uploaded straight from a camera can weigh 8MB and take around six seconds to appear on a phone connection. Saora optimises every image automatically: same painting, a fraction of the weight.</p>
+        </div>
+        <div class="sim-bars" role="group" aria-label="Loading time simulation">
+          <div class="sim-row">
+            <p class="sim-name"><b>Unoptimised</b>8MB original</p>
+            <div class="sim-track"><div class="sim-fill" id="barSlow" style="width:100%"></div></div>
+            <span class="sim-time">6.0s</span>
+          </div>
+          <div class="sim-row">
+            <p class="sim-name"><b>Saora</b>optimised</p>
+            <div class="sim-track"><div class="sim-fill fast" id="barFast" style="width:6.7%"></div></div>
+            <span class="sim-time">0.4s</span>
+          </div>
+          <div class="sim-actions">
+            <button class="sim-btn" id="simRun" type="button">Run the simulation</button>
+            <p class="sim-caption">Simulation. Typical 4G load times, not a live measurement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RUNNING IT YOURSELF -->
+  <section id="yourself" aria-labelledby="yourself-h">
+    <div class="wall">
+      <h2 class="sign" id="yourself-h">Running it yourself</h2>
+      <p class="statement">Most artist websites fail on admin, not design.</p>
+      <p class="aside-note" style="margin-top:18px">The real choice is not which builder. It is run-for-you versus run-it-yourself.</p>
+      <div class="compare">
+        <div class="compare-head" aria-hidden="true">
+          <span>Option</span><span>Per year</span><span>Who runs it</span><span>Commission</span>
+        </div>
+        <div class="compare-row">
+          <span class="c-name">Squarespace or Wix</span>
+          <span class="c-cell" data-k="Per year">&euro;250 to &euro;325</span>
+          <span class="c-cell" data-k="Who runs it">You: design, updates, image sizing</span>
+          <span class="c-cell" data-k="Commission">None</span>
+        </div>
+        <div class="compare-row">
+          <span class="c-name">Artlogic</span>
+          <span class="c-cell" data-k="Per year">From &euro;575</span>
+          <span class="c-cell" data-k="Who runs it">You: built for galleries, heavy admin</span>
+          <span class="c-cell" data-k="Commission">None</span>
+        </div>
+        <div class="compare-row">
+          <span class="c-name">Marketplaces</span>
+          <span class="c-cell" data-k="Per year">Free to join</span>
+          <span class="c-cell" data-k="Who runs it">You: listings and profile</span>
+          <span class="c-cell" data-k="Commission">Up to 40% per sale</span>
+        </div>
+        <div class="compare-row is-saora">
+          <span class="c-name">Saora</span>
+          <span class="c-cell" data-k="Per year">&euro;120 after setup</span>
+          <span class="c-cell" data-k="Who runs it">Saora: design, hosting, every update</span>
+          <span class="c-cell" data-k="Commission">None, ever</span>
+        </div>
+      </div>
+      <p class="compare-note">Prices are typical published rates for comparable plans. The point stands at any price: with the others, the admin is yours.</p>
+    </div>
+  </section>
+
+  <!-- ADMISSION -->
+  <section id="admission" aria-labelledby="admission-h">
+    <div class="wall">
+      <h2 class="sign" id="admission-h">Admission</h2>
+      <div class="admission-label hang">
+        <p class="admission-price">&euro;200 setup, then &euro;120 a year.</p>
+        <p class="admission-sub">About &euro;10 a month. Students pay &euro;120 setup, half price, then the same &euro;120 a year.</p>
+        <p class="admission-never">No per-change invoices. No commission on sales, ever.</p>
+        <ul class="included">
+          <li>Design tuned to your work</li>
+          <li>Hosting, SSL and domain connection</li>
+          <li>Automatic image optimisation</li>
+          <li>Updates by spreadsheet and folder</li>
+          <li>New artwork added as you paint</li>
+          <li>Email support</li>
+        </ul>
+        <p class="ownership">The domain is registered in your name and everything on the site is yours. The template belongs to the service. If you already have a domain and email, they keep working: Saora handles the move.</p>
+        <a class="cta" href="#viewing">See it with your own work first</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITOR NOTES -->
+  <section id="notes" aria-labelledby="notes-h">
+    <div class="wall">
+      <h2 class="sign" id="notes-h">Visitor notes</h2>
+      <div class="notes-list">
+        <div class="note">
+          <h3>Is the free preview really built with my own work?</h3>
+          <p>Yes. Send six to eight images and we build a private preview with your paintings, your titles and your prices. No cost, no obligation. You decide after you have seen it.</p>
+        </div>
+        <div class="note">
+          <h3>Who owns the site?</h3>
+          <p>You own the domain, registered in your name, and all of your content. The template belongs to the service. If you ever leave, you take your domain and your work with you.</p>
+        </div>
+        <div class="note">
+          <h3>I am not technical. Is that a problem?</h3>
+          <p>No. If you can fill in a spreadsheet and drop photos in a folder, you can run this. There is nothing else to learn, and email support is there when you need it.</p>
+        </div>
+        <div class="note">
+          <h3>What exactly is included?</h3>
+          <p>Design tuned to your work, hosting, SSL, domain connection, automatic image optimisation, content updates, new artwork additions and email support. All inside the yearly fee.</p>
+        </div>
+        <div class="note">
+          <h3>I already have a domain and email address.</h3>
+          <p>They keep working. Saora handles the technical move and your email is untouched.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARRANGE A VIEWING -->
+  <section id="viewing" aria-labelledby="viewing-h">
+    <div class="wall">
+      <h2 class="sign" id="viewing-h">Arrange a viewing</h2>
+      <div class="viewing-grid">
+        <div class="viewing-left">
+          <p class="statement">See your paintings in it, before you decide.</p>
+          <p>A free private preview, built with your own work. Send six to eight images and we hang them in a real site with your titles and prices. No cost, no obligation, and the style editor is yours to play with.</p>
+        </div>
+        <!-- PROTOTYPE MOCK: this form does not submit anywhere. Submission is faked
+             client-side with an 800ms "Sending" state followed by a success message. -->
+        <form class="form" id="previewForm" novalidate>
+          <div class="field">
+            <label for="fName">Name</label>
+            <input id="fName" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Email</label>
+            <input id="fEmail" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="fLink">Instagram or website <span class="opt">(optional)</span></label>
+            <input id="fLink" name="link" type="text" placeholder="@yourhandle or a link">
+          </div>
+          <div class="field">
+            <label for="fMsg">Anything about your work <span class="opt">(optional)</span></label>
+            <textarea id="fMsg" name="message" placeholder="Medium, series, what you want the site to do"></textarea>
+          </div>
+          <button class="cta" type="submit" id="formSubmit">Request the free preview</button>
+          <p class="form-note">We reply from threeglovesdesign@gmail.com, usually within a day or two.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wall foot-grid">
+    <p>Saora. Done-for-you portfolio websites for painters.<br>&copy; 2026 Saora.</p>
+    <ul class="foot-links" aria-label="Links">
+      <li><a href="https://adele-mohsenin.com" target="_blank" rel="noopener">adele-mohsenin.com</a></li>
+      <li><a href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">Editorial demo</a></li>
+      <li><a href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">Gallery demo</a></li>
+      <li><a href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">Collection demo</a></li>
+      <li><a href="mailto:threeglovesdesign@gmail.com">threeglovesdesign@gmail.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Walking-pace reveal: works and labels settle as you reach them */
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('walk');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          e.target.classList.add('hung');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -4%' });
+    document.querySelectorAll('.hang').forEach(function(el){ io.observe(el); });
+  }
+
+  /* Floor plan overlay */
+  var fp = document.getElementById('floorplan');
+  var fpOpen = document.getElementById('fpOpen');
+  var fpClose = document.getElementById('fpClose');
+  function openFp(){
+    fp.hidden = false;
+    fpOpen.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+    fpClose.focus();
+  }
+  function closeFp(){
+    fp.hidden = true;
+    fpOpen.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+    fpOpen.focus();
+  }
+  fpOpen.addEventListener('click', openFp);
+  fpClose.addEventListener('click', closeFp);
+  fp.addEventListener('click', function(e){
+    if (e.target.closest('a')) { closeFp(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && !fp.hidden) closeFp();
+  });
+
+  /* Conservation simulation: replay the two load times in real time */
+  var simBtn = document.getElementById('simRun');
+  var barSlow = document.getElementById('barSlow');
+  var barFast = document.getElementById('barFast');
+  if (reduceMotion) {
+    simBtn.style.display = 'none';
+  } else {
+    simBtn.addEventListener('click', function(){
+      simBtn.disabled = true;
+      barSlow.style.transition = 'none';
+      barFast.style.transition = 'none';
+      barSlow.style.width = '0';
+      barFast.style.width = '0';
+      void barSlow.offsetWidth; /* reflow */
+      barSlow.style.transition = 'width 6s linear';
+      barFast.style.transition = 'width 0.4s linear';
+      barSlow.style.width = '100%';
+      barFast.style.width = '6.7%';
+      setTimeout(function(){ simBtn.disabled = false; }, 6100);
+    });
+  }
+
+  /* Preview form: prototype mock, fakes success after 800ms */
+  var form = document.getElementById('previewForm');
+  var submitBtn = document.getElementById('formSubmit');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('fName');
+    var email = document.getElementById('fEmail');
+    if (!name.value.trim()) { name.focus(); name.setAttribute('aria-invalid','true'); return; }
+    name.removeAttribute('aria-invalid');
+    if (!email.value.trim() || email.value.indexOf('@') < 1) { email.focus(); email.setAttribute('aria-invalid','true'); return; }
+    email.removeAttribute('aria-invalid');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    setTimeout(function(){
+      var ok = document.createElement('div');
+      ok.className = 'form-success';
+      ok.setAttribute('role','status');
+      ok.innerHTML = '<b>Thank you, ' + name.value.replace(/[<>&"]/g,'').split(' ')[0] +
+        '. Your viewing is requested.<\/b>' +
+        'We will reply from threeglovesdesign@gmail.com within a day or two to collect your six to eight images. No cost, no obligation.';
+      form.replaceWith(ok);
+    }, 800);
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!--
+DIRECTION CONTRACT
+THESIS: A Swiss exhibition poster at page scale. Saora's deep red is the gallery wall;
+the offer is the headline act, set in ink you can read across the street.
+OWN-WORLD: Full-bleed fields of #9c0202 alternating with stark white and near-black.
+Anton for the biggest lines, Archivo Black for display, Archivo for text. Visible
+column rules and hairlines as composition. Poster numerals. A pasted-bill proof shot.
+STORY: The poster shouts the promise (you paint, we run the site), shows the receipt
+(Adele's live site pasted to the red wall with her words in giant type), then the
+programme: how it works, three template posters, the speed numeral, the honest
+comparison, the price, the box office (free preview form).
+FIRST VIEWPORT: A red wall ruled into columns. Four stacked Anton lines, a rotated
+FREE PRIVATE PREVIEW overprint, one white CTA, poster numerals along the base.
+FORM: Strict grid, hairline rules, one snap-reveal per section, reduced-motion safe.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saora. You paint. We run the site. Portfolio websites for painters.</title>
+<meta name="description" content="Done-for-you portfolio websites for painters and fine artists. €200 setup, €120 a year. Free private preview built with your own paintings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#9c0202;
+    --red-deep:#7c0101;
+    --ink:#111111;
+    --paper:#ffffff;
+    --pink:#ffd9d9;      /* secondary text on red, 6.6:1 */
+    --grey:#575757;      /* secondary text on white, 7:1 */
+    --silver:#bdbdbd;    /* secondary text on ink, 9:1+ */
+    --rule:#111111;
+    --gutter:clamp(20px,4vw,56px);
+    --maxw:1360px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+  body{
+    font-family:'Archivo',Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}
+
+  .display{font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.92}
+  .black-type{font-family:'Archivo Black',Helvetica,sans-serif;font-weight:400}
+
+  /* focus */
+  a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{
+    outline:3px solid currentColor;outline-offset:3px;border-radius:1px;
+  }
+  .on-red a:focus-visible,.on-red button:focus-visible{outline-color:#fff}
+
+  /* ---------- snap reveal (one per section) ---------- */
+  .snap{clip-path:inset(0 100% 0 0)}
+  .in .snap{clip-path:inset(0 0 0 0);transition:clip-path .5s cubic-bezier(.16,1,.3,1)}
+  @media (prefers-reduced-motion:reduce){
+    .snap,.in .snap{clip-path:none;transition:none}
+  }
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;background:var(--paper);
+    border-bottom:2px solid var(--ink);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);
+    display:flex;align-items:center;gap:18px;min-height:56px;
+  }
+  .nav-logo{
+    font-family:'Archivo Black',sans-serif;font-size:20px;text-decoration:none;
+    letter-spacing:.02em;padding:12px 0;flex:none;
+  }
+  .nav-logo span{color:var(--red)}
+  .nav-links{
+    display:flex;gap:2px;overflow-x:auto;flex:1;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  }
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    text-decoration:none;font-weight:600;font-size:13px;text-transform:uppercase;
+    letter-spacing:.08em;padding:16px 12px;min-height:44px;display:flex;align-items:center;
+    white-space:nowrap;
+  }
+  .nav-links a:hover{color:var(--red);text-decoration:underline;text-underline-offset:4px}
+  .nav-cta{
+    flex:none;background:var(--red);color:#fff;text-decoration:none;font-weight:700;
+    font-size:13px;text-transform:uppercase;letter-spacing:.06em;
+    padding:13px 18px;min-height:44px;display:flex;align-items:center;
+  }
+  .nav-cta:hover{background:var(--red-deep)}
+  @media (max-width:700px){ .nav-cta{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;background:var(--red);color:#fff;
+    border-bottom:6px solid var(--ink);overflow:hidden;
+  }
+  .hero-grid-lines{
+    position:absolute;inset:0;pointer-events:none;
+    background-image:repeating-linear-gradient(to right,rgba(255,255,255,.16) 0 1px,transparent 1px calc(100%/6));
+  }
+  .hero-inner{
+    position:relative;max-width:var(--maxw);margin:0 auto;
+    padding:26px var(--gutter) 0;
+    min-height:min(92vh,900px);display:flex;flex-direction:column;
+  }
+  .hero-topline{
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.14em;
+    color:var(--pink);border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:12px;
+  }
+  .hero-main{flex:1;display:flex;align-items:center;padding:clamp(32px,5vh,64px) 0}
+  .hero-cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);width:100%;align-items:end}
+  h1{
+    font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(3.2rem,12.5vw,10.5rem);line-height:.9;letter-spacing:.005em;
+  }
+  h1 .line{display:block}
+  h1 .ghost{color:transparent;-webkit-text-stroke:2px #fff;text-stroke:2px #fff}
+  .hero-right{position:relative;padding-bottom:8px}
+  .hero-sub{
+    font-size:clamp(1rem,1.4vw,1.2rem);line-height:1.55;max-width:34ch;font-weight:500;
+  }
+  .hero-sub strong{color:#fff}
+  .hero-cta{
+    display:inline-flex;align-items:center;gap:10px;margin-top:26px;
+    background:#fff;color:var(--red);text-decoration:none;
+    font-family:'Archivo Black',sans-serif;font-size:clamp(1rem,1.3vw,1.15rem);
+    text-transform:uppercase;letter-spacing:.03em;
+    padding:18px 26px;min-height:44px;border:3px solid #fff;
+  }
+  .hero-cta:hover{background:var(--ink);color:#fff;border-color:#fff}
+  .hero-cta-note{margin-top:12px;font-size:13px;color:var(--pink);max-width:32ch}
+  .stamp{
+    position:absolute;top:-64px;right:0;transform:rotate(-8deg);
+    border:3px solid #fff;padding:10px 16px;
+    font-family:'Archivo Black',sans-serif;font-size:clamp(.8rem,1.1vw,1rem);
+    text-transform:uppercase;letter-spacing:.1em;color:#fff;
+  }
+  .hero-numerals{
+    border-top:1px solid rgba(255,255,255,.4);
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .hero-numerals>div{
+    padding:18px 4px 24px;border-right:1px solid rgba(255,255,255,.4);
+  }
+  .hero-numerals>div:last-child{border-right:none}
+  .hero-numerals .num{
+    font-family:'Anton',sans-serif;font-size:clamp(1.5rem,3.6vw,3.2rem);line-height:1;
+    text-transform:uppercase;
+  }
+  .hero-numerals .lbl{
+    font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--pink);
+    margin-top:8px;font-weight:600;
+  }
+  @media (max-width:860px){
+    .hero-cols{grid-template-columns:1fr;align-items:start}
+    .stamp{position:static;display:inline-block;margin-bottom:20px}
+    .hero-numerals{grid-template-columns:repeat(2,1fr)}
+    .hero-numerals>div:nth-child(2){border-right:none}
+    .hero-numerals>div:nth-child(-n+2){border-bottom:1px solid rgba(255,255,255,.4)}
+  }
+
+  /* ---------- ticker strip ---------- */
+  .ticker{
+    background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;
+    padding:14px 0;font-family:'Archivo Black',sans-serif;
+    font-size:clamp(.9rem,1.6vw,1.25rem);text-transform:uppercase;letter-spacing:.06em;
+  }
+  .ticker span{padding:0 1.2em}
+  .ticker .dot{color:var(--pink)}
+
+  /* ---------- section scaffolding ---------- */
+  section{border-bottom:6px solid var(--ink)}
+  .kicker{
+    display:inline-block;font-size:13px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.16em;margin-bottom:18px;
+  }
+  .kicker::before{content:"";display:inline-block;width:34px;height:3px;background:currentColor;margin-right:12px;vertical-align:middle}
+  h2{
+    font-family:'Anton',Impact,sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(2.4rem,7vw,6rem);line-height:.95;letter-spacing:.005em;
+  }
+
+  /* ---------- proof / Adele ---------- */
+  .proof{background:var(--red);color:#fff;position:relative;overflow:hidden}
+  .proof-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .proof-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:center}
+  .bill{
+    transform:rotate(-2.5deg);
+    background:#fff;padding:12px 12px 40px;
+    box-shadow:14px 18px 0 rgba(0,0,0,.35);
+    max-width:560px;
+  }
+  .bill img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  .bill figcaption{
+    color:var(--ink);font-size:13px;font-weight:600;text-transform:uppercase;
+    letter-spacing:.1em;padding-top:14px;text-align:center;
+  }
+  .quote-mark{
+    font-family:'Anton',sans-serif;font-size:clamp(5rem,10vw,9rem);line-height:.6;
+    color:rgba(255,255,255,.45);display:block;height:.55em;
+  }
+  blockquote p{
+    font-family:'Archivo Black',sans-serif;
+    font-size:clamp(1.7rem,3.6vw,3.1rem);line-height:1.12;text-transform:uppercase;
+    letter-spacing:.005em;
+  }
+  .proof-credit{margin-top:26px;border-top:1px solid rgba(255,255,255,.4);padding-top:16px;font-size:14px;color:var(--pink)}
+  .proof-credit strong{color:#fff;font-weight:700}
+  .proof-credit a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:700;display:inline-block;padding:8px 0}
+  .proof-credit a:hover{color:var(--pink)}
+  .proof-badge{
+    display:inline-block;margin-top:14px;border:2px solid #fff;padding:8px 14px;
+    font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+  }
+  @media (max-width:860px){
+    .proof-grid{grid-template-columns:1fr}
+    .bill{transform:rotate(-2deg);margin:0 auto}
+  }
+
+  /* ---------- how it works ---------- */
+  .how{background:var(--paper)}
+  .how-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .how .kicker{color:var(--red)}
+  .how-steps{
+    margin-top:clamp(32px,5vh,56px);
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:2px solid var(--ink);border-left:2px solid var(--ink);
+  }
+  .how-step{
+    border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);
+    padding:clamp(20px,2.5vw,36px);
+  }
+  .how-step .n{
+    font-family:'Anton',sans-serif;font-size:clamp(3.4rem,7vw,6.5rem);line-height:1;
+    color:var(--red);
+  }
+  .how-step h3{
+    font-family:'Archivo Black',sans-serif;font-size:clamp(1.05rem,1.6vw,1.35rem);
+    text-transform:uppercase;letter-spacing:.03em;margin:14px 0 10px;
+  }
+  .how-step p{color:var(--grey);font-size:15px;max-width:32ch}
+  .how-tagline{
+    margin-top:26px;font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+    font-size:clamp(1.1rem,2vw,1.6rem);letter-spacing:.02em;
+  }
+  .how-tagline em{font-style:normal;color:var(--red)}
+  @media (max-width:760px){ .how-steps{grid-template-columns:1fr} }
+
+  /* ---------- templates ---------- */
+  .tpl-intro{background:var(--paper);border-bottom:2px solid var(--ink)}
+  .tpl-intro .wrap{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(36px,6vh,64px)}
+  .tpl-intro .kicker{color:var(--red)}
+  .tpl-intro p{margin-top:18px;max-width:52ch;font-size:clamp(1rem,1.3vw,1.15rem);color:var(--grey)}
+  .tpl-row{display:block;border-bottom:2px solid var(--ink)}
+  .tpl-row:last-of-type{border-bottom:none}
+  .tpl-grid{
+    max-width:var(--maxw);margin:0 auto;padding:clamp(36px,6vh,72px) var(--gutter);
+    display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);
+    align-items:center;
+  }
+  .tpl-grid.flip{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+  .tpl-grid.flip .tpl-word-cell{order:2}
+  .tpl-word{
+    font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;
+    font-size:clamp(2.8rem,9.5vw,8.5rem);line-height:.92;letter-spacing:.005em;
+  }
+  .tpl-meta{margin-top:16px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+  .tpl-desc{font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.1em}
+  .tpl-link{
+    font-family:'Archivo Black',sans-serif;font-size:14px;text-transform:uppercase;
+    letter-spacing:.06em;text-decoration:underline;text-underline-offset:4px;
+    padding:10px 0;min-height:44px;display:inline-flex;align-items:center;
+  }
+  .tpl-img{border:3px solid currentColor}
+  .tpl-img img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top}
+  .tpl-img.wide img{aspect-ratio:16/10}
+  .tpl-white{background:var(--paper);color:var(--ink)}
+  .tpl-white .tpl-desc{color:var(--grey)}
+  .tpl-white .tpl-link{color:var(--red)}
+  .tpl-dark{background:var(--ink);color:#fff}
+  .tpl-dark .tpl-desc{color:var(--silver)}
+  .tpl-dark .tpl-link{color:#fff}
+  .tpl-dark .tpl-link:hover{color:var(--silver)}
+  .tpl-white .tpl-link:hover{color:var(--red-deep)}
+  @media (max-width:760px){
+    .tpl-grid,.tpl-grid.flip{grid-template-columns:1fr}
+    .tpl-grid.flip .tpl-word-cell{order:0}
+  }
+
+  /* ---------- style editor band ---------- */
+  .styler{background:var(--paper)}
+  .styler .wrap{
+    padding-top:clamp(48px,7vh,88px);padding-bottom:clamp(48px,7vh,88px);
+    display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;
+  }
+  .styler .kicker{color:var(--red)}
+  .styler h2{font-size:clamp(2rem,4.5vw,4rem)}
+  .styler p{margin-top:16px;color:var(--grey);max-width:44ch;font-size:clamp(.95rem,1.2vw,1.1rem)}
+  .styler-img{border:3px solid var(--ink)}
+  .styler-img img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+  @media (max-width:760px){ .styler .wrap{grid-template-columns:1fr} }
+
+  /* ---------- speed ---------- */
+  .speed{background:var(--ink);color:#fff}
+  .speed-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .speed .sim-tag{
+    display:inline-block;border:2px solid #fff;padding:6px 12px;font-size:12px;
+    font-weight:700;text-transform:uppercase;letter-spacing:.14em;margin-bottom:22px;
+  }
+  .speed h2{font-size:clamp(3rem,11vw,9.5rem)}
+  .speed h2 .slow{color:transparent;-webkit-text-stroke:2px #fff;text-stroke:2px #fff}
+  .speed p{margin-top:22px;max-width:56ch;color:var(--silver);font-size:clamp(1rem,1.3vw,1.15rem)}
+  .speed p strong{color:#fff}
+  .speed-bars{margin-top:38px;display:grid;gap:20px;max-width:900px}
+  .speed-bar .bar-lbl{
+    font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    margin-bottom:8px;color:var(--silver);
+  }
+  .speed-bar .bar-lbl b{color:#fff}
+  .speed-bar .bar{height:18px;background:rgba(255,255,255,.18);position:relative}
+  .speed-bar .fill{position:absolute;inset:0 auto 0 0;background:#fff}
+  .speed-bar .fill.red{background:var(--red)}
+  .bar-6s .fill{width:100%}
+  .bar-04s .fill{width:6.7%}
+
+  /* ---------- comparison ---------- */
+  .compare{background:var(--paper)}
+  .compare-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .compare .kicker{color:var(--red)}
+  .compare-note{margin-top:16px;max-width:52ch;color:var(--grey);font-size:clamp(.95rem,1.2vw,1.1rem)}
+  .compare-table{margin-top:clamp(32px,5vh,52px);border-top:2px solid var(--ink)}
+  .compare-row{
+    display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);
+    gap:16px;border-bottom:2px solid var(--ink);padding:20px 0;align-items:baseline;
+  }
+  .compare-row .who{font-family:'Archivo Black',sans-serif;font-size:clamp(1.05rem,1.8vw,1.5rem);text-transform:uppercase;letter-spacing:.02em}
+  .compare-row .cost{font-family:'Anton',sans-serif;font-size:clamp(1.3rem,2.4vw,2.1rem);text-transform:uppercase}
+  .compare-row .admin{font-size:14px;color:var(--grey);font-weight:600}
+  .compare-row.head{padding:12px 0;border-bottom-width:2px}
+  .compare-row.head span{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.14em;color:var(--grey)}
+  .compare-row.saora{background:var(--red);color:#fff;padding:24px 18px;margin:0 -18px;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr)}
+  .compare-row.saora .admin{color:var(--pink)}
+  @media (max-width:700px){
+    .compare-row{grid-template-columns:1fr;gap:6px;padding:18px 0}
+    .compare-row.head{display:none}
+    .compare-row.saora{margin:0;padding:20px 16px}
+  }
+
+  /* ---------- pricing ---------- */
+  .pricing{background:var(--red);color:#fff}
+  .pricing-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .pricing .kicker{color:var(--pink)}
+  .pricing h2{font-size:clamp(3.6rem,13vw,11rem)}
+  .pricing h2 small{display:block;font-size:clamp(1rem,2vw,1.6rem);letter-spacing:.08em;margin-top:8px}
+  .price-break{
+    margin-top:26px;font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+    font-size:clamp(1.2rem,2.4vw,2rem);letter-spacing:.02em;
+  }
+  .price-lines{margin-top:18px;max-width:56ch;font-size:clamp(1rem,1.3vw,1.15rem);color:var(--pink)}
+  .price-lines strong{color:#fff}
+  .price-never{
+    margin-top:26px;display:inline-block;border:3px solid #fff;padding:14px 20px;
+    font-family:'Archivo Black',sans-serif;text-transform:uppercase;
+    font-size:clamp(.95rem,1.4vw,1.2rem);letter-spacing:.04em;
+  }
+  .includes{
+    margin-top:clamp(36px,6vh,56px);border-top:1px solid rgba(255,255,255,.4);padding-top:26px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px 32px;
+  }
+  .includes h3{
+    grid-column:1/-1;font-size:13px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.16em;color:var(--pink);margin-bottom:12px;
+  }
+  .includes li{
+    list-style:none;font-weight:600;font-size:15px;padding:10px 0;
+    border-bottom:1px solid rgba(255,255,255,.28);
+  }
+  .own-note{margin-top:30px;max-width:62ch;font-size:14px;color:var(--pink);line-height:1.6}
+  .own-note strong{color:#fff}
+  @media (max-width:760px){ .includes{grid-template-columns:1fr} }
+
+  /* ---------- FAQ ---------- */
+  .faq{background:var(--paper)}
+  .faq-inner{padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px)}
+  .faq .kicker{color:var(--red)}
+  .faq-list{margin-top:clamp(28px,4vh,44px);border-top:2px solid var(--ink);max-width:900px}
+  .faq-item{border-bottom:2px solid var(--ink)}
+  .faq-item summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    padding:20px 4px;min-height:44px;
+    font-family:'Archivo Black',sans-serif;font-size:clamp(1rem,1.5vw,1.25rem);
+    text-transform:uppercase;letter-spacing:.02em;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary:hover{color:var(--red)}
+  .faq-item summary .plus{font-family:'Anton',sans-serif;font-size:1.6em;line-height:1;color:var(--red);flex:none}
+  .faq-item[open] summary .plus{transform:rotate(45deg)}
+  @media (prefers-reduced-motion:no-preference){ .faq-item summary .plus{transition:transform .2s ease} }
+  .faq-item .a{padding:0 4px 24px;max-width:60ch;color:var(--grey);font-size:15.5px}
+  .faq-item .a a{color:var(--red);font-weight:700}
+
+  /* ---------- final CTA + form ---------- */
+  .final{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+  .final-inner{
+    padding-top:clamp(56px,9vh,110px);padding-bottom:clamp(56px,9vh,110px);
+    display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(32px,5vw,80px);
+  }
+  .final h2{font-size:clamp(2.8rem,8.5vw,7.5rem)}
+  .final h2 .accent{color:transparent;-webkit-text-stroke:2px var(--red);text-stroke:2px var(--red)}
+  .final-copy p{margin-top:22px;color:var(--silver);max-width:40ch;font-size:clamp(1rem,1.3vw,1.15rem)}
+  .final-copy p strong{color:#fff}
+  .form{border:3px solid #fff;padding:clamp(20px,3vw,36px)}
+  .form h3{
+    font-family:'Archivo Black',sans-serif;text-transform:uppercase;letter-spacing:.03em;
+    font-size:clamp(1.1rem,1.6vw,1.4rem);margin-bottom:6px;
+  }
+  .form .form-sub{font-size:13px;color:var(--silver);margin-bottom:22px}
+  .field{margin-bottom:16px}
+  .field label{
+    display:block;font-size:12px;font-weight:700;text-transform:uppercase;
+    letter-spacing:.12em;margin-bottom:6px;
+  }
+  .field label .opt{color:var(--silver);font-weight:600;letter-spacing:.08em}
+  .field input,.field textarea{
+    width:100%;background:#fff;color:var(--ink);border:none;
+    font-family:'Archivo',sans-serif;font-size:16px;padding:13px 14px;min-height:44px;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:var(--grey)}
+  .form button{
+    width:100%;background:var(--red);color:#fff;border:3px solid var(--red);cursor:pointer;
+    font-family:'Archivo Black',sans-serif;font-size:16px;text-transform:uppercase;
+    letter-spacing:.05em;padding:17px;min-height:52px;margin-top:6px;
+  }
+  .form button:hover{background:var(--red-deep);border-color:var(--red-deep)}
+  .form button[disabled]{opacity:.75;cursor:wait}
+  .form-success{
+    display:none;border:3px solid #fff;padding:16px;margin-top:16px;
+    font-weight:700;font-size:15px;
+  }
+  .form-success.show{display:block}
+  .form-note{margin-top:14px;font-size:12.5px;color:var(--silver)}
+  @media (max-width:860px){ .final-inner{grid-template-columns:1fr} }
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink);color:#fff;border-top:1px solid rgba(255,255,255,.35)}
+  .foot-inner{
+    max-width:var(--maxw);margin:0 auto;padding:28px var(--gutter);
+    display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between;
+    font-size:13px;color:var(--silver);
+  }
+  .foot-logo{font-family:'Archivo Black',sans-serif;font-size:18px;color:#fff}
+  .foot-logo span{color:#ff6b6b}
+  .foot-inner a{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:10px 0;display:inline-block}
+  .foot-inner a:hover{color:var(--silver)}
+</style>
+</head>
+<body>
+
+<a href="#form" style="position:absolute;left:-9999px;top:0;background:#fff;color:#111;padding:12px;z-index:100" onfocus="this.style.left='12px'" onblur="this.style.left='-9999px'">Skip to the preview form</a>
+
+<nav class="nav" aria-label="Site">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#top">SAORA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#proof">Proof</a>
+      <a href="#how">How</a>
+      <a href="#templates">Templates</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="nav-cta" href="#form">Free preview</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<header class="hero on-red" id="top">
+  <div class="hero-grid-lines" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <p class="hero-topline">
+      <span>Websites for painters</span>
+      <span>Portfolio, run for you</span>
+      <span>saora.co</span>
+    </p>
+    <div class="hero-main">
+      <div class="hero-cols">
+        <h1 class="snap">
+          <span class="line">You</span>
+          <span class="line">paint.</span>
+          <span class="line ghost">We run</span>
+          <span class="line">the site.</span>
+        </h1>
+        <div class="hero-right">
+          <p class="stamp" aria-hidden="false">Free private preview</p>
+          <p class="hero-sub">Done-for-you portfolio websites for painters and fine artists. You fill a spreadsheet and drop photos in a folder. Saora designs, builds, hosts and updates. <strong>No builder. No dashboard. No code, ever.</strong></p>
+          <a class="hero-cta" href="#form">See yours first &rarr;</a>
+          <p class="hero-cta-note">A free preview built with 6 to 8 of your own paintings. No cost, no obligation.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-numerals" role="list">
+      <div role="listitem"><p class="num">&euro;10</p><p class="lbl">a month, roughly</p></div>
+      <div role="listitem"><p class="num">0.4s</p><p class="lbl">image load, simulated</p></div>
+      <div role="listitem"><p class="num">3</p><p class="lbl">looks to choose from</p></div>
+      <div role="listitem"><p class="num">Days</p><p class="lbl">to launch, not months</p></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-label="See your paintings in it, before you decide">
+  <span>See your paintings in it, before you decide</span><span class="dot" aria-hidden="true">&#9679;</span><span aria-hidden="true">See your paintings in it, before you decide</span><span class="dot" aria-hidden="true">&#9679;</span><span aria-hidden="true">See your paintings in it, before you decide</span>
+</div>
+
+<!-- ===================== PROOF: ADELE ===================== -->
+<section class="proof on-red" id="proof">
+  <div class="wrap proof-inner">
+    <p class="kicker">Exhibit A: a real client, live now</p>
+    <div class="proof-grid">
+      <figure class="bill snap">
+        <img src="assets/adele-site.webp" alt="Screenshot of adele-mohsenin.com, Adele Mohsenin's live portfolio site built by Saora on the Collection template, teal and gold">
+        <figcaption>adele-mohsenin.com &middot; live</figcaption>
+      </figure>
+      <blockquote>
+        <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+        <p>Superb work. I&nbsp;love the design and all my friends love&nbsp;it.</p>
+        <footer class="proof-credit">
+          <strong>Adele Mohsenin, painter.</strong> Saora's first client.
+          Her site went from spreadsheet to live in days:
+          <a href="https://adele-mohsenin.com" target="_blank" rel="noopener">adele-mohsenin.com</a>
+          <br><span class="proof-badge">Launched in days</span>
+        </footer>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW IT WORKS ===================== -->
+<section class="how" id="how">
+  <div class="wrap how-inner">
+    <p class="kicker">The programme</p>
+    <h2 class="snap">Your whole job:<br>a sheet and a folder.</h2>
+    <div class="how-steps">
+      <div class="how-step">
+        <p class="n" aria-hidden="true">1</p>
+        <h3>Fill the sheet</h3>
+        <p>Title, year, medium, size, price. One Google Sheet, one row per painting. That is the entire admin.</p>
+      </div>
+      <div class="how-step">
+        <p class="n" aria-hidden="true">2</p>
+        <h3>Drop the photos</h3>
+        <p>Photos go into a shared folder. Saora optimises every image automatically, so they load fast and look right.</p>
+      </div>
+      <div class="how-step">
+        <p class="n" aria-hidden="true">3</p>
+        <h3>We do the rest</h3>
+        <p>Design, build, hosting, SSL, domain connection, updates, new artwork added, email support. All handled.</p>
+      </div>
+    </div>
+    <p class="how-tagline">New work? Add a row, drop a photo. <em>It appears on your site.</em></p>
+  </div>
+</section>
+
+<!-- ===================== TEMPLATES ===================== -->
+<div id="templates">
+  <section class="tpl-intro">
+    <div class="wrap">
+      <p class="kicker">The three looks</p>
+      <h2 class="snap">What will my site look like?</h2>
+      <p>The right question. Three templates, each tuned to your work before you see it. Switch to another look once a year, free. Every preview also ships with a live style editor: curated font pairings and palettes, tried on your own paintings, and the look you choose is a shareable link.</p>
+    </div>
+  </section>
+
+  <section class="tpl-row tpl-white">
+    <div class="tpl-grid">
+      <div class="tpl-word-cell">
+        <h3 class="tpl-word snap">Edito&shy;rial</h3>
+        <div class="tpl-meta">
+          <span class="tpl-desc">Warm &middot; Serif &middot; Classic</span>
+          <a class="tpl-link" href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">Live demo &rarr;</a>
+        </div>
+      </div>
+      <div class="tpl-img">
+        <img src="assets/template-editorial.webp" alt="Editorial template: warm serif layout with large painting reproductions and classic typography">
+      </div>
+    </div>
+  </section>
+
+  <section class="tpl-row tpl-white">
+    <div class="tpl-grid flip">
+      <div class="tpl-img">
+        <img src="assets/template-gallery.webp" alt="Gallery template: pure white modern layout with side navigation and generous space around each work">
+      </div>
+      <div class="tpl-word-cell">
+        <h3 class="tpl-word snap">Gallery</h3>
+        <div class="tpl-meta">
+          <span class="tpl-desc">Pure white &middot; Modern &middot; Side nav</span>
+          <a class="tpl-link" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">Live demo &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tpl-row tpl-dark">
+    <div class="tpl-grid">
+      <div class="tpl-word-cell">
+        <h3 class="tpl-word snap">Collec&shy;tion</h3>
+        <div class="tpl-meta">
+          <span class="tpl-desc">Dark &middot; Dramatic &middot; Organised in series</span>
+          <a class="tpl-link" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">Live demo &rarr;</a>
+        </div>
+      </div>
+      <div class="tpl-img wide">
+        <img src="assets/template-collection.webp" alt="Collection template: dark dramatic layout presenting paintings organised in series">
+      </div>
+    </div>
+  </section>
+
+  <section class="styler">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Included with every preview</p>
+        <h2 class="snap">Pick the look on your own work</h2>
+        <p>The live style editor comes with every free preview. Curated font pairings and colour palettes, applied to your paintings in real time. Choose one, and the result is a link you can share.</p>
+      </div>
+      <div class="styler-img">
+        <img src="assets/style-editor.webp" alt="Saora's live style editor showing font pairing and palette options applied to an artist's paintings">
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== SPEED ===================== -->
+<section class="speed" id="speed">
+  <div class="wrap speed-inner">
+    <p class="sim-tag">Simulation</p>
+    <h2 class="snap"><span class="slow">6.0s</span> &rarr; 0.4s</h2>
+    <p>The same painting, twice. An unoptimised 8MB photo takes about <strong>6 seconds</strong> to appear on a 4G connection. The Saora-optimised version arrives in <strong>0.4 seconds</strong>. Same painting, a fraction of the weight. Every image on your site gets this treatment, automatically.</p>
+    <div class="speed-bars" role="img" aria-label="Simulated load time comparison: unoptimised 8MB image about 6 seconds on 4G, Saora-optimised 0.4 seconds">
+      <div class="speed-bar bar-6s">
+        <p class="bar-lbl" aria-hidden="true"><b>Unoptimised, 8MB</b> &middot; about 6s on 4G</p>
+        <div class="bar" aria-hidden="true"><div class="fill"></div></div>
+      </div>
+      <div class="speed-bar bar-04s">
+        <p class="bar-lbl" aria-hidden="true"><b>Saora-optimised</b> &middot; 0.4s</p>
+        <div class="bar" aria-hidden="true"><div class="fill red"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARISON ===================== -->
+<section class="compare" id="compare">
+  <div class="wrap compare-inner">
+    <p class="kicker">The honest bill</p>
+    <h2 class="snap">Run for you, or run it yourself.</h2>
+    <p class="compare-note">Builders and gallery platforms can make a good site. The difference is who does the work every month after launch, and who takes a cut when you sell.</p>
+    <div class="compare-table">
+      <div class="compare-row head" aria-hidden="true">
+        <span>Option</span><span>Cost</span><span>Who runs it</span>
+      </div>
+      <div class="compare-row saora on-red">
+        <span class="who">Saora</span>
+        <span class="cost">&euro;120 / yr</span>
+        <span class="admin">After &euro;200 setup. Run for you. No commission, ever.</span>
+      </div>
+      <div class="compare-row">
+        <span class="who">Squarespace / Wix</span>
+        <span class="cost">&euro;250 to 325 / yr</span>
+        <span class="admin">You do the design, updates and admin yourself.</span>
+      </div>
+      <div class="compare-row">
+        <span class="who">Artlogic</span>
+        <span class="cost">&euro;575+ / yr</span>
+        <span class="admin">Powerful, and admin-heavy. Built for galleries with staff.</span>
+      </div>
+      <div class="compare-row">
+        <span class="who">Marketplaces</span>
+        <span class="cost">40% commission</span>
+        <span class="admin">Free to list. They keep nearly half of every sale.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="pricing on-red" id="pricing">
+  <div class="wrap pricing-inner">
+    <p class="kicker">Admission</p>
+    <h2 class="snap">&euro;10 a month<small>roughly. Here is the exact bill:</small></h2>
+    <p class="price-break">&euro;200 setup + &euro;120 a year. That is it.</p>
+    <p class="price-lines">Students pay <strong>&euro;120 setup</strong>, half price, then the same &euro;120 a year.</p>
+    <p class="price-never">No per-change invoices. No commission on your sales. Ever.</p>
+    <ul class="includes">
+      <h3>Included in the price</h3>
+      <li>Design tuned to your work</li>
+      <li>Hosting, SSL, domain connection</li>
+      <li>Automatic image optimisation</li>
+      <li>Spreadsheet and folder updates</li>
+      <li>New artwork added for you</li>
+      <li>Email support</li>
+    </ul>
+    <p class="own-note"><strong>You own the domain</strong>, registered in your name, and all your content. The template belongs to the service. Existing domains and emails keep working, Saora handles the move. Switch templates once a year, free.</p>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq" id="faq">
+  <div class="wrap faq-inner">
+    <p class="kicker">Small print, answered</p>
+    <h2 class="snap">Questions</h2>
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>Will the preview use my own work? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="a">Yes. Send 6 to 8 images and Saora builds a private preview with your actual paintings, so you judge the real thing, not a demo. No cost, no obligation.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Who owns the site and the domain? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="a">You do. The domain is registered in your name and all the content is yours. The template itself belongs to the service, which is what keeps the yearly price low.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I am not technical. Is that a problem? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="a">No. If you can type into a spreadsheet and drop photos into a folder, you can run your site. There is no builder, no dashboard and no code, ever.</p>
+      </details>
+      <details class="faq-item">
+        <summary>What exactly is included? <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="a">Design tuned to your work, hosting, SSL, domain connection, automatic image optimisation, updates from your spreadsheet and folder, new artwork additions, and email support. One setup fee, one yearly fee, nothing per change.</p>
+      </details>
+      <details class="faq-item">
+        <summary>I already have a domain and email. <span class="plus" aria-hidden="true">+</span></summary>
+        <p class="a">They keep working. Saora handles the move, your existing domain points at the new site and your email carries on untouched.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA + FORM ===================== -->
+<!-- PROTOTYPE MOCK: this form does not submit anywhere. Success is faked after 800ms. -->
+<section class="final" id="form">
+  <div class="wrap final-inner">
+    <div class="final-copy">
+      <p class="kicker">The one thing to do</p>
+      <h2 class="snap">See your <span class="accent">paintings</span> in it.</h2>
+      <p><strong>Before you decide.</strong> Send your name and email, and Saora builds a free private preview with 6 to 8 of your own works. If you love it, we launch in days. If not, you owe nothing.</p>
+    </div>
+    <form class="form" id="previewForm" novalidate>
+      <h3>Get your free preview</h3>
+      <p class="form-sub">No cost, no obligation. Replies from a person, not a bot.</p>
+      <div class="field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </div>
+      <div class="field">
+        <label for="f-insta">Instagram or website <span class="opt">(optional)</span></label>
+        <input id="f-insta" name="instagram" type="text" placeholder="@yourwork or yoursite.com">
+      </div>
+      <div class="field">
+        <label for="f-msg">Anything about your work <span class="opt">(optional)</span></label>
+        <textarea id="f-msg" name="message" placeholder="Medium, series, what you want the site to do"></textarea>
+      </div>
+      <button type="submit" id="submitBtn">Request my free preview</button>
+      <p class="form-success" id="formSuccess" role="status">Received. Saora will reply by email with your private preview link.</p>
+      <p class="form-note">Prefer email? Write to <a href="mailto:threeglovesdesign@gmail.com" style="color:#fff">threeglovesdesign@gmail.com</a></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <p class="foot-logo">SAORA<span>.</span></p>
+    <p>Portfolio websites for painters &middot; run for you</p>
+    <p><a href="mailto:threeglovesdesign@gmail.com">threeglovesdesign@gmail.com</a></p>
+    <p>&copy; 2026 Saora</p>
+  </div>
+</footer>
+
+<script>
+  // Snap reveal: one authored moment per section, disabled under reduced motion.
+  (function(){
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var targets = document.querySelectorAll('header, section');
+    if (reduced || !('IntersectionObserver' in window)) {
+      targets.forEach(function(t){ t.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.18 });
+    targets.forEach(function(t){ io.observe(t); });
+  })();
+
+  // Prototype form: required name+email, Sending... state, fake success after 800ms.
+  (function(){
+    var form = document.getElementById('previewForm');
+    var btn  = document.getElementById('submitBtn');
+    var ok   = document.getElementById('formSuccess');
+    form.addEventListener('submit', function(ev){
+      ev.preventDefault();
+      var name  = document.getElementById('f-name');
+      var email = document.getElementById('f-email');
+      var valid = true;
+      [name, email].forEach(function(f){
+        f.style.outline = '';
+        if (!f.value.trim() || (f.type === 'email' && f.value.indexOf('@') < 1)) {
+          f.style.outline = '3px solid #ff6b6b';
+          valid = false;
+        }
+      });
+      if (!valid) { (name.value.trim() ? email : name).focus(); return; }
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      setTimeout(function(){
+        btn.textContent = 'Request my free preview';
+        btn.disabled = false;
+        ok.classList.add('show');
+        form.querySelectorAll('input, textarea').forEach(function(f){ f.value = ''; });
+      }, 800);
+    });
+  })();
+</script>
+</body>
+</html>

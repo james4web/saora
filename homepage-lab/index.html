@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saora homepage lab: 5 design directions</title>
+<style>
+  :root{ --ink:#151514; --muted:#6e6e6a; --line:#e5e5e2; --red:#9c0202; }
+  *{ box-sizing:border-box; margin:0; }
+  body{ font:400 16px/1.6 'Helvetica Neue', Helvetica, Arial, sans-serif; color:var(--ink);
+        background:#fff; padding:clamp(24px,5vw,72px); }
+  h1{ font-size:clamp(28px,4vw,44px); font-weight:700; letter-spacing:-0.02em; margin-bottom:8px; }
+  .sub{ color:var(--muted); max-width:62ch; margin-bottom:8px; }
+  .note{ font-size:13px; color:var(--muted); margin-bottom:40px; }
+  .note strong{ color:var(--red); }
+  ul{ list-style:none; display:grid; gap:14px; max-width:860px; }
+  a.card{ display:block; padding:20px 24px; border:1px solid var(--line); border-radius:10px;
+          text-decoration:none; color:inherit; transition:border-color .15s ease, transform .15s ease; }
+  a.card:hover{ border-color:var(--ink); transform:translateY(-2px); }
+  .num{ font-size:12px; font-weight:700; letter-spacing:1.5px; color:var(--red); text-transform:uppercase; }
+  h2{ font-size:20px; margin:2px 0 4px; }
+  p.desc{ font-size:14px; color:var(--muted); }
+  footer{ margin-top:48px; font-size:13px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <h1>Saora homepage lab</h1>
+  <p class="sub">Five design directions for the saora.co homepage, each a complete standalone page.
+     Same facts, same funnel, same real proof (Adele). Different visual worlds.</p>
+  <p class="note"><strong>Prototypes.</strong> Not deployed, forms are mocks, English only.
+     The live site is untouched at saora.co.</p>
+  <ul>
+    <li><a class="card" href="v1-systematic.html">
+      <div class="num">V1</div><h2>Systematic Clarity</h2>
+      <p class="desc">Architecture-bureau modernism. Monochrome, visible grid, big numerals, red as a hairline signal. The Kononenko direction.</p>
+    </a></li>
+    <li><a class="card" href="v2-whitecube.html">
+      <div class="num">V2</div><h2>White Cube</h2>
+      <p class="desc">The gallery as a space. Work leads full-bleed, interface recedes, museum wall-label typography carries the information.</p>
+    </a></li>
+    <li><a class="card" href="v3-catalogue.html">
+      <div class="num">V3</div><h2>Catalogue Raisonné</h2>
+      <p class="desc">Auction-catalogue plates. Bodoni didone display, numbered plates, provenance-style proof, red used like foil.</p>
+    </a></li>
+    <li><a class="card" href="v4-poster.html">
+      <div class="num">V4</div><h2>Exhibition Poster</h2>
+      <p class="desc">Swiss poster energy. Red fields carrying half the page, giant condensed type, stats as poster numerals.</p>
+    </a></li>
+    <li><a class="card" href="v5-atelier.html">
+      <div class="num">V5</div><h2>Atelier, Proof-First</h2>
+      <p class="desc">The control: current Saora identity kept, restructured around real proof and generous template treatment per the critique.</p>
+    </a></li>
+  </ul>
+  <footer>Built from the impeccable critique (29/36): proof-first, templates generous, no intro toll, AA contrast, run-for-you framing.</footer>
+</body>
+</html>
