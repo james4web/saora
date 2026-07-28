@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saora, hero study: the aperture</title>
+<!--
+DIRECTION CONTRACT
+THESIS: The wordmark is the gallery. Saora's O is an aperture holding a real client's
+painting, so the logo itself is the proof. Refuses the stock hero image and the
+decorative-logo-plus-headline arrangement the category ships.
+OWN-WORLD: One committed terracotta field, white didone wordmark at architectural scale,
+a single circular aperture, white primary action, wall-label credit set small on the flat
+ground. No gradients, no blur, no shadow stack.
+STORY: A painter sees another painter's work inside the logo, reads that the site is run
+for her, and asks for a free preview with her own work in it.
+FIRST VIEWPORT: SAORA spanning the width, the O carrying Adele Mohsenin's Angel of Summer;
+credit beneath the wordmark on the left; value proposition and one white CTA directly under
+it as a single left-aligned block. Nav sits fixed top right.
+FORM: Aperture wordmark. Mobile pans the band horizontally on scroll from the O outward;
+reduced motion falls back to a static medallion.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#bf4a30;          /* terracotta field. Brand red is #9c0202; this is the lighter tint from the Figma study */
+    --ground-deep:#a03d27;
+    --ink:#ffffff;
+    --ink-soft:rgba(255,255,255,.74);   /* 3.2:1 on ground, display sizes only */
+    --wordmark:'Playfair Display', Georgia, serif;
+    --text:'Open Sans', -apple-system, system-ui, sans-serif;
+    --gutter:clamp(20px,4.5vw,64px);
+  }
+  *{box-sizing:border-box;margin:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--ground);color:var(--ink);font:400 16px/1.65 var(--text)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+  /* ---------- nav ---------- */
+  nav.top{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,2vw,26px);
+    padding:14px var(--gutter);
+  }
+  nav.top .links{display:flex;gap:clamp(14px,2vw,26px)}
+  nav.top a.link{
+    font:600 14px/1 var(--text);text-decoration:none;color:var(--ink);
+    padding:14px 2px;min-height:44px;display:inline-flex;align-items:center;
+    border-bottom:1px solid transparent;
+  }
+  nav.top a.link:hover{border-bottom-color:var(--ink)}
+  .langs{display:flex;border:1px solid rgba(255,255,255,.6);border-radius:4px;overflow:hidden;flex:none}
+  .langs button{
+    font:600 12px/1 var(--text);letter-spacing:.5px;
+    min-height:44px;padding:0 12px;background:transparent;color:var(--ink);border:0;cursor:pointer;
+  }
+  .langs button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+  /* nav CTA is secondary: the hero button is the primary action */
+  a.nav-cta{
+    font:600 14px/1 var(--text);text-decoration:none;color:var(--ink);
+    min-height:44px;display:inline-flex;align-items:center;padding:0 18px;
+    border:1px solid rgba(255,255,255,.75);border-radius:3px;
+    transition:background .18s ease,color .18s ease;
+  }
+  a.nav-cta:hover{background:var(--ink);color:var(--ground)}
+  @media (max-width:860px){ nav.top .links{display:none} }
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+        padding:clamp(88px,12vh,140px) 0 clamp(40px,7vh,80px);overflow:hidden}
+
+  .band{width:100%}
+  .mark{
+    font-family:var(--wordmark);font-weight:400;
+    font-size:clamp(96px,20.2vw,340px);
+    line-height:.86;letter-spacing:.01em;
+    display:flex;justify-content:center;align-items:center;
+    padding:0 var(--gutter);white-space:nowrap;
+  }
+  /* the O: a real glyph, with the painting clipped to its counter */
+  .o-wrap{position:relative;display:inline-block}
+  .o-letter{position:relative;z-index:2}
+  /* an ellipse, so it hugs the didone counter instead of bleeding wide under the stroke */
+  .o-art{
+    position:absolute;z-index:1;
+    left:50%;top:50%;transform:translate(-50%,-50%);
+    width:.56em;height:.64em;border-radius:50%;overflow:hidden;
+  }
+  .o-art img{width:100%;height:100%;object-fit:cover;object-position:58% 26%;display:block}
+
+  /* credit: a wall label, beside the work, never on it */
+  .credit{
+    padding:clamp(22px,3.2vh,36px) var(--gutter) 0;
+    font:400 13.5px/1.5 var(--text);color:var(--ink);
+  }
+  .credit em{font-style:italic}
+  .credit a{color:var(--ink);text-underline-offset:3px}
+
+  .pitch{padding:clamp(26px,5vh,52px) var(--gutter) 0;max-width:660px}
+  .pitch h1{
+    font:400 clamp(26px,3.4vw,42px)/1.2 var(--wordmark);
+    letter-spacing:-.005em;margin-bottom:14px;
+  }
+  .pitch h1 span{color:var(--ink-soft)}
+  .pitch p{font-size:clamp(15.5px,1.35vw,18px);max-width:52ch;margin-bottom:clamp(20px,3.2vh,30px)}
+  a.cta{
+    display:inline-flex;align-items:center;min-height:52px;padding:0 26px;
+    background:var(--ink);color:var(--ground);
+    font:600 15.5px/1 var(--text);text-decoration:none;border-radius:3px;
+    transition:transform .18s ease, background .18s ease;
+  }
+  a.cta:hover{background:#fff4f1;transform:translateY(-1px)}
+  .cta-note{margin-top:12px;font-size:13.5px;color:var(--ink-soft)}
+
+  /* medallion: only used as the reduced-motion fallback (hidden otherwise) */
+  .medallion{display:none}
+
+  /* ---------- mobile: pan the band instead of shrinking it ---------- */
+  @media (max-width:860px){
+    .band{overflow:hidden}
+    .mark{
+      font-size:52vw;                 /* letters stay large: the whole point */
+      width:max-content;              /* so translate percentages are of the word, not the viewport */
+      justify-content:flex-start;padding:0;
+      transform:translateX(var(--pan,-20%));  /* rest position puts the O mid-screen */
+      will-change:transform;
+    }
+    .credit,.pitch{padding-left:var(--gutter);padding-right:var(--gutter)}
+  }
+  /* scroll-driven pan where supported: the page keeps scrolling normally, the band travels */
+  @supports (animation-timeline: scroll()){
+    @media (max-width:860px) and (prefers-reduced-motion: no-preference){
+      .mark{
+        animation:pan linear both;
+        animation-timeline:scroll(root block);
+        animation-range:0 85vh;
+      }
+      @keyframes pan{ from{transform:translateX(-20%)} to{transform:translateX(-48%)} }
+    }
+  }
+
+  /* ---------- reduced motion: static medallion, O at full size, wordmark beneath ---------- */
+  @media (prefers-reduced-motion: reduce){
+    .mark{
+      font-size:clamp(46px,13vw,76px);
+      width:auto;justify-content:center;padding:0 var(--gutter);
+      transform:none;animation:none;
+    }
+    .o-art{display:none}                 /* no art inside the O in this mode */
+    .medallion{
+      display:block;width:min(64vw,300px);height:min(64vw,300px);
+      margin:0 auto clamp(18px,3vh,30px);
+      border-radius:50%;overflow:hidden;border:2px solid var(--ink);
+    }
+    .medallion img{width:100%;height:100%;object-fit:cover;object-position:58% 26%;display:block}
+    .credit{text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="links">
+    <a class="link" href="#templates">Templates</a>
+    <a class="link" href="#speed">Speed</a>
+    <a class="link" href="#pricing">Pricing</a>
+  </div>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" aria-pressed="true">EN</button>
+    <button type="button" aria-pressed="false">ES</button>
+  </div>
+  <a class="nav-cta" href="#preview">Get a free preview</a>
+</nav>
+
+<header class="hero">
+  <!-- shown only in the reduced-motion layout; same src, so no extra network cost -->
+  <div class="medallion"><img src="assets/adele-o.jpg" alt="Angel of Summer, an oil painting by Adele Mohsenin: a woman with flowers in her hair beside a turquoise sea"></div>
+
+  <div class="band">
+    <div class="mark">
+      <span>S</span><span>A</span><span class="o-wrap"><span class="o-letter">O</span><span class="o-art"><img src="assets/adele-o.jpg" alt="Angel of Summer, an oil painting by Adele Mohsenin: a woman with flowers in her hair beside a turquoise sea"></span></span><span>R</span><span>A</span>
+    </div>
+  </div>
+
+  <p class="credit">In the O: <em>Angel of Summer</em>, oil on canvas, by <a href="https://adele-mohsenin.com" target="_blank" rel="noopener">Adele Mohsenin</a>, our first artist.</p>
+
+  <div class="pitch">
+    <h1>The artist&rsquo;s portfolio. <span>Reinvented.</span></h1>
+    <p>Gallery-grade websites, designed and run for you. You update everything from a spreadsheet and a folder of photos. We handle the rest.</p>
+    <a class="cta" href="#preview">Get a free preview with your work</a>
+    <p class="cta-note">Built with 6 to 8 of your own paintings. No cost, no obligation.</p>
+  </div>
+</header>
+
+<!-- Hero study only. The rest of the page is not built in this file.
+     This spacer exists purely to give the mobile scroll-pan some runway. -->
+<div style="min-height:110vh;padding:60px var(--gutter);border-top:1px solid rgba(255,255,255,.25);font:400 14px/1.6 var(--text);color:rgba(255,255,255,.8)">
+  Hero study only. On a narrow screen, scroll to see the wordmark pan from the O outward.
+</div>
+
+<script>
+  // Fallback pan for browsers without scroll-driven animations.
+  (function(){
+    var mark = document.querySelector('.mark');
+    if (!mark) return;
+    var supports = CSS.supports && CSS.supports('animation-timeline','scroll()');
+    var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (supports || reduced) return;
+    var ticking = false;
+    function pan(){
+      ticking = false;
+      if (window.innerWidth > 860) { mark.style.removeProperty('--pan'); return; }
+      var p = Math.min(1, window.scrollY / (window.innerHeight * 0.85));
+      mark.style.setProperty('--pan', (-20 - p * 28) + '%');
+    }
+    addEventListener('scroll', function(){
+      if (!ticking) { ticking = true; requestAnimationFrame(pan); }
+    }, {passive:true});
+    addEventListener('resize', pan, {passive:true});
+    pan();
+  })();
+</script>
+</body>
+</html>
