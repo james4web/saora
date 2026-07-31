@@ -1,0 +1,138 @@
+<!doctype html>
+<!-- HERO STUDY H4 · SALON · light, dynamic
+The Nocturne room with the lights on: a field of Adele's paintings floating
+in white space at different depths, bobbing almost imperceptibly, parting
+around the headline. Mouse steers the room; scroll pushes gently in. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero H4 · Salon — light floating field, dynamic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#fbfaf7;--ink:#101010;--muted:#5f5f5c;--line:#e7e5e0;--brass:#8f6a33;
+    --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+  .wordmark{font-family:var(--serif);font-size:22px;color:var(--ink);text-decoration:none}
+  .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:2px;text-decoration:none;min-height:44px}
+  .hero{height:100vh;min-height:660px;position:relative;overflow:hidden}
+  #field{position:absolute;inset:0}
+  .copy{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:22px;text-align:center;padding:0 24px;z-index:3;pointer-events:none}
+  .copy a{pointer-events:auto}
+  .halo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(880px,94vw);height:min(560px,80vh);background:radial-gradient(ellipse,rgba(251,250,247,.96) 34%,rgba(251,250,247,0) 72%);z-index:2;pointer-events:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,60px);line-height:1.07;letter-spacing:-.012em;max-width:18ch}
+  h1 em{font-style:italic}
+  .sub{color:var(--muted);font-size:17px;max-width:52ch}
+  .credit{position:absolute;bottom:20px;left:28px;z-index:3;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .hint{position:absolute;bottom:20px;right:28px;z-index:3;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+  .after{padding:80px 24px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line)}
+  .static{display:none;position:absolute;inset:0;align-items:center;justify-content:center;gap:3vw;padding:0 4vw}
+  .static img{height:30vh;width:auto;box-shadow:0 26px 60px rgba(16,16,16,.16)}
+  .no-webgl #field{display:none}
+  .no-webgl .static{display:flex}
+</style>
+<noscript><style>#field{display:none}.static{display:flex}</style></noscript>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#">Saora</a>
+  <a class="btn" href="#">Free preview</a>
+</header>
+
+<section class="hero">
+  <div id="field" aria-hidden="true"></div>
+  <div class="static" aria-hidden="true">
+    <img src="../assets/adele-art/summer.webp" alt="">
+    <img src="../assets/adele-art/vuelo.webp" alt="">
+  </div>
+  <div class="halo" aria-hidden="true"></div>
+  <div class="copy">
+    <span class="eyebrow">Portfolio websites for artists</span>
+    <h1>Websites that treat paintings <em>the way galleries do.</em></h1>
+    <p class="sub">Designed, built and run for you. Your job is a spreadsheet and a folder of photos. Nothing else.</p>
+    <a class="btn" href="#">See your paintings in it, free</a>
+  </div>
+  <p class="credit">Paintings: Adele Mohsenin · Saora client</p>
+  <p class="hint">Move the mouse</p>
+</section>
+<div class="after">Hero study ends here · H4 Salon</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, ok=false;
+  try{
+    if(!reduce && window.THREE){
+      var mount=document.getElementById('field');
+      var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      renderer.setSize(mount.clientWidth,mount.clientHeight);
+      mount.appendChild(renderer.domElement);
+      var scene=new THREE.Scene();
+      scene.fog=new THREE.Fog(0xfbfaf7,6,14.5);
+      var cam=new THREE.PerspectiveCamera(42,mount.clientWidth/mount.clientHeight,.1,60);
+      cam.position.z=7;
+
+      /* hand-placed field: [file, aspect, x, y, z, height] — parted around the centre */
+      var field=[
+        ['angel-of-summer',1261/1872,-3.6, 1.1,-1.2,2.1],
+        ['mercado-colon',  1291/916,  3.4, 1.5,-2.2,1.5],
+        ['summer',         1200/1600,-4.1,-1.4,-2.8,2.0],
+        ['golden-girl',    883/1240,  4.2,-1.1,-1.4,1.9],
+        ['vuelo',          2048/1372, 0.2, 2.6,-3.4,1.5],
+        ['flowers-on-a-table',1200/1744,-2.2, 2.3,-4.4,1.9],
+        ['boy-and-war',    1218/1491, 2.4, 2.9,-5.6,1.8],
+        ['masks-in-venice',2048/1330,-0.4,-2.9,-4.8,1.5],
+        ['cherry-fields',  1200/1735, 3.9, 0.4,-6.2,2.0],
+        ['birds-of-paradise',1167/1722,-4.4, 0.2,-6.8,2.1],
+        ['lonja-valencia', 1093/1395, 1.9,-2.4,-2.6,1.7],
+        ['the-phoenix',    741/1043, -2.5,-2.2,-1.0,1.6]
+      ];
+      var loader=new THREE.TextureLoader(), meshes=[];
+      field.forEach(function(f,i){
+        var h=f[5], w=h*f[1];
+        var tex=loader.load('../assets/adele-art/'+f[0]+'.webp');
+        tex.colorSpace=THREE.SRGBColorSpace;
+        var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,fog:true}));
+        m.position.set(f[2],f[3],f[4]);
+        m.userData={y0:f[3],ph:i*1.7,sp:.28+(i%4)*.07};
+        scene.add(m); meshes.push(m);
+      });
+
+      var mx=0,my=0,push=0;
+      addEventListener('pointermove',function(e){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;},{passive:true});
+      addEventListener('scroll',function(){push=Math.min(1,scrollY/innerHeight);},{passive:true});
+      (function tick(t){
+        var s=t/1000;
+        meshes.forEach(function(m){
+          m.position.y=m.userData.y0+Math.sin(s*m.userData.sp+m.userData.ph)*.12;
+          m.rotation.y=Math.sin(s*.14+m.userData.ph)*.05;
+        });
+        cam.position.x+=(mx*1.3-cam.position.x)*.045;
+        cam.position.y+=(-my*.9-cam.position.y)*.045;
+        cam.position.z+=((7-push*1.6)-cam.position.z)*.06;
+        cam.lookAt(0,0,-2.5);
+        renderer.render(scene,cam);
+        requestAnimationFrame(tick);
+      })(0);
+      function fit(){var w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;
+        renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+      addEventListener('resize',fit);
+      if(window.ResizeObserver)new ResizeObserver(fit).observe(mount);
+      ok=true;
+    }
+  }catch(e){}
+  if(!ok)document.body.classList.add('no-webgl');
+  if(window.gsap && !reduce){
+    gsap.from('.copy > *',{y:20,opacity:0,duration:1,stagger:.1,ease:'power3.out',delay:.2});
+  }
+})();
+</script>
+</body>
+</html>

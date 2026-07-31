@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- HERO STUDY H5 · THRESHOLD · split dark/light, refined-dynamic
+The argument as a picture: night gallery on the left, daylight page on the
+right, and the painting hangs across the seam — one canvas belonging to both
+worlds. The painting breathes with the V8 cloth shader; the seam leans
+subtly with the cursor. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero H5 · Threshold — split dark/light</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--night:#131211;--paper:#faf9f5;--ivory:#efece5;--ink:#101010;--dim:#a39e93;--muted:#5f5f5c;
+    --brass:#c89a5a;--brass-ink:#8f6a33;--serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  .hero{height:100vh;min-height:660px;position:relative;overflow:hidden}
+  .ground{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+  .ground .night{background:var(--night);position:relative}
+  .ground .night::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 78% 44%,rgba(200,154,90,.10),transparent 70%)}
+  .ground .day{background:var(--paper)}
+  header{position:absolute;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+  .wordmark{font-family:var(--serif);font-size:22px;color:var(--ivory);text-decoration:none;mix-blend-mode:difference}
+  .btn{display:inline-block;background:var(--brass-ink);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:2px;text-decoration:none;min-height:44px}
+  .grid{position:relative;z-index:5;height:100%;display:grid;grid-template-columns:1fr minmax(280px,40vh) 1fr;align-items:center;gap:4vw;padding:0 5vw}
+  .left{justify-self:end;text-align:right;max-width:340px;color:var(--ivory)}
+  .left .eyebrow{color:var(--brass)}
+  .eyebrow{display:block;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;margin-bottom:18px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,46px);line-height:1.09;letter-spacing:-.01em}
+  h1 em{font-style:italic}
+  .right{max-width:330px}
+  .right .eyebrow{color:var(--brass-ink)}
+  .right p{color:var(--muted);font-size:15.5px;line-height:1.6;margin-bottom:24px}
+  .plate{position:relative;width:100%}
+  #cloth{width:100%;aspect-ratio:1261/1872;display:block;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
+  .plate img.fallback{display:none;width:100%}
+  .no-webgl #cloth{display:none}
+  .no-webgl .plate img.fallback{display:block}
+  .plate-label{position:absolute;left:0;right:0;top:100%;margin-top:14px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+  .plate-label .lt{color:var(--dim)} .plate-label .rt{color:var(--muted)}
+  .credit{position:absolute;bottom:20px;left:28px;z-index:6;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+  .after{padding:80px 24px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid #e7e5e0}
+  @media (max-width:900px){
+    .hero{height:auto;min-height:100vh}
+    .ground{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+    .grid{grid-template-columns:1fr;gap:34px;padding:96px 24px 90px}
+    .left{justify-self:center;text-align:center;max-width:56ch}
+    .plate{max-width:280px;justify-self:center;margin-bottom:48px}
+    .right{text-align:center;justify-self:center}
+  }
+</style>
+<noscript><style>#cloth{display:none}.plate img.fallback{display:block}</style></noscript>
+</head>
+<body>
+<section class="hero" id="hero">
+  <div class="ground" aria-hidden="true"><div class="night"></div><div class="day"></div></div>
+  <header>
+    <a class="wordmark" href="#">Saora</a>
+    <a class="btn" href="#">Free preview</a>
+  </header>
+  <div class="grid">
+    <div class="left">
+      <span class="eyebrow">Portfolio websites for artists</span>
+      <h1>Websites that treat paintings <em>the way galleries do.</em></h1>
+    </div>
+    <figure class="plate" id="plate">
+      <div id="cloth" aria-hidden="true"></div>
+      <img class="fallback" src="../assets/adele-art/angel-of-summer.webp" alt="Angel of Summer, oil painting by Adele Mohsenin">
+      <figcaption class="plate-label">
+        <span class="lt">Angel of Summer</span>
+        <span class="rt">Adele Mohsenin · client</span>
+      </figcaption>
+    </figure>
+    <div class="right">
+      <span class="eyebrow">Run for you</span>
+      <p>Designed, built and run for you. Your job is a spreadsheet and a folder of photos. Nothing else.</p>
+      <a class="btn" href="#">See your paintings in it, free</a>
+    </div>
+  </div>
+  <p class="credit">Painting: real client work</p>
+</section>
+<div class="after">Hero study ends here · H5 Threshold</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, ok=false;
+  try{
+    if(!reduce && window.THREE){
+      var mount=document.getElementById('cloth');
+      var renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+      renderer.setSize(mount.clientWidth,mount.clientHeight);
+      mount.appendChild(renderer.domElement);
+      var scene=new THREE.Scene();
+      var cam=new THREE.PerspectiveCamera(30,mount.clientWidth/Math.max(mount.clientHeight,1),.1,40);
+      cam.position.z=5.6;
+      var vh=2*Math.tan(THREE.MathUtils.degToRad(15))*5.6, vw=vh*(mount.clientWidth/Math.max(mount.clientHeight,1));
+      var tex=new THREE.TextureLoader().load('../assets/adele-art/angel-of-summer.webp');
+      tex.colorSpace=THREE.SRGBColorSpace;
+      var uni={uTime:{value:0},uTex:{value:tex},uAmp:{value:.5}};
+      var mat=new THREE.ShaderMaterial({uniforms:uni,
+        vertexShader:
+          'uniform float uTime;uniform float uAmp;varying vec2 vUv;\n'+
+          'void main(){vUv=uv;vec3 p=position;\n'+
+          ' float edge=smoothstep(0.0,0.35,uv.x)*smoothstep(0.0,0.35,1.0-uv.x);\n'+
+          ' p.z+=(sin(uv.y*6.2831+uTime*0.8)*0.05+sin(uv.x*9.0-uTime*0.55)*0.03)*uAmp*edge;\n'+
+          ' gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);}',
+        fragmentShader:'uniform sampler2D uTex;varying vec2 vUv;void main(){gl_FragColor=texture2D(uTex,vUv);}'
+      });
+      scene.add(new THREE.Mesh(new THREE.PlaneGeometry(vw,vh,48,64),mat));
+      (function tick(t){uni.uTime.value=t/1000;renderer.render(scene,cam);requestAnimationFrame(tick);})(0);
+      function fit(){var w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;
+        renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();}
+      addEventListener('resize',fit);
+      if(window.ResizeObserver)new ResizeObserver(fit).observe(mount);
+      ok=true;
+    }
+  }catch(e){}
+  if(!ok)document.body.classList.add('no-webgl');
+  if(window.gsap && !reduce){
+    var plate=document.getElementById('plate'), hero=document.getElementById('hero');
+    var qx=gsap.quickTo(plate,'rotationY',{duration:1,ease:'power3.out'});
+    var qy=gsap.quickTo(plate,'y',{duration:1.2,ease:'power3.out'});
+    hero.addEventListener('pointermove',function(e){
+      var nx=e.clientX/innerWidth-.5, ny=e.clientY/innerHeight-.5;
+      qx(nx*6); qy(ny*-8);
+    });
+    hero.addEventListener('pointerleave',function(){qx(0);qy(0);});
+    gsap.from('.left, .plate, .right',{y:24,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',delay:.1});
+  }
+})();
+</script>
+</body>
+</html>

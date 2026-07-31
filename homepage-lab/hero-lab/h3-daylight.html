@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- HERO STUDY H3 · DAYLIGHT · light, refined
+Nocturne's composition walked into daylight: same one-painting reverence,
+warm paper ground, editorial split. The painting hangs as a physical object
+with a soft cast shadow and a gentle GSAP tilt that follows the cursor. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero H3 · Daylight — light editorial split, refined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#faf9f5;--ink:#101010;--muted:#5f5f5c;--line:#e7e5e0;--brass:#8f6a33;
+    --serif:'Newsreader',Georgia,serif;--sans:'Instrument Sans',system-ui,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--sans);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
+  header{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;background:rgba(250,249,245,.7);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .wordmark{font-family:var(--serif);font-size:22px;color:var(--ink);text-decoration:none}
+  .btn{display:inline-block;background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:12px 22px;border-radius:2px;text-decoration:none;min-height:44px}
+  .btn-brass{background:var(--brass);color:#fff}
+  .hero{min-height:100vh;display:grid;grid-template-columns:minmax(340px,1.05fr) minmax(300px,1fr);align-items:center;gap:6vw;padding:100px 7vw 60px;position:relative}
+  .copy{display:grid;gap:24px;max-width:600px}
+  .eyebrow{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--brass);font-weight:500}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.8vw,62px);line-height:1.06;letter-spacing:-.012em}
+  h1 em{font-style:italic}
+  .sub{color:var(--muted);font-size:17px;max-width:46ch;line-height:1.6}
+  .proofline{display:flex;gap:10px;align-items:center;font-size:13.5px;color:var(--muted);margin-top:4px}
+  .proofline b{color:var(--ink);font-weight:600}
+  .easel{perspective:1200px;justify-self:center;width:min(40vw,46vh);min-width:280px}
+  .canvasw{position:relative;transform-style:preserve-3d;will-change:transform}
+  .canvasw img{width:100%;display:block;background:#fff;padding:0;box-shadow:0 40px 90px -18px rgba(16,16,16,.35),0 10px 26px rgba(16,16,16,.12)}
+  .label{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px}
+  .label .t{font-family:var(--serif);font-style:italic;font-size:16px}
+  .label span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .credit{position:absolute;bottom:20px;left:28px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  .after{padding:80px 24px;text-align:center;color:var(--muted);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-top:1px solid var(--line)}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr;gap:38px;padding:110px 24px 70px}
+    .easel{width:min(78vw,340px)}
+    .copy{text-align:center;justify-items:center}
+  }
+  @media (prefers-reduced-motion: reduce){ .canvasw{transform:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <a class="wordmark" href="#">Saora</a>
+  <a class="btn" href="#">Free preview</a>
+</header>
+
+<section class="hero" id="hero">
+  <div class="copy">
+    <span class="eyebrow">Portfolio websites for artists</span>
+    <h1>Websites that treat paintings <em>the way galleries do.</em></h1>
+    <p class="sub">Designed, built and run for you. Your job is a spreadsheet and a folder of photos. Nothing else.</p>
+    <a class="btn btn-brass" href="#">See your paintings in it, free</a>
+    <p class="proofline"><b>&ldquo;Superb work. I love the design.&rdquo;</b> Adele Mohsenin, painter</p>
+  </div>
+  <figure class="easel">
+    <div class="canvasw" id="tilt">
+      <img src="../assets/adele-art/angel-of-summer.webp" alt="Angel of Summer, oil painting by Adele Mohsenin">
+    </div>
+    <figcaption class="label">
+      <span class="t">Angel of Summer</span>
+      <span>Adele Mohsenin · Saora client</span>
+    </figcaption>
+  </figure>
+  <p class="credit">Painting: real client work, live at adele-mohsenin.com</p>
+</section>
+<div class="after">Hero study ends here · H3 Daylight</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches || !window.gsap) return;
+  var el=document.getElementById('tilt'), hero=document.getElementById('hero');
+  var qx=gsap.quickTo(el,'rotationY',{duration:.9,ease:'power3.out'});
+  var qy=gsap.quickTo(el,'rotationX',{duration:.9,ease:'power3.out'});
+  var qz=gsap.quickTo(el,'y',{duration:1.1,ease:'power3.out'});
+  hero.addEventListener('pointermove',function(e){
+    var r=hero.getBoundingClientRect();
+    var nx=(e.clientX-r.left)/r.width-.5, ny=(e.clientY-r.top)/r.height-.5;
+    qx(nx*7); qy(-ny*5); qz(ny*-6);
+  });
+  hero.addEventListener('pointerleave',function(){qx(0);qy(0);qz(0);});
+  gsap.from(el,{y:26,opacity:0,duration:1.2,ease:'power3.out',delay:.15});
+  gsap.from('.copy > *',{y:18,opacity:0,duration:.9,stagger:.09,ease:'power3.out'});
+})();
+</script>
+</body>
+</html>
