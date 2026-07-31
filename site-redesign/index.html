@@ -250,6 +250,12 @@
   }
 
   /* ---------- how it works ---------- */
+  .how-visual{
+    border: 1px solid var(--line); overflow: hidden;
+    aspect-ratio: 21 / 9; margin-bottom: clamp(48px, 7vh, 96px);
+  }
+  .how-visual img{ width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 700px){ .how-visual{ aspect-ratio: 16 / 10; } }
   .how-grid{
     display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(48px, 6vw, 120px);
     align-items: start;
@@ -270,27 +276,35 @@
   .you-note{ margin-top: 26px; font: 400 14px/1.8 var(--body); color: var(--muted); max-width: 40ch; }
   .you-note strong{ color: var(--ink); font-weight: 700; }
 
-  /* ---------- templates (compact 3-up) ---------- */
-  .tpl-grid{ display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 40px); }
-  .tpl{ display: block; color: inherit; text-decoration: none; }
-  .tpl-head{
-    display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
-    padding-bottom: 14px;
+  /* ---------- templates (one generous row per template) ---------- */
+  .tpl-rows{ display: grid; gap: clamp(64px, 10vh, 128px); }
+  .tpl{
+    display: grid; grid-template-columns: 1fr 1.35fr;
+    gap: clamp(32px, 5vw, 88px); align-items: center;
+    color: inherit; text-decoration: none;
   }
-  .tpl-head .left{ display: flex; align-items: baseline; gap: 14px; }
-  .tpl-head .n{ font: 300 13px/1 var(--disp); color: var(--accent); }
-  .tpl-head h3{ font: 700 21px/1.1 var(--disp); }
-  .tpl-head .open{
+  .tpl:nth-child(even) .tpl-media{ order: -1; }  /* alternate image side per row */
+  .tpl-info h3{
+    font: 600 clamp(30px, 3vw, 46px)/1.1 var(--head); letter-spacing: -0.015em;
+    margin-bottom: 18px;
+  }
+  .tpl-desc{ font: 400 clamp(15px, 1.2vw, 17px)/1.8 var(--body); color: var(--muted); max-width: 36ch; }
+  .tpl .open{
+    display: inline-block; margin-top: 26px;
     font: 600 11px/1 var(--disp); letter-spacing: 1.5px; text-transform: uppercase;
     color: var(--ink); white-space: nowrap;
     border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: opacity .2s ease;
   }
   .tpl:hover .open{ opacity: .6; }
-  .tpl-shot{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 3; }
-  .tpl-shot img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
-  .tpl:hover .tpl-shot img{ transform: scale(1.03); }
-  .tpl-desc{ margin-top: 14px; font: 400 14px/1.7 var(--body); color: var(--muted); }
-  .tpl-note{ margin-top: 48px; font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
+  .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 5; }
+  .tpl-media img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
+  .tpl:hover .tpl-media img{ transform: scale(1.03); }
+  .tpl-note{ margin-top: clamp(56px, 9vh, 100px); font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
+  @media (max-width: 900px){
+    .tpl{ grid-template-columns: 1fr; gap: 22px; }
+    /* image always leads on mobile; nth-child variant included to out-rank the desktop alternation rule */
+    .tpl .tpl-media, .tpl:nth-child(even) .tpl-media{ order: -1; aspect-ratio: 4 / 3; }
+  }
 
   /* ---------- speed (the one dark section) ---------- */
   .speed{ background: var(--dark); color: #fff; }
@@ -625,6 +639,10 @@
     <p class="eyebrow rv">How it works</p>
     <h2 class="sec-title split" data-tkey="how_h2">Your whole job is a spreadsheet and a folder of photos.</h2>
 
+    <div class="how-visual rv">
+      <img src="img/how-worktable.jpg" alt="A painter's worktable: a laptop showing a simple spreadsheet beside printed photographs of paintings, brushes and tubes of oil paint" loading="lazy">
+    </div>
+
     <div class="how-grid">
       <div>
         <h3 class="col-label rv">What you do</h3>
@@ -690,32 +708,32 @@
     <p class="eyebrow rv">Templates</p>
     <h2 class="sec-title split" data-tkey="tpl_h2">Different looks. <span class="lt">The same effortless experience.</span></h2>
 
-    <div class="tpl-grid">
+    <div class="tpl-rows">
       <a class="tpl rv" href="https://websitesforartists-demo.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-head">
-          <div class="left"><h3>Editorial</h3></div>
+        <div class="tpl-info">
+          <h3>Editorial</h3>
+          <p class="tpl-desc">Warm, serif, classic. A quiet gallery feel for figurative and traditional work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-shot"><img src="img/tpl-editorial.jpg" alt="Editorial template"></div>
-        <p class="tpl-desc">Warm, serif, classic. A quiet gallery feel for figurative and traditional work.</p>
+        <div class="tpl-media"><img src="img/tpl-tall-editorial.webp" alt="Editorial template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-head">
-          <div class="left"><h3>Gallery</h3></div>
+        <div class="tpl-info">
+          <h3>Gallery</h3>
+          <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-shot"><img src="img/tpl-gallery.jpg" alt="Gallery template"></div>
-        <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
+        <div class="tpl-media"><img src="img/tpl-tall-gallery.webp" alt="Gallery template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-head">
-          <div class="left"><h3>Collection</h3></div>
+        <div class="tpl-info">
+          <h3>Collection</h3>
+          <p class="tpl-desc">Dark, dramatic, organised in series. Made for a career’s worth of work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-shot"><img src="img/tpl-collection.jpg" alt="Collection template"></div>
-        <p class="tpl-desc">Dark, dramatic, organised in series. Made for a career’s worth of work.</p>
+        <div class="tpl-media"><img src="img/tpl-tall-collection.webp" alt="Collection template" loading="lazy"></div>
       </a>
     </div>
 
