@@ -498,6 +498,9 @@
   }
   .founder blockquote{ font: 400 clamp(20px, 2.5vw, 30px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
   .founder-proof{ margin-top: 16px; }
+  /* the underline hugs the text, so extend the tap area to ~44px without moving it */
+  .founder-proof a{ position: relative; }
+  .founder-proof a::after{ content: ''; position: absolute; left: 0; right: 0; top: -13px; bottom: -13px; }
   .founder .sig{ margin-top: 28px; font: 600 13px/1 var(--disp); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
   /* ---------- pricing (warm wash band) ---------- */
