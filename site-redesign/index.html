@@ -1407,7 +1407,6 @@
   })();
 </script>
 <script>
-// How-it-works image: gentle zoom-drift tied to scroll position (clipped by the band's
 // The how-it-works clip only runs while it is on screen: preload="none" plus this
 // means it costs nothing until scrolled to, and nothing at all under reduced motion,
 // where the poster frame carries the same information.
@@ -1428,32 +1427,6 @@
     var r = v.getBoundingClientRect();
     if (r.top < innerHeight && r.bottom > 0) v.play().catch(function(){});
   });
-})();
-
-// overflow, so it reads as depth rather than movement). Skipped for reduced motion.
-(function(){
-  var wrap = document.querySelector('.how-visual');
-  var img = wrap && wrap.querySelector('img, video');
-  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  img.style.willChange = 'transform';
-  var ticking = false;
-  function update(){
-    ticking = false;
-    var r = wrap.getBoundingClientRect();
-    var vh = window.innerHeight;
-    if (r.bottom < 0 || r.top > vh) return;                 // off-screen: nothing to do
-    var p = (vh - r.top) / (vh + r.height);                 // 0 entering → 1 leaving
-    p = Math.min(1, Math.max(0, p));
-    var scale = 1.14 - 0.14 * p;                            // settles to 1 as it passes
-    var ty = -6 * (1 - p);                                  // drifts up into place
-    img.style.transform = 'scale(' + scale.toFixed(4) + ') translateY(' + ty.toFixed(2) + '%)';
-  }
-  function onScroll(){
-    if (!ticking){ ticking = true; requestAnimationFrame(update); }
-  }
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll, { passive: true });
-  update();
 })();
 </script>
 
