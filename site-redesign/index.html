@@ -203,7 +203,7 @@
     margin-left: .08em; vertical-align: -.04em;
     transform: rotate(-6deg) translateY(-.1em);
   }
-  .script-svg path{ fill: var(--accent); }
+  .script-svg path{ fill: var(--ink); }
   /* JS + motion: start hidden; GSAP sweeps the clip open along a slanted ink-front */
   html.js .script-svg{ clip-path: polygon(-12% -25%, -12% -25%, -12% 125%, -12% 125%); }
   @media (prefers-reduced-motion: reduce){ html.js .script-svg{ clip-path: none; } }
@@ -217,7 +217,7 @@
   .btn:hover{ opacity: .85; }
   .link-quiet{
     font: 600 15px/1 var(--disp); letter-spacing: normal; text-transform: none; color: var(--ink);
-    border-bottom: 1px solid var(--accent); padding-bottom: 5px;
+    border-bottom: 1px solid var(--ink); padding-bottom: 5px;
     transition: border-color .2s ease, opacity .2s ease;
   }
   .link-quiet:hover{ opacity: .6; }
