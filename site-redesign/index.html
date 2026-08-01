@@ -277,11 +277,11 @@
   /* ---------- how it works ---------- */
   .how-visual{
     border: 1px solid var(--line); overflow: hidden;
-    aspect-ratio: 16 / 10; margin-bottom: clamp(48px, 7vh, 96px);
+    aspect-ratio: 21 / 9; margin-bottom: clamp(48px, 7vh, 96px);
   }
-  /* The band ratio matches the clip (1150x720 = 1.597), so the whole frame shows at
-     every width: the laptop, its spreadsheet and the front of the table all stay in.
-     A wider band was cutting the laptop's base off. No mobile override needed. */
+  /* The clip is cropped to 1280x548 (2.336), which matches this band, so the whole
+     frame shows at every width and nothing needs a mobile override. The crop takes
+     the bottom off, which here is only floor, and removes the generator watermark. */
   .how-visual img,
   .how-visual video{ width: 100%; height: 100%; object-fit: cover; display: block; }
   .how-grid{
