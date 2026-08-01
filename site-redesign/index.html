@@ -1299,7 +1299,20 @@
   // ---- intro: wordmark resolves over the blurred page, then the veil lifts
   //      (hero itself is static — the columns' gentle scroll + parallax carry the motion)
   const intro = document.querySelector('.intro');
+
+  // "Reinvented" is clipped by CSS until this runs, so every path that skips the
+  // intro has to call it too, or the word never appears
+  const revealScript = () => {
+    const sw = document.querySelector('.script-svg');
+    if (!sw) return;
+    if (window.gsap) gsap.fromTo(sw,
+      { clipPath: 'polygon(-12% -25%, -12% -25%, -12% 125%, -12% 125%)' },
+      { clipPath: 'polygon(-12% -25%, 122% -25%, 108% 125%, -12% 125%)', duration: 1.8, ease: 'power1.inOut' });
+    else sw.style.clipPath = 'none'; // GSAP failed to load → just show it
+  };
+
   const runIntro = () => {
+    try { sessionStorage.setItem('saora_intro', '1'); } catch (e) {}
     const begin = () => {
       const navMark = document.querySelector('nav .wordmark');
       navMark.style.opacity = '0';            // the flying word IS the logo until handoff
@@ -1318,13 +1331,7 @@
                              + ' scale(' + (r2.width / r1.width).toFixed(4) + ')';
       }, FLY);
       setTimeout(() => intro.classList.add('done'), FLY + FLIGHT + HOLD);     // veil lifts, logo already docked
-      setTimeout(() => {
-        const sw = document.querySelector('.script-svg');
-        if (sw && window.gsap) gsap.fromTo(sw,
-          { clipPath: 'polygon(-12% -25%, -12% -25%, -12% 125%, -12% 125%)' },
-          { clipPath: 'polygon(-12% -25%, 122% -25%, 108% 125%, -12% 125%)', duration: 1.8, ease: 'power1.inOut' });
-        else if (sw) sw.style.clipPath = 'none'; // GSAP failed to load → just show it
-      }, FLY + FLIGHT + HOLD + 400); // "Reinvented" writes itself on, a beat after the hero is revealed
+      setTimeout(revealScript, FLY + FLIGHT + HOLD + 400); // "Reinvented" writes itself on, a beat after the hero is revealed
       setTimeout(() => { navMark.style.opacity = ''; intro.remove(); }, FLY + FLIGHT + HOLD + 800);
     };
     // wait for the serif so the letters resolve in the right face (900ms cap)
@@ -1333,8 +1340,14 @@
       new Promise(r => setTimeout(r, 900))
     ]).then(begin, begin);
   };
+  let introSeen = false;
+  try { introSeen = sessionStorage.getItem('saora_intro') === '1'; } catch (e) {}
+
   if (reduced){
+    intro.remove();                       // CSS already unclips the wordmark under reduced motion
+  } else if (introSeen){                  // already seen this session: no gate, keep the flourish
     intro.remove();
+    setTimeout(revealScript, 200);
   } else if (document.hidden){ // opened in a background tab: play the sequence on arrival
     document.addEventListener('visibilitychange', () => { if (!document.hidden) requestAnimationFrame(runIntro); }, { once: true });
   } else {
