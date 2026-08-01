@@ -15,50 +15,34 @@
 <meta name="twitter:title" content="Portfolio websites for artists — Saora">
 <meta name="twitter:description" content="Gallery-grade portfolio websites for painters and fine artists. Built for artists, run for you.">
 <meta name="twitter:image" content="https://saora.co/img/memory.jpg">
+<meta name="theme-color" content="#0f0f0e">
 <link rel="icon" href="/favicon.svg">
 <script>document.documentElement.classList.add('js');</script><!-- set before first paint so the intro overlay covers the hero immediately (no flash) -->
-<script>
-/* Dark-world preview. The public site stays light: the theme only engages when
-   it is asked for by ?theme=dark, and the switch only appears once it has been.
-   Runs before first paint so there is no flash of the light ground. */
-(function(){
-  try{
-    var q = new URLSearchParams(location.search).get('theme');
-    if (q === 'dark' || q === 'light') localStorage.setItem('saora-theme', q);
-    var t = q || localStorage.getItem('saora-theme');
-    if (t === 'dark' || t === 'light'){
-      var d = document.documentElement;
-      d.setAttribute('data-theme', t);
-      d.setAttribute('data-theme-preview', '');
-    }
-  }catch(e){}
-})();
-</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
 <style>
   /* ---------- Saora v4 — Playfair Display headings / Lato body / Square Peg accent / white ---------- */
   :root{
-    --paper: #ffffff;
-    --ink: #101010;
-    --muted: #5f5f5c;
-    --faint: #a3a39e;
-    --line: #e8e8e5;
-    --warm: #faf9f5;          /* warm off-white — header, hero, pricing band */
-    --accent: #9c0202;
-    --accent-tint: #e08b85;   /* lighter #9c0202 variant — readable red on dark backgrounds */
-    --accent-wash: #f9f0f0;   /* faint warm red wash for light-section highlights */
-    --dark: #111110;
-    --dark-soft: #b9b9b4;
-    --dark-faint: #7c7c78;
-    --dark-line: #2c2c2a;
-    --ink-soft: #333330;      /* hero sub-copy: softer than ink, stronger than muted */
-    --line-soft: rgba(0,0,0,.06);
-    --card: #ffffff;          /* raised card on a tinted band */
-    --chip: #f2f1ee;          /* neutral pill background */
-    --glass: rgba(255,255,255,.55);  /* frosted ticker band over the hero */
-    --veil: rgba(255,255,255,.45);   /* intro overlay */
+    --paper: #0f0f0e;
+    --ink: #f5f3ee;
+    --muted: #a9a7a0;
+    --faint: #85837c;
+    --line: #2a2a27;
+    --warm: #191916;          /* warm off-white — header, hero, pricing band */
+    --accent: #c9a24d;
+    --accent-tint: #dcbe7a;   /* lighter #9c0202 variant — readable red on dark backgrounds */
+    --accent-wash: #241f12;   /* faint warm red wash for light-section highlights */
+    --dark: #050505;
+    --dark-soft: #bcbab4;
+    --dark-faint: #8a8883;
+    --dark-line: #302f2c;
+    --ink-soft: #cfcdc6;      /* hero sub-copy: softer than ink, stronger than muted */
+    --line-soft: rgba(255,255,255,.10);
+    --card: #1a1a17;          /* raised card on a tinted band */
+    --chip: #23231f;          /* neutral pill background */
+    --glass: rgba(15,15,14,.62);  /* frosted ticker band over the hero */
+    --veil: rgba(15,15,14,.58);   /* intro overlay */
     --head: 'Playfair Display', Georgia, serif;             /* large display headings */
     --disp: 'Lato', 'Helvetica Neue', Arial, sans-serif; /* small headings & labels */
     --body: 'Lato', 'Helvetica Neue', Arial, sans-serif; /* body */
@@ -68,42 +52,14 @@
     --ease: cubic-bezier(.22,.61,.36,1);
   }
 
-  /* ---------- dark world: the gallery at night ----------
-     Warm near-blacks rather than blue-greys, so the paintings stay warm.
-     Blood red cannot survive here (2.2:1 on this ground), so the accent
-     becomes brass — picture lights, frames, wall plaques.
-     Applied by setting data-theme="dark" on <html>. */
-  html[data-theme="dark"]{
-    --paper: #0f0f0e;
-    --ink: #f5f3ee;
-    --ink-soft: #cfcdc6;
-    --muted: #a9a7a0;
-    --faint: #85837c;
-    --line: #2a2a27;
-    --line-soft: rgba(255,255,255,.10);
-    --warm: #191916;          /* the band that was warm off-white is now a lifted plane */
-    --card: #1a1a17;
-    --chip: #23231f;
-    --accent: #c9a24d;        /* brass — 8.1:1 on the base ground */
-    --accent-tint: #dcbe7a;
-    --accent-wash: #241f12;
-    --dark: #050505;          /* feature sections drop below the page, not above it */
-    --dark-soft: #bcbab4;
-    --dark-faint: #8a8883;
-    --dark-line: #302f2c;
-    --glass: rgba(15,15,14,.62);
-    --veil: rgba(15,15,14,.58);
-  }
-  html[data-theme="dark"]{ background: var(--paper); color-scheme: dark; }
+  html{ background: var(--paper); color-scheme: dark; }
 
   /* the near-black feature bands sit close to the page ground, so they are
      marked by a rule rather than by contrast alone */
-  html[data-theme="dark"] .speed,
-  html[data-theme="dark"] .proc-band,
-  html[data-theme="dark"] .cta-band{ border-top: 1px solid var(--dark-line); }
+  .speed, .proc-band, .cta-band{ border-top: 1px solid var(--dark-line); }
 
   /* filled brass marker reads better here than brass-on-white (2.6:1) */
-  html[data-theme="dark"] .tl-step:last-child .tl-n{
+  .tl-step:last-child .tl-n{
     background: var(--accent); border-color: var(--accent); color: #0f0f0e;
   }
   * { box-sizing: border-box; margin: 0; }
@@ -629,23 +585,6 @@
     .how-grid{ gap: 64px; }
   }
 
-  /* ---------- theme preview switch (absent unless ?theme= has been used) ---------- */
-  .theme-switch{ display: none; }
-  html[data-theme-preview] .theme-switch{
-    position: fixed; left: 16px; bottom: 16px; z-index: 90;
-    display: inline-flex; align-items: center; gap: 2px;
-    padding: 4px; border-radius: 6px;
-    background: var(--card); border: 1px solid var(--line);
-    box-shadow: 0 8px 28px rgba(0,0,0,.30);
-  }
-  .theme-switch button{
-    font: 700 11px/1 var(--disp); letter-spacing: 1px; text-transform: uppercase;
-    color: var(--muted); background: none; border: 0; cursor: pointer;
-    padding: 0 15px; min-height: 40px; border-radius: 4px;
-    transition: color .2s var(--ease), background-color .2s var(--ease);
-  }
-  .theme-switch button:hover{ color: var(--ink); }
-  .theme-switch button[aria-pressed="true"]{ color: var(--paper); background: var(--ink); }
 </style>
 </head>
 <body>
@@ -1462,32 +1401,5 @@
 })();
 </script>
 
-<!-- Theme preview switch. Only reachable once ?theme= has put the page in preview mode. -->
-<div class="theme-switch" role="group" aria-label="Theme preview">
-  <button type="button" data-theme-set="light">Light</button>
-  <button type="button" data-theme-set="dark">Dark</button>
-</div>
-<script>
-(function(){
-  var root = document.documentElement;
-  if (!root.hasAttribute('data-theme-preview')) return;
-  var btns = [].slice.call(document.querySelectorAll('[data-theme-set]'));
-  function sync(){
-    var cur = root.getAttribute('data-theme') || 'light';
-    btns.forEach(function(b){
-      b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === cur));
-    });
-  }
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      var t = b.getAttribute('data-theme-set');
-      root.setAttribute('data-theme', t);
-      try{ localStorage.setItem('saora-theme', t); }catch(e){}
-      sync();
-    });
-  });
-  sync();
-})();
-</script>
 </body>
 </html>
