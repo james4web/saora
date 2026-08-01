@@ -1413,7 +1413,7 @@
 // header and hero are readable before anything moves.
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var START = 0.60;                        // panel top must rise to 60% of the viewport first
+  var START = 0.40;                        // panel is ~98% visible before anything moves
   var boxes = [].slice.call(document.querySelectorAll('.tpl-media'));
   if (!boxes.length) return;
   var ticking = false;
