@@ -280,14 +280,12 @@
     aspect-ratio: 21 / 9; margin-bottom: clamp(48px, 7vh, 96px);
   }
   .how-visual img,
-  /* the clip is 16:9 in a 21:9 band, so ~32% of the height is cropped. Bias the
-     window upward: it costs empty tabletop and saves the painter's head and easel.
-     Mobile's 16:10 box overrides this below; there the clip fits almost exactly. */
-  .how-visual video{ width: 100%; height: 100%; object-fit: cover; display: block; object-position: center 35%; }
+  /* the clip is cropped to 2.34, which matches this band, so nothing is lost here */
+  .how-visual video{ width: 100%; height: 100%; object-fit: cover; display: block; }
   /* the taller mobile box crops 25% off the width, so anchor left: the laptop and
      its spreadsheet are the point of the shot, and centring cuts the first column */
   @media (max-width: 700px){
-    .how-visual{ aspect-ratio: 16 / 10; }
+    .how-visual{ aspect-ratio: 2 / 1; }
     .how-visual img,
     .how-visual video{ object-position: left center; }
   }
