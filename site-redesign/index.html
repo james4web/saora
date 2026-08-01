@@ -497,11 +497,13 @@
     width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
   }
   .founder blockquote{ font: 400 clamp(20px, 2.5vw, 30px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
-  .founder-proof{ margin-top: 16px; }
+  .founder-proof{ margin-top: 20px; }
   /* the underline hugs the text, so extend the tap area to ~44px without moving it */
   .founder-proof a{ position: relative; }
   .founder-proof a::after{ content: ''; position: absolute; left: 0; right: 0; top: -13px; bottom: -13px; }
-  .founder .sig{ margin-top: 28px; font: 600 13px/1 var(--disp); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+  /* sentence case + no tracking: stacked against the uppercase, tracked link below,
+     two identically-styled lines were vibrating against each other */
+  .founder .sig{ margin-top: 28px; font: 600 17px/1.35 var(--disp); letter-spacing: normal; text-transform: none; color: var(--muted); }
 
   /* ---------- pricing (warm wash band) ---------- */
   .price-band{ background: var(--warm); }
