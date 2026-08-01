@@ -322,12 +322,14 @@
     margin-bottom: 18px;
   }
   .tpl-desc{ font: 400 clamp(15px, 1.2vw, 17px)/1.8 var(--body); color: var(--muted); max-width: 36ch; }
-  .tpl .open{
-    display: inline-block; margin-top: 26px;
+  .open{
+    display: inline-block;
     font: 600 11px/1 var(--disp); letter-spacing: 1.5px; text-transform: uppercase;
     color: var(--ink); white-space: nowrap;
     border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: opacity .2s ease;
   }
+  .open:hover{ opacity: .6; }
+  .tpl .open{ margin-top: 26px; }
   .tpl:hover .open{ opacity: .6; }
   .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 655 / 700; }
   .tpl-media img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
@@ -495,6 +497,7 @@
     width: 92px; height: 92px; border-radius: 50%; object-fit: cover;
   }
   .founder blockquote{ font: 400 clamp(20px, 2.5vw, 30px)/1.55 var(--body); max-width: 40ch; margin: 0 auto; }
+  .founder-proof{ margin-top: 16px; }
   .founder .sig{ margin-top: 28px; font: 600 13px/1 var(--disp); letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
 
   /* ---------- pricing (warm wash band) ---------- */
@@ -926,7 +929,8 @@
     <div class="founder rv">
       <span class="founder-portrait"><img src="img/adele-avatar.jpg" alt="Adele Mohsenin, painter" style="object-position:50% 15%"></span>
       <blockquote>“Superb work. I love the design and all my friends love it.”</blockquote>
-      <p class="sig"><a href="https://adele-mohsenin.com" target="_blank" rel="noopener">Adele Mohsenin, painter</a></p>
+      <p class="sig" data-tkey="founder_sig">Adele Mohsenin, painter</p>
+      <p class="founder-proof"><a class="open" href="https://adele-mohsenin.com/" target="_blank" rel="noopener" data-tkey="founder_link">View Adele’s site</a></p>
     </div>
    </div>
   </section>
@@ -1174,6 +1178,8 @@
   };
 
   const H = {
+    founder_sig: 'Adele Mohsenin, pintora',
+    founder_link: 'Ver la web de Adele',
     cform_note: '¿Prefieres el correo? <a href="mailto:info@saora.co?subject=Vista%20previa%20gratuita">info@saora.co</a>',
     footer_fine: '© 2026 Saora, webs de porfolio para artistas · <a href="mailto:info@saora.co">info@saora.co</a>',
     how_h2: 'Tu único trabajo es una hoja de cálculo y una carpeta de fotos.',
