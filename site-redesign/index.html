@@ -279,12 +279,14 @@
     border: 1px solid var(--line); overflow: hidden;
     aspect-ratio: 21 / 9; margin-bottom: clamp(48px, 7vh, 96px);
   }
-  .how-visual img{ width: 100%; height: 100%; object-fit: cover; }
+  .how-visual img,
+  .how-visual video{ width: 100%; height: 100%; object-fit: cover; display: block; }
   /* the taller mobile box crops 25% off the width, so anchor left: the laptop and
      its spreadsheet are the point of the shot, and centring cuts the first column */
   @media (max-width: 700px){
     .how-visual{ aspect-ratio: 16 / 10; }
-    .how-visual img{ object-position: left center; }
+    .how-visual img,
+    .how-visual video{ object-position: left center; }
   }
   .how-grid{
     display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(48px, 6vw, 120px);
@@ -697,7 +699,10 @@
     <h2 class="sec-title split" data-tkey="how_h2">Your whole job is a spreadsheet and a folder of photos.</h2>
 
     <div class="how-visual rv">
-      <img src="img/how-worktable.jpg" alt="A laptop on a studio worktable showing a spreadsheet listing canvas inventory, an oil paint order and a gallery meeting, while behind it a painter works at her easel" loading="lazy">
+      <video class="how-media" poster="img/how-worktable.jpg" muted loop playsinline preload="none"
+             aria-label="A laptop on a studio worktable showing a spreadsheet listing canvas inventory, an oil paint order and a gallery meeting, while behind it a painter works at her easel">
+        <source src="video/artist-video.mp4" type="video/mp4">
+      </video>
     </div>
 
     <div class="how-grid">
@@ -1354,26 +1359,6 @@
     requestAnimationFrame(() => requestAnimationFrame(runIntro));
   }
 
-  // ---- mouse parallax on the collage columns (eased, desktop pointers only)
-  if (!reduced && matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const cols = [...document.querySelectorAll('.art-col')];
-    const main = document.querySelector('.hero-main');
-    let tx = 0, ty = 0, cx = 0, cy = 0;
-    main.addEventListener('mousemove', (e) => {
-      const r = main.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - .5;
-      ty = (e.clientY - r.top) / r.height - .5;
-    });
-    main.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
-    (function loop(){
-      cx += (tx - cx) * .05; cy += (ty - cy) * .05;
-      cols.forEach((c, i) => {
-        const d = i === 0 ? 14 : -24; // opposing depths = parallax
-        c.style.transform = 'translate(' + (cx * d).toFixed(2) + 'px,' + (cy * d).toFixed(2) + 'px)';
-      });
-      requestAnimationFrame(loop);
-    })();
-  }
 
   // ---- scroll reveals for the rest of the page (hero handles its own timing)
   const io = new IntersectionObserver((es) => {
@@ -1422,10 +1407,32 @@
 </script>
 <script>
 // How-it-works image: gentle zoom-drift tied to scroll position (clipped by the band's
+// The how-it-works clip only runs while it is on screen: preload="none" plus this
+// means it costs nothing until scrolled to, and nothing at all under reduced motion,
+// where the poster frame carries the same information.
+(function(){
+  var v = document.querySelector('.how-visual video');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)){ v.play().catch(function(){}); return; }
+  new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) v.play().catch(function(){});   // rejected autoplay leaves the poster
+      else v.pause();
+    });
+  }, { threshold: 0.25 }).observe(v);
+  // browsers pause video-only media in hidden tabs to save power, and the observer
+  // will not fire again on return, so resume it explicitly
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    var r = v.getBoundingClientRect();
+    if (r.top < innerHeight && r.bottom > 0) v.play().catch(function(){});
+  });
+})();
+
 // overflow, so it reads as depth rather than movement). Skipped for reduced motion.
 (function(){
   var wrap = document.querySelector('.how-visual');
-  var img = wrap && wrap.querySelector('img');
+  var img = wrap && wrap.querySelector('img, video');
   if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   img.style.willChange = 'transform';
   var ticking = false;
