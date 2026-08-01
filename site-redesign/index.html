@@ -1010,7 +1010,7 @@
             </div>
             <button type="submit" class="btn">Send your work</button>
             <p class="cform-err" id="previewErr">Something went wrong sending that. Try again, or email us directly below.</p>
-            <p class="cform-note">Prefer email? <a href="mailto:threeglovesdesign@gmail.com?subject=Free%20website%20preview">threeglovesdesign@gmail.com</a></p>
+            <p class="cform-note" data-tkey="cform_note">Prefer email? <a href="mailto:info@saora.co?subject=Free%20website%20preview">info@saora.co</a></p>
           </form>
 
           <div class="cform-sent" id="previewSent" hidden>
@@ -1032,7 +1032,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#contact">Contact</a>
     </div>
-    <p class="fine">© 2026 Saora, portfolio websites for artists · <a href="mailto:threeglovesdesign@gmail.com">threeglovesdesign@gmail.com</a></p>
+    <p class="fine" data-tkey="footer_fine">© 2026 Saora, portfolio websites for artists · <a href="mailto:info@saora.co">info@saora.co</a></p>
   </footer>
 
 <script src="js/gsap.min.js"></script>
@@ -1155,6 +1155,8 @@
   };
 
   const H = {
+    cform_note: '¿Prefieres el correo? <a href="mailto:info@saora.co?subject=Vista%20previa%20gratuita">info@saora.co</a>',
+    footer_fine: '© 2026 Saora, webs de porfolio para artistas · <a href="mailto:info@saora.co">info@saora.co</a>',
     how_h2: 'Tu único trabajo es una hoja de cálculo y una carpeta de fotos.',
     how_note: '<strong>Próximamente:</strong> autopublicación, guarda tu hoja y la web se actualiza sola. Sin correos, sin esperas.',
     tpl_h2: 'Distintos estilos. <span class="lt">La misma experiencia sin esfuerzo.</span>',
