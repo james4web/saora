@@ -424,7 +424,7 @@
   .dom-mail span{ color: var(--accent); font-weight: 700; }
 
   /* ---------- brush-stroke band edges (unique stroke per band) ---------- */
-  .proc-band{ background: var(--accent); }
+  .proc-band{ background: var(--dark); }
   .brush-band{ position: relative; }
   .brush-band::before, .brush-band::after{
     content: ''; position: absolute; left: 0; right: 0; height: 90px;
@@ -432,7 +432,6 @@
   }
   .brush-band::before{ top: -89px; }
   .brush-band::after{ bottom: -89px; transform: scale(-1); }
-  .proc-band::before, .proc-band::after{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cg fill='%239c0202'%3E%3Cpath d='M0,90 L0,46 Q12,46 24,45 Q36,45 47,41 Q59,41 71,45 Q78,45 85,39 Q100,39 115,33 Q131,33 148,35 Q161,35 174,28 Q186,28 197,22 Q210,22 223,22 Q235,22 248,22 Q257,22 266,34 Q277,34 287,40 Q294,40 301,43 Q312,43 324,27 Q335,27 345,26 Q361,26 378,22 Q386,22 395,22 Q411,22 428,22 Q441,22 454,22 Q461,22 468,28 Q482,28 497,22 Q503,22 509,22 Q522,22 536,22 Q553,22 570,22 Q580,22 590,29 Q596,29 602,36 Q615,36 627,29 Q635,29 643,30 Q656,30 668,43 Q677,43 686,40 Q695,40 704,28 Q710,28 716,30 Q724,30 731,35 Q739,35 746,36 Q756,36 765,38 Q779,38 793,40 Q805,40 817,38 Q828,38 840,27 Q846,27 853,23 Q866,23 880,28 Q893,28 905,23 Q919,23 933,22 Q942,22 951,22 Q957,22 964,22 Q970,22 977,22 Q989,22 1002,36 Q1018,36 1035,39 Q1048,39 1060,32 Q1066,32 1072,35 Q1089,35 1106,52 Q1112,52 1119,47 Q1126,47 1133,45 Q1139,45 1146,48 Q1153,48 1160,46 Q1167,46 1174,40 Q1190,40 1205,34 Q1217,34 1228,51 Q1241,51 1253,45 Q1266,45 1279,50 Q1293,50 1307,53 Q1319,53 1332,58 Q1339,58 1346,51 Q1358,51 1371,48 Q1385,48 1398,49 Q1414,49 1431,42 Q1440,42 1449,38 Q1457,38 1465,41 Q1476,41 1487,38 Q1500,38 1513,37 Q1528,37 1543,42 Q1553,42 1563,40 Q1571,40 1578,45 Q1589,45 1600,51 L1600,90 Z'/%3E%3Cpath d='M393,27 q58,-3.5 115,0 q-58,3.5 -115,0 z'/%3E%3Cpath d='M310,31 q76,-4.2 152,0 q-76,4.2 -152,0 z'/%3E%3Cpath d='M443,40 q108,-4.1 216,0 q-108,4.1 -216,0 z'/%3E%3Cpath d='M128,37 q47,-2.6 95,0 q-47,2.6 -95,0 z'/%3E%3Cpath d='M958,23 q88,-5.3 176,0 q-88,5.3 -176,0 z'/%3E%3Cpath d='M55,27 q55,-2.6 110,0 q-55,2.6 -110,0 z'/%3E%3Cpath d='M1117,19 q63,-2.7 126,0 q-63,2.7 -126,0 z'/%3E%3Cpath d='M854,31 q78,-4.8 157,0 q-78,4.8 -157,0 z'/%3E%3Cellipse cx='1271' cy='41' rx='4.1' ry='1.9'/%3E%3Cellipse cx='756' cy='17' rx='2.0' ry='1.1'/%3E%3Cellipse cx='1127' cy='17' rx='2.8' ry='1.4'/%3E%3Cellipse cx='1101' cy='28' rx='3.8' ry='2.4'/%3E%3Cellipse cx='630' cy='36' rx='4.7' ry='2.0'/%3E%3Cellipse cx='1466' cy='34' rx='2.4' ry='1.3'/%3E%3Cellipse cx='990' cy='39' rx='3.1' ry='1.8'/%3E%3Cellipse cx='1383' cy='36' rx='4.8' ry='2.6'/%3E%3Cellipse cx='1030' cy='18' rx='4.2' ry='2.7'/%3E%3Cellipse cx='1015' cy='34' rx='2.6' ry='1.8'/%3E%3Cellipse cx='1540' cy='41' rx='3.6' ry='2.3'/%3E%3Cellipse cx='517' cy='39' rx='4.6' ry='2.3'/%3E%3C/g%3E%3C/svg%3E"); }
   .speed::before, .speed::after{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cg fill='%23111110'%3E%3Cpath d='M0,90 L0,49 Q22,49 45,43 Q62,43 79,43 Q90,43 101,42 Q113,42 125,35 Q135,35 145,33 Q162,33 178,31 Q188,31 197,33 Q216,33 234,40 Q248,40 262,38 Q279,38 296,35 Q306,35 316,39 Q334,39 351,41 Q362,41 374,38 Q394,38 415,32 Q425,32 436,44 Q456,44 477,41 Q490,41 503,46 Q519,46 536,40 Q556,40 576,45 Q588,45 601,52 Q618,52 635,46 Q658,46 681,34 Q692,34 703,26 Q715,26 727,22 Q750,22 772,22 Q781,22 790,22 Q800,22 809,23 Q829,23 848,22 Q859,22 869,24 Q888,24 906,22 Q917,22 927,22 Q947,22 966,22 Q978,22 989,27 Q999,27 1009,33 Q1028,33 1048,32 Q1061,32 1074,34 Q1084,34 1094,26 Q1105,26 1116,30 Q1131,30 1146,33 Q1159,33 1173,26 Q1194,26 1216,31 Q1239,31 1262,29 Q1271,29 1280,33 Q1295,33 1309,25 Q1328,25 1346,32 Q1361,32 1376,34 Q1398,34 1421,29 Q1438,29 1454,37 Q1466,37 1479,52 Q1498,52 1518,54 Q1531,54 1545,51 Q1558,51 1571,49 Q1585,49 1600,54 Q1600,54 1600,50 L1600,90 Z'/%3E%3Cpath d='M394,20 q47,-3.1 94,0 q-47,3.1 -94,0 z'/%3E%3Cpath d='M1146,17 q80,-3.9 160,0 q-80,3.9 -160,0 z'/%3E%3Cpath d='M188,25 q85,-5.4 171,0 q-85,5.4 -171,0 z'/%3E%3Cpath d='M370,20 q108,-5.9 216,0 q-108,5.9 -216,0 z'/%3E%3Cpath d='M861,35 q43,-3.1 87,0 q-43,3.1 -87,0 z'/%3E%3Cpath d='M505,36 q52,-2.4 103,0 q-52,2.4 -103,0 z'/%3E%3Cellipse cx='1164' cy='23' rx='3.5' ry='1.7'/%3E%3Cellipse cx='141' cy='39' rx='3.5' ry='1.6'/%3E%3Cellipse cx='1533' cy='39' rx='2.0' ry='0.8'/%3E%3Cellipse cx='967' cy='14' rx='3.7' ry='2.0'/%3E%3Cellipse cx='1119' cy='28' rx='3.8' ry='2.5'/%3E%3Cellipse cx='955' cy='29' rx='2.5' ry='1.1'/%3E%3Cellipse cx='163' cy='37' rx='2.1' ry='1.1'/%3E%3Cellipse cx='511' cy='30' rx='3.1' ry='2.0'/%3E%3C/g%3E%3C/svg%3E"); }
   @media (max-width: 900px){
     .brush-band::before, .brush-band::after{ height: 48px; background-size: 800px 100%; background-position: left center; }
@@ -715,7 +714,7 @@
           <p class="tpl-desc">Warm, serif, classic. A quiet gallery feel for figurative and traditional work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-tall-editorial.webp" alt="Editorial template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-shot-editorial.jpg" alt="Editorial template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">
@@ -724,7 +723,7 @@
           <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-tall-gallery.webp" alt="Gallery template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-shot-gallery.jpg" alt="Gallery template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">
@@ -733,7 +732,7 @@
           <p class="tpl-desc">Dark, dramatic, organised in series. Made for a career’s worth of work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-tall-collection.webp" alt="Collection template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-shot-collection.jpg" alt="Collection template" loading="lazy"></div>
       </a>
     </div>
 
@@ -795,7 +794,7 @@
   </section>
 
   <!-- ============ PROCESS ============ -->
-  <section class="proc-band brush-band">
+  <section class="proc-band">
    <div class="sec">
     <p class="eyebrow rv">The process</p>
     <h2 class="sec-title split" data-tkey="proc_h2">Four simple steps, <span class="lt">a few days.</span></h2>
@@ -1344,6 +1343,34 @@
       });
     });
   })();
+</script>
+<script>
+// How-it-works image: gentle zoom-drift tied to scroll position (clipped by the band's
+// overflow, so it reads as depth rather than movement). Skipped for reduced motion.
+(function(){
+  var wrap = document.querySelector('.how-visual');
+  var img = wrap && wrap.querySelector('img');
+  if (!img || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  img.style.willChange = 'transform';
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var r = wrap.getBoundingClientRect();
+    var vh = window.innerHeight;
+    if (r.bottom < 0 || r.top > vh) return;                 // off-screen: nothing to do
+    var p = (vh - r.top) / (vh + r.height);                 // 0 entering → 1 leaving
+    p = Math.min(1, Math.max(0, p));
+    var scale = 1.14 - 0.14 * p;                            // settles to 1 as it passes
+    var ty = -6 * (1 - p);                                  // drifts up into place
+    img.style.transform = 'scale(' + scale.toFixed(4) + ') translateY(' + ty.toFixed(2) + '%)';
+  }
+  function onScroll(){
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll, { passive: true });
+  update();
+})();
 </script>
 </body>
 </html>
