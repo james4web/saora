@@ -1,0 +1,42 @@
+<!-- Saora email signature.
+
+     Two deliberate constraints, both learned the hard way:
+
+     1. No text colour is set anywhere. Mail clients in dark mode do not reliably
+        invert inline-styled text, so a hardcoded dark hex renders black-on-black.
+        Letting colour inherit means the client picks it correctly in both modes.
+        Hierarchy therefore comes from typeface and size, not colour.
+     2. No images. They are blocked by default in many clients, arrive as phantom
+        attachments, and break in dark mode.
+
+     The brass rule is the only brand colour: it is a background, not text, so it
+     cannot fail a contrast check. It sits in its own nested table because a width
+     on a cell would otherwise constrain the whole single column and wrap every line.
+
+     Paste everything below into your mail client's signature field. -->
+<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+  <tr>
+    <td style="padding:0 0 11px 0;">
+      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">
+        <tr>
+          <td width="34" height="2" bgcolor="#c9a24d" style="width:34px;height:2px;background-color:#c9a24d;font-size:0;line-height:0;mso-line-height-rule:exactly;">&nbsp;</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="font-family:Georgia,'Times New Roman',serif;font-size:17px;line-height:1.3;">James Doran</td>
+  </tr>
+  <tr>
+    <td style="padding-top:4px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.5;">Saora, portfolio websites for artists</td>
+  </tr>
+  <tr>
+    <td style="padding-top:9px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;">
+      <a href="https://saora.co" style="text-decoration:underline;">saora.co</a>
+      &nbsp;&middot;&nbsp;
+      <a href="mailto:info@saora.co" style="text-decoration:underline;">info@saora.co</a>
+      &nbsp;&middot;&nbsp;
+      <a href="https://www.instagram.com/saora.co" style="text-decoration:underline;">Instagram</a>
+    </td>
+  </tr>
+</table>
