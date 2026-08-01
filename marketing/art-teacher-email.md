@@ -6,7 +6,7 @@ students who need portfolio sites), plus the student-facing version they can for
 **Before sending:**
 - Personalise the opener with something specific (course name, school, "your BA Fine Art finalists").
   Generic reads as mass-mail and halves your odds.
-- Student rate = **€120 setup + €120/year** (half the usual €200 setup). Now live on saora.co.
+- Student rate = **free setup, then €200/year** (standard is €120 setup + €200/year). Now live on saora.co.
 - Demo link = the Collection demo (closest to a real emerging-artist portfolio), or a flagship
   real-artist demo once built.
 
@@ -31,7 +31,7 @@ students who need portfolio sites), plus the student-facing version they can for
 > to switch the fonts and colours and see the work in different styles.
 >
 > I'd happily build any interested student a free preview using their own pieces, no cost or
-> obligation. The student rate is €120 to set up and €120 a year, half the usual setup fee.
+> obligation. For students there is no setup fee at all, just €200 a year after that.
 >
 > Would you mind passing this along to your final-years? No pressure at all. I just think it might
 > genuinely help them as they start putting their work out there.
@@ -60,7 +60,7 @@ students who need portfolio sites), plus the student-facing version they can for
 > see the work in different styles.
 >
 > If you want, I'll build you a free preview with a few of your own pieces first, no cost or
-> obligation, just so you can see it. For students it's €120 to set up and €120 a year after that.
+> obligation, just so you can see it. For students there's no setup fee, just €200 a year after that.
 >
 > If you're interested, just send me 4 to 6 images and your name and I'll put something together.
 >

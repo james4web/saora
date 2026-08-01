@@ -109,7 +109,7 @@ This is where the product does the selling:
   `[preview-url]/?pairing=print-room&palette=gesso` — "try the four styles, send me the one you love"
 - The style panel turns their taste into a config value. Their reply is a deployable setting.
 
-Then the ask: €200 setup + €120/year to make it their real site on their domain.
+Then the ask: €120 setup + €200/year to make it their real site on their domain.
 
 ---
 
