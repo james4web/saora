@@ -328,10 +328,10 @@
   }
   .open:hover{ opacity: .6; }
   .tpl .open{ margin-top: 26px; }
-  .tpl:hover .open{ opacity: .6; }
-  .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 655 / 700; }
-  .tpl-media img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
-  .tpl:hover .tpl-media img{ transform: scale(1.03); }
+  .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 655 / 550; }
+  /* the shot is a tall capture of the whole page; JS pans it as the row crosses the
+     screen. No transition and no hover transform here: both would fight that. */
+  .tpl-media img{ width: 100%; height: auto; display: block; will-change: transform; }
   .tpl-note{ margin-top: clamp(56px, 9vh, 100px); font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
   @media (max-width: 900px){
     /* nth-child variants are repeated here because the desktop alternation rules
@@ -773,7 +773,7 @@
           <p class="tpl-desc">Warm, serif, classic. A quiet gallery feel for figurative and traditional work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-shot-editorial.jpg" alt="Editorial template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-tall-editorial.jpg" alt="Editorial template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-sidebar.netlify.app/" target="_blank" rel="noopener">
@@ -782,7 +782,7 @@
           <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-shot-gallery.jpg" alt="Gallery template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-tall-gallery.jpg" alt="Gallery template" loading="lazy"></div>
       </a>
 
       <a class="tpl rv" href="https://websitesforartists-collection.netlify.app/" target="_blank" rel="noopener">
@@ -791,7 +791,7 @@
           <p class="tpl-desc">Dark, dramatic, organised in series. Made for a career’s worth of work.</p>
           <span class="open">Open</span>
         </div>
-        <div class="tpl-media"><img src="img/tpl-shot-collection.jpg" alt="Collection template" loading="lazy"></div>
+        <div class="tpl-media"><img src="img/tpl-tall-collection.jpg" alt="Collection template" loading="lazy"></div>
       </a>
     </div>
 
@@ -1402,6 +1402,36 @@
   })();
 </script>
 <script>
+// Template shots are tall captures of each demo. Pan them as the row crosses the
+// screen, but hold at 0 until the panel is properly visible, so the template's own
+// header and hero are readable before anything moves.
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var START = 0.60;                        // panel top must rise to 60% of the viewport first
+  var boxes = [].slice.call(document.querySelectorAll('.tpl-media'));
+  if (!boxes.length) return;
+  var ticking = false;
+  function update(){
+    ticking = false;
+    for (var i = 0; i < boxes.length; i++){
+      var box = boxes[i], img = box.querySelector('img');
+      if (!img) continue;
+      var r = box.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) continue;
+      var travel = img.offsetHeight - box.clientHeight;
+      if (travel <= 0) continue;
+      var begin = START * innerHeight;
+      var p = (begin - r.top) / (begin + r.height);
+      p = p < 0 ? 0 : p > 1 ? 1 : p;
+      img.style.transform = 'translate3d(0,' + (-travel * p).toFixed(1) + 'px,0)';
+    }
+  }
+  addEventListener('scroll', function(){ if(!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  addEventListener('resize', update, {passive:true});
+  addEventListener('load', update);
+  update();
+})();
+
 // The how-it-works clip only runs while it is on screen: preload="none" plus this
 // means it costs nothing until scrolled to, and nothing at all under reduced motion,
 // where the poster frame carries the same information.
