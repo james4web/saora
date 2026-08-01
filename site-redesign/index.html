@@ -283,7 +283,10 @@
     gap: clamp(32px, 5vw, 88px); align-items: center;
     color: inherit; text-decoration: none;
   }
-  .tpl:nth-child(even) .tpl-media{ order: -1; }  /* alternate image side per row */
+  /* alternate image side per row. The column widths swap too, so the image always
+     sits in the wide track and every row's media box stays the same size. */
+  .tpl:nth-child(even){ grid-template-columns: 1.35fr 1fr; }
+  .tpl:nth-child(even) .tpl-media{ order: -1; }
   .tpl-info h3{
     font: 600 clamp(30px, 3vw, 46px)/1.1 var(--head); letter-spacing: -0.015em;
     margin-bottom: 18px;
@@ -296,7 +299,7 @@
     border-bottom: 1px solid var(--accent); padding-bottom: 3px; transition: opacity .2s ease;
   }
   .tpl:hover .open{ opacity: .6; }
-  .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 4 / 5; }
+  .tpl-media{ border: 1px solid var(--line); overflow: hidden; aspect-ratio: 655 / 700; }
   .tpl-media img{ width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform 1.2s var(--ease); }
   .tpl:hover .tpl-media img{ transform: scale(1.03); }
   .tpl-note{ margin-top: clamp(56px, 9vh, 100px); font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; }
