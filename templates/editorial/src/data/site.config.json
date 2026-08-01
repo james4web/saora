@@ -1,19 +1,19 @@
 {
   "artist": {
     "name": "Vivienne Marsh",
-    "tagline": "Pintora figurativa — óleo sobre lino",
-    "statement": "Una obra centrada en los estados psicológicos, el peso de las figuras en el espacio y la violencia silenciosa de la quietud.",
-    "availability": "Disponible para encargos",
-    "location": "Valencia · trabajando internacionalmente",
+    "tagline": "Figurative painter — oil on linen",
+    "statement": "Work concerned with psychological states, the weight of figures in space and the quiet violence of stillness.",
+    "availability": "Available for commissions",
+    "location": "Valencia · working internationally",
     "email": "studio@example.com",
-    "bio": "Vivienne Marsh es una pintora figurativa que trabaja al óleo. Sus lienzos beben del lenguaje del expresionismo de principios del siglo XX — gesto crudo, color comprimido, figuras al borde de la compostura. Ha expuesto en muestras individuales y colectivas por toda Europa y su obra forma parte de colecciones privadas en Austria, Alemania y el Reino Unido.",
+    "bio": "Vivienne Marsh is a figurative painter working in oil. Her canvases draw on the language of expressionism: exposed line, worked surfaces and figures caught between composure and collapse. She paints from life and from memory, usually at the same scale as the body.",
     "social": [
       {
         "label": "Instagram",
         "url": "https://instagram.com"
       },
       {
-        "label": "Correo",
+        "label": "Email",
         "url": "mailto:studio@example.com"
       }
     ]
@@ -27,43 +27,43 @@
   },
   "credit": {
     "show": true,
-    "label": "Hecho con Saora",
+    "label": "Made with Saora",
     "url": "https://saora.co"
   },
   "exhibitions": [
     {
       "year": 2026,
-      "title": "El teatro silencioso",
+      "title": "The Quiet Theatre",
       "venue": "Galerie Steiner",
-      "city": "Viena",
+      "city": "Vienna",
       "type": "solo"
     },
     {
       "year": 2025,
-      "title": "Nueva figuración",
+      "title": "New Figuration",
       "venue": "Kunstverein Mitte",
-      "city": "Berlín",
+      "city": "Berlin",
       "type": "group"
     },
     {
       "year": 2024,
-      "title": "Estudios de figura",
+      "title": "Figure Studies",
       "venue": "Linden Contemporary",
-      "city": "Londres",
+      "city": "London",
       "type": "group"
     },
     {
       "year": 2023,
-      "title": "Quietud",
+      "title": "Stillness",
       "venue": "Galerie Steiner",
-      "city": "Viena",
+      "city": "Vienna",
       "type": "solo"
     },
     {
       "year": 2022,
-      "title": "Al borde de la compostura",
+      "title": "At the Edge of Composure",
       "venue": "Haus der Kunst",
-      "city": "Múnich",
+      "city": "Munich",
       "type": "group"
     }
   ]

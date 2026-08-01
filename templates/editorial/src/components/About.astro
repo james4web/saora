@@ -5,13 +5,13 @@ const { statement, bio, social } = config.artist;
 
 <section class="about" id="about">
   <header class="about__head reveal">
-    <h2 class="eyebrow">Sobre</h2>
+    <h2 class="eyebrow">About</h2>
   </header>
   <div class="about__layout">
     <p class="about__statement reveal">{statement}</p>
     <div class="about__side reveal">
       <p class="about__bio">{bio}</p>
-      <nav class="about__social" aria-label="Redes">
+      <nav class="about__social" aria-label="Social">
         {social.map((s) => <a href={s.url} rel="noopener">{s.label} ↗</a>)}
       </nav>
     </div>

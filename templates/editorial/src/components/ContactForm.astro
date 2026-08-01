@@ -5,13 +5,13 @@ const { name } = config.artist;
 
 <section class="contact" id="contact">
   <header class="contact__head reveal">
-    <h2 class="eyebrow">Contacto</h2>
+    <h2 class="eyebrow">Contact</h2>
   </header>
   <div class="contact__layout">
     <div class="contact__lead reveal">
-      <p class="contact__title">Consultas y encargos</p>
+      <p class="contact__title">Enquiries and commissions</p>
       <p class="contact__sub">
-        Para ventas, encargos o consultas de exposición, escríbeme — {name.split(' ')[0]} responde personalmente.
+        For sales, commissions or exhibition enquiries, get in touch — {name.split(' ')[0]} replies personally.
       </p>
     </div>
 
@@ -19,24 +19,24 @@ const { name } = config.artist;
       <!-- Phase 2: point this at Netlify Forms / Formspree (see README) -->
       <form data-contact method="post" novalidate>
         <div class="field">
-          <label for="cf-name">Nombre</label>
+          <label for="cf-name">Name</label>
           <input id="cf-name" name="name" type="text" autocomplete="name" required />
           <span class="field__error" data-error-for="name" aria-live="polite"></span>
         </div>
         <div class="field">
-          <label for="cf-email">Correo</label>
+          <label for="cf-email">Email</label>
           <input id="cf-email" name="email" type="email" autocomplete="email" required />
           <span class="field__error" data-error-for="email" aria-live="polite"></span>
         </div>
         <div class="field">
-          <label for="cf-message">Mensaje</label>
+          <label for="cf-message">Message</label>
           <textarea id="cf-message" name="message" rows="5" required></textarea>
           <span class="field__error" data-error-for="message" aria-live="polite"></span>
         </div>
-        <button class="contact__submit" type="submit">Enviar mensaje</button>
+        <button class="contact__submit" type="submit">Send message</button>
       </form>
       <p class="contact__success" data-contact-success hidden tabindex="-1">
-        Gracias — tu mensaje se ha enviado. Te responderé pronto.
+        Thank you — your message has been sent. I’ll reply soon.
       </p>
     </div>
   </div>

@@ -7,10 +7,10 @@ const home = Astro.url.pathname === '/' ? '' : '/';
 
 <header class="site-header" id="top">
   <a class="site-header__name" href={home || '#top'}>{name}</a>
-  <nav class="site-header__nav" aria-label="Principal">
-    <a href={`${home}#work`}>Obra</a>
-    <a href={`${home}#about`}>Sobre</a>
-    <a href={`${home}#contact`}>Contacto</a>
+  <nav class="site-header__nav" aria-label="Primary">
+    <a href={`${home}#work`}>Work</a>
+    <a href={`${home}#about`}>About</a>
+    <a href={`${home}#contact`}>Contact</a>
   </nav>
 </header>
 
