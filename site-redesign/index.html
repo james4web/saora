@@ -472,13 +472,23 @@
      rather than picked by hand. Offset down a little so it reads as cast light
      rather than a sticker glow. */
   .founder-portrait{ position: relative; display: block; width: 92px; height: 92px; margin: 0 auto 30px; }
+  /* the halo blooms outward from the portrait when the band arrives. --halo is
+     flipped 0 -> 1 by JS; opacity and transform read it through calc(), so the
+     transitions below do the easing (custom properties alone do not animate). */
+  .founder-portrait{ --halo: 0; }
   .founder-portrait::before{
     content: ''; position: absolute; inset: -166%; z-index: 0; pointer-events: none;
     background: url('img/adele-avatar.jpg') 50% 15% / cover no-repeat;
     border-radius: 50%;
     filter: blur(60px) saturate(1.8);
-    opacity: .21;
-    transform: translateY(18px);
+    opacity: calc(.21 * var(--halo));
+    transform: translateY(18px) scale(calc(.35 + .65 * var(--halo)));
+    transition: opacity 1.5s var(--ease), transform 1.9s var(--ease);
+  }
+  .founder-portrait.lit{ --halo: 1; }
+  @media (prefers-reduced-motion: reduce){
+    .founder-portrait{ --halo: 1; }
+    .founder-portrait::before{ transition: none; }
   }
   .founder img{
     position: relative; z-index: 1;
@@ -1398,6 +1408,22 @@
   })();
 </script>
 <script>
+// Testimonial halo: bloom it outward once the portrait is properly on screen.
+(function(){
+  var el = document.querySelector('.founder-portrait');
+  if (!el) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)){
+    el.classList.add('lit'); return;
+  }
+  new IntersectionObserver(function(entries, obs){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      el.classList.add('lit');      // one-way: a reveal, not a scrub
+      obs.disconnect();
+    });
+  }, { threshold: 0.6 }).observe(el);
+})();
+
 // Template shots are tall captures of each demo. Pan them as the row crosses the
 // screen, but hold at 0 until the panel is properly visible, so the template's own
 // header and hero are readable before anything moves.
