@@ -38,7 +38,7 @@ const modules = import.meta.glob<{ default: ImageMetadata }>(
 /* ---------------- filename parsing ---------------- */
 
 const SMALL_WORDS = new Set(['the', 'of', 'in', 'as', 'a', 'an', 'and', 'after', 'at', 'on', 'da', 'de']);
-const ARTIST_TOKENS = /\b(lynn|lino|savery|schiele|egon|mackintosh|charles)\b/gi;
+const ARTIST_TOKENS = /\b(schiele|egon|mackintosh|charles)\b/gi;
 
 function titleCase(words: string[]): string {
   return words
