@@ -461,21 +461,7 @@
   .dom-mail{ font: 400 13px/1.5 var(--body); color: var(--muted); }
   .dom-mail span{ color: var(--accent); font-weight: 700; }
 
-  /* ---------- brush-stroke band edges (unique stroke per band) ---------- */
   .proc-band{ background: var(--dark); }
-  .brush-band{ position: relative; }
-  .brush-band::before, .brush-band::after{
-    content: ''; position: absolute; left: 0; right: 0; height: 90px;
-    background-size: 100% 100%; background-repeat: no-repeat; pointer-events: none;
-  }
-  .brush-band::before{ top: -89px; }
-  .brush-band::after{ bottom: -89px; transform: scale(-1); }
-  .speed::before, .speed::after{ background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 90' preserveAspectRatio='none'%3E%3Cg fill='%23111110'%3E%3Cpath d='M0,90 L0,49 Q22,49 45,43 Q62,43 79,43 Q90,43 101,42 Q113,42 125,35 Q135,35 145,33 Q162,33 178,31 Q188,31 197,33 Q216,33 234,40 Q248,40 262,38 Q279,38 296,35 Q306,35 316,39 Q334,39 351,41 Q362,41 374,38 Q394,38 415,32 Q425,32 436,44 Q456,44 477,41 Q490,41 503,46 Q519,46 536,40 Q556,40 576,45 Q588,45 601,52 Q618,52 635,46 Q658,46 681,34 Q692,34 703,26 Q715,26 727,22 Q750,22 772,22 Q781,22 790,22 Q800,22 809,23 Q829,23 848,22 Q859,22 869,24 Q888,24 906,22 Q917,22 927,22 Q947,22 966,22 Q978,22 989,27 Q999,27 1009,33 Q1028,33 1048,32 Q1061,32 1074,34 Q1084,34 1094,26 Q1105,26 1116,30 Q1131,30 1146,33 Q1159,33 1173,26 Q1194,26 1216,31 Q1239,31 1262,29 Q1271,29 1280,33 Q1295,33 1309,25 Q1328,25 1346,32 Q1361,32 1376,34 Q1398,34 1421,29 Q1438,29 1454,37 Q1466,37 1479,52 Q1498,52 1518,54 Q1531,54 1545,51 Q1558,51 1571,49 Q1585,49 1600,54 Q1600,54 1600,50 L1600,90 Z'/%3E%3Cpath d='M394,20 q47,-3.1 94,0 q-47,3.1 -94,0 z'/%3E%3Cpath d='M1146,17 q80,-3.9 160,0 q-80,3.9 -160,0 z'/%3E%3Cpath d='M188,25 q85,-5.4 171,0 q-85,5.4 -171,0 z'/%3E%3Cpath d='M370,20 q108,-5.9 216,0 q-108,5.9 -216,0 z'/%3E%3Cpath d='M861,35 q43,-3.1 87,0 q-43,3.1 -87,0 z'/%3E%3Cpath d='M505,36 q52,-2.4 103,0 q-52,2.4 -103,0 z'/%3E%3Cellipse cx='1164' cy='23' rx='3.5' ry='1.7'/%3E%3Cellipse cx='141' cy='39' rx='3.5' ry='1.6'/%3E%3Cellipse cx='1533' cy='39' rx='2.0' ry='0.8'/%3E%3Cellipse cx='967' cy='14' rx='3.7' ry='2.0'/%3E%3Cellipse cx='1119' cy='28' rx='3.8' ry='2.5'/%3E%3Cellipse cx='955' cy='29' rx='2.5' ry='1.1'/%3E%3Cellipse cx='163' cy='37' rx='2.1' ry='1.1'/%3E%3Cellipse cx='511' cy='30' rx='3.1' ry='2.0'/%3E%3C/g%3E%3C/svg%3E"); }
-  @media (max-width: 900px){
-    .brush-band::before, .brush-band::after{ height: 48px; background-size: 800px 100%; background-position: left center; }
-    .brush-band::before{ top: -47px; }
-    .brush-band::after{ bottom: -47px; }
-  }
   .proc-band .eyebrow{ color: rgba(255,255,255,.6); }
   .proc-band .sec-title{ color: #fff; }
 
@@ -805,7 +791,7 @@
   </section>
 
   <!-- ============ SPEED (dark) ============ -->
-  <section class="speed brush-band" id="speed">
+  <section class="speed" id="speed">
     <div class="speed-inner">
       <p class="eyebrow rv">The invisible part</p>
       <h2 class="split" data-tkey="speed_h2">No more hours optimising images. <span class="lt">It’s automatic.</span></h2>
