@@ -30,6 +30,19 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=swap"></noscript>
 <style>
   /* ---------- Saora v4 — Playfair Display headings / Lato body / Square Peg accent / white ---------- */
+  /* Fallback faces whose metrics are adjusted to match the webfonts exactly, measured by
+     rendering a long sample in each face, plus the woff2 vertical metrics. Without these, async font loading reflows every line of
+     text when the webfont lands, which is a large CLS hit. */
+  @font-face{
+    font-family: 'Playfair fallback';
+    src: local('Georgia'), local('Times New Roman'), local('Times');
+    size-adjust: 98.94%; ascent-override: 109.36%; descent-override: 25.37%; line-gap-override: 0%;
+  }
+  @font-face{
+    font-family: 'Lato fallback';
+    src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto');
+    size-adjust: 99.47%; ascent-override: 99.22%; descent-override: 21.41%; line-gap-override: 0%;
+  }
   :root{
     --paper: #0f0f0e;
     --ink: #f5f3ee;
@@ -50,9 +63,9 @@
     --chip: #23231f;          /* neutral pill background */
     --glass: rgba(15,15,14,.62);  /* frosted ticker band over the hero */
     --veil: rgba(15,15,14,.58);   /* intro overlay */
-    --head: 'Playfair Display', Georgia, serif;             /* large display headings */
-    --disp: 'Lato', 'Helvetica Neue', Arial, sans-serif; /* small headings & labels */
-    --body: 'Lato', 'Helvetica Neue', Arial, sans-serif; /* body */
+    --head: 'Playfair Display', 'Playfair fallback', Georgia, serif;             /* large display headings */
+    --disp: 'Lato', 'Lato fallback', 'Helvetica Neue', Arial, sans-serif; /* small headings & labels */
+    --body: 'Lato', 'Lato fallback', 'Helvetica Neue', Arial, sans-serif; /* body */
     --script: 'Square Peg', cursive;
     --wordmark: 'Cormorant Garamond', Georgia, serif; /* brand accent */
     --gutter: clamp(20px, 4.5vw, 72px);
