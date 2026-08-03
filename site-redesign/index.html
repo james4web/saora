@@ -113,8 +113,8 @@
   }
   .intro-word .il{ opacity: 0; filter: blur(16px); }
   .intro.play .il{
-    animation: introLetter 1.1s var(--ease) forwards;
-    animation-delay: calc(var(--i) * 180ms + 175ms); /* sequential, heavily overlapped = one soft wave (~30% quicker) */
+    animation: introLetter .55s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 90ms + 85ms);  /* sequential, heavily overlapped = one soft wave */
   }
   @keyframes introLetter{
     from{ opacity: 0; filter: blur(16px); }
@@ -1328,15 +1328,15 @@
       const navMark = document.querySelector('nav .wordmark');
       navMark.style.opacity = '0';            // the flying word IS the logo until handoff
       intro.classList.add('play');            // letters resolve in sequence: last ends ~2.0s
-      const FLY = 2100;
-      const FLIGHT = 670;                      // matches the transform transition below
+      const FLY = 1100;
+      const FLIGHT = 500;                      // matches the transform transition below
       const HOLD = 0;                          // veil lifts the instant the word lands
       setTimeout(() => {
         // shared-element flight: send the resolved wordmark onto the nav logo (over the still-up blur)
         const word = intro.querySelector('.intro-word');
         const r1 = word.getBoundingClientRect();
         const r2 = navMark.getBoundingClientRect();
-        word.style.transition = 'transform .67s cubic-bezier(.72, 0, .26, 1)';
+        word.style.transition = 'transform .5s cubic-bezier(.72, 0, .26, 1)';
         word.style.transform = 'translate(' + (r2.left - r1.left).toFixed(1) + 'px,'
                                             + (r2.top - r1.top).toFixed(1) + 'px)'
                              + ' scale(' + (r2.width / r1.width).toFixed(4) + ')';
@@ -1345,11 +1345,9 @@
       setTimeout(revealScript, FLY + FLIGHT + HOLD + 400); // "Reinvented" writes itself on, a beat after the hero is revealed
       setTimeout(() => { navMark.style.opacity = ''; intro.remove(); }, FLY + FLIGHT + HOLD + 800);
     };
-    // wait for the serif so the letters resolve in the right face (900ms cap)
-    Promise.race([
-      document.fonts.load('500 120px "Cormorant Garamond"'),
-      new Promise(r => setTimeout(r, 900))
-    ]).then(begin, begin);
+    // Start immediately. Waiting on Cormorant cost up to 900ms of LCP for a single
+    // animated word; if it lands late the fallback serif carries it for a beat.
+    begin();
   };
   let introSeen = false;
   try { introSeen = sessionStorage.getItem('saora_intro') === '1'; } catch (e) {}
