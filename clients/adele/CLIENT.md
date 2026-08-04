@@ -20,12 +20,12 @@
 - **Images:** 13 in (featured set). ⚠️ `Marques-de-los-Aquas.avif` = INSTAGRAM SCREENSHOT (username bar visible) — replace. 5 files < 1600px (Hugs 659px smallest) — request originals when convenient.
 - **✅ REAL CONTENT LIVE on preview (Jul 9):** 12 works, her series, bio, statement (statement + availability line DRAFTED by us — get her sign-off). Copy-pass flags: 'Marques de los Aquas' likely 'Marqués de Dos Aguas'; title caps inconsistent (Lonja valencia / Self portrait); mediums verbatim ('Oil and canvas', 'On canvas with oil'). Landscapes cover Two-boats.avif has no work row -> falls back to Vuelo.
 - **Drive images folder:** TBD
-- **Contact email (enquiries go to):** adele@yahoo.com (from her sheet — confirm)
+- **Contact email (enquiries go to):** adeleart61@gmail.com (updated Jul 2026 at her request; was adele@yahoo.com). ⚠️ An email change is TWO places: site config AND the Netlify form-notification hook (`6a4f6996f55bb500dfc05b1e`) — update both or enquiries keep going to the old inbox.
 
 ## Business
 - **Setup fee paid:** TBD
 - **Renewal:** €120/yr — due TBD (calendar reminder set: no)
-- **Notes:** ✅ CONTACT FORM WIRED (Jul 9): Netlify form `contact` id `6a4f6497dc719e00070dd6f3`, email notification -> adele@yahoo.com (hook `6a4f6996f55bb500dfc05b1e`), ignore_html_forms=false. Enquire mailto buttons already worked. **Custom domain coming in a few days — Netlify Forms + notification carry over automatically, no re-wiring.**
+- **Notes:** ✅ CONTACT FORM WIRED (Jul 9): Netlify form `contact` id `6a4f6497dc719e00070dd6f3`, email notification -> adeleart61@gmail.com (hook `6a4f6996f55bb500dfc05b1e`), ignore_html_forms=false. Enquire mailto buttons already worked. **Custom domain coming in a few days — Netlify Forms + notification carry over automatically, no re-wiring.**
 - **Prev notes:** Chose Collection. Requested teal bg + gold display headings (her inspector mockups, Jul 2026) — built via theme.colors.
 
 ---
