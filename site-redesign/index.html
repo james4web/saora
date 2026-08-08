@@ -21,15 +21,47 @@
 <meta name="theme-color" content="#0f0f0e">
 <link rel="icon" href="/favicon.svg">
 <script>document.documentElement.classList.add('js');</script><!-- set before first paint so the intro overlay covers the hero immediately (no flash) -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/playfairdisplay/v39/nuFiD-vYSZviVYUb_rj3ij__anPXDTzYgEM86xQ.woff2">
-<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.gstatic.com/s/lato/v25/S6u8w4BMUTPHjxsAXC-qNiXg7Q.woff2">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=optional">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=optional" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lato:ital,wght@0,400;0,700;1,400&family=Square+Peg&family=Cormorant+Garamond:wght@500&display=optional"></noscript>
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/playfair-display-500-600-700.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lato-400.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lato-700.woff2">
 <style>
   /* ---------- Saora v4 — Playfair Display headings / Lato body / Square Peg accent / white ---------- */
+  /* Self-hosted webfonts (latin subsets). Same-origin + preloaded, so they are
+     ready at first paint; font-display swap is the safety net, and the metric-matched
+     fallbacks below make any late swap invisible. Previously these came from the
+     Google Fonts CSS loaded async with display=optional, which meant the fonts
+     missed their 100ms window on every first visit and never rendered at all. */
+  @font-face{
+    font-family: 'Playfair Display'; font-style: normal; font-weight: 500 700;
+    font-display: swap; src: url('fonts/playfair-display-500-600-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+  @font-face{
+    font-family: 'Lato'; font-style: normal; font-weight: 400;
+    font-display: swap; src: url('fonts/lato-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+  @font-face{
+    font-family: 'Lato'; font-style: normal; font-weight: 700;
+    font-display: swap; src: url('fonts/lato-700.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+  @font-face{
+    font-family: 'Lato'; font-style: italic; font-weight: 400;
+    font-display: swap; src: url('fonts/lato-400-italic.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+  @font-face{
+    font-family: 'Square Peg'; font-style: normal; font-weight: 400;
+    font-display: swap; src: url('fonts/square-peg-400.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+  @font-face{
+    font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 500;
+    font-display: swap; src: url('fonts/cormorant-garamond-500.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2013-2014, U+2018-201A, U+201C-201E, U+2026, U+2039-203A;
+  }
+
   /* Fallback faces whose metrics are adjusted to match the webfonts exactly, measured by
      rendering a long sample in each face, plus the woff2 vertical metrics. Without these, async font loading reflows every line of
      text when the webfont lands, which is a large CLS hit. */
