@@ -13,8 +13,6 @@
  * The page is deliberately unlinked from the nav — direct URL only.
  */
 import Base from '../layouts/Base.astro';
-import Shell from '../components/Shell.astro';
-import Footer from '../components/Footer.astro';
 import WorkCard from '../components/WorkCard.astro';
 import config from '../data/site.config.json';
 import { getArtworks } from '../data/artworks';
@@ -93,8 +91,18 @@ const AUTOMATED = [
 ---
 
 {demoPanel ? (
-<Base title={`Design system — ${config.artist.name}`} description="The tokens, type, components and data contract behind this site — rendered live from the system itself.">
-  <Shell>
+<Base title="Saora Template System — Design system" description="The tokens, type, components and data contract behind every Saora site — rendered live from the system itself.">
+    <header class="sg-top">
+      <div class="sg-top-brand">
+        <a href="https://saora.co" class="sg-top-mark">Saora</a>
+        <span class="sg-top-sep" aria-hidden="true">·</span>
+        <span class="sg-top-label">Template System</span>
+      </div>
+      <nav class="sg-top-nav" aria-label="Style guide">
+        <a href="/">Collection demo</a>
+        <a href="https://saora.co">saora.co &rarr;</a>
+      </nav>
+    </header>
     <main class="sg">
       <header class="sg-hero">
         <p class="sg-eyebrow">Saora · Collection template</p>
@@ -190,7 +198,7 @@ const AUTOMATED = [
         <div class="sg-section-head">
           <p class="sg-num">04</p>
           <h2 class="sg-h2">Components</h2>
-          <p class="sg-note">Live instances, not screenshots — these are the same components the site renders, fed by the same data module. The header above and footer below are components too.</p>
+          <p class="sg-note">Live instances, not screenshots — these are the same components the site renders, fed by the same data module. The full chrome (Header, Footer, Exhibitions, ContactForm) is on view across the demo pages.</p>
         </div>
         <div class="sg-body">
           <p class="sg-caption">WorkCard — the workhorse. Status drives the sold marker; the image ships in 4 widths:</p>
@@ -243,8 +251,13 @@ const AUTOMATED = [
         </div>
       </section>
     </main>
-    <Footer />
-  </Shell>
+    <footer class="sg-foot">
+      <p class="sg-foot-line">
+        <a href="https://saora.co">Saora</a> — done-for-you websites for artists.
+        This page documents the Collection template; the system it describes is the one rendering it.
+      </p>
+      <p class="sg-foot-meta">Built with Astro · content from a spreadsheet · demo artist: {config.artist.name}</p>
+    </footer>
 </Base>
 ) : (
 <Base title="Not available" description="">
@@ -254,10 +267,48 @@ const AUTOMATED = [
 )}
 
 <style>
+  .sg-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--space-4) var(--gutter);
+    border-bottom: 1px solid var(--line);
+  }
+  .sg-top-brand { display: flex; align-items: baseline; gap: var(--space-2); }
+  .sg-top-mark {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--text-1);
+    color: var(--display-ink);
+    text-decoration: none;
+  }
+  .sg-top-mark:hover { color: var(--accent); }
+  .sg-top-sep { color: var(--ink-muted); }
+  .sg-top-label {
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .sg-top-nav { display: flex; gap: var(--space-4); }
+  .sg-top-nav a {
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+    text-decoration: none;
+  }
+  .sg-top-nav a:hover { color: var(--accent); }
+
   .sg {
     max-width: 72rem;
     margin: 0 auto;
-    padding: calc(var(--space-7) + 56px) var(--gutter) var(--space-7);
+    padding: var(--space-6) var(--gutter) var(--space-7);
   }
   .sg-hero { max-width: 44rem; margin-bottom: var(--space-7); }
   .sg-eyebrow {
@@ -462,6 +513,29 @@ const AUTOMATED = [
     font-family: var(--font-text);
     font-size: var(--text--1);
     line-height: 1.55;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+
+  .sg-foot {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: var(--space-5) var(--gutter) var(--space-6);
+    border-top: 1px solid var(--line);
+  }
+  .sg-foot-line {
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    line-height: 1.6;
+    color: var(--ink-muted);
+    max-width: 46rem;
+    margin: 0 0 var(--space-2);
+  }
+  .sg-foot-line a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+  .sg-foot-line a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .sg-foot-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
     color: var(--ink-muted);
     margin: 0;
   }
