@@ -27,7 +27,7 @@ students who need portfolio sites), plus the student-facing version they can for
 > folder, and I handle the design, the code, and the upkeep. Nothing for them to learn or maintain.
 >
 > If it's useful, here's a site I recently built for a painter: adele-mohsenin.com. You or your
-> students can try the templates here: websitesforartists-collection.netlify.app. There's a panel
+> students can try the templates here: saora-collection.netlify.app. There's a panel
 > to switch the fonts and colours and see the work in different styles.
 >
 > I'd happily build any interested student a free preview using their own pieces, no cost or
@@ -56,7 +56,7 @@ students who need portfolio sites), plus the student-facing version they can for
 > Squarespace site.
 >
 > Here's one I made for a painter: adele-mohsenin.com. You can try the templates here:
-> websitesforartists-collection.netlify.app. There's a panel to switch the fonts and colours and
+> saora-collection.netlify.app. There's a panel to switch the fonts and colours and
 > see the work in different styles.
 >
 > If you want, I'll build you a free preview with a few of your own pieces first, no cost or
