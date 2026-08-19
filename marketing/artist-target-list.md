@@ -8,8 +8,8 @@ and, for schools, who to email.
 
 ## The timing thing (read this first)
 
-**UK and Irish degree shows run June–July. It is now late July 2026. The class of 2026 has just
-graduated.**
+**UK and Irish degree shows ran June–July. It is now mid-August 2026: the class of 2026 graduated
+about six weeks ago, and graduate lists are still live on school sites.**
 
 That cohort is the single best-timed target Saora will have this year:
 
@@ -18,8 +18,9 @@ That cohort is the single best-timed target Saora will have this year:
 - Almost none of them have a real website. Most have Instagram and nothing else.
 - They are at the "what do I do next" moment, which is exactly when people buy.
 
-The next equivalent window is **June 2027**. Do not wait for it. Work this one over the next 4–8
-weeks while the graduate lists are still live on school websites.
+The next equivalent window is **June 2027**. The remaining useful weeks of this one are roughly
+**now to late September**, while grads are still settling and before autumn term redirects the
+teachers' attention. Start this week.
 
 ---
 
