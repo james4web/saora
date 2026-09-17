@@ -7,7 +7,7 @@
     "attribution": "",
     "price": "€999",
     "status": "Available",
-    "medium": "acrilico",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Abstract",
@@ -19,7 +19,7 @@
     "description": "This abstract piece is inspired by the light that dances on the ground with every step you take."
   },
   {
-    "title": "CALA CORTINA",
+    "title": "Cala Cortina",
     "slug": "cala-cortina",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
@@ -71,14 +71,14 @@
     "description": "Acrílico sobre tabla"
   },
   {
-    "title": "MARINA",
+    "title": "Marina",
     "slug": "marina",
     "artist": "Ágata Clemente",
     "artistSlug": "agata-clemente",
     "attribution": "",
     "price": "€1,690",
     "status": "Available",
-    "medium": "TÉCNICA MIXTA SOBRE LIENZO",
+    "medium": "Mixed media on canvas",
     "dimensions": "70 × 89.5 cm",
     "categories": [
       "Abstract"
@@ -89,14 +89,14 @@
     "description": "TÉCNICA MIXTA SOBRE LIENZO"
   },
   {
-    "title": "ARROZALES",
+    "title": "Arrozales",
     "slug": "arrozales",
     "artist": "Arturo Oregui",
     "artistSlug": "arturo-oregui",
     "attribution": "",
     "price": "€585",
     "status": "Available",
-    "medium": "OLEO SOBRE BASTIDOR Y CON MARCO CAJA AMERICANA",
+    "medium": "Oil on canvas, American box frame",
     "dimensions": "60 × 30 cm",
     "categories": [
       "Landscape"
@@ -107,14 +107,14 @@
     "description": ""
   },
   {
-    "title": "EN EL ESPACIO",
+    "title": "En el Espacio",
     "slug": "en-el-espacio",
     "artist": "Arturo Oregui",
     "artistSlug": "arturo-oregui",
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "ÓLEO SOBRE LIENZO",
+    "medium": "Oil on canvas",
     "dimensions": "80 × 60 cm",
     "categories": [
       "Landscape"
@@ -125,14 +125,14 @@
     "description": ""
   },
   {
-    "title": "ENTRE TINIEBLAS",
+    "title": "Entre Tinieblas",
     "slug": "entre-tinieblas",
     "artist": "Ágata Clemente",
     "artistSlug": "agata-clemente",
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "TÉCNICA MIXTA -",
+    "medium": "Mixed media",
     "dimensions": "80 × 100 cm",
     "categories": [
       "Abstract"
@@ -143,7 +143,7 @@
     "description": ""
   },
   {
-    "title": "ERIZOS",
+    "title": "Erizos",
     "slug": "erizos",
     "artist": "Ágata Clemente",
     "artistSlug": "agata-clemente",
@@ -161,7 +161,7 @@
     "description": ""
   },
   {
-    "title": "LA ISLA",
+    "title": "La Isla",
     "slug": "la-isla",
     "artist": "Ágata Clemente",
     "artistSlug": "agata-clemente",
@@ -179,14 +179,14 @@
     "description": ""
   },
   {
-    "title": "DEHESA SALER",
+    "title": "Dehesa Saler",
     "slug": "dehesa-saler",
     "artist": "Arturo Oregui",
     "artistSlug": "arturo-oregui",
     "attribution": "",
     "price": "€450",
     "status": "Available",
-    "medium": "OLEO SOBRE LIENZO CON BASTIDOR",
+    "medium": "Oil on canvas",
     "dimensions": "100 × 50 cm",
     "categories": [
       "Landscape"
@@ -197,14 +197,14 @@
     "description": ""
   },
   {
-    "title": "SOLEDAD",
+    "title": "Soledad",
     "slug": "soledad",
     "artist": "Cula",
     "artistSlug": "maria-jesus-garcia-fuster",
     "attribution": "",
     "price": "€700",
     "status": "Available",
-    "medium": "ACRILICO CON BASTIDOR",
+    "medium": "Acrylic on canvas",
     "dimensions": "130 × 70 cm",
     "categories": [
       "Abstract",
@@ -216,14 +216,14 @@
     "description": ""
   },
   {
-    "title": "FUEGO DE COLORES",
+    "title": "Fuego de Colores",
     "slug": "fuego-de-colores",
     "artist": "Cula",
     "artistSlug": "maria-jesus-garcia-fuster",
     "attribution": "",
     "price": "€700",
     "status": "Available",
-    "medium": "ACRILICO SOBRE BASTIDOR",
+    "medium": "Acrylic on canvas",
     "dimensions": "90 × 90 cm",
     "categories": [
       "Abstract"
@@ -234,7 +234,7 @@
     "description": ""
   },
   {
-    "title": "MONT SANMICHEL",
+    "title": "Mont Sanmichel",
     "slug": "mont-sanmichel",
     "artist": "Arturo Oregui",
     "artistSlug": "arturo-oregui",
@@ -252,7 +252,7 @@
     "description": "ACUARELA SOBRE PAPEL ARCHER"
   },
   {
-    "title": "PAISAJE NARANJA",
+    "title": "Paisaje Naranja",
     "slug": "paisaje-naranja",
     "artist": "Cula",
     "artistSlug": "maria-jesus-garcia-fuster",
@@ -270,7 +270,7 @@
     "description": ""
   },
   {
-    "title": "CALA BLANCA",
+    "title": "Cala Blanca",
     "slug": "cala-blanca",
     "artist": "Arturo Oregui",
     "artistSlug": "arturo-oregui",
@@ -288,7 +288,7 @@
     "description": ""
   },
   {
-    "title": "EDEN",
+    "title": "Eden",
     "slug": "eden",
     "artist": "Cula",
     "artistSlug": "maria-jesus-garcia-fuster",
@@ -307,14 +307,14 @@
     "description": "PAISAJE PINTADO CON ACRÍLICO Y MONTADO SOBRE BASTIDOR DOBLE"
   },
   {
-    "title": "PATINADORES",
+    "title": "Patinadores",
     "slug": "patinadores",
     "artist": "Maria Prosper",
     "artistSlug": "maria-prosper",
     "attribution": "",
     "price": "€230",
     "status": "Available",
-    "medium": "FABRIC WITH WOOD",
+    "medium": "Fabric on wood",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Landscape",
@@ -326,7 +326,7 @@
     "description": "ACRÍLICO CON PAN DE ORO"
   },
   {
-    "title": "MR03",
+    "title": "Untitled (MR03)",
     "slug": "mr03",
     "artist": "Milarte",
     "artistSlug": "natasha---milarte",
@@ -344,7 +344,7 @@
     "description": "WATERCOLOR / PAPER - FRAME"
   },
   {
-    "title": "MR02",
+    "title": "Untitled (MR02)",
     "slug": "mr02",
     "artist": "Milarte",
     "artistSlug": "natasha---milarte",
@@ -362,14 +362,14 @@
     "description": "WATERCOLOR - FRAME"
   },
   {
-    "title": "MR01",
+    "title": "Untitled (MR01)",
     "slug": "mr01",
     "artist": "Milarte",
     "artistSlug": "natasha---milarte",
     "attribution": "",
     "price": "€117",
     "status": "Available",
-    "medium": "ACUARELA",
+    "medium": "Watercolour on paper",
     "dimensions": "35 × 20 cm",
     "categories": [
       "Landscape"
@@ -380,7 +380,7 @@
     "description": "ACUAREL SOBRE PAPEL CON MARCO D MADERA"
   },
   {
-    "title": "MAR MEDITERRANEO",
+    "title": "Mar Mediterraneo",
     "slug": "mar-mediterraneo",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
@@ -398,7 +398,7 @@
     "description": "ACUARELA MAR"
   },
   {
-    "title": "OTOÑO 2",
+    "title": "Otoño 2",
     "slug": "otono-2",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
@@ -416,7 +416,7 @@
     "description": "ABSTRACTO"
   },
   {
-    "title": "OTOÑO 1",
+    "title": "Otoño 1",
     "slug": "otono-1",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
@@ -434,14 +434,14 @@
     "description": "ABSTRACTO"
   },
   {
-    "title": "OLIVOS DE PUENTE GENIL",
+    "title": "Olivos de Puente Genil",
     "slug": "olivos-de-puente-genil",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
     "attribution": "",
     "price": "€247",
     "status": "Available",
-    "medium": "PAPEL",
+    "medium": "On paper",
     "dimensions": "50 × 32 cm",
     "categories": [
       "Landscape"
@@ -452,7 +452,7 @@
     "description": "TECNICA MIXTA"
   },
   {
-    "title": "PATINADORES - SOBRE PAN DE ORO",
+    "title": "Patinadores - sobre Pan de Oro",
     "slug": "patinadores---sobre-pan-de-oro",
     "artist": "",
     "artistSlug": "",
@@ -470,7 +470,7 @@
     "description": "ACRÍLICO CON PAN DE ORO"
   },
   {
-    "title": "ARENA - MAR Y ROCAS",
+    "title": "Arena - Mar y Rocas",
     "slug": "arena---mar-y-rocas",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
@@ -488,7 +488,7 @@
     "description": "RESINA SOBRE TABLA"
   },
   {
-    "title": "PLAYA EN EL MAR CON ROCAS",
+    "title": "Playa en el Mar con Rocas",
     "slug": "playa-en-el-mar-con-rocas",
     "artist": "Arparo Garrido",
     "artistSlug": "arparo-garrido",
@@ -506,14 +506,14 @@
     "description": "RESINA SOBRE MADERA"
   },
   {
-    "title": "ABSTRACTO X",
+    "title": "Abstracto X",
     "slug": "abstracto-x",
     "artist": "Arparo Garrido",
     "artistSlug": "arparo-garrido",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "ACRILIC CANVAS",
+    "medium": "Acrylic on canvas",
     "dimensions": "80 × 80 cm",
     "categories": [
       "Abstract"
@@ -524,14 +524,14 @@
     "description": "abstracto multicolor"
   },
   {
-    "title": "ALAS DE MARIPOSA",
+    "title": "Alas de Mariposa",
     "slug": "alas-de-mariposa",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
     "attribution": "",
     "price": "€320",
     "status": "Available",
-    "medium": "ACUARELA PAPER",
+    "medium": "Watercolour on paper",
     "dimensions": "65 × 50 cm",
     "categories": [
       "Abstract"
@@ -542,14 +542,14 @@
     "description": "TÉCNICA MIXTA TINTA Y ACUARELA"
   },
   {
-    "title": "FINAL DEL VERANO",
+    "title": "Final del Verano",
     "slug": "final-del-verano",
     "artist": "María Ángeles Valkarcel",
     "artistSlug": "maria-angeles-valkarcerl",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "ACUARELA PAPER",
+    "medium": "Watercolour on paper",
     "dimensions": "65 cm",
     "categories": [
       "Abstract"
@@ -560,14 +560,14 @@
     "description": "ABSTRACTO"
   },
   {
-    "title": "BOB MARLEY",
+    "title": "Bob Marley",
     "slug": "bob-marley",
     "artist": "Arparo Garrido",
     "artistSlug": "arparo-garrido",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "CANVAS & ACRYLIC",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 60 cm",
     "categories": [
       "Portrait",
@@ -579,14 +579,14 @@
     "description": ""
   },
   {
-    "title": "ELVIS PRESLEY",
+    "title": "Elvis Presley",
     "slug": "elvis-presley",
     "artist": "Arparo Garrido",
     "artistSlug": "arparo-garrido",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "CANVAS & ACRYLIC",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 60 cm",
     "categories": [
       "Portrait",
@@ -605,7 +605,7 @@
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas and acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "80 × 10 cm",
     "categories": [
       "Portrait"
@@ -623,7 +623,7 @@
     "attribution": "",
     "price": "€300",
     "status": "Available",
-    "medium": "Canvas and acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 70 cm",
     "categories": [
       "Nature"
@@ -660,7 +660,7 @@
     "attribution": "",
     "price": "€4,000",
     "status": "Available",
-    "medium": "Oil and Canvas",
+    "medium": "Oil on canvas",
     "dimensions": "190 × 90 cm",
     "categories": [
       "Portrait",
@@ -679,7 +679,7 @@
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 60 cm",
     "categories": [
       "Abstract"
@@ -697,7 +697,7 @@
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 40 cm",
     "categories": [
       "Still Life"
@@ -715,7 +715,7 @@
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 60 cm",
     "categories": [
       "Still Life"
@@ -733,7 +733,7 @@
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Still Life"
@@ -751,7 +751,7 @@
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Still Life"
@@ -769,7 +769,7 @@
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Still Life"
@@ -787,7 +787,7 @@
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Still Life"
@@ -805,7 +805,7 @@
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 60 cm",
     "categories": [
       "Still Life"
@@ -823,7 +823,7 @@
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 40 cm",
     "categories": [
       "Abstract",
@@ -842,7 +842,7 @@
     "attribution": "",
     "price": "€195",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 40 cm",
     "categories": [
       "Abstract"
@@ -860,7 +860,7 @@
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas / Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "20 × 50 cm",
     "categories": [
       "Still Life"
@@ -871,14 +871,14 @@
     "description": ""
   },
   {
-    "title": "VIP 034",
+    "title": "Untitled (VIP 034)",
     "slug": "vip-034",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 40 cm",
     "categories": [
       "Abstract"
@@ -889,14 +889,14 @@
     "description": ""
   },
   {
-    "title": "VIP 033",
+    "title": "Untitled (VIP 033)",
     "slug": "vip-033",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 60 cm",
     "categories": [
       "Abstract"
@@ -907,14 +907,14 @@
     "description": ""
   },
   {
-    "title": "VIP 032",
+    "title": "Untitled (VIP 032)",
     "slug": "vip-032",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 95 cm",
     "categories": [
       "Abstract"
@@ -925,14 +925,14 @@
     "description": ""
   },
   {
-    "title": "VIP 031",
+    "title": "Untitled (VIP 031)",
     "slug": "vip-031",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Board with acrylic",
+    "medium": "Acrylic on board",
     "dimensions": "50 × 50 cm",
     "categories": [
       "Abstract"
@@ -943,14 +943,14 @@
     "description": ""
   },
   {
-    "title": "VIP 030",
+    "title": "Untitled (VIP 030)",
     "slug": "vip-030",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 40 cm",
     "categories": [
       "Abstract"
@@ -961,14 +961,14 @@
     "description": ""
   },
   {
-    "title": "VIP 029",
+    "title": "Untitled (VIP 029)",
     "slug": "vip-029",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 30 cm",
     "categories": [
       "Abstract"
@@ -979,14 +979,14 @@
     "description": ""
   },
   {
-    "title": "VIP 028",
+    "title": "Untitled (VIP 028)",
     "slug": "vip-028",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Abstract"
@@ -997,14 +997,14 @@
     "description": ""
   },
   {
-    "title": "VIP 027",
+    "title": "Untitled (VIP 027)",
     "slug": "vip-027",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Abstract"
@@ -1015,14 +1015,14 @@
     "description": ""
   },
   {
-    "title": "VIP 026",
+    "title": "Untitled (VIP 026)",
     "slug": "vip-026",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas with acrylic/mixture",
+    "medium": "Acrylic and mixed media on canvas",
     "dimensions": "80 × 60 cm",
     "categories": [
       "Abstract"
@@ -1033,14 +1033,14 @@
     "description": ""
   },
   {
-    "title": "VIP 025",
+    "title": "Untitled (VIP 025)",
     "slug": "vip-025",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Board with resin/mixture",
+    "medium": "Mixed media and resin on board",
     "dimensions": "30 × 30 cm",
     "categories": [
       "Abstract"
@@ -1051,14 +1051,14 @@
     "description": ""
   },
   {
-    "title": "VIP 024",
+    "title": "Untitled (VIP 024)",
     "slug": "vip-024",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€195",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "18 × 24 cm",
     "categories": [
       "Abstract",
@@ -1070,14 +1070,14 @@
     "description": ""
   },
   {
-    "title": "VIP 023",
+    "title": "Untitled (VIP 023)",
     "slug": "vip-023",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€455",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 60 cm",
     "categories": [
       "Abstract"
@@ -1088,14 +1088,14 @@
     "description": ""
   },
   {
-    "title": "VIP 022",
+    "title": "Untitled (VIP 022)",
     "slug": "vip-022",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "33 × 41 cm",
     "categories": [
       "Abstract"
@@ -1106,14 +1106,14 @@
     "description": ""
   },
   {
-    "title": "VIP 021",
+    "title": "Untitled (VIP 021)",
     "slug": "vip-021",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€234",
     "status": "Available",
-    "medium": "Board with acrylic",
+    "medium": "Acrylic on board",
     "dimensions": "40 × 20 cm",
     "categories": [
       "Abstract"
@@ -1124,14 +1124,14 @@
     "description": ""
   },
   {
-    "title": "VIP 020",
+    "title": "Untitled (VIP 020)",
     "slug": "vip-020",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 70 cm",
     "categories": [
       "Abstract",
@@ -1143,14 +1143,14 @@
     "description": ""
   },
   {
-    "title": "VIP 019",
+    "title": "Untitled (VIP 019)",
     "slug": "vip-019",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 40 cm",
     "categories": [
       "Abstract"
@@ -1161,14 +1161,14 @@
     "description": ""
   },
   {
-    "title": "VIP 018",
+    "title": "Untitled (VIP 018)",
     "slug": "vip-018",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 60 cm",
     "categories": [
       "Abstract"
@@ -1179,14 +1179,14 @@
     "description": ""
   },
   {
-    "title": "VIP 017",
+    "title": "Untitled (VIP 017)",
     "slug": "vip-017",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 50 cm",
     "categories": [
       "Abstract"
@@ -1197,14 +1197,14 @@
     "description": ""
   },
   {
-    "title": "VIP 016",
+    "title": "Untitled (VIP 016)",
     "slug": "vip-016",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€390",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 50 cm",
     "categories": [
       "Abstract"
@@ -1215,14 +1215,14 @@
     "description": ""
   },
   {
-    "title": "VIP 015",
+    "title": "Untitled (VIP 015)",
     "slug": "vip-015",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 60 cm",
     "categories": [
       "Abstract"
@@ -1233,14 +1233,14 @@
     "description": ""
   },
   {
-    "title": "VIP 014",
+    "title": "Untitled (VIP 014)",
     "slug": "vip-014",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€325",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "30 × 60 cm",
     "categories": [
       "Abstract"
@@ -1251,14 +1251,14 @@
     "description": ""
   },
   {
-    "title": "VIP 013",
+    "title": "Untitled (VIP 013)",
     "slug": "vip-013",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Abstract"
@@ -1269,14 +1269,14 @@
     "description": ""
   },
   {
-    "title": "VIP 012",
+    "title": "Untitled (VIP 012)",
     "slug": "vip-012",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Abstract"
@@ -1287,14 +1287,14 @@
     "description": ""
   },
   {
-    "title": "VIP 011",
+    "title": "Untitled (VIP 011)",
     "slug": "vip-011",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€455",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "70 × 80 cm",
     "categories": [
       "Abstract"
@@ -1305,14 +1305,14 @@
     "description": ""
   },
   {
-    "title": "VIP 010",
+    "title": "Untitled (VIP 010)",
     "slug": "vip-010",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 70 cm",
     "categories": [
       "Abstract"
@@ -1323,14 +1323,14 @@
     "description": ""
   },
   {
-    "title": "VIP 009",
+    "title": "Untitled (VIP 009)",
     "slug": "vip-009",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€520",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 100 cm",
     "categories": [
       "Abstract"
@@ -1341,14 +1341,14 @@
     "description": ""
   },
   {
-    "title": "VIP 008",
+    "title": "Untitled (VIP 008)",
     "slug": "vip-008",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas with acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Abstract"
@@ -1359,14 +1359,14 @@
     "description": ""
   },
   {
-    "title": "VIP 007",
+    "title": "Untitled (VIP 007)",
     "slug": "vip-007",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€358",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "40 × 40 cm",
     "categories": [
       "Landscape"
@@ -1377,14 +1377,14 @@
     "description": ""
   },
   {
-    "title": "VIP 006",
+    "title": "Untitled (VIP 006)",
     "slug": "vip-006",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Landscape"
@@ -1395,14 +1395,14 @@
     "description": ""
   },
   {
-    "title": "VIP 005",
+    "title": "Untitled (VIP 005)",
     "slug": "vip-005",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Landscape"
@@ -1413,14 +1413,14 @@
     "description": ""
   },
   {
-    "title": "VIP 004",
+    "title": "Untitled (VIP 004)",
     "slug": "vip-004",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Landscape"
@@ -1431,14 +1431,14 @@
     "description": ""
   },
   {
-    "title": "VIP 003",
+    "title": "Untitled (VIP 003)",
     "slug": "vip-003",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Landscape"
@@ -1449,14 +1449,14 @@
     "description": ""
   },
   {
-    "title": "VIP 002",
+    "title": "Untitled (VIP 002)",
     "slug": "vip-002",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€260",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "20 × 20 cm",
     "categories": [
       "Landscape"
@@ -1467,14 +1467,14 @@
     "description": ""
   },
   {
-    "title": "VIP 001",
+    "title": "Untitled (VIP 001)",
     "slug": "vip-001",
     "artist": "Vicente Isaach",
     "artistSlug": "vincent-isaach",
     "attribution": "",
     "price": "€1,300",
     "status": "Available",
-    "medium": "Board with mixed resin",
+    "medium": "Mixed media and resin on board",
     "dimensions": "120 × 60 cm",
     "categories": [
       "Landscape"
@@ -1485,14 +1485,14 @@
     "description": ""
   },
   {
-    "title": "PASIONARIA",
+    "title": "Pasionaria",
     "slug": "pasionaria",
     "artist": "Susana Gomez Guillot",
     "artistSlug": "susana-gomez-guillot",
     "attribution": "",
     "price": "€358",
     "status": "Available",
-    "medium": "Fabric with frame",
+    "medium": "Fabric, framed",
     "dimensions": "33 × 33 cm",
     "categories": [
       "Portrait"
@@ -1510,7 +1510,7 @@
     "attribution": "",
     "price": "€4,000",
     "status": "Available",
-    "medium": "Canvas and oil with frame",
+    "medium": "Oil on canvas, framed",
     "dimensions": "144 × 88 cm",
     "categories": [
       "Collectors",
@@ -1522,14 +1522,14 @@
     "description": ""
   },
   {
-    "title": "EL BOSQUE",
+    "title": "El Bosque",
     "slug": "el-bosque",
     "artist": "Susana Gomez Guillot",
     "artistSlug": "susana-gomez-guillot",
     "attribution": "",
     "price": "€611",
     "status": "Available",
-    "medium": "Fabric with frame",
+    "medium": "Fabric, framed",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Portrait"
@@ -1547,7 +1547,7 @@
     "attribution": "",
     "price": "€546",
     "status": "Available",
-    "medium": "Paper",
+    "medium": "On paper",
     "dimensions": "41 × 42 cm",
     "categories": [
       "Portrait"
@@ -1565,7 +1565,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "38 × 55 cm",
     "categories": [
       "Landscape"
@@ -1583,7 +1583,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "63 × 46 cm",
     "categories": [
       "Landscape"
@@ -1601,7 +1601,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "45 × 37 cm",
     "categories": [
       "Landscape"
@@ -1619,7 +1619,7 @@
     "attribution": "",
     "price": "€1,040",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "70 × 83 cm",
     "categories": [
       "Landscape"
@@ -1637,7 +1637,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Acrylic with brush",
+    "medium": "Acrylic on canvas",
     "dimensions": "52 × 70 cm",
     "categories": [
       "Portrait"
@@ -1655,7 +1655,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "40 × 40 cm",
     "categories": [
       "Portrait"
@@ -1673,7 +1673,7 @@
     "attribution": "",
     "price": "€1,170",
     "status": "Available",
-    "medium": "Acrylic with spatula and brush",
+    "medium": "Acrylic on canvas, palette knife and brush",
     "dimensions": "100 × 60 cm",
     "categories": [
       "Landscape"
@@ -1691,7 +1691,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "83 × 68 cm",
     "categories": [
       "Animals"
@@ -1709,7 +1709,7 @@
     "attribution": "",
     "price": "€2,500",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "80 × 150 cm",
     "categories": [
       "Landscape"
@@ -1727,7 +1727,7 @@
     "attribution": "",
     "price": "€2,000",
     "status": "Available",
-    "medium": "Water color with gouache",
+    "medium": "Watercolour and gouache",
     "dimensions": "100 × 150 cm",
     "categories": [
       "Portrait"
@@ -1745,7 +1745,7 @@
     "attribution": "",
     "price": "€4,000",
     "status": "Available",
-    "medium": "Water color with pastels",
+    "medium": "Watercolour and pastel",
     "dimensions": "100 × 150 cm",
     "categories": [
       "Nature",
@@ -1764,7 +1764,7 @@
     "attribution": "",
     "price": "€4,000",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "100 × 150 cm",
     "categories": [
       "Portrait"
@@ -1775,14 +1775,14 @@
     "description": ""
   },
   {
-    "title": "CM 001",
+    "title": "Untitled (CM 001)",
     "slug": "cm-001-8",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€900",
     "status": "Available",
-    "medium": "Canvas, acrylic & texture",
+    "medium": "Acrylic and texture on canvas",
     "dimensions": "100 × 100 cm",
     "categories": [
       "Abstract"
@@ -1800,7 +1800,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Still Life"
@@ -1818,7 +1818,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "80 × 67 cm",
     "categories": [
       "Portrait"
@@ -1836,7 +1836,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "65 × 54 cm",
     "categories": [
       "Portrait"
@@ -1854,7 +1854,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "81 × 60 cm",
     "categories": [
       "Landscape"
@@ -1872,7 +1872,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "62.5 × 62.5 cm",
     "categories": [
       "Landscape"
@@ -1890,7 +1890,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "73 × 50 cm",
     "categories": [
       "Portrait"
@@ -1908,7 +1908,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "81 × 60 cm",
     "categories": [
       "Portrait"
@@ -1926,7 +1926,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "73 × 60 cm",
     "categories": [
       "Portrait"
@@ -1944,7 +1944,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Portrait"
@@ -1962,7 +1962,7 @@
     "attribution": "",
     "price": "€780",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "81 × 60 cm",
     "categories": [
       "Nature",
@@ -1981,7 +1981,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "68.5 × 57.4 cm",
     "categories": [
       "Portrait"
@@ -1999,7 +1999,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "73 × 60 cm",
     "categories": [
       "Nature"
@@ -2017,7 +2017,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "71 × 60 cm",
     "categories": [
       "Still Life"
@@ -2035,7 +2035,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Nature",
@@ -2054,7 +2054,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Nature"
@@ -2072,7 +2072,7 @@
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "73 × 60 cm",
     "categories": [
       "Nature",
@@ -2091,7 +2091,7 @@
     "attribution": "",
     "price": "€585",
     "status": "Available",
-    "medium": "Acrylic painting",
+    "medium": "Acrylic on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Portrait"
@@ -2109,7 +2109,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "61 × 50 cm",
     "categories": [
       "Nature",
@@ -2128,7 +2128,7 @@
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Oil painting",
+    "medium": "Oil on canvas",
     "dimensions": "60 × 60 cm",
     "categories": [
       "Nature",
@@ -2140,14 +2140,14 @@
     "description": ""
   },
   {
-    "title": "CM 0017",
+    "title": "Untitled (CM 0017)",
     "slug": "cm-0017",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€1,235",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 90 cm",
     "categories": [
       "Abstract"
@@ -2158,14 +2158,14 @@
     "description": ""
   },
   {
-    "title": "CM 0016",
+    "title": "Untitled (CM 0016)",
     "slug": "cm-0016",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€1,105",
     "status": "Available",
-    "medium": "Canvas, texture & acrylic",
+    "medium": "Acrylic and texture on canvas",
     "dimensions": "60 × 80 cm",
     "categories": [
       "Abstract"
@@ -2176,14 +2176,14 @@
     "description": ""
   },
   {
-    "title": "CM 0015",
+    "title": "Untitled (CM 0015)",
     "slug": "cm-0015",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€975",
     "status": "Available",
-    "medium": "Canvas, texture & acrylic",
+    "medium": "Acrylic and texture on canvas",
     "dimensions": "50 × 80 cm",
     "categories": [
       "Abstract"
@@ -2194,14 +2194,14 @@
     "description": ""
   },
   {
-    "title": "CM 0014",
+    "title": "Untitled (CM 0014)",
     "slug": "cm-0014",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€1,170",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "80 × 90 cm",
     "categories": [
       "Abstract"
@@ -2212,14 +2212,14 @@
     "description": ""
   },
   {
-    "title": "CM 0013",
+    "title": "Untitled (CM 0013)",
     "slug": "cm-0013",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€975",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "50 × 60 cm",
     "categories": [
       "Abstract"
@@ -2230,14 +2230,14 @@
     "description": ""
   },
   {
-    "title": "CM 0012",
+    "title": "Untitled (CM 0012)",
     "slug": "cm-0012",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas & inks",
+    "medium": "Ink on canvas",
     "dimensions": "40 × 60 cm",
     "categories": [
       "Abstract"
@@ -2248,14 +2248,14 @@
     "description": ""
   },
   {
-    "title": "CM 0011",
+    "title": "Untitled (CM 0011)",
     "slug": "cm-0011",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€700",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 60 cm",
     "categories": [
       "Abstract"
@@ -2266,14 +2266,14 @@
     "description": ""
   },
   {
-    "title": "CM 009",
+    "title": "Untitled (CM 009)",
     "slug": "cm-009-w2fzd",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€845",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 90 cm",
     "categories": [
       "Abstract"
@@ -2284,14 +2284,14 @@
     "description": ""
   },
   {
-    "title": "CM 0010",
+    "title": "Untitled (CM 0010)",
     "slug": "cm-0010",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas, inks & texture",
+    "medium": "Ink and texture on canvas",
     "dimensions": "65 × 90 cm",
     "categories": [
       "Abstract"
@@ -2302,14 +2302,14 @@
     "description": ""
   },
   {
-    "title": "CM 008",
+    "title": "Untitled (CM 008)",
     "slug": "cm-008",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€650",
     "status": "Available",
-    "medium": "Canvas & acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "40 × 59 cm",
     "categories": [
       "Abstract"
@@ -2320,14 +2320,14 @@
     "description": ""
   },
   {
-    "title": "CM 007",
+    "title": "Untitled (CM 007)",
     "slug": "cm-007",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€715",
     "status": "Available",
-    "medium": "Canvas & marker",
+    "medium": "Marker on canvas",
     "dimensions": "69 × 90 cm",
     "categories": [
       "Abstract"
@@ -2338,14 +2338,14 @@
     "description": ""
   },
   {
-    "title": "CM 006",
+    "title": "Untitled (CM 006)",
     "slug": "cm-006",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€845",
     "status": "Available",
-    "medium": "Canvas & texture",
+    "medium": "Textured mixed media on canvas",
     "dimensions": "70 × 50 cm",
     "categories": [
       "Abstract"
@@ -2356,14 +2356,14 @@
     "description": ""
   },
   {
-    "title": "CM 005",
+    "title": "Untitled (CM 005)",
     "slug": "cm-005",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€800",
     "status": "Available",
-    "medium": "Canvas & Acrylic",
+    "medium": "Acrylic on canvas",
     "dimensions": "60 × 90 cm",
     "categories": [
       "Abstract"
@@ -2374,14 +2374,14 @@
     "description": ""
   },
   {
-    "title": "CM 002",
+    "title": "Untitled (CM 002)",
     "slug": "cm-002",
     "artist": "Carmen Monter",
     "artistSlug": "carmen-monter",
     "attribution": "",
     "price": "€1,040",
     "status": "Available",
-    "medium": "Canvas, acrylic & texture",
+    "medium": "Acrylic and texture on canvas",
     "dimensions": "50 × 60 cm",
     "categories": [
       "Abstract"

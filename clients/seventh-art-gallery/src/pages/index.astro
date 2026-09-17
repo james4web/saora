@@ -57,7 +57,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
           <h1 class="h1 home-hero__title">
             {gallery.heroTitle} <span class="home-hero__hl">{gallery.heroHighlight}</span>
           </h1>
-          <p class="home-hero__cue">{gallery.heroCue}</p>
+          <a class="button secondary home-hero__cta" href={gallery.heroCta.href}>{gallery.heroCta.label}</a>
         </div>
         <div class="home-hero__media">
           <Image
@@ -137,7 +137,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
       </section>
 
       <!-- ===== Featured works ===== -->
-      <section class="section pad-3 featured">
+      <section class="section pad-3 featured" id="featured">
         <div class="container">
           <h2 class="h2 reveal">{gallery.featuredTitle}</h2>
           <div class="cards featured__grid">
@@ -206,13 +206,10 @@ const faqIntro = gallery.faqIntro.split('{email}');
     font-size: 3.8rem;
   }
   .home-hero__hl {
-    color: var(--hero-highlight);
+    color: var(--accent-dark);
   }
-  .home-hero__cue {
-    color: var(--off-white);
-    text-transform: capitalize;
-    text-shadow: 0 1px 30px rgba(0, 0, 0, 0.6);
-    max-width: 600px;
+  .home-hero__cta {
+    align-self: flex-start;
   }
   .home-hero__media {
     position: relative;
@@ -406,9 +403,6 @@ const faqIntro = gallery.faqIntro.split('{email}');
     .home-hero__title {
       font-size: 3.5rem;
       margin: 10px 0 40px;
-    }
-    .home-hero__cue {
-      display: none;
     }
     .home-hero__media {
       height: 50vh;

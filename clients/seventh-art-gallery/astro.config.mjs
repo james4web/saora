@@ -7,5 +7,5 @@ import sitemap from '@astrojs/sitemap';
 // domain at launch (canonical URLs, og:url, sitemap all derive from it).
 export default defineConfig({
   site: 'https://saora-seventh-art.netlify.app',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/styleguide') })],
 });

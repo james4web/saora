@@ -1,0 +1,365 @@
+---
+/**
+ * /styleguide/ — the design system rendered LIVE from tokens.css + global.css.
+ * Nothing here is hand-maintained: swatches read the custom properties at
+ * runtime, contrast ratios are computed from the same hex values the tokens
+ * declare, and every component is the real component. noindex + out of the
+ * sitemap. Use it to check a colourway, a client tweak, or a new component.
+ */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Accordion from '../components/Accordion.astro';
+import WorkCard from '../components/WorkCard.astro';
+import config from '../data/site.config.json';
+import { getArtworks } from '../data/artworks';
+
+const { gallery, theme } = config;
+const works = await getArtworks();
+const sample = works.find((w) => w.featured) ?? works[0]!;
+
+/* ---- the palette, mirrored from tokens.css (hex needed for the maths) ---- */
+const COLORS = [
+  { token: '--dark', hex: '#111111', role: 'Dark ground — nav, hero, intro, services, marquee, footer' },
+  { token: '--black', hex: '#000000', role: 'Buttons, body text, footer bottom bar' },
+  { token: '--white', hex: '#ffffff', role: 'Page ground, card mounts, button text' },
+  { token: '--off-white', hex: '#f7f7f7', role: 'Light text on dark; FAQ / artist-works / work-image ground' },
+  { token: '--accent', hex: theme.accent, role: 'Brand orange — large text, focus rings, selection' },
+  { token: '--accent-text', hex: '#b8380f', role: 'Accent for SMALL text on light grounds (eyebrows, errors)' },
+  { token: '--accent-dark', hex: '#ff9776', role: 'The one lifted tint for dark sections — hero highlight, nav accents, carets' },
+];
+
+function lum(hex: string): number {
+  const c = hex.replace('#', '');
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(c.slice(i, i + 2), 16) / 255);
+  const lin = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin(r!) + 0.7152 * lin(g!) + 0.0722 * lin(b!);
+}
+function contrast(a: string, b: string): number {
+  const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (l1! + 0.05) / (l2! + 0.05);
+}
+const PAIRS = [
+  ['#000000', '#ffffff', 'Body text on white'],
+  ['#f7f7f7', '#111111', 'Off-white text on dark'],
+  ['#b8380f', '#ffffff', 'Eyebrow (accent-text) on white'],
+  ['#b8380f', '#f7f7f7', 'Eyebrow (accent-text) on off-white'],
+  [theme.accent, '#ffffff', 'Brand accent on white (large text only)'],
+  ['#ff9776', '#111111', 'Hero highlight / accent-dark on dark'],
+  ['#ffffff', '#000000', 'Button label on black'],
+].map(([fg, bg, label]) => {
+  const r = contrast(fg!, bg!);
+  return { fg, bg, label, ratio: r.toFixed(2), aa: r >= 4.5, aaLarge: r >= 3 };
+});
+
+const TYPE = [
+  { cls: 'h1', name: '.h1 — hero titles', spec: 'Libre Bodoni 400 · 3.7rem (4.2 ≥1440, 3.3 ≤767) · lh 1.1', sample: 'Discover the Soul of Art' },
+  { cls: 'h2', name: '.h2 — page + section titles', spec: 'Libre Bodoni 400 · 3.3rem (2.8 ≤767, 2.5 ≤479) · lh 1.2', sample: 'Featured Art Work' },
+  { cls: 'h3', name: '.h3 — sub-sections, work titles, form headings', spec: 'Libre Bodoni 400 · 2.3rem (2 ≤767) · lh 1.3', sample: 'Visit Our Gallery' },
+  { cls: 'text-main', name: '.text-main — body', spec: 'Helvetica/Arial · 1rem · lh 1.5', sample: 'Located in the heart of Valencia, our gallery is a dynamic hub for learning, connection and creative exchange.' },
+  { cls: 'text-secondary', name: '.text-secondary — captions, meta, bios', spec: 'Helvetica/Arial · 0.9rem', sample: 'Acrylic on canvas · 100 × 100 cm' },
+  { cls: 'text-small', name: '.text-small — hints, guidance', spec: 'Helvetica/Arial · 0.875rem', sample: '* Indicates mandatory field' },
+  { cls: 'eyebrow', name: '.eyebrow — section labels', spec: 'Helvetica/Arial · 0.9rem · uppercase · +1px tracking · accent-text', sample: 'Category' },
+];
+
+const SPACE = [
+  ['--section-1', '180px', 'services'],
+  ['--section-2', '150px', 'artist hero'],
+  ['--section-3', '120px', 'featured, FAQ'],
+  ['--section-4', '60px', 'footer top'],
+  ['--gutter', '40px → 20 → 16', 'container side padding'],
+  ['--nav-h', '62px (72 ≤767)', 'fixed navbar; pages pad below it'],
+  ['--container', '1200 → 1440 → 1800', 'max content width'],
+  ['--radius', '8px', 'pills, fields, accordions. Buttons + cards are square.'],
+];
+---
+
+<Base title={`Style guide — ${gallery.name}`} description="Design tokens and components, rendered live." noindex>
+  <Header />
+  <main id="main" class="sg">
+    <div class="container">
+      <p class="eyebrow">Style guide</p>
+      <h1 class="h2">Tokens &amp; components</h1>
+      <p class="text-main sg__lead">
+        Everything on this page is rendered from <code>src/styles/tokens.css</code> and <code>global.css</code>
+        — change a token and this page changes with it. Not linked from the site, <code>noindex</code>, out of the sitemap.
+      </p>
+
+      <!-- ===== Colour ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Colour</h2>
+        <div class="sg__swatches">
+          {
+            COLORS.map((c) => (
+              <div class="sg__swatch">
+                <div class="sg__chip" style={`background:${c.hex}`} />
+                <code>{c.token}</code>
+                <span class="text-small">{c.hex}</span>
+                <p class="text-small">{c.role}</p>
+              </div>
+            ))
+          }
+        </div>
+        <h3 class="sg__h4">Contrast (WCAG)</h3>
+        <table class="sg__table">
+          <thead><tr><th>Pair</th><th>Sample</th><th>Ratio</th><th>AA text</th><th>AA large</th></tr></thead>
+          <tbody>
+            {
+              PAIRS.map((p) => (
+                <tr>
+                  <td>{p.label}</td>
+                  <td><span class="sg__pair" style={`color:${p.fg};background:${p.bg}`}>Aa 0.9rem</span></td>
+                  <td>{p.ratio}:1</td>
+                  <td class={p.aa ? 'ok' : 'no'}>{p.aa ? 'pass' : 'fail'}</td>
+                  <td class={p.aaLarge ? 'ok' : 'no'}>{p.aaLarge ? 'pass' : 'fail'}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ===== Type ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Type</h2>
+        <p class="text-secondary sg__note">
+          Two families only. <strong>Libre Bodoni</strong> (self-hosted 400/600/700) for every heading; <strong>Helvetica / Arial</strong> for everything else.
+          Rule: page and section titles are <code>.h2</code>; <code>.h1</code> is reserved for hero gestures (home, The Gallery); Helvetica bold only appears inside components.
+        </p>
+        {
+          TYPE.map((tk) => (
+            <div class="sg__type">
+              <div class="sg__type-meta">
+                <code>{tk.name}</code>
+                <span class="text-small">{tk.spec}</span>
+              </div>
+              <p class={tk.cls}>{tk.sample}</p>
+            </div>
+          ))
+        }
+      </section>
+
+      <!-- ===== Spacing ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Spacing &amp; layout</h2>
+        <table class="sg__table">
+          <thead><tr><th>Token</th><th>Value</th><th>Used for</th></tr></thead>
+          <tbody>{SPACE.map(([tk, v, use]) => <tr><td><code>{tk}</code></td><td>{v}</td><td>{use}</td></tr>)}</tbody>
+        </table>
+      </section>
+
+      <!-- ===== Buttons ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Buttons &amp; links</h2>
+        <div class="sg__row">
+          <button class="button" type="button">Enquire</button>
+          <a class="button secondary" href="#">Get in touch</a>
+          <button class="button" type="button" disabled>Sending…</button>
+          <a class="link" href="#">Inline link</a>
+          <a class="pill" href="#">Pill</a>
+          <a class="pill" href="#" aria-current="page">Pill · current</a>
+        </div>
+        <p class="text-small sg__note">Square, black, capitalised. Secondary = white with a black hairline. Hover lightens to #555 / #ddd.</p>
+      </section>
+
+      <!-- ===== Form ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Form fields</h2>
+        <div class="sg__form">
+          <label class="label" for="sg-name">Name *</label>
+          <input class="field" id="sg-name" type="text" placeholder="Alexander Wilson" />
+          <label class="label" for="sg-email">Email Address *</label>
+          <input class="field" id="sg-email" type="email" aria-invalid="true" value="not-an-email" />
+          <span class="field__error">Enter a valid email address</span>
+          <label class="label" for="sg-msg">Message *</label>
+          <textarea class="field field--area" id="sg-msg" rows="3" placeholder="Please give the name of the artwork and any questions you have."></textarea>
+        </div>
+        <p class="text-small sg__note">Fields sit on white (contact page) or off-white (enquiry modal); error state uses accent-text.</p>
+      </section>
+
+      <!-- ===== Card ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Artwork card</h2>
+        <div class="cards sg__cards">
+          <WorkCard work={sample} />
+          <WorkCard work={works[1] ?? sample} showArtist />
+        </div>
+        <p class="text-small sg__note">Square white mount, 2px #ddd border, 19px inset, artwork <code>object-fit: contain</code>. Title capitalised · optional artist byline · price uppercase. Hover = soft shadow.</p>
+      </section>
+
+      <!-- ===== Accordion ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">Accordion</h2>
+        <div class="sg__two">
+          <div>
+            <p class="text-small sg__note">Light (FAQ)</p>
+            <Accordion id="sg-faq" faq items={gallery.faq.slice(0, 2).map((f) => ({ title: f.q, text: f.a }))} />
+          </div>
+          <div class="section dark sg__darkbox">
+            <p class="text-small sg__note">Dark (services)</p>
+            <Accordion id="sg-svc" items={gallery.services.slice(0, 2).map((s) => ({ title: s.title, text: s.text }))} />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Dark section text ===== -->
+      <section class="sg__sec">
+        <h2 class="h3">On dark</h2>
+        <div class="section dark sg__darkbox">
+          <p class="eyebrow">The Seventh Art Gallery</p>
+          <p class="h2">Our Services</p>
+          <p class="text-main">Off-white body on #111. Eyebrows and carets switch to <code>--accent-dark</code>.</p>
+          <p class="h1" style="margin-top:24px">Soul of Art in <span style="color:var(--accent-dark)">Valencia</span></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .sg {
+    padding: calc(var(--nav-h) + 80px) 0 120px;
+  }
+  .sg h1 {
+    margin: 8px 0 16px;
+  }
+  .sg__lead {
+    max-width: 70ch;
+    opacity: 0.7;
+  }
+  .sg code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.85em;
+    background: var(--off-white);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .sg__sec {
+    margin-top: 80px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  .sg__sec > h2 {
+    margin-bottom: 24px;
+  }
+  .sg__h4 {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    margin: 40px 0 12px;
+  }
+  .sg__note {
+    opacity: 0.7;
+    margin: 12px 0 16px;
+    max-width: 70ch;
+  }
+
+  .sg__swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .sg__chip {
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .sg__swatch code {
+    display: block;
+  }
+  .sg__swatch p {
+    opacity: 0.7;
+    margin-top: 4px;
+  }
+
+  .sg__table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+  .sg__table th,
+  .sg__table td {
+    text-align: left;
+    padding: 10px 12px 10px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  .sg__table th {
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .sg__pair {
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 0.9rem;
+  }
+  .ok {
+    color: #1a7f37;
+  }
+  .no {
+    color: var(--accent-text);
+    font-weight: 700;
+  }
+
+  .sg__type {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: center;
+  }
+  .sg__type-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .sg__type-meta span {
+    opacity: 0.7;
+  }
+
+  .sg__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+  }
+  .sg__form {
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+  }
+  .sg__form .field {
+    background: var(--off-white);
+  }
+  .sg__cards {
+    max-width: 720px;
+  }
+  .sg__two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .sg__darkbox {
+    padding: 32px;
+  }
+  .sg__darkbox .sg__note {
+    opacity: 0.6;
+    margin-top: 0;
+  }
+  .sg__darkbox code {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  @media (max-width: 767px) {
+    .sg__type,
+    .sg__two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

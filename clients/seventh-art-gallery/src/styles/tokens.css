@@ -29,9 +29,9 @@
 
 :root {
   /* Palette (Webflow variables, 1:1) */
-  --accent: #d34113; /* overridden inline from site.config.json */
-  --accent-dark: #ff9776; /* accent on dark backgrounds (AA on #111) */
-  --hero-highlight: #ff7661;
+  --accent: #d34113; /* brand orange — overridden inline from site.config.json */
+  --accent-text: #b8380f; /* accent for small text on light grounds (5.5:1 on off-white) */
+  --accent-dark: #ff9776; /* the one lifted tint for dark sections (hero highlight, eyebrows, carets) */
   --dark: #111111;
   --black: #000000;
   --white: #ffffff;
@@ -64,7 +64,6 @@
   --h1: 3.7rem;
   --h2: 3.3rem;
   --h3: 2.3rem;
-  --h3-large: 2.6rem;
 
   /* Layout */
   --container: 1200px;
@@ -74,9 +73,7 @@
   --section-2: 150px;
   --section-3: 120px;
   --section-4: 60px;
-  --radius-sm: 4px;
-  --radius: 8px;
-  --radius-lg: 16px;
+  --radius: 8px; /* the single soft radius: pills, fields, accordions. Buttons + cards are square. */
 
   /* Spacing scale (used by shared pieces) */
   --space-1: 4px;
@@ -118,7 +115,6 @@
     --h1: 3.3rem;
     --h2: 2.8rem;
     --h3: 2rem;
-    --h3-large: 2rem;
     --nav-h: 72px;
   }
 }

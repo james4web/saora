@@ -22,7 +22,7 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
     <section class="contact">
       <div class="container contact__grid">
         <div class="contact__lead">
-          <h1 class="h1 reveal">{t.contact}</h1>
+          <h1 class="h2 reveal">{t.contact}</h1>
           <p class="text-main reveal">{gallery.contactIntro}</p>
           <div class="contact__details reveal">
             <p class="contact__row text-secondary">
@@ -37,7 +37,7 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
         </div>
 
         <div class="contact__form reveal">
-          <h2 class="contact__form-title">{t.getInTouch}</h2>
+          <h2 class="h3 contact__form-title">{t.getInTouch}</h2>
           <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
             <input type="hidden" name="form-name" value="contact" />
             <p hidden>
@@ -99,52 +99,11 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
     padding: 20px 40px 40px;
   }
   .contact__form-title {
-    font-family: var(--font-text);
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: 0;
     margin: 20px 0 10px;
   }
   .contact__form form {
     display: flex;
     flex-direction: column;
-  }
-  .label {
-    margin-top: 20px;
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-  .field {
-    width: 100%;
-    height: 50px;
-    padding-left: 10px;
-    font: inherit;
-    font-size: 15px;
-    color: var(--black);
-    background: var(--white);
-    border: 1px solid transparent;
-    border-radius: 5px;
-  }
-  .field--area {
-    height: auto;
-    min-height: 90px;
-    padding: 10px;
-    border-radius: 3px;
-    resize: vertical;
-  }
-  .field:focus-visible {
-    outline: none;
-    border-color: #ccc;
-  }
-  .field[aria-invalid='true'] {
-    border-color: var(--accent);
-  }
-  .field__error {
-    display: block;
-    min-height: 1.1em;
-    margin-top: 4px;
-    font-size: 13px;
-    color: var(--accent);
   }
   .contact__submit {
     margin-top: 40px;

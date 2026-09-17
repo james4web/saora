@@ -15,6 +15,8 @@ interface Props {
   image?: ImageMetadata;
   /** Extra JSON-LD blocks (already-plain objects) rendered into <head> */
   schema?: Record<string, unknown>[];
+  /** Keep the page out of search (styleguide) */
+  noindex?: boolean;
 }
 
 const { gallery, theme } = config;
@@ -23,6 +25,7 @@ const {
   description = gallery.intro,
   image = heroImage,
   schema = [],
+  noindex = false,
 } = Astro.props;
 
 // Favicon: the gallery's "7" in its palette (rounded tile), as an inline SVG.
@@ -70,6 +73,7 @@ const schemaBlocks = [gallerySchema, ...schema.map((b) => (!('image' in b) ? { .
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href={faviconHref} type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />

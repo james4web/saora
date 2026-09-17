@@ -129,7 +129,6 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
         }
         <p class="product__price">{priceLine}</p>
         {work.prints && <p class="product__prints text-secondary">{t.printsAvailable}</p>}
-        {work.description && <p class="product__desc text-secondary">{work.description}</p>}
         {
           canEnquire ? (
             <button class="button product__enquire" type="button" data-modal-open>
@@ -139,6 +138,10 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
             <a class="button secondary product__enquire" href="/contact/">{t.contactUs}</a>
           )
         }
+        <ul class="product__trust text-secondary">
+          {gallery.workTrust.map((line) => <li>{line}</li>)}
+        </ul>
+        {work.description && <p class="product__desc text-secondary">{work.description}</p>}
       </div>
     </section>
 
@@ -264,13 +267,10 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
     padding: 60px 40px 150px 0;
   }
   .product__title {
-    font-family: var(--font-text);
-    font-size: 1.125rem;
-    font-weight: 700;
-    letter-spacing: 0;
+    font-size: var(--h3);
+    line-height: 1.2;
     text-transform: capitalize;
-    line-height: 1.4;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.75rem;
   }
   .product__by {
     display: flex;
@@ -292,21 +292,35 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
     text-decoration: underline;
   }
   .product__price {
-    text-transform: uppercase;
-    font-size: 0.9rem;
-    margin-top: 10px;
+    font-size: 1.125rem;
+    margin-top: 20px;
   }
   .product__prints {
     margin-top: 6px;
-    color: var(--accent);
-  }
-  .product__desc {
-    margin-top: 24px;
-    line-height: 1.7;
-    max-width: 52ch;
+    color: var(--accent-text);
   }
   .product__enquire {
-    margin-top: 60px;
+    margin-top: 24px;
+  }
+  .product__trust {
+    list-style: none;
+    padding: 0;
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    opacity: 0.6;
+  }
+  .product__trust li + li::before {
+    content: '·';
+    margin: 0 8px;
+  }
+  .product__desc {
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    line-height: 1.7;
+    max-width: 52ch;
   }
 
   .related {
@@ -442,43 +456,11 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
     max-width: 400px;
     margin: 0 auto;
   }
-  .label {
-    margin-top: 20px;
-    font-size: 14px;
-    margin-bottom: 6px;
-  }
-  .field {
-    width: 100%;
-    height: 50px;
-    padding-left: 10px;
-    font: inherit;
-    font-size: 15px;
-    color: var(--black);
+  .modal__form .field {
     background: var(--off-white);
-    border: 1px solid transparent;
-    border-radius: 5px;
   }
-  .field--area {
-    height: auto;
-    min-height: 90px;
-    padding: 10px;
-    border-radius: 3px;
-    resize: vertical;
-  }
-  .field:focus-visible {
-    outline: none;
-    border-color: #ccc;
+  .modal__form .field:focus-visible {
     background: var(--white);
-  }
-  .field[aria-invalid='true'] {
-    border-color: var(--accent);
-  }
-  .field__error {
-    display: block;
-    min-height: 1.1em;
-    margin-top: 4px;
-    font-size: 13px;
-    color: var(--accent);
   }
   .modal__submit {
     margin-top: 20px;
