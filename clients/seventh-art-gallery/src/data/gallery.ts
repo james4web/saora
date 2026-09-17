@@ -36,21 +36,17 @@ export interface Category {
   order: number;
   /** Optional blurb from the sheet's Description column */
   description: string;
-  image?: ImageMetadata;
+  /** Cover: a work's image filename from the sheet ("marina.webp"); blank = first work in the category */
+  imageName: string;
 }
 
 const portraits = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/artists/*.{webp,jpg,jpeg,png,avif}',
   { eager: true }
 );
-const covers = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/categories/*.{webp,jpg,jpeg,png,avif}',
-  { eager: true }
-);
 const byName = (mods: Record<string, { default: ImageMetadata }>) =>
   new Map(Object.entries(mods).map(([p, m]) => [p.split('/').pop()!, m.default]));
 const portraitByName = byName(portraits);
-const coverByName = byName(covers);
 
 interface ArtistRow {
   name: string;
@@ -96,7 +92,7 @@ export const CATEGORIES: Category[] = (categoryRows as CategoryRow[])
     slug: (r.slug || slugify(r.name)).trim(),
     order: r.order ?? 999,
     description: (r.description ?? '').trim(),
-    image: r.image ? coverByName.get(r.image) : undefined,
+    imageName: (r.image ?? '').trim(),
   }))
   .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
 
@@ -116,9 +112,9 @@ export function worksInCategory(all: Artwork[], slug: string): Artwork[] {
   return all.filter((w) => w.categorySlugs.includes(slug));
 }
 
-/** Category cover: the sheet's image, else the first work in it */
+/** Category cover: the work named in the sheet, else the first work in the category */
 export function categoryCover(all: Artwork[], c: Category): ImageMetadata | undefined {
-  return c.image ?? worksInCategory(all, c.slug)[0]?.image;
+  return (c.imageName && all.find((w) => w.filename === c.imageName)?.image) || worksInCategory(all, c.slug)[0]?.image;
 }
 
 /** Artists in nav/menu order (sheet order), only those with at least one work or a bio */

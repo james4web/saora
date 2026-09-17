@@ -3,63 +3,63 @@
     "name": "Abstract",
     "slug": "abstract",
     "order": 2,
-    "image": "cat-abstract.webp",
+    "image": "marina.webp",
     "description": ""
   },
   {
     "name": "Animals",
     "slug": "animals",
     "order": 3,
-    "image": "cat-animals.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Landscape",
     "slug": "landscape",
     "order": 4,
-    "image": "cat-landscape.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Nature",
     "slug": "nature",
     "order": 5,
-    "image": "cat-nature.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Pop",
     "slug": "pop",
     "order": 6,
-    "image": "cat-pop.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Portrait",
     "slug": "portrait",
     "order": 7,
-    "image": "cat-portrait.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Prints",
     "slug": "prints",
     "order": 8,
-    "image": "cat-prints.webp",
+    "image": "",
     "description": ""
   },
   {
     "name": "Still Life",
     "slug": "still-life",
     "order": 9,
-    "image": "cat-still-life.webp",
+    "image": "desayuno.webp",
     "description": ""
   },
   {
     "name": "Other",
     "slug": "other",
     "order": 10,
-    "image": "cat-other.webp",
+    "image": "",
     "description": ""
   },
   {

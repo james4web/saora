@@ -34,7 +34,9 @@ const marqueeItems = artists.length >= 4 ? artists.map((a) => ({ label: a.name, 
 const panelImages = import.meta.glob<{ default: ImageMetadata }>('../assets/site/panel-*.webp', { eager: true });
 const panels = gallery.homePanels.map((p) => {
   const cat = categoryBySlug(p.category);
-  const named = Object.entries(panelImages).find(([path]) => path.endsWith(`/${p.image}`))?.[1].default;
+  const named =
+    Object.entries(panelImages).find(([path]) => path.endsWith(`/${p.image}`))?.[1].default ??
+    all.find((w) => w.filename === p.image)?.image;
   const image = named ?? (cat ? categoryCover(all, cat) : undefined);
   return { ...p, href: `/category/${p.category}/`, image };
 });
