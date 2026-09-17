@@ -108,6 +108,34 @@ export function initMotion(): void {
       }),
   });
 
+  // Home hero onload: the room wipes in from the right while the title
+  // resolves word by word (blur → sharp, rising), then the CTA settles.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const media = hero.querySelector<HTMLElement>('.home-hero__media');
+    const img = hero.querySelector<HTMLElement>('.home-hero__media img');
+    const words = hero.querySelectorAll<HTMLElement>('.hw');
+    const cta = hero.querySelector<HTMLElement>('.home-hero__cta');
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (media && img) {
+      tl.fromTo(
+        media,
+        { clipPath: 'inset(0 0 0 100%)' },
+        { clipPath: 'inset(0 0 0 0%)', duration: 1.3, ease: 'power4.inOut' },
+        0
+      ).fromTo(img, { scale: 1.18, opacity: 0 }, { scale: 1, opacity: 1, duration: 2.2 }, 0);
+    }
+    if (words.length) {
+      tl.fromTo(
+        words,
+        { y: 40, opacity: 0, filter: 'blur(12px)' },
+        { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.0, stagger: 0.09 },
+        0.35
+      );
+    }
+    if (cta) tl.fromTo(cta, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 1.15);
+  }
+
   // Home intro paragraph: words brighten as you scroll through it (the
   // Webflow "scroll text" interaction)
   const scrollText = document.querySelector<HTMLElement>('[data-scroll-text]');

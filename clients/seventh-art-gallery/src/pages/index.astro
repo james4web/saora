@@ -55,10 +55,11 @@ const faqIntro = gallery.faqIntro.split('{email}');
   <main id="main">
     <!-- ===== Hero (sticky; the rest of the page scrolls over it) ===== -->
     <div class="hero-wrap">
-      <section class="home-hero">
+      <section class="home-hero" data-hero>
         <div class="home-hero__text">
-          <h1 class="h1 home-hero__title">
-            {gallery.heroTitle} <span class="home-hero__hl">{gallery.heroHighlight}</span>
+          <h1 class="h1 home-hero__title" data-hero-title>
+            {gallery.heroTitle.split(/\s+/).map((w) => <><span class="hw">{w}</span>{' '}</>)}
+            <span class="hw home-hero__hl">{gallery.heroHighlight}</span>
           </h1>
           <a class="button secondary home-hero__cta" href={gallery.heroCta.href}>{gallery.heroCta.label}</a>
         </div>
@@ -213,6 +214,18 @@ const faqIntro = gallery.faqIntro.split('{email}');
   }
   .home-hero__hl {
     color: var(--accent-dark);
+  }
+  /* onload intro (scripts/motion.ts): words rise + resolve, image wipes in.
+     Hidden pre-paint only when JS + motion are available (html.js-reveal);
+     html.reduced-motion forces everything visible. */
+  .hw {
+    display: inline-block;
+    will-change: transform, opacity, filter;
+  }
+  html.js-reveal:not(.reduced-motion) .home-hero .hw,
+  html.js-reveal:not(.reduced-motion) .home-hero__cta,
+  html.js-reveal:not(.reduced-motion) .home-hero__media img {
+    opacity: 0;
   }
   .home-hero__cta {
     align-self: flex-start;
