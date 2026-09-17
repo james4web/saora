@@ -183,10 +183,21 @@ const here = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     -webkit-backdrop-filter: blur(20px) saturate(140%);
     backdrop-filter: blur(20px) saturate(140%);
     box-shadow: 0 24px 40px -12px rgba(0, 0, 0, 0.45);
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     padding: 1.25rem 0 1.5rem;
     display: none;
+  }
+  /* the solid bar bleeds into the glass: black at the seam, gone by ~120px */
+  .navbar__panel::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 120px;
+    background: linear-gradient(to bottom, var(--dark) 0%, rgba(17, 17, 17, 0.6) 45%, rgba(17, 17, 17, 0) 100%);
+    pointer-events: none;
+  }
+  .navbar__panel > .container {
+    position: relative;
   }
   @supports not (backdrop-filter: blur(1px)) {
     .navbar__panel {
