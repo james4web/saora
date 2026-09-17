@@ -1,0 +1,62 @@
+[
+ {
+  "name": "Abstract",
+  "slug": "abstract",
+  "order": 2,
+  "image": "cat-abstract.webp"
+ },
+ {
+  "name": "Animals",
+  "slug": "animals",
+  "order": 3,
+  "image": "cat-animals.webp"
+ },
+ {
+  "name": "Landscape",
+  "slug": "landscape",
+  "order": 4,
+  "image": "cat-landscape.webp"
+ },
+ {
+  "name": "Nature",
+  "slug": "nature",
+  "order": 5,
+  "image": "cat-nature.webp"
+ },
+ {
+  "name": "Pop",
+  "slug": "pop",
+  "order": 6,
+  "image": "cat-pop.webp"
+ },
+ {
+  "name": "Portrait",
+  "slug": "portrait",
+  "order": 7,
+  "image": "cat-portrait.webp"
+ },
+ {
+  "name": "Prints",
+  "slug": "prints",
+  "order": 8,
+  "image": "cat-prints.webp"
+ },
+ {
+  "name": "Still Life",
+  "slug": "still-life",
+  "order": 9,
+  "image": "cat-still-life.webp"
+ },
+ {
+  "name": "Other",
+  "slug": "other",
+  "order": 10,
+  "image": "cat-other.webp"
+ },
+ {
+  "name": "Collectors",
+  "slug": "collectors",
+  "order": 99,
+  "image": ""
+ }
+]

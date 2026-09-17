@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+const { gallery } = config;
+---
+
+<Base title={`Page not found — ${gallery.name}`} description={gallery.intro}>
+  <Header />
+  <main id="main" class="nf">
+    <div class="container">
+      <p class="eyebrow text-secondary">404</p>
+      <h1 class="h2">Page not found</h1>
+      <p class="text-main">The page you’re looking for has moved or no longer exists.</p>
+      <a class="button" href="/">{t.home}</a>
+    </div>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .nf {
+    padding: calc(var(--nav-h) + 140px) 0 160px;
+  }
+  .nf h1 {
+    margin: 12px 0 20px;
+  }
+  .nf .button {
+    margin-top: 40px;
+  }
+</style>

@@ -1,0 +1,462 @@
+---
+/**
+ * Home — the Webflow page, section for section: sticky hero the page scrolls
+ * over → dark intro → five category panels → services accordion → marquee →
+ * featured works → FAQ. All copy comes from site.config.json (the sheet's
+ * Gallery tab); featured works are the rows flagged "Featured on home".
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WorkCard from '../components/WorkCard.astro';
+import Accordion from '../components/Accordion.astro';
+import config from '../data/site.config.json';
+import { getArtworks, getFeatured } from '../data/artworks';
+import { categoryBySlug, categoryCover } from '../data/gallery';
+import heroImage from '../assets/site/hero-home.webp';
+import m1 from '../assets/site/marquee-1.webp';
+import m2 from '../assets/site/marquee-2.webp';
+import m3 from '../assets/site/marquee-3.webp';
+import m4 from '../assets/site/marquee-4.webp';
+
+const { gallery } = config;
+const all = await getArtworks();
+const featured = await getFeatured();
+
+// Category panels: the sheet names the panel image; fall back to the
+// category's own cover (or its first work) so a panel never renders empty.
+const panelImages = import.meta.glob<{ default: ImageMetadata }>('../assets/site/panel-*.webp', { eager: true });
+const panels = gallery.homePanels.map((p) => {
+  const cat = categoryBySlug(p.category);
+  const named = Object.entries(panelImages).find(([path]) => path.endsWith(`/${p.image}`))?.[1].default;
+  const image = named ?? (cat ? categoryCover(all, cat) : undefined);
+  return { ...p, href: `/category/${p.category}/`, image };
+});
+
+const marquee = [m1, m2, m3, m4];
+const values = gallery.values;
+
+// Service icons are tiny SVGs in src/assets/site, named in the config
+const iconModules = import.meta.glob<{ default: ImageMetadata }>('../assets/site/icon-*.svg', { eager: true });
+const iconSrc = (file: string) => Object.entries(iconModules).find(([p]) => p.endsWith(`/${file}`))?.[1].default.src;
+const services = gallery.services.map((s) => ({ title: s.title, text: s.text, icon: iconSrc(s.icon) }));
+
+const introWords = gallery.intro.split(/\s+/);
+const faqIntro = gallery.faqIntro.split('{email}');
+---
+
+<Base>
+  <Header />
+  <main id="main">
+    <!-- ===== Hero (sticky; the rest of the page scrolls over it) ===== -->
+    <div class="hero-wrap">
+      <section class="home-hero">
+        <div class="home-hero__text">
+          <h1 class="h1 home-hero__title">
+            {gallery.heroTitle} <span class="home-hero__hl">{gallery.heroHighlight}</span>
+          </h1>
+          <p class="home-hero__cue">{gallery.heroCue}</p>
+        </div>
+        <div class="home-hero__media">
+          <Image
+            src={heroImage}
+            alt="Living room with a painting from The Seventh Art Gallery on the wall"
+            widths={[800, 1200, 1800, 2400]}
+            sizes="(max-width: 767px) 100vw, 60vw"
+            loading="eager"
+            fetchpriority="high"
+            quality={78}
+          />
+        </div>
+      </section>
+      <div class="hero-spacer" aria-hidden="true"></div>
+    </div>
+
+    <div class="over-hero">
+      <!-- ===== Intro ===== -->
+      <section class="section dark intro">
+        <div class="container">
+          <p class="intro__text" data-scroll-text>
+            {introWords.map((w) => <span class="w">{w} </span>)}
+          </p>
+        </div>
+      </section>
+
+      <!-- ===== Category panels ===== -->
+      <section class="section dark panels" aria-label="Browse by category">
+        {
+          panels.map((p, i) => (
+            <a class="panel" href={p.href}>
+              {p.image && (
+                <Image
+                  class="panel__img"
+                  src={p.image}
+                  alt=""
+                  widths={[480, 800, 1200]}
+                  sizes="(max-width: 479px) 100vw, (max-width: 767px) 50vw, (max-width: 991px) 34vw, 20vw"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  quality={70}
+                />
+              )}
+              <span class="panel__label">{p.label}</span>
+            </a>
+          ))
+        }
+      </section>
+
+      <!-- ===== Services ===== -->
+      <section class="section dark pad-1 services">
+        <div class="container">
+          <div class="services__text">
+            <p class="h5 eyebrow reveal">{gallery.servicesEyebrow}</p>
+            <h2 class="h2 reveal">{gallery.servicesTitle}</h2>
+            <p class="services__intro reveal">{gallery.servicesIntro}</p>
+            <div class="reveal">
+              <Accordion id="svc" items={services} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Marquee ===== -->
+      <section class="section dark marquee" aria-hidden="true">
+        <div class="marquee__track">
+          {
+            [0, 1].map(() =>
+              values.map((v, i) => (
+                <>
+                  <Image class="marquee__img" src={marquee[i % marquee.length]!} alt="" width={220} height={220} loading="lazy" quality={70} />
+                  <span class="marquee__word">{v}</span>
+                </>
+              ))
+            )
+          }
+        </div>
+      </section>
+
+      <!-- ===== Featured works ===== -->
+      <section class="section pad-3 featured">
+        <div class="container">
+          <h2 class="h2 reveal">{gallery.featuredTitle}</h2>
+          <div class="cards featured__grid">
+            {featured.map((w, i) => <WorkCard work={w} loading={i < 3 ? 'eager' : 'lazy'} />)}
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== FAQ ===== -->
+      <section class="section off-white pad-3 faq-sec">
+        <div class="container faq-sec__grid">
+          <div class="faq-sec__head">
+            <h2 class="h2 reveal">{gallery.faqTitle}</h2>
+            <p class="reveal">
+              {faqIntro[0]}<a class="link" href={`mailto:${gallery.email}?subject=I%20have%20a%20question`}>{gallery.email}</a>{faqIntro[1]}
+            </p>
+          </div>
+          <div class="reveal">
+            <Accordion id="faq" faq items={gallery.faq.map((f) => ({ title: f.q, text: f.a }))} />
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  </main>
+</Base>
+
+<style>
+  /* ---- hero ---- */
+  .hero-wrap {
+    background: var(--dark);
+    margin-top: var(--nav-h);
+    margin-bottom: -94vh;
+  }
+  .hero-spacer {
+    height: 94vh;
+  }
+  .over-hero {
+    position: relative;
+    z-index: 2;
+  }
+  .home-hero {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    grid-template-rows: minmax(auto, 96vh);
+    align-items: end;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .home-hero__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    margin-left: var(--gutter);
+    padding-bottom: 80px;
+  }
+  .home-hero__title {
+    max-width: 10.5ch;
+    color: var(--off-white);
+    text-shadow: 0 1px 30px rgba(0, 0, 0, 0.5);
+    margin-bottom: 60px;
+    font-size: 3.8rem;
+  }
+  .home-hero__hl {
+    color: var(--hero-highlight);
+  }
+  .home-hero__cue {
+    color: var(--off-white);
+    text-transform: capitalize;
+    text-shadow: 0 1px 30px rgba(0, 0, 0, 0.6);
+    max-width: 600px;
+  }
+  .home-hero__media {
+    position: relative;
+    width: 100%;
+    height: 99vh;
+    overflow: hidden;
+  }
+  .home-hero__media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(120%);
+  }
+
+  /* ---- intro ---- */
+  .intro {
+    padding: 200px 0;
+    border-top: 1px solid #333;
+    overflow: visible;
+  }
+  .intro .container {
+    display: flex;
+    justify-content: center;
+  }
+  .intro__text {
+    max-width: 880px;
+    color: var(--off-white);
+    font-size: 1.8rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  /* ---- category panels ---- */
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    padding: 20px 10px;
+  }
+  .panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80vh;
+    overflow: hidden;
+    background: #1a1a1a;
+  }
+  .panel :global(.panel__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.6;
+    transform: scale(1.01);
+    transition: opacity 0.5s ease-in-out, transform 1s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+  .panel:hover :global(.panel__img) {
+    transform: scale(1.05);
+  }
+  .panel__label {
+    position: relative;
+    z-index: 1;
+    color: var(--off-white);
+    text-transform: uppercase;
+    text-align: center;
+    text-shadow: 0 1px 30px #000;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.5rem;
+  }
+
+  /* ---- services ---- */
+  .services__text {
+    max-width: 550px;
+  }
+  .services .h5 {
+    margin-bottom: 16px;
+  }
+  .services h2 {
+    margin-bottom: 40px;
+  }
+  .services__intro {
+    margin-bottom: 40px;
+  }
+
+  /* ---- marquee ---- */
+  .marquee {
+    border-top: 1px solid var(--line-dark);
+    padding: 30px 0;
+  }
+  .marquee__track {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    width: max-content;
+    padding-right: 60px;
+    animation: marquee 48s linear infinite;
+  }
+  .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+  .marquee :global(.marquee__img) {
+    width: 110px;
+    height: 110px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    filter: saturate(130%);
+    flex: none;
+  }
+  .marquee__word {
+    color: var(--off-white);
+    text-transform: uppercase;
+    font-size: 110px;
+    font-weight: 300;
+    line-height: 130px;
+    white-space: nowrap;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee__track {
+      animation: none;
+    }
+  }
+
+  /* ---- featured ---- */
+  .featured__grid {
+    margin-top: 60px;
+  }
+
+  /* ---- FAQ ---- */
+  .faq-sec__grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    gap: 16px 81px;
+    align-items: start;
+  }
+  .faq-sec__head h2 {
+    margin-bottom: 40px;
+  }
+
+  /* ---- responsive ---- */
+  @media (min-width: 1440px) {
+    .home-hero {
+      grid-template-columns: 0.5fr 1fr;
+    }
+  }
+  @media (min-width: 1920px) {
+    .home-hero__title {
+      font-size: 4rem;
+    }
+  }
+  @media (max-width: 991px) {
+    .home-hero {
+      min-height: 90svh;
+      grid-template-columns: 1fr 1fr;
+    }
+    .intro {
+      padding: 180px 0;
+    }
+    .panels {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .panel {
+      height: 50vh;
+    }
+    .faq-sec__grid {
+      grid-template-columns: 1fr;
+    }
+    .faq-sec__grid > .reveal {
+      margin-top: 40px;
+    }
+  }
+  @media (max-width: 767px) {
+    .home-hero {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto;
+      min-height: auto;
+    }
+    .home-hero__text {
+      margin: 0 var(--gutter) 20px;
+      padding-bottom: 40px;
+    }
+    .home-hero__title {
+      font-size: 3.5rem;
+      margin: 10px 0 40px;
+    }
+    .home-hero__cue {
+      display: none;
+    }
+    .home-hero__media {
+      height: 50vh;
+    }
+    .intro {
+      padding: 40px 0;
+    }
+    .intro__text {
+      font-size: 30px;
+      line-height: 1.6;
+      margin: 60px 0;
+    }
+    .panels {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .panel {
+      height: 25vh;
+    }
+    .panel :global(.panel__img) {
+      opacity: 0.53;
+    }
+    .services {
+      padding-block: 100px;
+    }
+    .marquee {
+      display: none;
+    }
+    .featured {
+      padding-top: 50px;
+    }
+  }
+  @media (max-width: 479px) {
+    .home-hero__title {
+      max-width: 11ch;
+      font-size: 3.2rem;
+      margin-top: 40px;
+    }
+    .home-hero__text {
+      margin-bottom: 0;
+      padding-bottom: 20px;
+    }
+    .intro__text {
+      font-size: 24px;
+      margin: 40px 0;
+    }
+    .panels {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+</style>

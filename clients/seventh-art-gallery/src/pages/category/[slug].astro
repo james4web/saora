@@ -1,0 +1,172 @@
+---
+/**
+ * Category page — one URL per category (deliberately page-per-category
+ * rather than client-side filtering: each is its own indexable landing page).
+ * Pill row links across all categories; works can carry several categories.
+ */
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import config from '../../data/site.config.json';
+import { getArtworks } from '../../data/artworks';
+import { CATEGORIES, worksInCategory, categoryCover, type Category } from '../../data/gallery';
+import { t } from '../../i18n';
+
+export async function getStaticPaths() {
+  return CATEGORIES.map((category) => ({ params: { slug: category.slug }, props: { category } }));
+}
+
+interface Props {
+  category: Category;
+}
+const { category } = Astro.props;
+const { gallery } = config;
+const all = await getArtworks();
+const works = worksInCategory(all, category.slug);
+const cover = categoryCover(all, category);
+
+const title = `${category.name} Art — ${gallery.name}, Valencia`;
+const description = `${category.name.toLowerCase()} paintings and original artworks for sale at ${gallery.name} in Valencia. ${works.length ? `${works.length} works.` : ''}`.replace(/^\w/, (c) => c.toUpperCase());
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `${category.name} — ${gallery.name}`,
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: works.length,
+    itemListElement: works.slice(0, 50).map((w, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: w.title,
+      ...(Astro.site ? { url: new URL(`/work/${w.slug}/`, Astro.site).href } : {}),
+    })),
+  },
+};
+---
+
+<Base title={title} description={description} image={cover} schema={[listSchema]}>
+  <Header />
+  <main id="main">
+    <section class="cat-hero">
+      <div class="container">
+        <div class="cat-hero__text">
+          <p class="eyebrow text-secondary">{t.category}</p>
+          <h1 class="h2">{category.name}</h1>
+          <p class="cat-hero__intro">{t.categoryIntro}</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="cat-pills" aria-label={t.allCategories}>
+      <div class="container cat-pills__row">
+        {
+          CATEGORIES.map((c) => (
+            <a class="pill" href={`/category/${c.slug}/`} aria-current={c.slug === category.slug ? 'page' : undefined}>
+              {c.name}
+            </a>
+          ))
+        }
+      </div>
+    </nav>
+
+    <section class="cat-works">
+      <div class="container">
+        {
+          works.length ? (
+            <div class="cards">
+              {works.map((w, i) => <WorkCard work={w} showArtist loading={i < 3 ? 'eager' : 'lazy'} />)}
+            </div>
+          ) : (
+            <p class="cat-works__empty text-secondary">{t.noWorks}</p>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .cat-hero {
+    padding: calc(var(--nav-h) + 140px) 0 20px;
+  }
+  .cat-hero__text {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 660px;
+    padding-bottom: 20px;
+  }
+  .cat-hero__text h1 {
+    margin: 0;
+  }
+  .cat-hero__intro {
+    max-width: 600px;
+  }
+
+  .cat-pills {
+    padding-bottom: 22px;
+  }
+  .cat-pills__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 15px 20px;
+    font-size: 15px;
+    line-height: 15px;
+    color: rgba(0, 0, 0, 0.7);
+    background: var(--white);
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-transform: capitalize;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pill:hover {
+    color: var(--black);
+    background: #f5f5f5;
+  }
+  .pill[aria-current='page'] {
+    color: var(--black);
+    border-color: var(--black);
+  }
+
+  .cat-works {
+    padding: 60px 0 120px;
+  }
+  .cat-works__empty {
+    opacity: 0.6;
+  }
+
+  @media (max-width: 991px) {
+    .cat-hero__text {
+      gap: 4px;
+    }
+    .cat-pills {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cat-pills__row {
+      flex-wrap: nowrap;
+      padding-bottom: 4px;
+    }
+  }
+  @media (max-width: 767px) {
+    .cat-hero {
+      padding-top: calc(var(--nav-h) + 80px);
+    }
+    .pill {
+      font-size: 13px;
+    }
+    .cat-works {
+      padding-top: 40px;
+    }
+  }
+</style>

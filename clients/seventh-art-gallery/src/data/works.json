@@ -1,0 +1,2394 @@
+[
+  {
+    "title": "El Zapato",
+    "slug": "el-zapato",
+    "artist": "Lola Garrido",
+    "artistSlug": "lola-garrido",
+    "attribution": "",
+    "price": "€999",
+    "status": "Available",
+    "medium": "acrilico",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Abstract",
+      "Pop"
+    ],
+    "featured": true,
+    "prints": true,
+    "filename": "el-zapato.webp",
+    "description": "This abstract piece is inspired by the light that dances on the ground with every step you take."
+  },
+  {
+    "title": "CALA CORTINA",
+    "slug": "cala-cortina",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€400",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "60 × 60 cm",
+    "categories": [],
+    "featured": false,
+    "prints": false,
+    "filename": "cala-cortina.webp",
+    "description": ""
+  },
+  {
+    "title": "Ascot",
+    "slug": "ascot",
+    "artist": "Matilde Alonso",
+    "artistSlug": "matilde-alonso",
+    "attribution": "",
+    "price": "€800",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "122 × 61 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ascot.webp",
+    "description": "Acrílico sobre tabla"
+  },
+  {
+    "title": "Ambetha",
+    "slug": "ambetha",
+    "artist": "Matilde Alonso",
+    "artistSlug": "matilde-alonso",
+    "attribution": "",
+    "price": "€1,400",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "122 × 80 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ambetha.webp",
+    "description": "Acrílico sobre tabla"
+  },
+  {
+    "title": "MARINA",
+    "slug": "marina",
+    "artist": "Ágata Clemente",
+    "artistSlug": "agata-clemente",
+    "attribution": "",
+    "price": "€1,690",
+    "status": "Available",
+    "medium": "TÉCNICA MIXTA SOBRE LIENZO",
+    "dimensions": "70 × 89.5 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "marina.webp",
+    "description": "TÉCNICA MIXTA SOBRE LIENZO"
+  },
+  {
+    "title": "ARROZALES",
+    "slug": "arrozales",
+    "artist": "Arturo Oregui",
+    "artistSlug": "arturo-oregui",
+    "attribution": "",
+    "price": "€585",
+    "status": "Available",
+    "medium": "OLEO SOBRE BASTIDOR Y CON MARCO CAJA AMERICANA",
+    "dimensions": "60 × 30 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "arrozales.webp",
+    "description": ""
+  },
+  {
+    "title": "EN EL ESPACIO",
+    "slug": "en-el-espacio",
+    "artist": "Arturo Oregui",
+    "artistSlug": "arturo-oregui",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "ÓLEO SOBRE LIENZO",
+    "dimensions": "80 × 60 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "en-el-espacio.webp",
+    "description": ""
+  },
+  {
+    "title": "ENTRE TINIEBLAS",
+    "slug": "entre-tinieblas",
+    "artist": "Ágata Clemente",
+    "artistSlug": "agata-clemente",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "TÉCNICA MIXTA -",
+    "dimensions": "80 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "entre-tinieblas.webp",
+    "description": ""
+  },
+  {
+    "title": "ERIZOS",
+    "slug": "erizos",
+    "artist": "Ágata Clemente",
+    "artistSlug": "agata-clemente",
+    "attribution": "",
+    "price": "€750",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "77 × 78 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "erizos.webp",
+    "description": ""
+  },
+  {
+    "title": "LA ISLA",
+    "slug": "la-isla",
+    "artist": "Ágata Clemente",
+    "artistSlug": "agata-clemente",
+    "attribution": "",
+    "price": "€1,000",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "90 × 69 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "la-isla.webp",
+    "description": ""
+  },
+  {
+    "title": "DEHESA SALER",
+    "slug": "dehesa-saler",
+    "artist": "Arturo Oregui",
+    "artistSlug": "arturo-oregui",
+    "attribution": "",
+    "price": "€450",
+    "status": "Available",
+    "medium": "OLEO SOBRE LIENZO CON BASTIDOR",
+    "dimensions": "100 × 50 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "dehesa-saler.webp",
+    "description": ""
+  },
+  {
+    "title": "SOLEDAD",
+    "slug": "soledad",
+    "artist": "Cula",
+    "artistSlug": "maria-jesus-garcia-fuster",
+    "attribution": "",
+    "price": "€700",
+    "status": "Available",
+    "medium": "ACRILICO CON BASTIDOR",
+    "dimensions": "130 × 70 cm",
+    "categories": [
+      "Abstract",
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "soledad.webp",
+    "description": ""
+  },
+  {
+    "title": "FUEGO DE COLORES",
+    "slug": "fuego-de-colores",
+    "artist": "Cula",
+    "artistSlug": "maria-jesus-garcia-fuster",
+    "attribution": "",
+    "price": "€700",
+    "status": "Available",
+    "medium": "ACRILICO SOBRE BASTIDOR",
+    "dimensions": "90 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "fuego-de-colores.webp",
+    "description": ""
+  },
+  {
+    "title": "MONT SANMICHEL",
+    "slug": "mont-sanmichel",
+    "artist": "Arturo Oregui",
+    "artistSlug": "arturo-oregui",
+    "attribution": "",
+    "price": "€400",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "39 × 77 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mont-sanmichel.webp",
+    "description": "ACUARELA SOBRE PAPEL ARCHER"
+  },
+  {
+    "title": "PAISAJE NARANJA",
+    "slug": "paisaje-naranja",
+    "artist": "Cula",
+    "artistSlug": "maria-jesus-garcia-fuster",
+    "attribution": "",
+    "price": "€400",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "65 × 33 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "paisaje-naranja.webp",
+    "description": ""
+  },
+  {
+    "title": "CALA BLANCA",
+    "slug": "cala-blanca",
+    "artist": "Arturo Oregui",
+    "artistSlug": "arturo-oregui",
+    "attribution": "",
+    "price": "€500",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "80 × 50 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cala-blanca.webp",
+    "description": ""
+  },
+  {
+    "title": "EDEN",
+    "slug": "eden",
+    "artist": "Cula",
+    "artistSlug": "maria-jesus-garcia-fuster",
+    "attribution": "",
+    "price": "€600",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "100 × 81 cm",
+    "categories": [
+      "Still Life",
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "eden.webp",
+    "description": "PAISAJE PINTADO CON ACRÍLICO Y MONTADO SOBRE BASTIDOR DOBLE"
+  },
+  {
+    "title": "PATINADORES",
+    "slug": "patinadores",
+    "artist": "Maria Prosper",
+    "artistSlug": "maria-prosper",
+    "attribution": "",
+    "price": "€230",
+    "status": "Available",
+    "medium": "FABRIC WITH WOOD",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Landscape",
+      "Other"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "patinadores.webp",
+    "description": "ACRÍLICO CON PAN DE ORO"
+  },
+  {
+    "title": "MR03",
+    "slug": "mr03",
+    "artist": "Milarte",
+    "artistSlug": "natasha---milarte",
+    "attribution": "",
+    "price": "€117",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "23 × 15 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mr03.webp",
+    "description": "WATERCOLOR / PAPER - FRAME"
+  },
+  {
+    "title": "MR02",
+    "slug": "mr02",
+    "artist": "Milarte",
+    "artistSlug": "natasha---milarte",
+    "attribution": "",
+    "price": "€91",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "21 × 23 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mr02.webp",
+    "description": "WATERCOLOR - FRAME"
+  },
+  {
+    "title": "MR01",
+    "slug": "mr01",
+    "artist": "Milarte",
+    "artistSlug": "natasha---milarte",
+    "attribution": "",
+    "price": "€117",
+    "status": "Available",
+    "medium": "ACUARELA",
+    "dimensions": "35 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mr01.webp",
+    "description": "ACUAREL SOBRE PAPEL CON MARCO D MADERA"
+  },
+  {
+    "title": "MAR MEDITERRANEO",
+    "slug": "mar-mediterraneo",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€156",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "30 × 22 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mar-mediterraneo.webp",
+    "description": "ACUARELA MAR"
+  },
+  {
+    "title": "OTOÑO 2",
+    "slug": "otono-2",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€195",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "50 × 35 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "otono-2.webp",
+    "description": "ABSTRACTO"
+  },
+  {
+    "title": "OTOÑO 1",
+    "slug": "otono-1",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€195",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "50 × 35 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "otono-1.webp",
+    "description": "ABSTRACTO"
+  },
+  {
+    "title": "OLIVOS DE PUENTE GENIL",
+    "slug": "olivos-de-puente-genil",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€247",
+    "status": "Available",
+    "medium": "PAPEL",
+    "dimensions": "50 × 32 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "olivos-de-puente-genil.webp",
+    "description": "TECNICA MIXTA"
+  },
+  {
+    "title": "PATINADORES - SOBRE PAN DE ORO",
+    "slug": "patinadores---sobre-pan-de-oro",
+    "artist": "",
+    "artistSlug": "",
+    "attribution": "",
+    "price": "€227",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "50 × 40 cm",
+    "categories": [
+      "Pop"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "patinadores---sobre-pan-de-oro.webp",
+    "description": "ACRÍLICO CON PAN DE ORO"
+  },
+  {
+    "title": "ARENA - MAR Y ROCAS",
+    "slug": "arena---mar-y-rocas",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€455",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "60 × 40 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "arena---mar-y-rocas.webp",
+    "description": "RESINA SOBRE TABLA"
+  },
+  {
+    "title": "PLAYA EN EL MAR CON ROCAS",
+    "slug": "playa-en-el-mar-con-rocas",
+    "artist": "Arparo Garrido",
+    "artistSlug": "arparo-garrido",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "50 × 50 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "playa-en-el-mar-con-rocas.webp",
+    "description": "RESINA SOBRE MADERA"
+  },
+  {
+    "title": "ABSTRACTO X",
+    "slug": "abstracto-x",
+    "artist": "Arparo Garrido",
+    "artistSlug": "arparo-garrido",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "ACRILIC CANVAS",
+    "dimensions": "80 × 80 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "abstracto-x.webp",
+    "description": "abstracto multicolor"
+  },
+  {
+    "title": "ALAS DE MARIPOSA",
+    "slug": "alas-de-mariposa",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€320",
+    "status": "Available",
+    "medium": "ACUARELA PAPER",
+    "dimensions": "65 × 50 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "alas-de-mariposa.webp",
+    "description": "TÉCNICA MIXTA TINTA Y ACUARELA"
+  },
+  {
+    "title": "FINAL DEL VERANO",
+    "slug": "final-del-verano",
+    "artist": "María Ángeles Valkarcel",
+    "artistSlug": "maria-angeles-valkarcerl",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "ACUARELA PAPER",
+    "dimensions": "65 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "final-del-verano.webp",
+    "description": "ABSTRACTO"
+  },
+  {
+    "title": "BOB MARLEY",
+    "slug": "bob-marley",
+    "artist": "Arparo Garrido",
+    "artistSlug": "arparo-garrido",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "CANVAS & ACRYLIC",
+    "dimensions": "50 × 60 cm",
+    "categories": [
+      "Portrait",
+      "Pop"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "bob-marley.webp",
+    "description": ""
+  },
+  {
+    "title": "ELVIS PRESLEY",
+    "slug": "elvis-presley",
+    "artist": "Arparo Garrido",
+    "artistSlug": "arparo-garrido",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "CANVAS & ACRYLIC",
+    "dimensions": "50 × 60 cm",
+    "categories": [
+      "Portrait",
+      "Pop"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "elvis-presley.webp",
+    "description": ""
+  },
+  {
+    "title": "Ballet",
+    "slug": "ballet",
+    "artist": "Arparo Garrido",
+    "artistSlug": "arparo-garrido",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas and acrylic",
+    "dimensions": "80 × 10 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ballet.webp",
+    "description": ""
+  },
+  {
+    "title": "Roses",
+    "slug": "roses",
+    "artist": "Maria Prosper",
+    "artistSlug": "maria-prosper",
+    "attribution": "",
+    "price": "€300",
+    "status": "Available",
+    "medium": "Canvas and acrylic",
+    "dimensions": "100 × 70 cm",
+    "categories": [
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "roses.webp",
+    "description": ""
+  },
+  {
+    "title": "Vuelo",
+    "slug": "vuelo",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€4,000",
+    "status": "Available",
+    "medium": "",
+    "dimensions": "150 × 100 cm",
+    "categories": [
+      "Landscape",
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vuelo.webp",
+    "description": ""
+  },
+  {
+    "title": "Masks in Venice",
+    "slug": "masks-in-venice",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€4,000",
+    "status": "Available",
+    "medium": "Oil and Canvas",
+    "dimensions": "190 × 90 cm",
+    "categories": [
+      "Portrait",
+      "Landscape"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "masks-in-venice.webp",
+    "description": ""
+  },
+  {
+    "title": "Grape stream",
+    "slug": "grape-stream",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "30 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "grape-stream.webp",
+    "description": ""
+  },
+  {
+    "title": "Ruby Rhapsody",
+    "slug": "ruby-rhapsody",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "30 × 40 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ruby-rhapsody.webp",
+    "description": ""
+  },
+  {
+    "title": "The Wine’s Whisper",
+    "slug": "the-wines-whisper",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "40 × 60 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "the-wines-whisper.webp",
+    "description": ""
+  },
+  {
+    "title": "Ode to Olive and Whiskey",
+    "slug": "ode-to-olive-and-whiskey",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ode-to-olive-and-whiskey.webp",
+    "description": ""
+  },
+  {
+    "title": "Rubies of nature",
+    "slug": "rubies-of-nature",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "rubies-of-nature.webp",
+    "description": ""
+  },
+  {
+    "title": "Liquid gold",
+    "slug": "liquid-gold",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "liquid-gold.webp",
+    "description": ""
+  },
+  {
+    "title": "A Taste of Spain",
+    "slug": "a-taste-of-spain",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "a-taste-of-spain.webp",
+    "description": ""
+  },
+  {
+    "title": "Green Harvest",
+    "slug": "green-harvest",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "30 × 60 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "green-harvest.webp",
+    "description": ""
+  },
+  {
+    "title": "Grape Expectations",
+    "slug": "grape-expectations",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "30 × 40 cm",
+    "categories": [
+      "Abstract",
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "grape-expectations.webp",
+    "description": ""
+  },
+  {
+    "title": "Trio from Candyland",
+    "slug": "trio-from-candyland",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€195",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "30 × 40 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "trio-from-candyland.webp",
+    "description": ""
+  },
+  {
+    "title": "A Slice of Life",
+    "slug": "a-slice-of-life",
+    "artist": "Natalya Lapteva",
+    "artistSlug": "natalya-lapteva",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas / Acrylic",
+    "dimensions": "20 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "a-slice-of-life.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 034",
+    "slug": "vip-034",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "50 × 40 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-034.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 033",
+    "slug": "vip-033",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "50 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-033.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 032",
+    "slug": "vip-032",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "50 × 95 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-032.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 031",
+    "slug": "vip-031",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Board with acrylic",
+    "dimensions": "50 × 50 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-031.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 030",
+    "slug": "vip-030",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 40 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-030.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 029",
+    "slug": "vip-029",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 30 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-029.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 028",
+    "slug": "vip-028",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-028.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 027",
+    "slug": "vip-027",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-027.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 026",
+    "slug": "vip-026",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas with acrylic/mixture",
+    "dimensions": "80 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-026.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 025",
+    "slug": "vip-025",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Board with resin/mixture",
+    "dimensions": "30 × 30 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-025.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 024",
+    "slug": "vip-024",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€195",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "18 × 24 cm",
+    "categories": [
+      "Abstract",
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-024.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 023",
+    "slug": "vip-023",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€455",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "60 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-023.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 022",
+    "slug": "vip-022",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "33 × 41 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-022.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 021",
+    "slug": "vip-021",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€234",
+    "status": "Available",
+    "medium": "Board with acrylic",
+    "dimensions": "40 × 20 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-021.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 020",
+    "slug": "vip-020",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "50 × 70 cm",
+    "categories": [
+      "Abstract",
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-020.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 019",
+    "slug": "vip-019",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 40 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-019.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 018",
+    "slug": "vip-018",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-018.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 017",
+    "slug": "vip-017",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "50 × 50 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-017.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 016",
+    "slug": "vip-016",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€390",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "40 × 50 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-016.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 015",
+    "slug": "vip-015",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-015.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 014",
+    "slug": "vip-014",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€325",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "30 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-014.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 013",
+    "slug": "vip-013",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-013.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 012",
+    "slug": "vip-012",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-012.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 011",
+    "slug": "vip-011",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€455",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "70 × 80 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-011.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 010",
+    "slug": "vip-010",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "100 × 70 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-010.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 009",
+    "slug": "vip-009",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€520",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "60 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-009.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 008",
+    "slug": "vip-008",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas with acrylic",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-008.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 007",
+    "slug": "vip-007",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€358",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "40 × 40 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-007.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 006",
+    "slug": "vip-006",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-006.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 005",
+    "slug": "vip-005",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-005.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 004",
+    "slug": "vip-004",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-004.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 003",
+    "slug": "vip-003",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-003.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 002",
+    "slug": "vip-002",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€260",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "20 × 20 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-002.webp",
+    "description": ""
+  },
+  {
+    "title": "VIP 001",
+    "slug": "vip-001",
+    "artist": "Vicente Isaach",
+    "artistSlug": "vincent-isaach",
+    "attribution": "",
+    "price": "€1,300",
+    "status": "Available",
+    "medium": "Board with mixed resin",
+    "dimensions": "120 × 60 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "vip-001.webp",
+    "description": ""
+  },
+  {
+    "title": "PASIONARIA",
+    "slug": "pasionaria",
+    "artist": "Susana Gomez Guillot",
+    "artistSlug": "susana-gomez-guillot",
+    "attribution": "",
+    "price": "€358",
+    "status": "Available",
+    "medium": "Fabric with frame",
+    "dimensions": "33 × 33 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "pasionaria.webp",
+    "description": ""
+  },
+  {
+    "title": "Bodegon",
+    "slug": "bodegon",
+    "artist": "",
+    "artistSlug": "",
+    "attribution": "",
+    "price": "€4,000",
+    "status": "Available",
+    "medium": "Canvas and oil with frame",
+    "dimensions": "144 × 88 cm",
+    "categories": [
+      "Collectors",
+      "Still Life"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "bodegon.webp",
+    "description": ""
+  },
+  {
+    "title": "EL BOSQUE",
+    "slug": "el-bosque",
+    "artist": "Susana Gomez Guillot",
+    "artistSlug": "susana-gomez-guillot",
+    "attribution": "",
+    "price": "€611",
+    "status": "Available",
+    "medium": "Fabric with frame",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "el-bosque.webp",
+    "description": ""
+  },
+  {
+    "title": "Senora Chan",
+    "slug": "senora-chan",
+    "artist": "Susana Gomez Guillot",
+    "artistSlug": "susana-gomez-guillot",
+    "attribution": "",
+    "price": "€546",
+    "status": "Available",
+    "medium": "Paper",
+    "dimensions": "41 × 42 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "senora-chan.webp",
+    "description": ""
+  },
+  {
+    "title": "La Orilla",
+    "slug": "la-orilla",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "38 × 55 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "la-orilla.webp",
+    "description": ""
+  },
+  {
+    "title": "La Albufera",
+    "slug": "la-albufera",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "63 × 46 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "la-albufera.webp",
+    "description": ""
+  },
+  {
+    "title": "El camino",
+    "slug": "mar-y-cielo",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "45 × 37 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "mar-y-cielo.webp",
+    "description": ""
+  },
+  {
+    "title": "Arbol Otonal",
+    "slug": "arbol-otonal",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€1,040",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "70 × 83 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "arbol-otonal.webp",
+    "description": ""
+  },
+  {
+    "title": "Dos Arboles",
+    "slug": "dos-arboles",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Acrylic with brush",
+    "dimensions": "52 × 70 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "dos-arboles.webp",
+    "description": ""
+  },
+  {
+    "title": "Perfil Greigo",
+    "slug": "perfil-greigo",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "40 × 40 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "perfil-greigo.webp",
+    "description": ""
+  },
+  {
+    "title": "Casa En Lo Alto",
+    "slug": "casa-en-lo-alto",
+    "artist": "Paz Calleja",
+    "artistSlug": "paj-calleja",
+    "attribution": "",
+    "price": "€1,170",
+    "status": "Available",
+    "medium": "Acrylic with spatula and brush",
+    "dimensions": "100 × 60 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "casa-en-lo-alto.webp",
+    "description": ""
+  },
+  {
+    "title": "Caballo blanco",
+    "slug": "caballo-blanco-by59v",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "83 × 68 cm",
+    "categories": [
+      "Animals"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "caballo-blanco-by59v.webp",
+    "description": ""
+  },
+  {
+    "title": "Plaza de la Virgen",
+    "slug": "covered-window",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€2,500",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "80 × 150 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "covered-window.webp",
+    "description": ""
+  },
+  {
+    "title": "Golden day",
+    "slug": "golden-day",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€2,000",
+    "status": "Available",
+    "medium": "Water color with gouache",
+    "dimensions": "100 × 150 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "golden-day.webp",
+    "description": ""
+  },
+  {
+    "title": "Boat on a lake",
+    "slug": "boat-on-a-lake",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€4,000",
+    "status": "Available",
+    "medium": "Water color with pastels",
+    "dimensions": "100 × 150 cm",
+    "categories": [
+      "Nature",
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "boat-on-a-lake.webp",
+    "description": ""
+  },
+  {
+    "title": "Out of darkness",
+    "slug": "out-of-darkness",
+    "artist": "Adele Mohsenin",
+    "artistSlug": "adele-mohsenin",
+    "attribution": "",
+    "price": "€4,000",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "100 × 150 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "out-of-darkness.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 001",
+    "slug": "cm-001-8",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€900",
+    "status": "Available",
+    "medium": "Canvas, acrylic & texture",
+    "dimensions": "100 × 100 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-001-8.webp",
+    "description": ""
+  },
+  {
+    "title": "Desayuno",
+    "slug": "desayuno",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "desayuno.webp",
+    "description": ""
+  },
+  {
+    "title": "Velvet",
+    "slug": "velvet",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "80 × 67 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "velvet.webp",
+    "description": ""
+  },
+  {
+    "title": "Geisha",
+    "slug": "geisha",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "65 × 54 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "geisha.webp",
+    "description": ""
+  },
+  {
+    "title": "Fuente esperanza",
+    "slug": "fuente-esperanza",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "81 × 60 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "fuente-esperanza.webp",
+    "description": ""
+  },
+  {
+    "title": "París",
+    "slug": "paris",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "62.5 × 62.5 cm",
+    "categories": [
+      "Landscape"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "paris.webp",
+    "description": ""
+  },
+  {
+    "title": "Casa Batlló",
+    "slug": "casa-batllo",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "73 × 50 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "casa-batllo.webp",
+    "description": ""
+  },
+  {
+    "title": "Paseo Germanias",
+    "slug": "paseo-germanias",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "81 × 60 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "paseo-germanias.webp",
+    "description": ""
+  },
+  {
+    "title": "Tiempo al tiempo",
+    "slug": "tiempo-al-tiempo",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "73 × 60 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "tiempo-al-tiempo.webp",
+    "description": ""
+  },
+  {
+    "title": "Madre e hija",
+    "slug": "madre-e-hija",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": true,
+    "filename": "madre-e-hija.webp",
+    "description": ""
+  },
+  {
+    "title": "Esperame en el cielo",
+    "slug": "esperame-en-el-cielo",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€780",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "81 × 60 cm",
+    "categories": [
+      "Nature",
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "esperame-en-el-cielo.webp",
+    "description": ""
+  },
+  {
+    "title": "Ingenuidad",
+    "slug": "ingenuidad",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "68.5 × 57.4 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "ingenuidad.webp",
+    "description": ""
+  },
+  {
+    "title": "Granada",
+    "slug": "granada",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "73 × 60 cm",
+    "categories": [
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "granada.webp",
+    "description": ""
+  },
+  {
+    "title": "Verde",
+    "slug": "verde",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "71 × 60 cm",
+    "categories": [
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "verde.webp",
+    "description": ""
+  },
+  {
+    "title": "Limones",
+    "slug": "limones",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Nature",
+      "Still Life"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "limones.webp",
+    "description": ""
+  },
+  {
+    "title": "Patios cordobeses",
+    "slug": "patios-cordobeses",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Nature"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "patios-cordobeses.webp",
+    "description": ""
+  },
+  {
+    "title": "La busqueda",
+    "slug": "la-busqueda",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "73 × 60 cm",
+    "categories": [
+      "Nature",
+      "Portrait"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "la-busqueda.webp",
+    "description": ""
+  },
+  {
+    "title": "Andaluza",
+    "slug": "andaluza",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€585",
+    "status": "Available",
+    "medium": "Acrylic painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Portrait"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "andaluza.webp",
+    "description": ""
+  },
+  {
+    "title": "El camino",
+    "slug": "el-camino",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "61 × 50 cm",
+    "categories": [
+      "Nature",
+      "Landscape"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "el-camino.webp",
+    "description": ""
+  },
+  {
+    "title": "En un lugar",
+    "slug": "en-un-lugar",
+    "artist": "Angeles Portaña Lopez",
+    "artistSlug": "angeles-portana-lopez",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Oil painting",
+    "dimensions": "60 × 60 cm",
+    "categories": [
+      "Nature",
+      "Landscape"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "en-un-lugar.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0017",
+    "slug": "cm-0017",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€1,235",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "60 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-0017.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0016",
+    "slug": "cm-0016",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€1,105",
+    "status": "Available",
+    "medium": "Canvas, texture & acrylic",
+    "dimensions": "60 × 80 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0016.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0015",
+    "slug": "cm-0015",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€975",
+    "status": "Available",
+    "medium": "Canvas, texture & acrylic",
+    "dimensions": "50 × 80 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0015.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0014",
+    "slug": "cm-0014",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€1,170",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "80 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0014.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0013",
+    "slug": "cm-0013",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€975",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "50 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0013.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0012",
+    "slug": "cm-0012",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas & inks",
+    "dimensions": "40 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0012.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0011",
+    "slug": "cm-0011",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€700",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "60 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-0011.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 009",
+    "slug": "cm-009-w2fzd",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€845",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "60 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-009-w2fzd.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 0010",
+    "slug": "cm-0010",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas, inks & texture",
+    "dimensions": "65 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-0010.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 008",
+    "slug": "cm-008",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€650",
+    "status": "Available",
+    "medium": "Canvas & acrylic",
+    "dimensions": "40 × 59 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-008.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 007",
+    "slug": "cm-007",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€715",
+    "status": "Available",
+    "medium": "Canvas & marker",
+    "dimensions": "69 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-007.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 006",
+    "slug": "cm-006",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€845",
+    "status": "Available",
+    "medium": "Canvas & texture",
+    "dimensions": "70 × 50 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": false,
+    "prints": false,
+    "filename": "cm-006.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 005",
+    "slug": "cm-005",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€800",
+    "status": "Available",
+    "medium": "Canvas & Acrylic",
+    "dimensions": "60 × 90 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-005.webp",
+    "description": ""
+  },
+  {
+    "title": "CM 002",
+    "slug": "cm-002",
+    "artist": "Carmen Monter",
+    "artistSlug": "carmen-monter",
+    "attribution": "",
+    "price": "€1,040",
+    "status": "Available",
+    "medium": "Canvas, acrylic & texture",
+    "dimensions": "50 × 60 cm",
+    "categories": [
+      "Abstract"
+    ],
+    "featured": true,
+    "prints": false,
+    "filename": "cm-002.webp",
+    "description": ""
+  }
+]

@@ -5,6 +5,7 @@ One line per client. Full details live in each client's `CLIENT.md`.
 | Client | Domain | Template | Language | Status | Renewal |
 |--------|--------|----------|----------|--------|---------|
 | Adele Mohsenin (`clients/adele/`) | TBD · preview saora-adele.netlify.app (`bb10f85d-6b20-4610-9a06-5818438fa573`) | Collection (teal/gold colourway) | en (confirm) | Signed Jul 2026 — preview live, awaiting content | TBD |
+| The Seventh Art Gallery — Pedro (`clients/seventh-art-gallery/`) | theseventhartgallery.com (DNS at launch) · Netlify site NOT yet created (planned `saora-seventh-art`) | Gallery variant (Collection engine + ported Webflow skin) | en | Built Sep 17 2026 — awaiting James's review, then Netlify site + preview for Pedro | €200/yr (quoted) |
 
 ## Demo sites (not clients)
 

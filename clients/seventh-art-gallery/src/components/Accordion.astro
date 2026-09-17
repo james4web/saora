@@ -1,0 +1,44 @@
+---
+/**
+ * Accordion (services + FAQ). Header is a real <button> so it's keyboard
+ * operable; open/close is toggled in scripts/ui.ts. Optional leading icon.
+ */
+interface Item {
+  title: string;
+  text: string;
+  icon?: string;
+}
+interface Props {
+  items: Item[];
+  faq?: boolean;
+  id: string;
+}
+const { items, faq = false, id } = Astro.props;
+---
+
+<div class:list={['accordion', { faq }]}>
+  {
+    items.map((item, i) => (
+      <div class="accordion__item">
+        <h3 class="accordion__h">
+          <button class="accordion__header" type="button" aria-expanded="false" aria-controls={`${id}-${i}`}>
+            {item.icon && <img class="accordion__icon-img" src={item.icon} width="30" height="30" alt="" />}
+            <span>{item.title}</span>
+            <svg class="accordion__caret" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>
+          </button>
+        </h3>
+        <div class="accordion__panel" id={`${id}-${i}`}>
+          <div><p>{item.text}</p></div>
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .accordion__h {
+    font: inherit;
+    font-family: var(--font-text);
+    letter-spacing: 0;
+  }
+</style>

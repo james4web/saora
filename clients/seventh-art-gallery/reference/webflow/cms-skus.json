@@ -1,0 +1,4850 @@
+[
+ {
+  "id": "6a4b777597b074c75bd78c8a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-05-21T19:07:07.722Z",
+  "createdOn": "2026-05-21T18:55:19.249Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bfc",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b6b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b6b_El%20Zapato%20100x100cm.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 99900
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": 4,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "El Zapato ",
+   "slug": "el-zapato"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c89",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-03-13T18:18:42.843Z",
+  "createdOn": "2026-03-13T18:18:42.843Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b76",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b69",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b69_IMG-20260313-WA0096.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 40000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CALA CORTINA",
+   "slug": "cala-cortina"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c88",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-29T20:25:30.696Z",
+  "createdOn": "2026-01-29T20:25:30.696Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b77",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b68",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b68_Ascot%2C%202010%20122x61%20acril%20s%20tabla%20800%E2%82%AC.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 80000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 122,
+   "length": null,
+   "height": 61,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ascot",
+   "slug": "ascot"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c87",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-29T20:23:13.278Z",
+  "createdOn": "2026-01-29T20:23:13.278Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b78",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b67",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b67_Ambetha%2C%202023%20122x80%20acril%20s%20tabla%201.400%E2%82%AC.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 140000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 122,
+   "length": null,
+   "height": 80,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ambetha",
+   "slug": "ambetha"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c86",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-19T20:02:35.570Z",
+  "createdOn": "2026-01-19T20:02:35.570Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b79",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b65",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b65_MIXTA%20-%20LIENZO%20-%2089%2C5%20X%2070%20-%20MARINA%20-%201690.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 169000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 70,
+   "length": null,
+   "height": 89.5,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MARINA",
+   "slug": "marina"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c85",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T19:15:27.105Z",
+  "createdOn": "2025-12-04T19:15:27.105Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7a",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b64",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b64_ARROZALES%20-%2060%20X%2030%20-%20585.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 58500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 30,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ARROZALES",
+   "slug": "arrozales"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c84",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T11:59:55.248Z",
+  "createdOn": "2025-12-04T11:59:55.248Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7b",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b63",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b63_ARTURO%20OREGUI%20-%2060%20X%2080%20-%20600%20-%20EN%20EL%20ESPACIO.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "EN EL ESPACIO",
+   "slug": "en-el-espacio"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c83",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T11:52:12.243Z",
+  "createdOn": "2025-12-04T11:52:12.243Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7c",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b62",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b62_100%20X%2080%20MIXTA%20ENTRE%20NIEBLAS%20%20-%20780.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ENTRE TINIEBLAS",
+   "slug": "entre-tinieblas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c82",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-20T09:59:04.424Z",
+  "createdOn": "2025-11-20T09:59:04.424Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7d",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b61",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b61_ERIZOS%2077%20X%2078%20-%20750.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 75000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 77,
+   "length": null,
+   "height": 78,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ERIZOS",
+   "slug": "erizos"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c81",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-20T09:57:37.831Z",
+  "createdOn": "2025-11-20T09:57:37.831Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7e",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b60",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b60_90%20x%2069%20LA%20ISLA%20-%201000.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 100000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 90,
+   "length": null,
+   "height": 69,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "LA ISLA",
+   "slug": "la-isla"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c80",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:41:36.821Z",
+  "createdOn": "2025-11-14T19:41:36.821Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b7f",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b5f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b5f_DEHESA%20SALER%20100%20X%2050%20450.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 45000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "DEHESA SALER",
+   "slug": "dehesa-saler"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:39:07.959Z",
+  "createdOn": "2025-11-14T19:39:07.959Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b80",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b5e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b5e_SOLEDAD%20130%20X%2070%20-%20700.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 70000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 130,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "SOLEDAD",
+   "slug": "soledad"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:36:18.298Z",
+  "createdOn": "2025-11-14T19:36:18.298Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b81",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b5d",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b5d_FUEGO%20DE%20COLORES%2090%20X%2090%20-%20700.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 70000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 90,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "FUEGO DE COLORES",
+   "slug": "fuego-de-colores"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.560Z",
+  "createdOn": "2025-11-14T18:56:46.813Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b82",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c51",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c51_6a70985d267687abe92967bd_mont-sanmichel-9.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 40000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 39,
+   "length": null,
+   "height": 77,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MONT SANMICHEL",
+   "slug": "mont-sanmichel"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T18:34:15.563Z",
+  "createdOn": "2025-11-14T18:34:15.563Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b83",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b5c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b5c_65%20x%2033%20x%203%2C5.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 40000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 65,
+   "length": null,
+   "height": 33,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "PAISAJE NARANJA",
+   "slug": "paisaje-naranja"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T12:10:49.056Z",
+  "createdOn": "2025-11-14T12:10:10.527Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b84",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b5a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b5a_CALA%20BLANCA%20-%2080%20X%2050%20-%20500.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 50000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CALA BLANCA ",
+   "slug": "cala-blanca"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c7a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T12:01:50.799Z",
+  "createdOn": "2025-11-14T12:01:50.799Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b85",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b59",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b59_100%20X%2081.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 60000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 81,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "EDEN",
+   "slug": "eden"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c79",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-27T20:27:58.774Z",
+  "createdOn": "2025-10-27T20:27:58.774Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b86",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4d",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4d_PATINADORES%20-%20PAN%20DE%20ORO%20-%2050%20X%2040.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 23000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "PATINADORES",
+   "slug": "patinadores"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c78",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:34:30.106Z",
+  "createdOn": "2025-10-09T09:34:30.106Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b87",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b55",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b55_MRO3.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 11700
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 23,
+   "length": null,
+   "height": 15,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MR03",
+   "slug": "mr03"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c77",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:32:21.517Z",
+  "createdOn": "2025-10-09T09:32:21.517Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b88",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b54",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b54_MRO2.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 9100
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 21,
+   "length": null,
+   "height": 23,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MR02",
+   "slug": "mr02"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c76",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:30:39.617Z",
+  "createdOn": "2025-10-09T09:30:39.617Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b89",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b53",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b53_MRO1.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 11700
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 35,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MR01",
+   "slug": "mr01"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c75",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:53:19.431Z",
+  "createdOn": "2025-10-08T18:53:19.431Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8a",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b51",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b51_mar%20mediterraneo%2030%20x%2022%20-%20156.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 15600
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 22,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "MAR MEDITERRANEO",
+   "slug": "mar-mediterraneo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c74",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:51:43.195Z",
+  "createdOn": "2025-10-08T18:51:43.195Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8b",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b50",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b50_oto%C3%B1o%202%20-%2050%20x%2035.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 19500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 35,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "OTOÑO 2",
+   "slug": "otono-2"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c73",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:49:52.833Z",
+  "createdOn": "2025-10-08T18:49:52.833Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8c",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4f_oto%C3%B1o%201%20-%2050%20x%2035%20-%20195.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 19500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 35,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "OTOÑO 1",
+   "slug": "otono-1"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c72",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:50:34.306Z",
+  "createdOn": "2025-10-08T18:41:16.689Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8d",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4e_olivos%20de%20puente%20genil%2050%20x%2032%20-%20247.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 24700
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 32,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "OLIVOS DE PUENTE GENIL",
+   "slug": "olivos-de-puente-genil"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c71",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-02T17:57:51.417Z",
+  "createdOn": "2025-10-02T17:51:06.536Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8e",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4d",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4d_PATINADORES%20-%20PAN%20DE%20ORO%20-%2050%20X%2040.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 22700
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "PATINADORES - SOBRE PAN DE ORO",
+   "slug": "patinadores---sobre-pan-de-oro"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c70",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-01T11:58:34.818Z",
+  "createdOn": "2025-10-01T11:58:34.818Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b8f",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4c_IMG-20251001-WA0030.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 45500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ARENA - MAR Y ROCAS",
+   "slug": "arena---mar-y-rocas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-30T18:38:38.480Z",
+  "createdOn": "2025-09-29T19:50:28.892Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b90",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4b_MAR%20RESINA%2050%20X%2050.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "PLAYA EN EL MAR CON ROCAS",
+   "slug": "playa-en-el-mar-con-rocas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-30T18:38:57.536Z",
+  "createdOn": "2025-09-29T19:48:15.807Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b91",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b4a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b4a_ABSTRACTO%20X%20-%2080%20X%2080.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 80,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ABSTRACTO X",
+   "slug": "abstracto-x"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:55:11.953Z",
+  "createdOn": "2025-09-25T18:59:34.343Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b92",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b49",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b49_ALAS%20DE%20MARIPOSA%20-%20MIXTA%20-%20TINTA%20Y%20ACUARELA%2050%20X%2065.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 65,
+   "length": null,
+   "height": 50,
+   "weight": 50,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ALAS DE MARIPOSA",
+   "slug": "alas-de-mariposa"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:47:07.363Z",
+  "createdOn": "2025-09-23T18:36:19.821Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b93",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78b48",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b48_FINAL%20DEL%20VERANO%2050%20X%2065%20-%20260%20%E2%82%AC.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 65,
+   "length": null,
+   "height": null,
+   "weight": 50,
+   "sku": "MAV01",
+   "ec-sku-billing-method": "one-time",
+   "name": "FINAL DEL VERANO",
+   "slug": "final-del-verano"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.565Z",
+  "createdOn": "2025-09-16T17:35:53.222Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b94",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3067",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3067_6a7098689befe39c4b51cee2_bob-marley-51.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "BOB MARLEY",
+   "slug": "bob-marley"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c6a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.349Z",
+  "createdOn": "2025-09-16T17:33:29.618Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b95",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3043",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3043_6a7098690d0ea282c09c6b49_elvis-presley-54.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "ELVIS PRESLEY",
+   "slug": "elvis-presley"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c69",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.372Z",
+  "createdOn": "2025-09-16T17:00:54.167Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b96",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db306b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db306b_6a709867267687abe9296c62_ballet-49.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 10,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ballet",
+   "slug": "ballet"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c68",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.354Z",
+  "createdOn": "2025-07-08T17:56:39.497Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b97",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3046",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3046_6a70986567a15c811820281c_roses-41.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 30000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Roses",
+   "slug": "roses"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c67",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-06T18:23:22.324Z",
+  "createdOn": "2025-07-08T17:54:58.157Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b98",
+   "main-image": null,
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 30000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Untitled",
+   "slug": "untitled"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c66",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.450Z",
+  "createdOn": "2025-06-26T17:06:14.932Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b99",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db307f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db307f_6a7098640ca7b9c6071f2387_vuelo-38.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 400000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 150,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Vuelo",
+   "slug": "vuelo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c65",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.294Z",
+  "createdOn": "2025-06-26T17:04:54.280Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9a",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3007",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3007_6a70986367a15c8118202798_masks-in-venice-37.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 400000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 190,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Masks in Venice",
+   "slug": "masks-in-venice"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c64",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.595Z",
+  "createdOn": "2025-04-11T15:27:47.482Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9b",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c4b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c4b_6a70985f0d0ea282c09c662d_grape-stream-11.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Grape stream",
+   "slug": "grape-stream"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c63",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.308Z",
+  "createdOn": "2025-04-11T15:20:13.352Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9c",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c28",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c28_6a70985d0ca7b9c6071f1f43_ruby-rhapsody-5.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ruby Rhapsody",
+   "slug": "ruby-rhapsody"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c62",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.421Z",
+  "createdOn": "2025-04-11T15:17:05.890Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9d",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c5f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c5f_6a70985d0ca7b9c6071f1f96_the-wine-s-whisper-6.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "The Wine’s Whisper",
+   "slug": "the-wines-whisper"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c61",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.313Z",
+  "createdOn": "2025-04-11T15:16:00.867Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9e",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c2e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c2e_6a70985e62ae179503da3c51_ode-to-olive-and-whiskey-10.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ode to Olive and Whiskey",
+   "slug": "ode-to-olive-and-whiskey"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c60",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.362Z",
+  "createdOn": "2025-04-11T15:14:51.277Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78b9f",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c62",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c62_6a70985f0ca7b9c6071f20b6_rubies-of-nature-12.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Rubies of nature",
+   "slug": "rubies-of-nature"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.420Z",
+  "createdOn": "2025-04-11T15:13:49.228Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba0",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c48",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c48_6a70985d76907776759894f6_liquid-gold-7.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Liquid gold",
+   "slug": "liquid-gold"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.592Z",
+  "createdOn": "2025-04-11T15:12:55.761Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba1",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c45",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c45_6a70985d7b43d7cc2b8dce62_a-taste-of-spain-8.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "A Taste of Spain",
+   "slug": "a-taste-of-spain"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.281Z",
+  "createdOn": "2025-04-10T18:34:51.103Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba2",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c59",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c59_6a70985b7b43d7cc2b8dcd4a_green-harvest-3.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Green Harvest",
+   "slug": "green-harvest"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.594Z",
+  "createdOn": "2025-04-10T18:33:48.691Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba3",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c2b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c2b_6a7098600d0ea282c09c66de_grape-expectations-15.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Grape Expectations",
+   "slug": "grape-expectations"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.418Z",
+  "createdOn": "2025-04-10T18:32:20.917Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba4",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c38",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c38_6a70985f51e27635b08f7ce6_trio-from-candyland-13.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 19500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Trio from Candyland",
+   "slug": "trio-from-candyland"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c5a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.244Z",
+  "createdOn": "2025-04-10T18:30:50.758Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba5",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c42",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c42_6a7098600d0ea282c09c668d_a-slice-of-life-14.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "A Slice of Life",
+   "slug": "a-slice-of-life"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c59",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.608Z",
+  "createdOn": "2025-03-28T16:10:09.839Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba6",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526b0d",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526b0d_6a709862843dff7cf4fcca03_vip-034-28.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 034",
+   "slug": "vip-034"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c58",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.598Z",
+  "createdOn": "2025-03-28T16:09:21.464Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba7",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db304e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db304e_6a7098650ca7b9c6071f24a4_vip-033-43.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 033",
+   "slug": "vip-033"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c57",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.523Z",
+  "createdOn": "2025-03-28T16:08:21.258Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba8",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526aeb",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526aeb_6a70986267a15c8118202643_vip-032-26.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 95,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 032",
+   "slug": "vip-032"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c56",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.520Z",
+  "createdOn": "2025-03-28T16:07:17.282Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78ba9",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526b01",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526b01_6a70986367a15c811820272f_vip-031-33.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 031",
+   "slug": "vip-031"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c55",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.355Z",
+  "createdOn": "2025-03-28T16:06:08.493Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78baa",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3033",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3033_6a7098669befe39c4b51ce1b_vip-030-45.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 030",
+   "slug": "vip-030"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c54",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.609Z",
+  "createdOn": "2025-03-28T16:05:19.525Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bab",
+   "main-image": {
+    "fileId": "6a7099a067a15c8118211c13",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a067a15c8118211c13_6a70986051e27635b08f7dae_vip-029-18.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 30,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 029",
+   "slug": "vip-029"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c53",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.379Z",
+  "createdOn": "2025-03-28T16:04:40.355Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bac",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3074",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3074_6a709864267687abe9296ac9_vip-028-40.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 028",
+   "slug": "vip-028"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c52",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.288Z",
+  "createdOn": "2025-03-28T16:03:10.152Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bad",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3004",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3004_6a709866e3e27628d7d9995a_vip-027-44.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 027",
+   "slug": "vip-027"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c51",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.474Z",
+  "createdOn": "2025-03-28T15:57:14.129Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bae",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c5c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c5c_6a7098618cbf494391b80443_vip-026-22.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 026",
+   "slug": "vip-026"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c50",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.371Z",
+  "createdOn": "2025-03-28T15:54:48.726Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78baf",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db306e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db306e_6a70986b51e27635b08f7fe4_vip-025-59.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 30,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 025",
+   "slug": "vip-025"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.521Z",
+  "createdOn": "2025-03-28T15:53:04.468Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb0",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c3b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c3b_6a7098618cbf494391b8041c_vip-024-20.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 19500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 18,
+   "length": null,
+   "height": 24,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 024",
+   "slug": "vip-024"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.421Z",
+  "createdOn": "2025-03-28T15:51:17.837Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb1",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c34",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c34_6a7098602c187a5ae5f1fb1d_vip-023-16.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 45500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 023",
+   "slug": "vip-023"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.593Z",
+  "createdOn": "2025-03-28T15:50:18.958Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb2",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526b0a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526b0a_6a7098629cc1e90314c42af2_vip-022-29.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 33,
+   "length": null,
+   "height": 41,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 022",
+   "slug": "vip-022"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.533Z",
+  "createdOn": "2025-03-28T15:49:19.182Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb3",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db303c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db303c_6a7098649ff9e9ef1e8b4c85_vip-021-39.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 23400
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 021",
+   "slug": "vip-021"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.560Z",
+  "createdOn": "2025-03-28T15:48:01.330Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb4",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526b07",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526b07_6a709862a132f41cc51625b7_vip-020-31.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 020",
+   "slug": "vip-020"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c4a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.475Z",
+  "createdOn": "2025-03-28T15:46:54.086Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb5",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c65",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c65_6a70986167a15c81182025c6_vip-019-23.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 019",
+   "slug": "vip-019"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c49",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.615Z",
+  "createdOn": "2025-03-28T15:45:44.427Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb6",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526ae8",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526ae8_6a70986267a15c81182026bb_vip-018-30.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 018",
+   "slug": "vip-018"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c48",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.617Z",
+  "createdOn": "2025-03-28T15:44:05.960Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb7",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3079",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3079_6a70986b9b463943087219e8_vip-017-58.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 017",
+   "slug": "vip-017"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c47",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.561Z",
+  "createdOn": "2025-03-28T15:39:17.943Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb8",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526afe",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526afe_6a7098630ca7b9c6071f22d7_vip-016-32.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 39000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 016",
+   "slug": "vip-016"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c46",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.530Z",
+  "createdOn": "2025-03-28T15:38:23.366Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bb9",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3036",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3036_6a7098670ca7b9c6071f25c4_vip-015-46.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 015",
+   "slug": "vip-015"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c45",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.475Z",
+  "createdOn": "2025-03-28T15:37:36.620Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bba",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526add",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526add_6a709863e3e27628d7d997e3_vip-014-34.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 32500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 30,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 014",
+   "slug": "vip-014"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c44",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.596Z",
+  "createdOn": "2025-03-28T15:36:41.021Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bbb",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526b04",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526b04_6a709862e5de64c323e9077e_vip-013-27.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 013",
+   "slug": "vip-013"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c43",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.608Z",
+  "createdOn": "2025-03-28T15:35:46.484Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bbc",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c54",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c54_6a70986051e27635b08f7d96_vip-012-17.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 012",
+   "slug": "vip-012"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c42",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:36:34.586Z",
+  "createdOn": "2025-03-28T15:34:46.032Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bbd",
+   "main-image": {
+    "fileId": "6a70994c67a15c811820d596",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a70994c67a15c811820d596_6a70985be186c810502a33c2_vip-011-0.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 45500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 70,
+   "length": null,
+   "height": 80,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 011",
+   "slug": "vip-011"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c41",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.419Z",
+  "createdOn": "2025-03-28T15:31:49.986Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bbe",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c1e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c1e_6a7098609e128f851c21ff0e_vip-010-19.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 010",
+   "slug": "vip-010"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c40",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.371Z",
+  "createdOn": "2025-03-28T15:30:51.718Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bbf",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3062",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3062_6a70986b9b46394308721a3c_vip-009-60.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 52000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 009",
+   "slug": "vip-009"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.314Z",
+  "createdOn": "2025-03-28T15:29:23.966Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc0",
+   "main-image": {
+    "fileId": "6a70994c67a15c811820d5a5",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a70994c67a15c811820d5a5_6a70985b9ff9e9ef1e8b4585_vip-008-1.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 008",
+   "slug": "vip-008"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.293Z",
+  "createdOn": "2025-03-28T15:11:29.188Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc1",
+   "main-image": {
+    "fileId": "6a709a3162ae179503db2fec",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3162ae179503db2fec_6a7098639cc1e90314c42bf7_vip-007-36.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 35800
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 007",
+   "slug": "vip-007"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.287Z",
+  "createdOn": "2025-03-28T15:10:42.174Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc2",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3018",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3018_6a709869a9e8932e23191c76_vip-006-55.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 006",
+   "slug": "vip-006"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.568Z",
+  "createdOn": "2025-03-28T15:09:32.597Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc3",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3054",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3054_6a709868e3e27628d7d99b0a_vip-005-53.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 005",
+   "slug": "vip-005"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.356Z",
+  "createdOn": "2025-03-28T15:08:42.391Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc4",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db304b",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db304b_6a7098689cc1e90314c42f83_vip-004-50.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 004",
+   "slug": "vip-004"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c3a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.618Z",
+  "createdOn": "2025-03-28T15:07:49.460Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc5",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3071",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3071_6a709865267687abe9296b35_vip-003-42.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 003",
+   "slug": "vip-003"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c39",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.567Z",
+  "createdOn": "2025-03-28T15:07:08.415Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc6",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3057",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3057_6a709867bd3b83fd9e448279_vip-002-48.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 26000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 20,
+   "length": null,
+   "height": 20,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 002",
+   "slug": "vip-002"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c38",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.559Z",
+  "createdOn": "2025-03-28T15:05:56.713Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc7",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526aee",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526aee_6a709861e883bfa87e786709_vip-001-24.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 130000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 120,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "VIP 001 ",
+   "slug": "vip-001"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c37",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.453Z",
+  "createdOn": "2025-03-12T19:04:08.197Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc8",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3087",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3087_6a709868e5de64c323e90ab6_pasionaria-52.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 35800
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 33,
+   "length": null,
+   "height": 33,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "PASIONARIA",
+   "slug": "pasionaria"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c36",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.522Z",
+  "createdOn": "2025-03-12T18:48:04.868Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bc9",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c31",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c31_6a70985b7b43d7cc2b8dcd23_bodegon-2.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 400000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 144,
+   "length": null,
+   "height": 88,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Bodegon",
+   "slug": "bodegon"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c35",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.529Z",
+  "createdOn": "2025-03-12T18:09:44.643Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bca",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3097",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3097_6a70986776907776759899fb_el-bosque-47.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 61100
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "EL BOSQUE",
+   "slug": "el-bosque"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c34",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.566Z",
+  "createdOn": "2025-03-12T17:58:53.576Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bcb",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db305a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db305a_6a70986a9cc1e90314c4317e_senora-chan-56.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 54600
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 41,
+   "length": null,
+   "height": 42,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Senora Chan",
+   "slug": "senora-chan"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c33",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.452Z",
+  "createdOn": "2025-03-06T20:42:54.097Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bcc",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db308a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db308a_6a70986c8cbf494391b805a5_la-orilla-67.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 38,
+   "length": null,
+   "height": 55,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "La Orilla",
+   "slug": "la-orilla"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c32",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.370Z",
+  "createdOn": "2025-03-06T20:41:29.560Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bcd",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db305d",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db305d_6a70986c51e27635b08f80aa_la-albufera-65.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 63,
+   "length": null,
+   "height": 46,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "La Albufera",
+   "slug": "la-albufera"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c31",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.380Z",
+  "createdOn": "2025-03-06T20:33:59.743Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bce",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3084",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3084_6a70986c62ae179503da441f_el-camino-63.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 45,
+   "length": null,
+   "height": 37,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "El camino",
+   "slug": "mar-y-cielo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c30",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.451Z",
+  "createdOn": "2025-03-06T20:31:01.138Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bcf",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3091",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3091_6a70986b7d2d6818bc703c18_arbol-otonal-62.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 104000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 70,
+   "length": null,
+   "height": 83,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Arbol Otonal",
+   "slug": "arbol-otonal"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.550Z",
+  "createdOn": "2025-03-06T20:29:03.428Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd0",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db308e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db308e_6a70986c7b43d7cc2b8dd580_dos-arboles-66.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 52,
+   "length": null,
+   "height": 70,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Dos Arboles",
+   "slug": "dos-arboles"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.616Z",
+  "createdOn": "2025-03-06T20:27:00.164Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd1",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db307c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db307c_6a70986c9cc1e90314c432dd_perfil-greigo-68.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 40,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Perfil Greigo",
+   "slug": "perfil-greigo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.497Z",
+  "createdOn": "2025-03-06T20:25:26.126Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd2",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3039",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3039_6a70986c0d0ea282c09c6d52_casa-en-lo-alto-64.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 117000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Casa En Lo Alto",
+   "slug": "casa-en-lo-alto"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.610Z",
+  "createdOn": "2025-02-25T19:18:43.824Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd3",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c3f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c3f_6a7098610ca7b9c6071f2185_caballo-blanco-21.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 83,
+   "length": null,
+   "height": 68,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Caballo blanco",
+   "slug": "caballo-blanco-by59v"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.473Z",
+  "createdOn": "2025-02-25T17:09:01.026Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd4",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526ada",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526ada_6a7098639b46394308721619_plaza-de-la-virgen-35.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 250000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 150,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Plaza de la Virgen",
+   "slug": "covered-window"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c2a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.353Z",
+  "createdOn": "2025-02-25T17:06:19.268Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd5",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3040",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3040_6a70986b9b46394308721a6c_golden-day-61.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 200000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 150,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Golden day",
+   "slug": "golden-day"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c29",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:03.565Z",
+  "createdOn": "2025-02-25T17:04:20.120Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd6",
+   "main-image": {
+    "fileId": "6a709a3262ae179503db3051",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a3262ae179503db3051_6a70986a0d0ea282c09c6ba9_boat-on-a-lake-57.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 400000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 150,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Boat on a lake",
+   "slug": "boat-on-a-lake"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c28",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:39:14.523Z",
+  "createdOn": "2025-02-25T16:58:45.164Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd7",
+   "main-image": {
+    "fileId": "6a709a019befe39c4b526af1",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a709a019befe39c4b526af1_6a7098620d0ea282c09c6807_out-of-darkness-25.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 400000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 150,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Out of darkness",
+   "slug": "out-of-darkness"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c27",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-03T13:40:41.683Z",
+  "lastUpdated": "2026-08-03T13:40:29.034Z",
+  "createdOn": "2025-02-25T14:15:29.821Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "fb474d17c16c61e9f74121e4dbf162ee",
+    "171524291f89cf40418285ce6c003c7b": "5510c9d60dcd1e6d8ebf60a0054f2814"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a7099a167a15c8118211c4e",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7099a167a15c8118211c4e_6a70985b2c187a5ae5f1f95c_madre-e-hija-4.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Unframed, Print: Original",
+   "slug": "madre-e-hija-frame-unframed-print-original"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c26",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:34.082Z",
+  "createdOn": "2025-02-25T14:15:29.716Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "b53aff31b2c98144a1f62b83772c8d92",
+    "171524291f89cf40418285ce6c003c7b": "5510c9d60dcd1e6d8ebf60a0054f2814"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 60000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Framed, Print: Original",
+   "slug": "madre-e-hija-frame-framed-print-original"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c25",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:33.951Z",
+  "createdOn": "2025-02-25T14:11:59.497Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "b53aff31b2c98144a1f62b83772c8d92",
+    "171524291f89cf40418285ce6c003c7b": "d08de055f7b98a8ab9ef606319b1d2b1"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 21000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Framed, Print: Print size 2",
+   "slug": "madre-e-hija-frame-framed-print-print-size-2"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c24",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:33.973Z",
+  "createdOn": "2025-02-25T14:11:58.980Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "fb474d17c16c61e9f74121e4dbf162ee",
+    "171524291f89cf40418285ce6c003c7b": "309cb798bbfa1f37e62017ea839f414d"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 10000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Unframed, Print: Print size 3",
+   "slug": "madre-e-hija-frame-unframed-print-print-size-3"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c23",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:34.006Z",
+  "createdOn": "2025-02-25T14:11:58.911Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "fb474d17c16c61e9f74121e4dbf162ee",
+    "171524291f89cf40418285ce6c003c7b": "be76ada49f9541bf7da9e7d788eb5bd4"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 12000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Unframed, Print: Print size 1",
+   "slug": "madre-e-hija-frame-unframed-print-print-size-1"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c22",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:34.221Z",
+  "createdOn": "2025-02-25T14:11:58.909Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "b53aff31b2c98144a1f62b83772c8d92",
+    "171524291f89cf40418285ce6c003c7b": "309cb798bbfa1f37e62017ea839f414d"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 20000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Framed, Print: Print size 3",
+   "slug": "madre-e-hija-frame-framed-print-print-size-3"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c21",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:34.004Z",
+  "createdOn": "2025-02-25T14:11:58.812Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "fb474d17c16c61e9f74121e4dbf162ee",
+    "171524291f89cf40418285ce6c003c7b": "d08de055f7b98a8ab9ef606319b1d2b1"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 11000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Unframed, Print: Print size 2",
+   "slug": "madre-e-hija-frame-unframed-print-print-size-2"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c20",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:29:00.367Z",
+  "createdOn": "2025-02-24T17:48:18.811Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd8",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78afd",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78afd_CM%20001.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 90000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 100,
+   "length": null,
+   "height": 100,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 001",
+   "slug": "cm-001-8"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:13:17.793Z",
+  "createdOn": "2025-02-24T17:04:08.941Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bd9",
+   "main-image": {
+    "fileId": "67bca610b9783c5e42dfbce4",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bca610b9783c5e42dfbce4_APL020.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Desayuno",
+   "slug": "desayuno"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:13:01.146Z",
+  "createdOn": "2025-02-24T16:10:58.517Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bda",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78afc",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaff3e4ad8f5af08d8071_APL019.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 67,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Velvet",
+   "slug": "velvet"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:47.411Z",
+  "createdOn": "2025-02-24T16:09:04.732Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bdb",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78afa",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcafe0e1a4fae90e8d304e_APL018.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 65,
+   "length": null,
+   "height": 54,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Geisha",
+   "slug": "geisha"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:35.949Z",
+  "createdOn": "2025-02-24T16:07:28.501Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bdc",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78afb",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcafcc72d1a9d74feab2e0_APL017.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 81,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Fuente esperanza",
+   "slug": "fuente-esperanza"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:23.117Z",
+  "createdOn": "2025-02-24T16:05:54.495Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bdd",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af7",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcafb4cc6265da29895098_APL016.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 62.5,
+   "length": null,
+   "height": 62.5,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "París",
+   "slug": "paris"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c1a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:53.557Z",
+  "createdOn": "2025-02-24T16:03:14.302Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bde",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf9daf99a964b6492085_APL015.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 73,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Casa Batlló",
+   "slug": "casa-batllo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c19",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:36.882Z",
+  "createdOn": "2025-02-24T16:01:29.378Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bdf",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af9",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf7aafe9d3a1786cec9d_APL014.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 81,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Paseo Germanias",
+   "slug": "paseo-germanias"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c18",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:22.347Z",
+  "createdOn": "2025-02-24T15:59:37.904Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be0",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae9",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf661373ba749532d8bd_APL013.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 73,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Tiempo al tiempo",
+   "slug": "tiempo-al-tiempo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c17",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:24:33.981Z",
+  "createdOn": "2025-02-24T15:57:42.439Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {
+    "09d8c5f23dc2f7f42f740b7374f6cd73": "b53aff31b2c98144a1f62b83772c8d92",
+    "171524291f89cf40418285ce6c003c7b": "be76ada49f9541bf7da9e7d788eb5bd4"
+   },
+   "product": "6a4b777597b074c75bd78be1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae8",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf5162d1172be49be9dd_APL012.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 22000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Madre e hija Frame: Framed, Print: Print size 1",
+   "slug": "madre-e-hija-frame-framed-print-print-size-1"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c16",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:10:34.532Z",
+  "createdOn": "2025-02-24T15:54:57.396Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be2",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af4",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf34cc6265da2988d9a9_APL011.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 81,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Esperame en el cielo",
+   "slug": "esperame-en-el-cielo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c15",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:10:14.728Z",
+  "createdOn": "2025-02-24T15:53:50.867Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be3",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78aea",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf1dee79798dadd28653_APL010.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 68.5,
+   "length": null,
+   "height": 57.4,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Ingenuidad",
+   "slug": "ingenuidad"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c14",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:59.209Z",
+  "createdOn": "2025-02-24T15:48:22.016Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be4",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78aec",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaf073db4e765ddf8aa81_APL009.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 73,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Granada",
+   "slug": "granada"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c13",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:46.821Z",
+  "createdOn": "2025-02-24T15:46:40.060Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be5",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78aeb",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaef021531d9212507b63_APL008.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 71,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Verde",
+   "slug": "verde"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c12",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:32.454Z",
+  "createdOn": "2025-02-24T15:45:17.660Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be6",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78aed",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaee01accfed8d8907fed_APL007.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Limones",
+   "slug": "limones"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c11",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:18.317Z",
+  "createdOn": "2025-02-24T15:43:34.972Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be7",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af5",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaec13859ccc2646bca02_APL006.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Patios cordobeses",
+   "slug": "patios-cordobeses"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c10",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:08:59.786Z",
+  "createdOn": "2025-02-24T15:41:18.014Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be8",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae7",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcaeac47a45059f85fee62_APL005.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 73,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "La busqueda",
+   "slug": "la-busqueda"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:08:44.476Z",
+  "createdOn": "2025-02-24T15:38:02.845Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78be9",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae5",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcae9aec07887e36180aae_APL004.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 58500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "Andaluza",
+   "slug": "andaluza"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:07:55.542Z",
+  "createdOn": "2025-02-24T15:35:42.801Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bea",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78af6",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcae6889b1a0b380930e9d_APL003.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 61,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "El camino",
+   "slug": "el-camino"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:08:13.600Z",
+  "createdOn": "2025-02-24T15:24:48.426Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78beb",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae6",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcae465a4cbf6931e99075_APL002.png",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "En un lugar",
+   "slug": "en-un-lugar"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:17:38.395Z",
+  "createdOn": "2025-02-21T16:24:16.174Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bec",
+   "main-image": {
+    "fileId": "67bcacc8f556ba820871509c",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcacc8f556ba820871509c_CM%200017.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 123500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0017",
+   "slug": "cm-0017"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:17:53.646Z",
+  "createdOn": "2025-02-21T16:18:11.378Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bed",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ae4",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bcad00171a24b30378d0a3_CM%200016.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 110500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 80,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0016",
+   "slug": "cm-0016"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c0a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:04.356Z",
+  "createdOn": "2025-02-21T16:12:24.826Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bee",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ad1",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ad1_CM%200015.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 97500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 80,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0015",
+   "slug": "cm-0015"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c09",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:15.733Z",
+  "createdOn": "2025-02-21T16:08:43.595Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bef",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ad0",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ad0_CM%200014.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 117000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 80,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0014",
+   "slug": "cm-0014"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c08",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:30.103Z",
+  "createdOn": "2025-02-21T16:07:29.092Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf0",
+   "main-image": {
+    "fileId": "67bca6a7150d595b50891265",
+    "url": "https://cdn.prod.website-files.com/678e922718998960abf08bee/67bca6a7150d595b50891265_CM%200013.jpg",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 97500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0013",
+   "slug": "cm-0013"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c07",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:50.716Z",
+  "createdOn": "2025-02-21T16:05:22.377Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf1",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ab7",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ab7_CM%200012.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0012",
+   "slug": "cm-0012"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c06",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:04.549Z",
+  "createdOn": "2025-02-21T16:02:53.657Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf2",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78acb",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78acb_CM%200011.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 70000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0011",
+   "slug": "cm-0011"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c05",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:20.124Z",
+  "createdOn": "2025-02-21T16:01:01.049Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf3",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78acd",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78acd_CM%20009.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 84500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 009",
+   "slug": "cm-009-w2fzd"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c04",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:30.904Z",
+  "createdOn": "2025-02-21T13:12:39.383Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf4",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78acf",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78acf_CM%200010.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 65,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 0010",
+   "slug": "cm-0010"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c03",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:44.031Z",
+  "createdOn": "2025-02-21T13:08:13.819Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf5",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ab6",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ab6_CM%20008.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 65000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 40,
+   "length": null,
+   "height": 59,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 008",
+   "slug": "cm-008"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c02",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:56.956Z",
+  "createdOn": "2025-02-21T13:04:55.661Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf6",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ab4",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ab4_CM%20007.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 71500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 69,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 007",
+   "slug": "cm-007"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c01",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:26:44.149Z",
+  "createdOn": "2025-02-21T13:03:10.120Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf7",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ace",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ace_CM%20006.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 84500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 70,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 006",
+   "slug": "cm-006"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c00",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:20:28.275Z",
+  "createdOn": "2025-02-21T13:00:05.912Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf8",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ab1",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ab1_CM%20005.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 80000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 005",
+   "slug": "cm-005"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bff",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:20:42.386Z",
+  "createdOn": "2025-02-21T12:54:51.070Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bf9",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78a9a",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78a9a_CM%20004.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 78000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 60,
+   "length": null,
+   "height": 90,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 004",
+   "slug": "cm-004"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bfe",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:20:56.197Z",
+  "createdOn": "2025-02-21T12:50:56.846Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bfa",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78acc",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78acc_CM%20003.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 58500
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 50,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 003",
+   "slug": "cm-003"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bfd",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:21:12.226Z",
+  "createdOn": "2025-02-21T11:49:12.880Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-values": {},
+   "product": "6a4b777597b074c75bd78bfb",
+   "main-image": {
+    "fileId": "6a4b777597b074c75bd78ab3",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ab3_CM%20002.avif",
+    "alt": null
+   },
+   "more-images": [],
+   "price": {
+    "unit": "EUR",
+    "value": 104000
+   },
+   "compare-at-price": null,
+   "download-files": [],
+   "ec-sku-subscription-plan": null,
+   "width": 50,
+   "length": null,
+   "height": 60,
+   "weight": null,
+   "sku": null,
+   "ec-sku-billing-method": "one-time",
+   "name": "CM 002",
+   "slug": "cm-002"
+  }
+ }
+]

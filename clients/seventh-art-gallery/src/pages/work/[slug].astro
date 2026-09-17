@@ -1,0 +1,558 @@
+---
+/**
+ * Work page — the Webflow "product" template without the cart: sticky
+ * off-white image panel (click → lightbox), details column, and an Enquire
+ * button that opens the enquiry modal (Netlify form, pre-filled with the
+ * work). A "more from the artist" strip closes the page.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import config from '../../data/site.config.json';
+import { getArtworks, metaLine, type Artwork } from '../../data/artworks';
+import { worksByArtist, worksInCategory } from '../../data/gallery';
+import { t } from '../../i18n';
+import closeIcon from '../../assets/site/icon-close.svg';
+
+export async function getStaticPaths() {
+  const works = await getArtworks();
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+interface Props {
+  work: Artwork;
+}
+const { work } = Astro.props;
+const { gallery } = config;
+const all = await getArtworks();
+
+const byline = work.artist || work.attribution;
+const priceLine =
+  work.status === 'sold' ? t.sold : work.status === 'nfs' ? t.nfs : work.price || t.poa;
+const canEnquire = work.status !== 'sold' && work.status !== 'nfs';
+
+// Related: same artist first, else same category
+let related = work.artistSlug ? worksByArtist(all, work.artistSlug).filter((w) => w.slug !== work.slug) : [];
+let relatedLabel = work.artist ? `${t.moreFrom} ${work.artist}` : '';
+if (!related.length && work.categorySlugs[0]) {
+  related = worksInCategory(all, work.categorySlugs[0]).filter((w) => w.slug !== work.slug);
+  relatedLabel = `${t.moreFrom} ${work.categories[0]}`;
+}
+related = related.slice(0, 3);
+
+const title = `${work.title}${byline ? ` by ${byline}` : ''} — ${gallery.name}`;
+const description =
+  work.description ||
+  `${work.title}${byline ? ` by ${byline}` : ''}${work.medium ? `, ${work.medium}` : ''}${work.dimensions ? `, ${work.dimensions}` : ''}. Original artwork at ${gallery.name}, Valencia.`;
+const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${work.medium}` : ''}`;
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VisualArtwork',
+  name: work.title,
+  ...(byline ? { creator: { '@type': 'Person', name: byline } } : {}),
+  ...(work.medium ? { artMedium: work.medium } : {}),
+  ...(work.dimensions ? { size: work.dimensions } : {}),
+  ...(work.description ? { description: work.description } : {}),
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+  ...(work.status === 'available' && work.price
+    ? {
+        offers: {
+          '@type': 'Offer',
+          price: work.price.replace(/[^\d.]/g, ''),
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStock',
+          seller: { '@type': 'ArtGallery', name: gallery.name },
+        },
+      }
+    : {}),
+};
+const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.pathname;
+---
+
+<Base title={title} description={description} image={work.image} schema={[workSchema]}>
+  <Header />
+  <main id="main">
+    <section class="product">
+      <div class="product__media">
+        <button class="product__zoom" type="button" data-lightbox-open aria-label={t.viewLarger}>
+          <Image
+            transition:name={`work-${work.slug}`}
+            src={work.image}
+            alt={alt}
+            widths={[600, 900, 1400, 1800]}
+            sizes="(max-width: 767px) 100vw, 55vw"
+            loading="eager"
+            fetchpriority="high"
+            quality={78}
+          />
+        </button>
+        <span class="product__hint text-small" aria-hidden="true">{t.clickToEnlarge}</span>
+      </div>
+
+      <div class="product__details">
+        <h1 class="product__title">{work.title}</h1>
+        {
+          byline && (
+            <p class="product__by text-secondary">
+              {t.by}
+              {work.artistSlug ? (
+                <a class="product__artist" href={`/artists/${work.artistSlug}/`}>{work.artist}</a>
+              ) : (
+                <span class="product__artist product__artist--plain">{work.attribution}</span>
+              )}
+            </p>
+          )
+        }
+        {
+          metaLine(work) && (
+            <p class="product__meta text-secondary opacity6">
+              {work.medium && <span class="capitalize">{work.medium}</span>}
+              {work.medium && work.dimensions && ' · '}
+              {work.dimensions && <span>{work.dimensions}</span>}
+            </p>
+          )
+        }
+        {
+          work.categories.length > 0 && (
+            <p class="product__cats text-secondary opacity6">
+              {work.categories.map((c, i) => (
+                <>
+                  {i > 0 && ' · '}
+                  <a href={`/category/${work.categorySlugs[i]}/`}>{c}</a>
+                </>
+              ))}
+            </p>
+          )
+        }
+        <p class="product__price">{priceLine}</p>
+        {work.prints && <p class="product__prints text-secondary">{t.printsAvailable}</p>}
+        {work.description && <p class="product__desc text-secondary">{work.description}</p>}
+        {
+          canEnquire ? (
+            <button class="button product__enquire" type="button" data-modal-open>
+              {t.enquire}
+            </button>
+          ) : (
+            <a class="button secondary product__enquire" href="/contact/">{t.contactUs}</a>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      related.length > 0 && (
+        <section class="section off-white related">
+          <div class="container">
+            <h2 class="h3 reveal">{relatedLabel}</h2>
+            <div class="cards related__grid">
+              {related.map((w) => (
+                <WorkCard work={w} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+  </main>
+  <Footer />
+
+  <!-- ===== Lightbox ===== -->
+  <dialog class="lightbox" id="lightbox" aria-label={`${work.title} — ${t.viewLarger}`}>
+    <button class="lightbox__close" type="button" data-lightbox-close aria-label={t.close}>×</button>
+    <Image data-lightbox-close src={work.image} alt={alt} widths={[1200, 1800]} sizes="100vw" loading="lazy" quality={80} />
+  </dialog>
+
+  <!-- ===== Enquiry modal ===== -->
+  {
+    canEnquire && (
+      <dialog class="modal" id="enquiry" aria-labelledby="enquiry-title">
+        <div class="modal__box">
+          <div class="modal__head">
+            <p class="modal__title" id="enquiry-title"><strong>{t.enquiryTitle}</strong></p>
+            <button class="modal__close" type="button" data-modal-close aria-label={t.close}>
+              <img src={closeIcon.src} width="20" height="20" alt="" />
+            </button>
+          </div>
+          <div class="modal__content">
+            <div class="modal__work">
+              <Image src={work.image} alt="" widths={[480, 800]} sizes="(max-width: 991px) 90vw, 440px" loading="lazy" quality={70} />
+              <p class="modal__work-name"><strong>{work.title}</strong></p>
+              {byline && <p class="text-secondary">{t.by} {byline}</p>}
+              {work.medium && <p class="text-secondary capitalize">{work.medium}</p>}
+              {work.dimensions && <p class="text-secondary">{work.dimensions}</p>}
+              <p class="modal__price"><strong>{priceLine}</strong></p>
+            </div>
+            <div class="modal__form">
+              <form data-form name="enquiry" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+                <input type="hidden" name="form-name" value="enquiry" />
+                <input type="hidden" name="artwork" value={`${work.title}${byline ? ` — ${byline}` : ''}`} />
+                <input type="hidden" name="artwork_url" value={pageUrl} />
+                <p class="hp" hidden>
+                  <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+                </p>
+                <label class="label" for="eq-name">{t.name} *</label>
+                <input class="field" id="eq-name" name="name" type="text" autocomplete="name" required data-validate />
+                <span class="field__error" data-error-for="name" aria-live="polite" />
+                <label class="label" for="eq-email">{t.email} *</label>
+                <input class="field" id="eq-email" name="email" type="email" autocomplete="email" required data-validate />
+                <span class="field__error" data-error-for="email" aria-live="polite" />
+                <label class="label" for="eq-phone">{t.phone}</label>
+                <input class="field" id="eq-phone" name="phone" type="tel" autocomplete="tel" placeholder="+34 600 123 456" />
+                <label class="label" for="eq-message">{t.message} *</label>
+                <textarea class="field field--area" id="eq-message" name="message" rows="4" required data-validate placeholder={t.enquiryPlaceholder} />
+                <span class="field__error" data-error-for="message" aria-live="polite" />
+                <button class="button modal__submit" type="submit">{t.send}</button>
+                <p class="modal__guidance text-small">{t.required}</p>
+              </form>
+              <p class="modal__success" data-form-success hidden tabindex="-1">{t.sent}</p>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    )
+  }
+</Base>
+
+<style>
+  .product {
+    display: grid;
+    grid-template-columns: 1fr 0.75fr;
+    gap: 16px 60px;
+    min-height: 100vh;
+    padding-top: var(--nav-h);
+  }
+  .product__media {
+    position: sticky;
+    top: var(--nav-h);
+    height: calc(100vh - var(--nav-h));
+    min-height: 600px;
+    background: var(--off-white);
+    padding: 60px 60px 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .product__zoom {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: zoom-in;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .product__zoom img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: saturate(120%);
+  }
+  .product__hint {
+    margin-top: 16px;
+    opacity: 0.5;
+  }
+
+  .product__details {
+    max-width: 600px;
+    padding: 60px 40px 150px 0;
+  }
+  .product__title {
+    font-family: var(--font-text);
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: capitalize;
+    line-height: 1.4;
+    margin-bottom: 0.25rem;
+  }
+  .product__by {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .product__artist {
+    text-decoration: underline;
+    line-height: 1.4;
+  }
+  .product__artist--plain {
+    text-decoration: none;
+  }
+  .product__meta,
+  .product__cats {
+    margin-bottom: 4px;
+  }
+  .product__cats a:hover {
+    text-decoration: underline;
+  }
+  .product__price {
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+  .product__prints {
+    margin-top: 6px;
+    color: var(--accent);
+  }
+  .product__desc {
+    margin-top: 24px;
+    line-height: 1.7;
+    max-width: 52ch;
+  }
+  .product__enquire {
+    margin-top: 60px;
+  }
+
+  .related {
+    padding: 80px 0 120px;
+  }
+  .related h2 {
+    margin-bottom: 40px;
+  }
+
+  /* ---- lightbox ---- */
+  .lightbox {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: 100vw;
+    height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .lightbox[open] {
+    display: flex;
+  }
+  .lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.92);
+  }
+  .lightbox img {
+    max-width: min(94vw, 1800px);
+    max-height: 94vh;
+    width: auto;
+    height: auto;
+    cursor: zoom-out;
+  }
+  .lightbox__close {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .lightbox__close:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* ---- enquiry modal ---- */
+  .modal {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal[open] {
+    display: flex;
+  }
+  .modal::backdrop {
+    background: rgba(0, 0, 0, 0.6);
+  }
+  .modal__box {
+    width: min(1000px, 92vw);
+    max-height: 92vh;
+    overflow: auto;
+    background: var(--white);
+    color: var(--black);
+    display: flex;
+    flex-direction: column;
+  }
+  .modal__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 10px 10px 20px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  }
+  .modal__close {
+    border: 0;
+    background: none;
+    border-radius: 40px;
+    padding: 10px;
+    cursor: pointer;
+  }
+  .modal__close:hover {
+    background: #eee;
+  }
+  .modal__content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    flex: 1;
+  }
+  .modal__work {
+    background: var(--off-white);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .modal__work img {
+    max-height: 50vh;
+    width: auto;
+    max-width: 100%;
+  }
+  .modal__work-name {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    text-transform: capitalize;
+  }
+  .modal__price {
+    margin-top: 5px;
+  }
+  .modal__form {
+    padding: 30px 30px 20px;
+  }
+  .modal__form form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  .label {
+    margin-top: 20px;
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+  .field {
+    width: 100%;
+    height: 50px;
+    padding-left: 10px;
+    font: inherit;
+    font-size: 15px;
+    color: var(--black);
+    background: var(--off-white);
+    border: 1px solid transparent;
+    border-radius: 5px;
+  }
+  .field--area {
+    height: auto;
+    min-height: 90px;
+    padding: 10px;
+    border-radius: 3px;
+    resize: vertical;
+  }
+  .field:focus-visible {
+    outline: none;
+    border-color: #ccc;
+    background: var(--white);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--accent);
+  }
+  .field__error {
+    display: block;
+    min-height: 1.1em;
+    margin-top: 4px;
+    font-size: 13px;
+    color: var(--accent);
+  }
+  .modal__submit {
+    margin-top: 20px;
+    align-self: flex-start;
+  }
+  .modal__guidance {
+    margin-top: 24px;
+    opacity: 0.6;
+  }
+  .modal__success {
+    padding: 40px 0;
+    text-align: center;
+  }
+
+  @media (min-width: 1440px) {
+    .product {
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+  }
+  @media (min-width: 1920px) {
+    .product {
+      grid-template-columns: 1fr 0.5fr;
+    }
+  }
+  @media (max-width: 991px) {
+    .product {
+      column-gap: 25px;
+    }
+    .product__media {
+      padding: 20px;
+    }
+    .modal__content {
+      grid-template-columns: 1fr;
+    }
+    .modal__work {
+      padding: 20px;
+    }
+    .modal__work img {
+      max-height: 30vh;
+    }
+  }
+  @media (max-width: 767px) {
+    .product {
+      grid-template-columns: 1fr;
+      padding-top: var(--nav-h);
+      min-height: 0;
+    }
+    .product__media {
+      position: relative;
+      top: 0;
+      height: auto;
+      min-height: 0;
+      padding: 30px 20px 24px;
+    }
+    .product__zoom {
+      flex: none;
+      display: block;
+    }
+    .product__zoom img {
+      height: auto;
+      max-height: 70vh;
+      margin-inline: auto;
+    }
+    .product__details {
+      padding: 20px var(--gutter) 80px;
+    }
+    .related {
+      padding: 60px 0 80px;
+    }
+    .modal__form {
+      padding: 10px 16px 20px;
+    }
+    .modal__box {
+      width: 95vw;
+    }
+  }
+</style>

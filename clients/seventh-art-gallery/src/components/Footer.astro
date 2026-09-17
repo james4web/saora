@@ -1,0 +1,196 @@
+---
+import { Image } from 'astro:assets';
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+import logo from '../assets/site/logo-footer.svg';
+import instagram from '../assets/site/icon-instagram.svg';
+import f1 from '../assets/site/footer-1.webp';
+import f2 from '../assets/site/footer-2.webp';
+import f3 from '../assets/site/footer-3.webp';
+import f4 from '../assets/site/footer-4.webp';
+import f5 from '../assets/site/footer-5.webp';
+import f6 from '../assets/site/footer-6.webp';
+
+const { gallery, credit } = config;
+const strip = [f1, f2, f3, f4, f5, f6];
+const ig = gallery.social.find((s) => s.label.toLowerCase() === 'instagram');
+const path = Astro.url.pathname;
+const here = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
+---
+
+<footer class="footer section dark">
+  <div class="container footer__inner">
+    <div class="footer__follow">
+      <h3 class="h3 large">{t.followUs} <em>{t.follow}</em></h3>
+      {
+        ig && (
+          <a href={ig.url} target="_blank" rel="noopener" aria-label={`${gallery.name} on Instagram`}>
+            <img src={instagram.src} width="40" height="40" alt="" class="footer__ig" />
+          </a>
+        )
+      }
+    </div>
+
+    <div class="footer__strip">
+      {strip.map((img) => <Image src={img} alt="" width={400} height={400} loading="lazy" quality={70} />)}
+    </div>
+
+    <div class="footer__grid">
+      <div class="footer__col">
+        <img src={logo.src} width="140" height="74" alt={gallery.name} class="footer__logo" />
+        <a href="/contact/" class="button secondary">{t.getInTouch}</a>
+      </div>
+      <div class="footer__contact">
+        <p class="text-secondary">{gallery.footerBlurb}</p>
+        <p class="footer__meta">
+          <strong>{t.location}</strong>
+          <a href={gallery.mapUrl} target="_blank" rel="noopener">{gallery.address}</a>
+          <strong>{t.phoneLabel}</strong>
+          <a href={`tel:${gallery.phone.replace(/\s+/g, '')}`}>{gallery.phone}</a>
+        </p>
+      </div>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="/" aria-current={here('/') ? 'page' : undefined}>{t.home}</a>
+        <a href="/about/" aria-current={here('/about') ? 'page' : undefined}>{t.theGallery}</a>
+        <a href="/contact/" aria-current={here('/contact') ? 'page' : undefined}>{t.contact}</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>
+      © {gallery.name} | {t.designedBy}
+      <a href={gallery.designCredit.url} target="_blank" rel="noopener">{gallery.designCredit.label}</a>
+      {credit.show && (<span aria-hidden="true"> · </span><a href={credit.url} rel="noopener">{credit.label}</a>)}
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    color: var(--off-white);
+  }
+  .footer__inner {
+    padding-top: var(--section-4);
+  }
+
+  .footer__follow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+  }
+  .footer__follow h3 {
+    text-align: center;
+  }
+  .footer__ig {
+    width: 40px;
+    height: 40px;
+  }
+
+  .footer__strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin: 40px 0;
+  }
+  .footer__strip img {
+    aspect-ratio: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 1px solid var(--off-white);
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.75fr 0.75fr;
+    gap: 16px;
+    padding-bottom: 60px;
+  }
+  .footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer__logo {
+    width: 140px;
+    margin-bottom: 40px;
+  }
+  .footer__contact {
+    max-width: 350px;
+  }
+  .footer__meta {
+    display: flex;
+    flex-direction: column;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    line-height: 1.5;
+    margin-top: 1.5rem;
+  }
+  .footer__meta strong {
+    margin-top: 1rem;
+    font-weight: 700;
+  }
+  .footer__meta strong:first-child {
+    margin-top: 0;
+  }
+  .footer__meta a:hover {
+    text-decoration: underline;
+  }
+  .footer__links {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    line-height: 2;
+  }
+  .footer__links a:hover,
+  .footer__links a[aria-current='page'] {
+    text-decoration: underline;
+  }
+
+  .footer__bottom {
+    background: var(--black);
+    padding: 16px var(--gutter);
+    text-align: center;
+    text-transform: uppercase;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .footer__bottom a {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 767px) {
+    .footer__strip {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+    .footer__grid {
+      grid-template-columns: 1fr 1fr;
+      row-gap: 40px;
+    }
+    .footer__logo {
+      width: 120px;
+    }
+  }
+  @media (max-width: 479px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+    .footer__col {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+    .footer__logo {
+      margin-bottom: 0;
+    }
+    .footer__links {
+      justify-content: flex-start;
+    }
+  }
+</style>

@@ -1,0 +1,224 @@
+---
+/**
+ * Artist page — portrait + bio (clamped with read more / read less), then
+ * every work by the artist in the framed-card grid. One URL per artist,
+ * generated from the Artists tab.
+ */
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import config from '../../data/site.config.json';
+import { getArtworks } from '../../data/artworks';
+import { ARTISTS, worksByArtist, type Artist } from '../../data/gallery';
+import { t } from '../../i18n';
+
+export async function getStaticPaths() {
+  const all = await getArtworks();
+  return ARTISTS.filter((a) => a.bio || worksByArtist(all, a.slug).length).map((artist) => ({
+    params: { slug: artist.slug },
+    props: { artist },
+  }));
+}
+
+interface Props {
+  artist: Artist;
+}
+const { artist } = Astro.props;
+const { gallery } = config;
+const works = worksByArtist(await getArtworks(), artist.slug);
+
+const title = artist.seoTitle || `${artist.name} — ${gallery.name}`;
+const description =
+  artist.seoDescription ||
+  (artist.bio ? artist.bio.slice(0, 155).replace(/\s+\S*$/, '') + '…' : `Works by ${artist.name} at ${gallery.name}, Valencia.`);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: artist.name,
+  ...(artist.bio ? { description: artist.bio } : {}),
+  ...(artist.website ? { sameAs: [artist.website] } : {}),
+  ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
+  affiliation: { '@type': 'ArtGallery', name: gallery.name },
+};
+---
+
+<Base title={title} description={description} image={artist.portrait ?? works[0]?.image} schema={[personSchema]}>
+  <Header />
+  <main id="main">
+    <section class="artist-hero">
+      <div class="container artist-hero__grid">
+        {
+          artist.portrait && (
+            <Image
+              class="artist-hero__portrait"
+              src={artist.portrait}
+              alt={artist.name}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 767px) 92vw, 45vw"
+              loading="eager"
+              fetchpriority="high"
+              quality={78}
+            />
+          )
+        }
+        <div class="artist-hero__text">
+          <p class="eyebrow text-secondary">{t.artist}</p>
+          <h1 class="h3 large">{artist.name}</h1>
+          {
+            artist.paragraphs.length > 0 && (
+              <div class="artist-bio" data-clamp>
+                <div class="artist-bio__inner" data-clamp-inner>
+                  {artist.paragraphs.map((p) => <p>{p}</p>)}
+                </div>
+                <div class="artist-bio__fade" aria-hidden="true" />
+                <a href="#" class="artist-bio__more" data-read-more data-more={t.readMore} data-less={t.readLess} hidden>
+                  {t.readMore}
+                </a>
+              </div>
+            )
+          }
+          {
+            artist.website && (
+              <p class="artist-hero__site text-secondary">
+                <a class="link" href={artist.website} target="_blank" rel="noopener">
+                  {artist.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
+                </a>
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="section off-white artist-works">
+      <div class="container">
+        <h2 class="visually-hidden">{t.worksBy} {artist.name}</h2>
+        {
+          works.length ? (
+            <div class="cards artist-works__grid">
+              {works.map((w, i) => <WorkCard work={w} loading={i < 3 ? 'eager' : 'lazy'} />)}
+            </div>
+          ) : (
+            <p class="artist-works__empty text-secondary">{t.noWorks}</p>
+          )
+        }
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .artist-hero {
+    padding: calc(var(--nav-h) + 120px) 0 60px;
+  }
+  .artist-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 80px;
+    align-items: start;
+  }
+  .artist-hero :global(.artist-hero__portrait) {
+    aspect-ratio: 1;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+  .artist-hero__text .eyebrow {
+    margin-bottom: 8px;
+  }
+  .artist-hero__text h1 {
+    margin-bottom: 40px;
+  }
+
+  /* clamped bio: --clamp-h is what ui.ts measures against */
+  .artist-bio {
+    --clamp-h: 240px;
+    position: relative;
+    max-width: 490px;
+  }
+  .artist-bio__inner {
+    line-height: 1.5;
+  }
+  .artist-bio__inner p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    margin-bottom: 1em;
+  }
+  .artist-bio.has-overflow:not(.is-expanded) .artist-bio__inner {
+    max-height: var(--clamp-h);
+    overflow: hidden;
+  }
+  .artist-bio__fade {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(var(--clamp-h) - 40px);
+    height: 40px;
+    background: linear-gradient(rgba(255, 255, 255, 0), #fff);
+    pointer-events: none;
+  }
+  .artist-bio.has-overflow:not(.is-expanded) .artist-bio__fade {
+    display: block;
+  }
+  .artist-bio__more {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 16px;
+    text-transform: capitalize;
+    text-decoration: underline;
+  }
+  .artist-hero__site {
+    margin-top: 24px;
+  }
+
+  .artist-works {
+    padding: 40px 0 120px;
+  }
+  .artist-works__grid {
+    margin-top: 60px;
+  }
+  .artist-works__empty {
+    padding: 40px 0;
+    opacity: 0.6;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1440px) {
+    .artist-hero__grid {
+      grid-template-columns: 0.75fr 1fr;
+    }
+  }
+  @media (max-width: 991px) {
+    .artist-hero {
+      padding-bottom: 50px;
+    }
+    .artist-hero__grid {
+      grid-template-columns: 0.75fr 1fr;
+      column-gap: 30px;
+    }
+  }
+  @media (max-width: 767px) {
+    .artist-hero {
+      padding: calc(var(--nav-h) + 40px) 0 40px;
+    }
+    .artist-hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .artist-works__grid {
+      margin-top: 40px;
+    }
+  }
+</style>

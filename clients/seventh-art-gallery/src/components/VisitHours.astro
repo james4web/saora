@@ -1,0 +1,87 @@
+---
+/** Map + opening hours block, shared by the About and Contact pages. */
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+const { gallery } = config;
+---
+
+<section class="visit section off-white">
+  <div class="container visit__grid">
+    <div class="visit__map">
+      <iframe
+        src={gallery.mapEmbed}
+        title={`${gallery.name} on Google Maps`}
+        width="100%"
+        height="100%"
+        style="border:0"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="visit__text">
+      <h3 class="h3 reveal">{t.visit}</h3>
+      <dl class="visit__hours reveal">
+        {
+          gallery.hours.map((h) => (
+            <div>
+              <dt class="text-secondary">{h.day}</dt>
+              <dd class="text-secondary">{h.time}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .visit {
+    padding: 80px 0;
+  }
+  .visit__grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    gap: 82px 66px;
+    align-items: center;
+  }
+  .visit__map {
+    aspect-ratio: 4 / 3;
+    min-height: 360px;
+    background: #e5e5e5;
+  }
+  .visit__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .visit__text h3 {
+    margin-bottom: 30px;
+  }
+  .visit__hours div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 24px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .visit__hours div:last-child {
+    border-bottom: 0;
+  }
+  .visit__hours dd {
+    text-transform: uppercase;
+  }
+  @media (max-width: 991px) {
+    .visit__grid {
+      grid-template-columns: 1fr;
+      gap: 40px 70px;
+    }
+  }
+  @media (max-width: 767px) {
+    .visit {
+      padding-top: 0;
+    }
+    .visit__grid {
+      row-gap: 21px;
+    }
+  }
+</style>

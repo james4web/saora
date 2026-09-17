@@ -1,0 +1,80 @@
+{
+  "gallery": {
+    "name": "The Seventh Art Gallery",
+    "tagline": "Contemporary Art in Valencia",
+    "heroTitle": "Discover the Soul of Art in",
+    "heroHighlight": "Valencia",
+    "heroCue": "See more below",
+    "intro": "Located in the heart of Valencia, our gallery is a dynamic hub for learning, connection, and creative exchange. We believe in the power of art to inspire and transform, and we’re committed to making it accessible to everyone—while championing both local and international artists by sharing their work with the world.",
+    "about": "The Seventh Art Gallery is a new project by Cartel Import, S.A. The gallery is located in Valencia, and we're excited to showcase emerging artists who paint like angels and are also friends of ours. Every day we work, laugh, and enjoy creating art together for all budgets, and above all, we enjoy what we're doing.",
+    "aboutTagline": "LONG LIVE ART AND ARTISTS.",
+    "footerBlurb": "Our Valencia gallery is a dynamic hub for art, learning, and connection, making creativity accessible while showcasing local and global artists.",
+    "address": "Carrer del Clero, 11, L'Eixample, 46004 València, Valencia",
+    "mapUrl": "https://maps.app.goo.gl/UfgYH5zBtXMr8S8v9",
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d385.0358087885142!2d-0.3727602291124098!3d39.46285653038864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd60497a4cb7463b%3A0x848f6f0e60cefe6e!2sClero%2011!5e0!3m2!1sen!2ses!4v1750357132697!5m2!1sen!2ses",
+    "phone": "+34 609 604 097",
+    "email": "contabilidad@cartelimport.es",
+    "hours": [
+      { "day": "Monday", "time": "11:30 – 14:00 / 17:30 – 20:00" },
+      { "day": "Tuesday", "time": "11:30 – 14:00 / 17:30 – 20:00" },
+      { "day": "Wednesday", "time": "11:30 – 14:00 / 17:30 – 20:00" },
+      { "day": "Thursday", "time": "11:30 – 14:00 / 17:30 – 20:00" },
+      { "day": "Friday", "time": "11:30 – 14:00 / 17:30 – 20:00" },
+      { "day": "Saturday", "time": "11:30 – 14:00" },
+      { "day": "Sunday", "time": "Closed" }
+    ],
+    "social": [
+      { "label": "Instagram", "url": "https://www.instagram.com/the_seventh_art_gallery" }
+    ],
+    "servicesEyebrow": "The Seventh Art Gallery",
+    "servicesTitle": "Our Services",
+    "servicesIntro": "Our gallery provides expert services for art collectors and creators alike. From custom framing to high-quality printing and canvases, we focus on craftsmanship and care. Whether you're displaying original art or reproductions, we ensure each piece is handled with precision and quality.",
+    "services": [
+      {
+        "title": "Framing",
+        "icon": "icon-framing.svg",
+        "text": "We craft high-quality, handcrafted frames in a variety of styles, from classic and architectural designs to modern options like American boxes, aluminum, and fine woods such as wengé and beech. Additionally, we offer fabric printing and mounting services. With over 500 models in stock at all times, our frames start at just €40."
+      },
+      {
+        "title": "Digital Copies / Giclée",
+        "icon": "icon-copies.svg",
+        "text": "Giclée reproductions of all the artworks by the represented artists are available. Printed on high-quality paper, each piece is signed and numbered by the artist."
+      },
+      {
+        "title": "Original Paintings",
+        "icon": "icon-original.svg",
+        "text": "We have all kinds of styles, figurative, abstract, floral, portraits, watercolor, engravings, serigraphs."
+      }
+    ],
+    "values": ["Authentic", "Local", "Creative", "Eclectic"],
+    "homePanels": [
+      { "category": "portrait", "label": "Portraits", "image": "panel-portrait.webp" },
+      { "category": "landscape", "label": "Landscapes", "image": "panel-landscape.webp" },
+      { "category": "pop", "label": "Pop", "image": "panel-pop.webp" },
+      { "category": "collectors", "label": "Collectors", "image": "panel-collectors.webp" },
+      { "category": "prints", "label": "Prints", "image": "panel-prints.webp" }
+    ],
+    "featuredTitle": "Featured Art Work",
+    "faqTitle": "Frequently Asked Questions",
+    "faqIntro": "Still have questions? If you need further information or assistance, please don’t hesitate to contact us. You can reach our team at {email}, and we’ll be happy to help.",
+    "faq": [
+      { "q": "What types of art can I find on your website?", "a": "Abstract, figurative, still lifes, landscapes, portraits, digital art, illustrations and also collectible works." },
+      { "q": "How do I know the artwork is authentic?", "a": "Our painters are emerging artists and all the works they create are original." },
+      { "q": "Do you ship internationally?", "a": "Yes, we ship internationally." },
+      { "q": "Can I commission a custom piece from an artist?", "a": "Yes, we do custom orders." },
+      { "q": "What is your return policy?", "a": "No returns accepted." }
+    ],
+    "contactIntro": "Email us or fill out the contact form if you have any questions or comments. There is a FAQ section below where you may find an answer to your question. We will endeavor to get back to you within 24 hours.",
+    "designCredit": { "label": "Three Gloves Design", "url": "https://www.threegloves.com/" }
+  },
+  "theme": {
+    "accent": "#d34113",
+    "scheme": "light"
+  },
+  "credit": {
+    "show": true,
+    "label": "Site by Saora",
+    "url": "https://saora.co"
+  },
+  "language": "en"
+}

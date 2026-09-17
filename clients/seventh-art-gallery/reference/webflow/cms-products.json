@@ -1,0 +1,3571 @@
+[
+ {
+  "id": "6a4b777597b074c75bd78bfc",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:42.641Z",
+  "createdOn": "2026-05-21T18:55:18.228Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b72",
+    "6a4b777597b074c75bd78b73"
+   ],
+   "description": "This abstract piece is inspired by the light that dances on the ground with every step you take.",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c8a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9b",
+   "medium": "acrilico",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": true,
+   "name": "El Zapato",
+   "slug": "el-zapato"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b76",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-03-13T18:18:43.862Z",
+  "createdOn": "2026-03-13T18:18:42.357Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": null,
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c89",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CALA CORTINA",
+   "slug": "cala-cortina"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b77",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-29T20:25:31.815Z",
+  "createdOn": "2026-01-29T20:25:30.063Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": "Acrílico sobre tabla",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c88",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c92",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ascot",
+   "slug": "ascot"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b78",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-29T20:23:14.380Z",
+  "createdOn": "2026-01-29T20:23:12.672Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "Acrílico sobre tabla",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c87",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c92",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ambetha",
+   "slug": "ambetha"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b79",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2026-01-19T20:02:36.681Z",
+  "createdOn": "2026-01-19T20:02:34.968Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "TÉCNICA MIXTA SOBRE LIENZO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c86",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8b",
+   "medium": "TÉCNICA MIXTA SOBRE LIENZO",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MARINA",
+   "slug": "marina"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T19:15:28.775Z",
+  "createdOn": "2025-12-04T19:15:26.495Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c85",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8c",
+   "medium": "OLEO SOBRE BASTIDOR Y CON MARCO CAJA AMERICANA",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ARROZALES",
+   "slug": "arrozales"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T11:59:56.229Z",
+  "createdOn": "2025-12-04T11:59:54.528Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c84",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8c",
+   "medium": "ÓLEO SOBRE LIENZO",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "EN EL ESPACIO",
+   "slug": "en-el-espacio"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-12-04T11:52:13.392Z",
+  "createdOn": "2025-12-04T11:52:11.646Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c83",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8b",
+   "medium": "TÉCNICA MIXTA - ",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ENTRE TINIEBLAS",
+   "slug": "entre-tinieblas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-20T09:59:05.095Z",
+  "createdOn": "2025-11-20T09:59:03.828Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c82",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8b",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ERIZOS",
+   "slug": "erizos"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-20T09:57:38.767Z",
+  "createdOn": "2025-11-20T09:57:37.222Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c81",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8b",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "LA ISLA",
+   "slug": "la-isla"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b7f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:41:37.846Z",
+  "createdOn": "2025-11-14T19:41:36.280Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c80",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8c",
+   "medium": "OLEO SOBRE LIENZO CON BASTIDOR",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "DEHESA SALER",
+   "slug": "dehesa-saler"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b80",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:39:08.916Z",
+  "createdOn": "2025-11-14T19:39:07.394Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c90",
+   "medium": "ACRILICO CON BASTIDOR",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "SOLEDAD",
+   "slug": "soledad"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b81",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T19:36:19.157Z",
+  "createdOn": "2025-11-14T19:36:17.698Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c90",
+   "medium": "ACRILICO SOBRE BASTIDOR",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "FUEGO DE COLORES",
+   "slug": "fuego-de-colores"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b82",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T18:56:47.514Z",
+  "createdOn": "2025-11-14T18:56:46.267Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "ACUARELA SOBRE PAPEL ARCHER",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8c",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MONT SANMICHEL",
+   "slug": "mont-sanmichel"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b83",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T18:34:16.521Z",
+  "createdOn": "2025-11-14T18:34:14.949Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c90",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "PAISAJE NARANJA",
+   "slug": "paisaje-naranja"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b84",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:42.641Z",
+  "createdOn": "2025-11-14T12:10:09.813Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8c",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CALA BLANCA",
+   "slug": "cala-blanca"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b85",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-11-14T12:01:51.758Z",
+  "createdOn": "2025-11-14T12:01:50.131Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "PAISAJE PINTADO CON ACRÍLICO Y MONTADO SOBRE BASTIDOR DOBLE",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c7a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c90",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "EDEN",
+   "slug": "eden"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b86",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-27T20:27:59.767Z",
+  "createdOn": "2025-10-27T20:27:58.153Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74",
+    "6a4b777597b074c75bd78b70"
+   ],
+   "description": "ACRÍLICO CON PAN DE ORO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c79",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c94",
+   "medium": "FABRIC WITH WOOD",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "PATINADORES",
+   "slug": "patinadores"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b87",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:34:31.018Z",
+  "createdOn": "2025-10-09T09:34:29.392Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "WATERCOLOR / PAPER - FRAME",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c78",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c93",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MR03",
+   "slug": "mr03"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b88",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:32:22.742Z",
+  "createdOn": "2025-10-09T09:32:20.999Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "WATERCOLOR - FRAME",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c77",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c93",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MR02",
+   "slug": "mr02"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b89",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-09T09:30:41.300Z",
+  "createdOn": "2025-10-09T09:30:38.780Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "ACUAREL SOBRE PAPEL CON MARCO D MADERA",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c76",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c93",
+   "medium": "ACUARELA",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MR01",
+   "slug": "mr01"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:53:20.670Z",
+  "createdOn": "2025-10-08T18:53:18.887Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "ACUARELA MAR",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c75",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "MAR MEDITERRANEO",
+   "slug": "mar-mediterraneo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:51:44.329Z",
+  "createdOn": "2025-10-08T18:51:42.672Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "ABSTRACTO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c74",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "OTOÑO 2",
+   "slug": "otono-2"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:49:54.153Z",
+  "createdOn": "2025-10-08T18:49:52.279Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "ABSTRACTO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c73",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "OTOÑO 1",
+   "slug": "otono-1"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:50:35.678Z",
+  "createdOn": "2025-10-08T18:41:16.108Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "TECNICA MIXTA",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c72",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": "PAPEL",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "OLIVOS DE PUENTE GENIL",
+   "slug": "olivos-de-puente-genil"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-02T17:57:52.723Z",
+  "createdOn": "2025-10-02T17:51:05.646Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b73"
+   ],
+   "description": "ACRÍLICO CON PAN DE ORO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c71",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": null,
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "PATINADORES - SOBRE PAN DE ORO",
+   "slug": "patinadores---sobre-pan-de-oro"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b8f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-01T11:58:36.216Z",
+  "createdOn": "2025-10-01T11:58:34.295Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "RESINA SOBRE TABLA",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c70",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ARENA - MAR Y ROCAS",
+   "slug": "arena---mar-y-rocas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b90",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-30T18:38:39.378Z",
+  "createdOn": "2025-09-29T19:50:26.948Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": "RESINA SOBRE MADERA",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8f",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "PLAYA EN EL MAR CON ROCAS",
+   "slug": "playa-en-el-mar-con-rocas"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b91",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-30T18:38:58.464Z",
+  "createdOn": "2025-09-29T19:48:15.074Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "abstracto multicolor",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8f",
+   "medium": "ACRILIC CANVAS",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ABSTRACTO X",
+   "slug": "abstracto-x"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b92",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:55:13.721Z",
+  "createdOn": "2025-09-25T18:59:33.797Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "TÉCNICA MIXTA TINTA Y ACUARELA",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": "ACUARELA PAPER",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ALAS DE MARIPOSA",
+   "slug": "alas-de-mariposa"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b93",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-10-08T18:47:08.621Z",
+  "createdOn": "2025-09-23T18:36:19.153Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": "ABSTRACTO",
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c95",
+   "medium": "ACUARELA PAPER",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "FINAL DEL VERANO",
+   "slug": "final-del-verano"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b94",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-16T17:35:55.333Z",
+  "createdOn": "2025-09-16T17:35:52.559Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75",
+    "6a4b777597b074c75bd78b73"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8f",
+   "medium": "CANVAS & ACRYLIC",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "BOB MARLEY",
+   "slug": "bob-marley"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b95",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-16T17:33:31.149Z",
+  "createdOn": "2025-09-16T17:33:29.108Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75",
+    "6a4b777597b074c75bd78b73"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c6a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8f",
+   "medium": "CANVAS & ACRYLIC",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "ELVIS PRESLEY",
+   "slug": "elvis-presley"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b96",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-09-16T17:27:32.912Z",
+  "createdOn": "2025-09-16T17:00:52.978Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c69",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8f",
+   "medium": "Canvas and acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ballet",
+   "slug": "ballet"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b97",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-08-05T15:06:27.050Z",
+  "createdOn": "2025-07-08T17:56:38.951Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c68",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c94",
+   "medium": "Canvas and acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Roses",
+   "slug": "roses"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b98",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": null,
+  "lastUpdated": "2025-10-06T18:23:24.198Z",
+  "createdOn": "2025-07-08T17:54:57.545Z",
+  "isArchived": false,
+  "isDraft": true,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c67",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c94",
+   "medium": "Canvas and acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Untitled",
+   "slug": "untitled"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b99",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:06:15.689Z",
+  "createdOn": "2025-06-26T17:06:13.815Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74",
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c66",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": null,
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Vuelo",
+   "slug": "vuelo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:04:54.911Z",
+  "createdOn": "2025-06-26T17:04:53.296Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c65",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": "Oil and Canvas",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Masks in Venice",
+   "slug": "masks-in-venice"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:27:48.226Z",
+  "createdOn": "2025-04-11T15:27:46.780Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c64",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Grape stream",
+   "slug": "grape-stream"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:20:15.950Z",
+  "createdOn": "2025-04-11T15:20:12.694Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c63",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ruby Rhapsody",
+   "slug": "ruby-rhapsody"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:21:20.159Z",
+  "createdOn": "2025-04-11T15:17:05.377Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c62",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "The Wine’s Whisper",
+   "slug": "the-wines-whisper"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:22:00.964Z",
+  "createdOn": "2025-04-11T15:15:59.916Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c61",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ode to Olive and Whiskey",
+   "slug": "ode-to-olive-and-whiskey"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78b9f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:22:32.960Z",
+  "createdOn": "2025-04-11T15:14:50.011Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c60",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Rubies of nature",
+   "slug": "rubies-of-nature"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:23:16.074Z",
+  "createdOn": "2025-04-11T15:13:48.694Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Liquid gold",
+   "slug": "liquid-gold"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:23:50.413Z",
+  "createdOn": "2025-04-11T15:12:55.159Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "A Taste of Spain",
+   "slug": "a-taste-of-spain"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:24:59.441Z",
+  "createdOn": "2025-04-10T18:34:50.525Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Green Harvest",
+   "slug": "green-harvest"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-10T18:33:49.525Z",
+  "createdOn": "2025-04-10T18:33:48.175Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72",
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Grape Expectations",
+   "slug": "grape-expectations"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-11T15:28:34.271Z",
+  "createdOn": "2025-04-10T18:32:20.464Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Trio from Candyland",
+   "slug": "trio-from-candyland"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-04-10T18:30:51.529Z",
+  "createdOn": "2025-04-10T18:30:50.245Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c5a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c96",
+   "medium": "Canvas / Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "A Slice of Life",
+   "slug": "a-slice-of-life"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:10:10.425Z",
+  "createdOn": "2025-03-28T16:10:09.334Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c59",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 034",
+   "slug": "vip-034"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:09:22.259Z",
+  "createdOn": "2025-03-28T16:09:20.855Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c58",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 033",
+   "slug": "vip-033"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:08:22.009Z",
+  "createdOn": "2025-03-28T16:08:20.575Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c57",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 032",
+   "slug": "vip-032"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78ba9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:07:17.920Z",
+  "createdOn": "2025-03-28T16:07:16.744Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c56",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 031",
+   "slug": "vip-031"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78baa",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:06:09.555Z",
+  "createdOn": "2025-03-28T16:06:07.127Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c55",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 030",
+   "slug": "vip-030"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bab",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:05:20.420Z",
+  "createdOn": "2025-03-28T16:05:18.820Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c54",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 029",
+   "slug": "vip-029"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bac",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:04:40.837Z",
+  "createdOn": "2025-03-28T16:04:39.805Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c53",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 028",
+   "slug": "vip-028"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bad",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T16:03:10.757Z",
+  "createdOn": "2025-03-28T16:03:09.614Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c52",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 027",
+   "slug": "vip-027"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bae",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:57:14.734Z",
+  "createdOn": "2025-03-28T15:57:13.539Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c51",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic/mixture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 026",
+   "slug": "vip-026"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78baf",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:54:49.708Z",
+  "createdOn": "2025-03-28T15:54:48.250Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c50",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with resin/mixture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 025",
+   "slug": "vip-025"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:53:05.297Z",
+  "createdOn": "2025-03-28T15:53:03.978Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72",
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 024",
+   "slug": "vip-024"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:51:18.719Z",
+  "createdOn": "2025-03-28T15:51:17.362Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 023",
+   "slug": "vip-023"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:50:20.594Z",
+  "createdOn": "2025-03-28T15:50:18.470Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 022",
+   "slug": "vip-022"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:49:19.755Z",
+  "createdOn": "2025-03-28T15:49:18.599Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 021",
+   "slug": "vip-021"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:48:02.189Z",
+  "createdOn": "2025-03-28T15:48:00.488Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72",
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 020",
+   "slug": "vip-020"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:46:55.426Z",
+  "createdOn": "2025-03-28T15:46:53.515Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c4a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 019",
+   "slug": "vip-019"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:45:45.659Z",
+  "createdOn": "2025-03-28T15:45:43.752Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c49",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 018",
+   "slug": "vip-018"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:44:06.688Z",
+  "createdOn": "2025-03-28T15:44:05.444Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c48",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 017",
+   "slug": "vip-017"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:39:18.843Z",
+  "createdOn": "2025-03-28T15:39:17.454Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c47",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 016",
+   "slug": "vip-016"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bb9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:38:24.144Z",
+  "createdOn": "2025-03-28T15:38:19.965Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c46",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 015",
+   "slug": "vip-015"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bba",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:37:37.618Z",
+  "createdOn": "2025-03-28T15:37:35.892Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c45",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 014",
+   "slug": "vip-014"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bbb",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:36:41.682Z",
+  "createdOn": "2025-03-28T15:36:40.269Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c44",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 013",
+   "slug": "vip-013"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bbc",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:35:47.112Z",
+  "createdOn": "2025-03-28T15:35:46.066Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c43",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 012",
+   "slug": "vip-012"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bbd",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:34:46.741Z",
+  "createdOn": "2025-03-28T15:34:45.159Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c42",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 011",
+   "slug": "vip-011"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bbe",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:31:50.463Z",
+  "createdOn": "2025-03-28T15:31:49.427Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c41",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 010",
+   "slug": "vip-010"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bbf",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:30:52.190Z",
+  "createdOn": "2025-03-28T15:30:51.210Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c40",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 009",
+   "slug": "vip-009"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:29:25.317Z",
+  "createdOn": "2025-03-28T15:29:23.412Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Canvas with acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 008",
+   "slug": "vip-008"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:11:30.161Z",
+  "createdOn": "2025-03-28T15:11:28.547Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 007",
+   "slug": "vip-007"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:10:43.755Z",
+  "createdOn": "2025-03-28T15:10:41.587Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 006",
+   "slug": "vip-006"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:09:33.186Z",
+  "createdOn": "2025-03-28T15:09:31.647Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 005",
+   "slug": "vip-005"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:08:43.170Z",
+  "createdOn": "2025-03-28T15:08:41.862Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 004",
+   "slug": "vip-004"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:07:50.154Z",
+  "createdOn": "2025-03-28T15:07:48.704Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c3a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 003",
+   "slug": "vip-003"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-28T15:07:09.068Z",
+  "createdOn": "2025-03-28T15:07:07.828Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c39",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 002",
+   "slug": "vip-002"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:42.641Z",
+  "createdOn": "2025-03-28T15:05:56.174Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c38",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c9a",
+   "medium": "Board with mixed resin",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "VIP 001",
+   "slug": "vip-001"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-12T19:04:08.921Z",
+  "createdOn": "2025-03-12T19:04:07.611Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c37",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c98",
+   "medium": "Fabric with frame",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "PASIONARIA",
+   "slug": "pasionaria"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bc9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-12T20:58:29.582Z",
+  "createdOn": "2025-03-12T18:48:04.021Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6c",
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c36",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": null,
+   "medium": "Canvas and oil with frame",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Bodegon",
+   "slug": "bodegon"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bca",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-12T18:38:02.175Z",
+  "createdOn": "2025-03-12T18:09:43.627Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c35",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c98",
+   "medium": "Fabric with frame",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "EL BOSQUE",
+   "slug": "el-bosque"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bcb",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-12T17:58:54.682Z",
+  "createdOn": "2025-03-12T17:58:52.955Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c34",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c98",
+   "medium": "Paper",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Senora Chan",
+   "slug": "senora-chan"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bcc",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:42:54.573Z",
+  "createdOn": "2025-03-06T20:42:53.421Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c33",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "La Orilla",
+   "slug": "la-orilla"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bcd",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:41:29.971Z",
+  "createdOn": "2025-03-06T20:41:29.054Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c32",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "La Albufera",
+   "slug": "la-albufera"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bce",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:38:00.878Z",
+  "createdOn": "2025-03-06T20:33:58.880Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c31",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "El camino",
+   "slug": "mar-y-cielo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bcf",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:44:30.002Z",
+  "createdOn": "2025-03-06T20:31:00.273Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c30",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Arbol Otonal",
+   "slug": "arbol-otonal"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:29:04.137Z",
+  "createdOn": "2025-03-06T20:29:02.829Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Dos Arboles",
+   "slug": "dos-arboles"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:27:00.609Z",
+  "createdOn": "2025-03-06T20:26:59.458Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Perfil Greigo",
+   "slug": "perfil-greigo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-03-06T20:25:26.751Z",
+  "createdOn": "2025-03-06T20:25:25.304Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c97",
+   "medium": "Acrylic with spatula and brush",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Casa En Lo Alto",
+   "slug": "casa-en-lo-alto"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:19:07.308Z",
+  "createdOn": "2025-02-25T19:18:43.158Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6e"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Caballo blanco",
+   "slug": "caballo-blanco-by59v"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T17:48:34.824Z",
+  "createdOn": "2025-02-25T17:09:00.128Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Plaza de la Virgen",
+   "slug": "covered-window"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T17:06:20.502Z",
+  "createdOn": "2025-02-25T17:06:18.761Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c2a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": "Water color with gouache",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Golden day",
+   "slug": "golden-day"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T17:07:19.898Z",
+  "createdOn": "2025-02-25T17:04:19.472Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c29",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": "Water color with pastels",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Boat on a lake",
+   "slug": "boat-on-a-lake"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T16:58:46.425Z",
+  "createdOn": "2025-02-25T16:58:44.695Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c28",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8d",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Out of darkness",
+   "slug": "out-of-darkness"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:29:02.602Z",
+  "createdOn": "2025-02-24T17:48:18.266Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c20",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, acrylic & texture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 001",
+   "slug": "cm-001-8"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bd9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:13:19.564Z",
+  "createdOn": "2025-02-24T17:04:07.476Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Desayuno",
+   "slug": "desayuno"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bda",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:13:02.214Z",
+  "createdOn": "2025-02-24T16:10:57.415Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Velvet",
+   "slug": "velvet"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bdb",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:47.987Z",
+  "createdOn": "2025-02-24T16:09:04.074Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Geisha",
+   "slug": "geisha"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bdc",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:36.619Z",
+  "createdOn": "2025-02-24T16:07:27.952Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Fuente esperanza",
+   "slug": "fuente-esperanza"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bdd",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:12:23.655Z",
+  "createdOn": "2025-02-24T16:05:53.685Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "París",
+   "slug": "paris"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bde",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:54.078Z",
+  "createdOn": "2025-02-24T16:03:13.752Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c1a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Casa Batlló",
+   "slug": "casa-batllo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bdf",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:37.557Z",
+  "createdOn": "2025-02-24T16:01:28.765Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c19",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Paseo Germanias",
+   "slug": "paseo-germanias"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:11:22.862Z",
+  "createdOn": "2025-02-24T15:59:37.377Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c18",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Tiempo al tiempo",
+   "slug": "tiempo-al-tiempo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T20:36:59.735Z",
+  "createdOn": "2025-02-24T15:57:41.917Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [
+    {
+     "id": "09d8c5f23dc2f7f42f740b7374f6cd73",
+     "enum": [
+      {
+       "id": "b53aff31b2c98144a1f62b83772c8d92",
+       "name": "Framed",
+       "slug": "framed"
+      },
+      {
+       "id": "fb474d17c16c61e9f74121e4dbf162ee",
+       "name": "Unframed",
+       "slug": "unframed"
+      }
+     ],
+     "name": "Frame"
+    },
+    {
+     "id": "171524291f89cf40418285ce6c003c7b",
+     "enum": [
+      {
+       "id": "be76ada49f9541bf7da9e7d788eb5bd4",
+       "name": "Print size 1",
+       "slug": "print-size-1"
+      },
+      {
+       "id": "d08de055f7b98a8ab9ef606319b1d2b1",
+       "name": "Print size 2",
+       "slug": "print-size-2"
+      },
+      {
+       "id": "309cb798bbfa1f37e62017ea839f414d",
+       "name": "Print size 3",
+       "slug": "print-size-3"
+      },
+      {
+       "id": "5510c9d60dcd1e6d8ebf60a0054f2814",
+       "name": "Original",
+       "slug": "original"
+      }
+     ],
+     "name": "Print"
+    }
+   ],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c27",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": true,
+   "name": "Madre e hija",
+   "slug": "madre-e-hija"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:10:35.297Z",
+  "createdOn": "2025-02-24T15:54:56.765Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c16",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Esperame en el cielo",
+   "slug": "esperame-en-el-cielo"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:10:16.403Z",
+  "createdOn": "2025-02-24T15:53:50.417Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c15",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Ingenuidad",
+   "slug": "ingenuidad"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:59.811Z",
+  "createdOn": "2025-02-24T15:48:21.350Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c14",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Granada",
+   "slug": "granada"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:47.759Z",
+  "createdOn": "2025-02-24T15:46:39.100Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c13",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Verde",
+   "slug": "verde"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:33.268Z",
+  "createdOn": "2025-02-24T15:45:17.158Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b6f"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c12",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Limones",
+   "slug": "limones"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:19.429Z",
+  "createdOn": "2025-02-24T15:43:34.402Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c11",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Patios cordobeses",
+   "slug": "patios-cordobeses"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:09:00.609Z",
+  "createdOn": "2025-02-24T15:41:17.467Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c10",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "La busqueda",
+   "slug": "la-busqueda"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78be9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:08:44.992Z",
+  "createdOn": "2025-02-24T15:38:02.328Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b75"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0f",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Acrylic painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "Andaluza",
+   "slug": "andaluza"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bea",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:07:56.133Z",
+  "createdOn": "2025-02-24T15:35:42.234Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0e",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "El camino",
+   "slug": "el-camino"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78beb",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-25T19:08:14.541Z",
+  "createdOn": "2025-02-24T15:24:47.874Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b6d",
+    "6a4b777597b074c75bd78b74"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0d",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c8e",
+   "medium": "Oil painting",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "En un lugar",
+   "slug": "en-un-lugar"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bec",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:17:39.424Z",
+  "createdOn": "2025-02-21T16:24:15.603Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": [],
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0c",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0017",
+   "slug": "cm-0017"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bed",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:17:54.131Z",
+  "createdOn": "2025-02-21T16:18:10.565Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0b",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, texture & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0016",
+   "slug": "cm-0016"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bee",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:05.121Z",
+  "createdOn": "2025-02-21T16:12:24.241Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c0a",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, texture & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0015",
+   "slug": "cm-0015"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bef",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:16.852Z",
+  "createdOn": "2025-02-21T16:08:42.822Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c09",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0014",
+   "slug": "cm-0014"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf0",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:31.555Z",
+  "createdOn": "2025-02-21T16:07:28.562Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c08",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0013",
+   "slug": "cm-0013"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf1",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:18:51.762Z",
+  "createdOn": "2025-02-21T16:05:21.807Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c07",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & inks",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0012",
+   "slug": "cm-0012"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf2",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:05.004Z",
+  "createdOn": "2025-02-21T16:02:53.095Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c06",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0011",
+   "slug": "cm-0011"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf3",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:20.722Z",
+  "createdOn": "2025-02-21T16:01:00.432Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c05",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 009",
+   "slug": "cm-009-w2fzd"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf4",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:31.961Z",
+  "createdOn": "2025-02-21T13:12:38.803Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c04",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, inks & texture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 0010",
+   "slug": "cm-0010"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf5",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:44.711Z",
+  "createdOn": "2025-02-21T13:08:13.328Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c03",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 008",
+   "slug": "cm-008"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf6",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:19:57.504Z",
+  "createdOn": "2025-02-21T13:04:54.624Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c02",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & marker",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 007",
+   "slug": "cm-007"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf7",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-06-26T17:26:46.325Z",
+  "createdOn": "2025-02-21T13:03:09.641Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c01",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & texture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 006",
+   "slug": "cm-006"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf8",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:20:29.062Z",
+  "createdOn": "2025-02-21T13:00:05.264Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78c00",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 005",
+   "slug": "cm-005"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bf9",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": null,
+  "lastUpdated": "2025-06-26T17:29:45.639Z",
+  "createdOn": "2025-02-21T12:54:48.911Z",
+  "isArchived": false,
+  "isDraft": true,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78bff",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas & Acrylic",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 004",
+   "slug": "cm-004"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bfa",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": null,
+  "lastUpdated": "2025-06-26T17:30:38.754Z",
+  "createdOn": "2025-02-21T12:50:56.316Z",
+  "isArchived": false,
+  "isDraft": true,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78bfe",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, acrylic & texture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": false,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 003",
+   "slug": "cm-003"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78bfb",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-07-16T10:53:56.012Z",
+  "lastUpdated": "2025-02-24T18:21:25.834Z",
+  "createdOn": "2025-02-21T11:49:12.316Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "sku-properties": null,
+   "category": [
+    "6a4b777597b074c75bd78b72"
+   ],
+   "description": null,
+   "shippable": true,
+   "tax-category": "standard-taxable",
+   "default-sku": "6a4b777597b074c75bd78bfd",
+   "ec-product-type": "ff42fee0113744f693a764e3431a9cc2",
+   "artista-nombre": "6a4b777597b074c75bd78c91",
+   "medium": "Canvas, acrylic & texture",
+   "destacado-en-la-pagina-de-inicio-featured-on-homepage": true,
+   "impresiones-de-imagenes-disponibles-image-prints-available": false,
+   "name": "CM 002",
+   "slug": "cm-002"
+  }
+ }
+]

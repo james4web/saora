@@ -1,0 +1,141 @@
+---
+/**
+ * "The Gallery" — stacked hero (title + four-image strip), big statement,
+ * map + opening hours. Copy from the Gallery tab.
+ */
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import VisitHours from '../components/VisitHours.astro';
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+import a1 from '../assets/site/about-1.webp';
+import a2 from '../assets/site/about-2.webp';
+import a3 from '../assets/site/about-3.webp';
+import a4 from '../assets/site/about-4.webp';
+
+const { gallery } = config;
+const strip = [a1, a2, a3, a4];
+const title = `${t.theGallery.replace(/^\w/, (c) => c.toUpperCase())} — ${gallery.name}, Valencia`;
+---
+
+<Base title={title} description={gallery.about} image={a2}>
+  <Header />
+  <main id="main">
+    <section class="about-hero">
+      <div class="container">
+        <h1 class="h1 about-hero__title reveal">The<br />Gallery</h1>
+      </div>
+      <div class="about-hero__strip">
+        {
+          strip.map((img, i) => (
+            <Image
+              class:list={['about-hero__img', { 'about-hero__img--4': i === 3 }]}
+              src={img}
+              alt={i === 0 ? `Inside ${gallery.name}` : ''}
+              widths={[480, 800, 1200]}
+              sizes="(max-width: 479px) 34vw, 25vw"
+              loading={i < 2 ? 'eager' : 'lazy'}
+              quality={72}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="big-text">
+      <div class="container big-text__wrap">
+        <div class="big-text__body reveal">
+          <p>{gallery.about}</p>
+          <p><strong>{gallery.aboutTagline}</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <VisitHours />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .about-hero {
+    padding-top: calc(var(--nav-h) + 80px);
+  }
+  .about-hero__title {
+    padding: 80px 0 70px;
+    font-size: 5rem;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+  .about-hero__strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    height: 800px;
+    overflow: hidden;
+  }
+  .about-hero :global(.about-hero__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    background: #eee;
+  }
+
+  .big-text {
+    padding: 150px 0;
+  }
+  .big-text__wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .big-text__body {
+    max-width: 880px;
+    text-align: center;
+    font-size: 30px;
+    line-height: 1.6;
+  }
+  .big-text__body p + p {
+    margin-top: 1.2em;
+  }
+
+  @media (max-width: 991px) {
+    .about-hero {
+      padding-top: calc(var(--nav-h) + 60px);
+    }
+    .about-hero__strip {
+      height: 600px;
+    }
+    .big-text {
+      padding: 140px 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .about-hero__title {
+      padding-top: 60px;
+      font-size: 3.7rem;
+    }
+    .about-hero__strip {
+      height: 500px;
+    }
+    .big-text__body {
+      font-size: 24px;
+    }
+  }
+  @media (max-width: 479px) {
+    .about-hero__title {
+      padding: 60px 0 40px;
+    }
+    .about-hero__strip {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      height: 400px;
+    }
+    .about-hero :global(.about-hero__img--4) {
+      display: none;
+    }
+    .big-text {
+      padding: 100px 0;
+    }
+  }
+</style>

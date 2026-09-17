@@ -1,0 +1,45 @@
+{
+  "name": "The Seventh Art Gallery",
+  "tagline": "Contemporary Art in Valencia",
+  "heroTitle": "Discover the Soul of Art in Valencia",
+  "intro": "Located in the heart of Valencia, our gallery is a dynamic hub for learning, connection, and creative exchange. We believe in the power of art to inspire and transform, and we’re committed to making it accessible to everyone—while championing both local and international artists by sharing their work with the world.",
+  "about": "The Seventh Art Gallery is a new project by Cartel Import, S.A. The gallery is located in Valencia, and we're excited to showcase emerging artists who paint like angels and are also friends of ours. Every day we work, laugh, and enjoy creating art together for all budgets, and above all, we enjoy what we're doing.",
+  "aboutTagline": "LONG LIVE ART AND ARTISTS.",
+  "address": "Carrer del Clero, 11, L'Eixample, 46004 València, Valencia",
+  "phone": "+34 609 604 097",
+  "email": "",
+  "hours": {
+    "Monday": "11:30 – 14:00 / 17:30 - 20:00",
+    "Tuesday": "11:30 – 14:00 / 17:30 - 20:00",
+    "Wednesday": "11:30 – 14:00 / 17:30 - 20:00",
+    "Thursday": "11:30 – 14:00 / 17:30 - 20:00",
+    "Friday": "11:30 – 14:00 / 17:30 - 20:00",
+    "Saturday": "11:30 – 14:00",
+    "Sunday": "Closed"
+  },
+  "socials": [
+    "https://www.instagram.com/the_seventh_art_gallery?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw=="
+  ],
+  "servicesIntro": "Our gallery provides expert services for art collectors and creators alike. From custom framing to high-quality printing and canvases, we focus on craftsmanship and care. Whether you're displaying original art or reproductions, we ensure each piece is handled with precision and quality.",
+  "services": [
+    {
+      "title": "Framing",
+      "text": "We craft high-quality, handcrafted frames in a variety of styles, from classic and architectural designs to modern options like American boxes, aluminum, and fine woods such as wengé and beech. Additionally, we offer fabric printing and mounting services. With over 500 models in stock at all times, our frames start at just €40.\""
+    },
+    {
+      "title": "Digital Copies / Giclée",
+      "text": "Giclée reproductions of all the artworks by the represented artists are available. Printed on high-quality paper, each piece is signed and numbered by the artist."
+    },
+    {
+      "title": "Original Paintings",
+      "text": "We have all kinds of styles, figurative, abstract, floral, portraits, watercolor, engravings, serigraphs"
+    }
+  ],
+  "values": [
+    "Authentic",
+    "local",
+    "Creative",
+    "Eclectic"
+  ],
+  "contactIntro": "Email us or fill out the contact form if you have any questions or comments. There is a FAQ section below where you may find an answer to your question. We will endeavor to get back to you within 24 hours."
+}

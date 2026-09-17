@@ -1,0 +1,94 @@
+---
+/**
+ * Artwork card — the framed white "artist-card" of the Webflow build:
+ * square white mount, 2px grey border, artwork contained inside, title +
+ * price beneath. Used on the home featured grid, artist and category pages.
+ */
+import { Image } from 'astro:assets';
+import type { Artwork } from '../data/artworks';
+import { t } from '../i18n';
+
+interface Props {
+  work: Artwork;
+  /** Show the artist / attribution under the title (category pages) */
+  showArtist?: boolean;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+}
+
+const {
+  work,
+  showArtist = false,
+  sizes = '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 30vw',
+  loading = 'lazy',
+} = Astro.props;
+
+const byline = work.artist || work.attribution;
+const priceLine =
+  work.status === 'sold' ? t.sold : work.status === 'nfs' ? t.nfs : work.price || t.poa;
+const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${work.medium}` : ''}`;
+---
+
+<a class="card reveal" id={work.slug} href={`/work/${work.slug}/`}>
+  <div class="card__media">
+    <Image
+      transition:name={`work-${work.slug}`}
+      src={work.image}
+      alt={alt}
+      widths={[480, 800, 1200]}
+      sizes={sizes}
+      loading={loading}
+      quality={75}
+    />
+  </div>
+  <div class="card__text">
+    <p class="card__title">{work.title}</p>
+    {showArtist && byline && <p class="card__by">{byline}</p>}
+    <p class="card__price">{priceLine}</p>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: block;
+    width: 100%;
+    color: var(--black);
+  }
+  .card__media {
+    aspect-ratio: 1;
+    background: var(--white);
+    border: 2px solid #ddd;
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0);
+    transition: box-shadow 0.2s;
+  }
+  .card:hover .card__media {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+  .card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: saturate(120%);
+  }
+  .card__text {
+    width: 80%;
+    padding-top: 15px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  .card__title {
+    text-transform: capitalize;
+  }
+  .card__by {
+    opacity: 0.6;
+    padding-top: 2px;
+  }
+  .card__price {
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+</style>

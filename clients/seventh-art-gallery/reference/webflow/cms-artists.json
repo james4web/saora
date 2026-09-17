@@ -1,0 +1,354 @@
+[
+ {
+  "id": "6a4b777597b074c75bd78c9b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.657Z",
+  "createdOn": "2026-05-21T18:29:22.035Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c84a3f22d9e03d2168a6c",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c84a3f22d9e03d2168a6c_6a7c84521d6a44a8e0b092a1_lola-garrido-web.jpeg",
+    "alt": "Lola Garrido, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p>Lola Garrido is a contemporary visual artist from Valencia, Spain. She specialises in abstract paintings and reinterpretations of masterpieces. Her rich use of colour and experimental textures give her paintings a vivid quality that enriches any space. &nbsp;Growing up in Valencia, Lola was surrounded by the city's rich artistic heritage, including works by internationally recognised artists such as Joaquín Sorolla. Inspired by modern movements in Valencian culture, and continuously involved in artistic practice, Lola explores mixed media, oils, acrylics and drawings. <br>She has exhibited her work in several group and solo exhibitions in Valencia, Spain. <br>Choose her work and bring strength and positive energy to your space today.</p><p>‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Lola Garrido – Abstract Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "Discover Lola Garrido's vivid abstract paintings and reinterpretations of masterpieces. Contemporary artist at The Seventh Art Gallery in Valencia.",
+   "name": "Lola Garrido",
+   "slug": "lola-garrido"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c92",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.664Z",
+  "createdOn": "2026-01-29T20:20:32.572Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75254442067d35da81ed",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75254442067d35da81ed_6a4b777597b074c75bd78b66_mi%2520foto%2520pintando.jpeg",
+    "alt": "Matilde Alonso, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": null,
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Matilde Alonso – Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "View original oil and mixed media paintings by Matilde Alonso, featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Matilde Alonso",
+   "slug": "matilde-alonso"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c8c",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.655Z",
+  "createdOn": "2025-10-28T19:53:41.938Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c84a3f22d9e03d2168a5f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c84a3f22d9e03d2168a5f_6a7c8451695b9c187072e002_arturo-oregui-web.jpeg",
+    "alt": "Arturo Oregui, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": null,
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Arturo Oregui – Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "Explore original paintings by Arturo Oregui, featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Arturo Oregui",
+   "slug": "arturo-oregui"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c90",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.661Z",
+  "createdOn": "2025-10-28T19:53:13.997Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c84a3f22d9e03d2168a62",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c84a3f22d9e03d2168a62_6a7c845279b4a1ba3675e2cf_cula-web.jpeg",
+    "alt": "Cula, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": null,
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Cula – Watercolours & Landscapes | The Seventh Art Gallery Valencia",
+   "meta-description": "Discover Cula's watercolours and Mediterranean landscapes, from autumn scenes to seascapes. Featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Cula",
+   "slug": "maria-jesus-garcia-fuster"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c8b",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.668Z",
+  "createdOn": "2025-10-09T09:40:44.343Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75254442067d35da81ea",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75254442067d35da81ea_6a4b777597b074c75bd78b56_FOTO%2520WEB%25202.jpeg",
+    "alt": "Ágata Clemente, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">Obra gráfica</p><p id=\"\">Hola, me presento, primeramente soy una persona sencilla que siempre desde la infancia he creado ante la pintura, trajes y ropa ,en todas las técnicas y materiales incluyendo pases de moda realizados en la comunidad valenciana España con el gremio de modistas realizando hasta la imprimación delos tejidos únicos y personales por mi imaginación, realización de póster de publicidad para pub y discotecas del momento desde el 1985 al 1994. Siempre gracias de antemano por leer estas palabras, pues será que te gusta mi estilo mi ser mi manifestación ante épocas de mis estilos y fases ; leyendo este párrafo de mi vida y sigues en este momento me da mucha alegría.</p><p id=\"\">Mi mensaje al mundo, es dejar mi legado, de mi conciencia de mi mente natural , para el disfrute de la humanidad. El poder de la imaginación para transformar e iluminar nuestra vida, nuestra esencia tenga pequeñas chispas de despertares de alegría al ver mis obras , que siempre tienen mensajeen todo momento.</p><p id=\"\">La inspiración me llega del todo momento vivido conscientemente;</p><p id=\"\">la belleza a mi alrededor juega conscientemente con mi conciencia, pues solo veo belleza y emociones.</p><p id=\"\">El mundo de mi imaginación esta conjuntamente con la mente natural.</p><p id=\"\">Todo tiene brillo, todo tiene forma y esta vivo, todo es válido y aceptable para mi. Cada partícula, cada movimiento cada momento mío es maravilloso cuando estoy dentro de la creación de cada pieza que toco y realizo. Dejo la magia de la transmutación de lo que hay en ese momento es lo que realizo.</p><p id=\"\">Mi creatividad es natural, realizo proyectos personalizados, para su hogar para su estilo de vida para su personalidad particular.</p><p id=\"\">Dentro de mi caos esta mi orden y yo solamente lo conozco y lo tengo claro.</p><p id=\"\">Cada obra que yo creo, nace desde lo mas profundo de mi ,esperando que lo disfrute; gracias.</p><p id=\"\">Ágata Clemente.</p><p>‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Ágata Clemente – Graphic & Mixed Media Art | The Seventh Art Gallery",
+   "meta-description": "Explore Ágata Clemente's imaginative graphic works, rooted in decades of textile and design craft in Valencia. Featured at The Seventh Art Gallery.",
+   "name": "Ágata Clemente",
+   "slug": "agata-clemente"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c93",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.663Z",
+  "createdOn": "2025-10-09T09:24:30.994Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75264442067d35da81ff",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75264442067d35da81ff_6a4b777597b074c75bd78b52_FOTO%2520PERSONAL.avif",
+    "alt": "Milarte, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">Siempre quise dibujar, pero nunca tuve tiempo. En 2020, con la cuarentenageneral y mucho tiempo libre, me di cuenta: ahora o nunca. Comencé a aprender ya crear mis primeras obras.</p><p id=\"\">Dibujar me cautivó, ahora no puedo imaginar mi vida sin esta apasionanteactividad.</p><p id=\"\">Dibujar es una excelente manera de expresar la admiración por la vida, lanaturaleza y la gente. También es una forma de aprender.</p><p id=\"\">Me gusta mucho la acuarela, pero también trabajo con pastel y acrílico.</p><p id=\"\">En febrero de 2025 en Valencia tuvo lugar una gran exposición individual(más de 70 obras). </p><p id=\"\">&nbsp;</p><p id=\"\">I always wanted to draw, but never had the time. In 2020, with the general quarantine and a lot of free time, I realized: it was now or never. I started learning and creating my first works.<br>Drawing captivated me; now I can't imagine my life without this exciting activity.<br>Drawing is an excellent way to express my admiration for life, nature, and people. It's also a way to learn.<br>I really like watercolors, but I also work with pastels and acrylics.<br>A large solo exhibition (over 70 works) took place in Valencia in February 2025.</p><p>‍</p><p>‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Milarte – Watercolour, Pastel & Acrylic | The Seventh Art Gallery",
+   "meta-description": "Discover Milarte's expressive watercolours, pastels and acrylics celebrating life and nature. Featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Milarte",
+   "slug": "natasha---milarte"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c95",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.659Z",
+  "createdOn": "2025-09-22T11:41:32.518Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75264442067d35da8202",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75264442067d35da8202_68d19b04edcf16dfa1235e64_MARIA%2520ANGELES%2520VALKARCEL.jpeg",
+    "alt": "María Ángeles Valkarcel, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p>Licenciada en historia del arte, coordinadora y montaje de exposiciones. Ha hecho diferentes exposiciones colectivas a lo largo de su carrera artística. </p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "María Ángeles Valkarcel – Mixed Media Artist | The Seventh Art Gallery",
+   "meta-description": "View mixed media works by María Ángeles Valkarcel, art historian and artist featured at The Seventh Art Gallery in Valencia.",
+   "name": "María Ángeles Valkarcel",
+   "slug": "maria-angeles-valkarcerl"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c8f",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-13T09:45:26.886Z",
+  "lastUpdated": "2026-08-13T09:42:43.666Z",
+  "createdOn": "2025-09-16T17:27:04.728Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75264442067d35da8215",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75264442067d35da8215_68c99d374b468ef39eb50702_pedro%2520(002).jpeg",
+    "alt": "Arparo Garrido, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">Arparo Garrid<strong id=\"\">o</strong> is a contemporary visual artist from Valencia, Spain, known for her evocative use of texture, light, and Mediterranean color palettes. Born in 1984 in the El Carmen neighborhood, Garrido grew up surrounded by the rich artistic heritage of her city. Inspired by the interplay between tradition and modernity in Valencian culture, she pursued her formal education at the <em id=\"\">Facultat de Belles Arts de Sant Carles</em>, where she specialized in mixed media and installation art.</p><p id=\"\">Garrido’s work explores themes of memory, urban transformation, and the quiet tensions between nature and architecture. Her 2017 series <em id=\"\">“Somnis de Pedra”</em> (Dreams of Stone), which reimagined fragments of ancient Valencian facades as living, breathing entities, earned her critical acclaim and a solo exhibition at the IVAM (Institut Valencià d'Art Modern). Since then, she has exhibited across Europe, including Berlin, Marseille, and Lisbon, gaining recognition for her innovative layering techniques and immersive, site-specific installations.</p><p id=\"\">Beyond the gallery walls, Arparo is also deeply involved in community-based art projects, often working with young artists and local artisans to revitalize neglected urban spaces through collaborative murals and pop-up exhibitions. Her artistic philosophy centers on the belief that “art should be lived with, not just looked at.” Garrido continues to live and work in Valencia, where she maintains a studio near the Turia Gardens and remains a vital voice in the region’s contemporary art scene.</p><p>‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Arparo Garrido – Contemporary Visual Artist | The Seventh Art Gallery",
+   "meta-description": "Explore Arparo Garrido's evocative mixed media works on memory, texture and Mediterranean light. Featured at The Seventh Art Gallery in Valencia.",
+   "name": "Arparo Garrido",
+   "slug": "arparo-garrido"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c94",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.209Z",
+  "createdOn": "2025-06-26T17:17:21.457Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75254442067d35da81e5",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75254442067d35da81e5_6a4b777597b074c75bd78b41_portrait.webp",
+    "alt": "Maria Prosper, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">María Prosper is a self-taught visual artist based in Valencia, known for her expressive acrylic-on-canvas works. A passionate creative, she honed her skills at the <strong id=\"\">Barreira art institute in Valencia</strong> and has exhibited multiple times at <strong id=\"\">The Seventh Art Gallery</strong>, where her distinctive pieces engage viewers with their vibrant textures and contemplative undertones.</p><p id=\"\">With a commitment to developing her unique voice outside formal academic constraints, María continues to explore themes of nature, emotion, and abstraction in her work. Her paintings often feature rich palettes and fluid compositions, inviting viewers into her world of intuitive artistry.</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Maria Prosper – Featured Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "Discover the work of Maria Prosper, a self-taught artist featured at The Seventh Art Gallery in Valencia. Graduate of Barreira Art School, she has exhibited extensively in our gallery.",
+   "name": "Maria Prosper",
+   "slug": "maria-prosper"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c96",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T14:38:22.274Z",
+  "lastUpdated": "2026-08-12T14:35:17.816Z",
+  "createdOn": "2025-04-10T17:03:19.562Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c84a3f22d9e03d2168a68",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c84a3f22d9e03d2168a68_6a7c8451f22d9e03d2166512_natalya-lapteva-web.jpeg",
+    "alt": "Natalya Lapteva, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">I studied painting during the final years of the Soviet Union, at a time when everything was changing — inside and out. In the late 90s, I sold my first works, then gradually moved into graphic design. For a long time, I left painting behind.</p><p id=\"\">It wasn’t until I moved to Spain that something stirred again. Surrounded by Mediterranean colors, food, and stillness, I rediscovered my love for painting. Grapes, wine, olives, sweets — these small, tactile pleasures became the heart of my still lifes. Through them, I try to capture warmth, memory, and a quiet sense of joy.</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Natalya Lapteva – Still Life Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "Explore the Mediterranean-inspired still lifes of Natalya Lapteva, featured artist at The Seventh Art Gallery in Valencia. Rich with memory, texture, and color.",
+   "name": "Natalya Lapteva",
+   "slug": "natalya-lapteva"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c9a",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.206Z",
+  "createdOn": "2025-03-28T15:01:53.379Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75264442067d35da820f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75264442067d35da820f_67e6b9a20c2f2d9fb8fa89e5_FOTO%2520ARTISTA.jpeg",
+    "alt": "Vicente Isaach, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">With a short experience in the art world, in a daring and self-taught way, I have allowed myself to play with the opportunities offered by colors, in a simple way, without schemes or teachings.<br>The generosity provided by paint, colors, and the diverse elements that make up textures have generated endless sensations, giving rise to these explosions of shapes and colors.</p><p id=\"\">These works do not intend to express any philosophical or existential sentiment, but rather the simple search for harmony through the elements used. Because, at the end of the day, they are nothing more than sensations for those who observe them.<br>‍</p><p id=\"\"><strong>EXHIBITIONS</strong></p><p id=\"\">Ciutat Bella Municipal Board Exhibition Center, Valencia, 2023, 2024, and 2025.<br>The Seventh Art Gallery, Valencia, 2023.<br>Targo Bank (now Avianca) Ruzafa Branch, Valencia, 2024.<br>Gigarpe Art Gallery, Cartagena, 2024.</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Vicente Isaach – Landscape Painter | The Seventh Art Gallery Valencia",
+   "meta-description": "Discover expressive landscapes by Vicente Isaach, blending figurative and abstract styles. Featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Vicente Isaach",
+   "slug": "vincent-isaach"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c98",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.207Z",
+  "createdOn": "2025-03-12T17:54:14.881Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75254442067d35da81f0",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75254442067d35da81f0_6a4b777597b074c75bd78b0e_profile.webp",
+    "alt": "Susana Gómez Guillot, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">Susana Gómez Guillot is a contemporary artist represented by The Seventh Art Gallery in Valencia. Her work, showcased in pieces such as <em id=\"\">PASIONARIA</em>, <em id=\"\">EL BOSQUE</em>, and <em id=\"\">Señora Chan</em>, is characterized by expressive compositions and thoughtful use of fabric and paper mediums. Through her art, Susana explores emotional and sensory narratives, often weaving themes of nature, identity, and introspection into her visual storytelling.</p><p id=\"\">While details about her background are currently limited, Susana's creations stand out for their evocative textures, vibrant tones, and the artistic depth they bring to the gallery’s collection.</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Susana Gómez Guillot – Contemporary Artist | The Seventh Art Gallery Valencia",
+   "meta-description": "View works by Susana Gómez Guillot, a contemporary artist featured at The Seventh Art Gallery. Explore bold, original pieces in our Valencia gallery.",
+   "name": "Susana Gomez Guillot",
+   "slug": "susana-gomez-guillot"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c97",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.213Z",
+  "createdOn": "2025-03-06T20:18:17.618Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a4b777597b074c75bd78b0f",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78b0f_paz.avif",
+    "alt": "Paz Calleja, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">I started painting as an adult. I'm fascinated by landscapes, and I try to capture the ones that most impact me on canvas: light and dark, calm or turbulent seas, plains with intense colors, autumnal or winter trees, in short, powerful landscapes. I photograph what I see in nature in the Valencian Community, Asturias, and Castile, and I try to explore nuances, mixing complementary, analogous, or tertiary colors. </p><p id=\"\">I use acrylic paint, which I spread with a brush, palette knife, and trowel, leaning toward a style somewhere between figurative and abstract. With my paintings, I would like to travel back to those places that have so moved me, and I invite the viewer to be transported with me.</p><p>‍</p><ol id=\"\"><li id=\"\">Centro cultural de Ruzafa (Valencia) en 2015</li><li id=\"\">Casino de Agricultura (Valencia) 2017</li><li id=\"\">Sporting Club Ruzafa (Valencia) diciembre de 2022. Vendí 3<br>cuadros.</li><li id=\"\">The seventh art gallery (Valencia) 2023,</li><li id=\"\">Participé en Artbox Basilea Proyects con dos cuadros de<br>forma telemática, en mayo 2023.</li><li id=\"\">Actualmente estoy inscrita en REVISTART, (revista distribuida a<br>lo largo de la Península), donde se publican<br>bimensualmente obras mías.</li><li id=\"\">Tengo certificado de autenticidad de mis obras conseguido<br>a través de SAFE CREATIVE, página web, donde publico varias<br>obras. Me premiaron dos de ellas.</li><li id=\"\">Por último, expuse individualmente en la Galería de la<br>FUNDACION ALVARGONZALEZ (Gijón) en agosto del pasado<br>2024, consiguiendo vender 7 cuadros.</li></ol>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Paz Calleja – Abstract Landscapes | The Seventh Art Gallery Valencia",
+   "meta-description": "Experience the powerful landscapes of Paz Calleja, whose abstract style captures the emotional essence of Spain’s natural beauty. Featured in our Valencia gallery.",
+   "name": "Paz Calleja",
+   "slug": "paj-calleja"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c8d",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.211Z",
+  "createdOn": "2025-02-25T14:21:00.781Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a4b777597b074c75bd78afe",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78afe_Adele.avif",
+    "alt": "Adele Mohsenin, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">Adele Mohsenin is a painter of Persian origin, born in Tehran. Since she was fourteen years old she became interested in art. It was then that her mother took her to the \"Petgar Art School\" in Tehran, where she trained until she was 17 years old.As a result, she specialised in Persian Miniature, with a focus on appreciating the colors, the composition and landscapes of this genre in each of her works.</p><p id=\"\">During that time of training, Adele, jointly completed the baccalaureate of Letters at Parisa High School, Tehran.Due to socio-political reasons, she emigrated to Spain before coming of age. The Spanish artistic wealth led her to chose this country, completing her training at the School of Arts and Crafts in Madrid. This training comprised of five years. Three of which were dedicated to General Art, and two years to the speciality of Graphic Design.</p><p id=\"\">But her career didn’t end here, she dedicated to the sale of Persian Miniatures, portraits, and landscapes, and improving her style every day until today.Above all her role as portraitist , stands out where she puts most of her dedication. Each work has a deep investigation with the aim of rendering them unique and singular. There is no one better than another, because she not only paints what she contemplates, and what she feels with her heart.</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Adele Mohsenin – Persian Miniature & Portrait Artist | The Seventh Art Gallery",
+   "meta-description": "Discover Adele Mohsenin’s exquisite Persian miniatures and portraits, blending traditional and modern influences. Featured artist at The Seventh Art Gallery in Valencia.",
+   "name": "Adele Mohsenin",
+   "slug": "adele-mohsenin"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c8e",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.242Z",
+  "createdOn": "2025-02-24T14:13:38.794Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a4b777597b074c75bd78ad2",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a4b777597b074c75bd78ad2_Self-portrait.avif",
+    "alt": "Angeles Portaña Lopez, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">ANGELES PORTAÑA LOPEZ, Hellín 1971</p><p id=\"\">‍<strong id=\"\">Solo Exhibitions</strong></p><p id=\"\">February 2013, Municipal Hall, Manuel Broseta Coexistence Forum, Gandia (Valencia)<br>July 2014, Hellín Regional Museum, Albacete</p><p id=\"\">December 2019, Adsubian Gallery – Adsubia (Alicante)</p><p id=\"\">December 2021, Online Exhibition, Adsubian Gallery – Adsubia (Alicante)<br>March 2023, Renacer Exhibition, Adsubian Gallery – Adsubia (Alicante)</p><p id=\"\">‍<strong id=\"\">‍</strong></p><p id=\"\"><strong id=\"\">Group Exhibitions</strong></p><p id=\"\">Los Velez Castle, Cuevas de Almanzora, Almería, 2011, 2012</p><p id=\"\">Casa del Cable, Javea, Alicante, 2011</p><p id=\"\">La Font d'en Carros Library, Valencia 2011,2012,2013,2014, 2015 Municipal Hall Oliva,Valencia 2012,2013.</p><p id=\"\">Municipal hall La Bourboule, France, 2013</p><p id=\"\">Municipal hall in Berkastel-Kues, Germany, 2013</p><p id=\"\">Municipal room in the Beniali town hall, Alicante, 2013</p><p id=\"\">Culture center in Caldes dÈstrac, Barcelona.2013.</p><p id=\"\">Collblanc-LaTorrasa Cultural Center, L`Hospitalet de Llobregat, Barcelona, 2013. Paz Tejón Gallery, Valencia, 2013</p><p id=\"\">Anna Andreu Art Gallery, Tarragona, 2013</p><p id=\"\">Group exhibition at the International Congress of Realist Art \"Spain Art Openhouse Salamanca\", September 2014.</p><p id=\"\">Exhibition at the Sala Municipal de Pedreguer (Alicante), December 2014. Exhibition at the Alemi Gallery in León, December 2014</p><p id=\"\">Group exhibition at the Cuadros López Gallery in Murcia, May 2015. Group exhibition at the Palau Ducal in Gandía (Valencia), June 2016. Permanent exhibition at the Adsubian Gallery, Adsubia (Alicante), June 2016. Group exhibition at the Adsubian Gallery, Adsubia (Alicante), July 2016. Group exhibition at the Pizarro Gallery, Valencia, September 2016. Group exhibition Spain Art-Proyecto Arte, at the Arroyomolinos School of Arts Auditorium. (Madrid), October 2016</p><p id=\"\">Group exhibition at the Murcia Chamber of Commerce, 2016</p><p id=\"\">International group exhibition at the Adsubian Gallery (Adsubia, Alicante), 2017. Group exhibition at the Asociación Reino de Valencia, Gandía (Valencia), 2018. Group exhibition at the Adsubian Gallery (Adsubia, Alicante), 2018. Group exhibition at the Sala Municipal de La Font D'en Carrós (Valencia), 2019. Group exhibition at the Argar Gallery (Almería), May 2019.</p><p id=\"\">Traveling group exhibition, Palacete de Fomento, Gandía (Valencia). June 2019. Traveling group exhibition at the Casa de la Cultura de Burriana (Castellón), 2019. Exhibition at the Safor Art and Events Gallery, Oliva (Valencia), 2020.</p><p id=\"\">International group exhibition at the Adsubian Gallery (Adsubia, Alicante), 2020. Permanent exhibition at Garabart, Gandía, Valencia.</p><p id=\"\">Group exhibition at the “Fira Mercat” Art Fair, Gandía (Valencia) 2021. Group exhibition at Castelló 4 Gallery, Madrid, 2022.</p><p id=\"\">Group exhibition at the Casa de la Cultura de Xeraco, Valencia, 2022. Group exhibition at the “Fira Mercat” Art Fair, Gandía, Valencia, 2022. Permanent exhibition at the Frida Gallery, Villalonga, Valencia, 2023.</p><p id=\"\">Group exhibition at the Frida Gallery, Villalonga, Valencia, 2023.</p><p id=\"\">Group exhibition at H.Bayren, Gandia, Valencia, 2023.</p><p id=\"\">Permanent exhibition at The Seventh Art Gallery, Valencia. Group exhibition at The Seventh Art Gallery, Valencia, 2023. Group exhibition as one of the guest artists at the Olivarte Art Fair, Oliva, 2023.</p><p id=\"\">Group exhibition at the Fira Mercat Art Fair, Gandía, 2023.</p><p id=\"\">Shared exhibition at the Museum of Painting, Chercos, Almería, 2023. Presentation of the book \"Guía de Arte 2024\" at the Association of Painters and Sculptors, Madrid, 2024, featuring 146 artists from the Spanish contemporary art scene.</p><p id=\"\">Participation as a jury member in the first Rapid Painting Competition held in Chercos (Almería), 2024.</p><p id=\"\">Collective exhibition at Galería Espai n 10, Oliva, Valencia, 2024.</p><p id=\"\">‍</p><p id=\"\"><strong id=\"\">AWARDS</strong></p><p id=\"\">1st PRIZE. Small-format competition, Anna Andreu Art Gallery, Tarragona, October 2013.</p><p id=\"\">Selected in the small-format competition, Paz Tejón Gallery, Valencia, May 2013. Selected in the rapid painting competition in Murcia, April 2015. Gold medal from the 2001 Foro Europa Foundation, for professional recognition, Westin Palace Hotel, Madrid. 2017.</p><p id=\"\">Certificate of Artistic Merit Luxembourg Art Prize, La Pinacothèque, 2022</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Angeles Portaña López – Award-Winning Spanish Artist | The Seventh Art Gallery",
+   "meta-description": "Explore the work of Angeles Portaña López, celebrated Spanish artist with exhibitions across Europe. Permanently featured at The Seventh Art Gallery in Valencia.",
+   "name": "Angeles Portaña Lopez",
+   "slug": "angeles-portana-lopez"
+  }
+ },
+ {
+  "id": "6a4b777597b074c75bd78c91",
+  "cmsLocaleId": "6a4b777597b074c75bd78a25",
+  "lastPublished": "2026-08-12T13:34:10.571Z",
+  "lastUpdated": "2026-08-12T13:29:53.256Z",
+  "createdOn": "2025-02-20T19:10:23.510Z",
+  "isArchived": false,
+  "isDraft": false,
+  "fieldData": {
+   "imagen-de-la-pagina-del-artista-artist-page-image": {
+    "fileId": "6a7c75264442067d35da8239",
+    "url": "https://cdn.prod.website-files.com/6a4b777597b074c75bd78a24/6a7c75264442067d35da8239_6a708a0bd699d522956fc063_carmen-m.webp",
+    "alt": "Carmen Monter, artist at The Seventh Art Gallery in Valencia"
+   },
+   "descripcion-del-artista-artist-description": "<p id=\"\">I started abstract painting in October 2021,prompted by an art workshop. I created my first work that same afternoon, and since then painting has become my language to express creativity and emotions. Self-taught, I enjoy exploring techniques and materials such as acrylics, gesso, stones, sand and fabrics to give texture and depth. I have exhibited in places such as the Ciutat Vella Exhibition Hall in Valencia and TargoBank… For me, painting is an emotional journey and a constant process of discovery, each work a step further in this creative adventure without maps.</p><p id=\"\">‍</p>",
+   "ocultar-al-artista-en-toda-la-plataforma-hide-artist-through-out-platform": false,
+   "meta-title": "Carmen Monter – Abstract & Mixed Media Artist | The Seventh Art Gallery",
+   "meta-description": "Delve into the abstract mixed media works of Carmen Monter, a self-taught artist using texture and emotion as her creative compass. Based in Valencia.",
+   "name": "Carmen Monter",
+   "slug": "carmen-monter"
+  }
+ }
+]

@@ -1,0 +1,129 @@
+/* ------------------------------------------------------------------
+   Design tokens — The Seventh Art Gallery (Gallery variant).
+   Ported from the Webflow Client-First build so the site reads identically:
+   Libre Bodoni display + Helvetica/Arial body, warm-black ground, #d34113
+   accent. --accent is injected inline on <html> from site.config.json.
+   ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: 'Libre Bodoni';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/LibreBodoni-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Bodoni';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../assets/fonts/LibreBodoni-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Bodoni';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../assets/fonts/LibreBodoni-700.woff2') format('woff2');
+}
+
+:root {
+  /* Palette (Webflow variables, 1:1) */
+  --accent: #d34113; /* overridden inline from site.config.json */
+  --accent-dark: #ff9776; /* accent on dark backgrounds (AA on #111) */
+  --hero-highlight: #ff7661;
+  --dark: #111111;
+  --black: #000000;
+  --white: #ffffff;
+  --off-white: #f7f7f7;
+  --yellow: #f4af16;
+  --n50: #f9fafb;
+  --n100: #f2f4f7;
+  --n300: #d0d5dd;
+  --n600: #475467;
+  --n700: #344054;
+  --n800: #1d2939;
+  --n900: #101828;
+
+  /* Engine-facing tokens (what the shared scripts/components expect) */
+  --paper: var(--white);
+  --paper-raised: var(--off-white);
+  --ink: var(--black);
+  --ink-muted: rgba(0, 0, 0, 0.6);
+  --line: rgba(0, 0, 0, 0.1);
+  --line-dark: rgba(255, 255, 255, 0.1);
+
+  /* Type */
+  --font-display: 'Libre Bodoni', 'Times New Roman', Times, Georgia, serif;
+  --font-text: Helvetica, Arial, sans-serif;
+  --display-weight: 400;
+  --text-sm: 0.875rem; /* Client-First "small" */
+  --text-secondary: 0.9rem; /* paragraph-secondary */
+  --text-md: 1.125rem;
+  --text-lg: 1.25rem;
+  --h1: 3.7rem;
+  --h2: 3.3rem;
+  --h3: 2.3rem;
+  --h3-large: 2.6rem;
+
+  /* Layout */
+  --container: 1200px;
+  --gutter: 40px;
+  --nav-h: 62px;
+  --section-1: 180px;
+  --section-2: 150px;
+  --section-3: 120px;
+  --section-4: 60px;
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 16px;
+
+  /* Spacing scale (used by shared pieces) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 40px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 144px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --speed: 0.3s;
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container: 1440px;
+    --h1: 4.2rem;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --container: 1800px;
+  }
+}
+@media (max-width: 991px) {
+  :root {
+    --gutter: 20px;
+    --section-1: 150px;
+    --section-2: 120px;
+    --section-3: 90px;
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --gutter: 16px;
+    --h1: 3.3rem;
+    --h2: 2.8rem;
+    --h3: 2rem;
+    --h3-large: 2rem;
+    --nav-h: 72px;
+  }
+}
+@media (max-width: 479px) {
+  :root {
+    --h2: 2.5rem;
+  }
+}

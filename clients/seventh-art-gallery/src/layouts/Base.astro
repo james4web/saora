@@ -1,0 +1,122 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import config from '../data/site.config.json';
+import { lang } from '../i18n';
+import heroImage from '../assets/site/hero-home.webp';
+import '../styles/tokens.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Social share image (og:image) — pass the page's key artwork */
+  image?: ImageMetadata;
+  /** Extra JSON-LD blocks (already-plain objects) rendered into <head> */
+  schema?: Record<string, unknown>[];
+}
+
+const { gallery, theme } = config;
+const {
+  title = `${gallery.name} — ${gallery.tagline}`,
+  description = gallery.intro,
+  image = heroImage,
+  schema = [],
+} = Astro.props;
+
+// Favicon: the gallery's "7" in its palette (rounded tile), as an inline SVG.
+const faviconSvg =
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+  `<rect width="100" height="100" rx="18" fill="#111111"/>` +
+  `<text x="50" y="55" text-anchor="middle" dominant-baseline="central" ` +
+  `font-family="'Libre Bodoni', Georgia, 'Times New Roman', serif" font-weight="600" font-size="64" fill="${theme.accent}">7</text>` +
+  `</svg>`;
+const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
+
+// Canonical + share URLs derive from `site` in astro.config.mjs
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = await getImage({ src: image, width: 1200, format: 'jpeg', quality: 80 });
+const ogImageUrl = Astro.site ? new URL(ogImage.src, Astro.site).href : ogImage.src;
+
+// Every page carries the gallery as an organisation; pages add their own blocks.
+const gallerySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ArtGallery',
+  name: gallery.name,
+  description: gallery.intro,
+  telephone: gallery.phone,
+  ...(gallery.email ? { email: gallery.email } : {}),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: "Carrer del Clero, 11, L'Eixample",
+    postalCode: '46004',
+    addressLocality: 'València',
+    addressRegion: 'Valencia',
+    addressCountry: 'ES',
+  },
+  openingHours: ['Mo-Fr 11:30-14:00', 'Mo-Fr 17:30-20:00', 'Sa 11:30-14:00'],
+  sameAs: gallery.social.map((s) => s.url),
+  ...(Astro.site ? { url: Astro.site.href } : {}),
+  image: ogImageUrl,
+};
+const schemaBlocks = [gallerySchema, ...schema.map((b) => (!('image' in b) ? { ...b, image: ogImageUrl } : b))];
+---
+
+<html lang={lang} data-scheme={theme.scheme} style={`--accent: ${theme.accent};`}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={gallery.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {schemaBlocks.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
+    <ClientRouter />
+    <script is:inline>
+      // Reveal elements start hidden only when JS + motion are available —
+      // set before first paint so content never flashes visible→hidden→visible.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('js-reveal');
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      import { initLightbox } from '../scripts/lightbox';
+      import { initForms } from '../scripts/forms';
+      import { initUI } from '../scripts/ui';
+
+      // Delegated one-time setup
+      initLightbox();
+      initForms();
+      initUI();
+      // The router swaps <html> attributes on client-side navs — re-assert the
+      // pre-paint reveal gate before the new page renders.
+      document.addEventListener('astro:after-swap', () => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.documentElement.classList.add('js-reveal');
+        }
+      });
+      // Re-runs per page (fires on first load too, via ClientRouter)
+      document.addEventListener('astro:page-load', () => {
+        try {
+          initMotion();
+        } catch {
+          // if motion ever fails, never leave content hidden
+          document.documentElement.classList.remove('js-reveal');
+        }
+      });
+    </script>
+  </body>
+</html>
