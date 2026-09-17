@@ -124,14 +124,14 @@ const faqIntro = gallery.faqIntro.split('{email}');
 
       <!-- ===== Services ===== -->
       <section class="section dark pad-1 services">
-        <div class="container">
+        <div class="container services__grid">
           <div class="services__text">
             <p class="h5 eyebrow reveal">{gallery.servicesEyebrow}</p>
             <h2 class="h2 reveal">{gallery.servicesTitle}</h2>
             <p class="services__intro reveal">{gallery.servicesIntro}</p>
-            <div class="reveal">
-              <Accordion id="svc" items={services} />
-            </div>
+          </div>
+          <div class="services__list reveal">
+            <Accordion id="svc" items={services} />
           </div>
         </div>
       </section>
@@ -292,6 +292,13 @@ const faqIntro = gallery.faqIntro.split('{email}');
   }
 
   /* ---- services ---- */
+  /* two columns like the Webflow layout: text | accordion */
+  .services__grid {
+    display: grid;
+    grid-template-columns: 0.75fr 1fr;
+    gap: 40px 80px;
+    align-items: center;
+  }
   .services__text {
     max-width: 550px;
   }
@@ -302,7 +309,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
     margin-bottom: 40px;
   }
   .services__intro {
-    margin-bottom: 40px;
+    margin-bottom: 0;
   }
 
   /* ---- marquee ---- */
@@ -390,6 +397,9 @@ const faqIntro = gallery.faqIntro.split('{email}');
     }
     .intro {
       padding: 180px 0;
+    }
+    .services__grid {
+      grid-template-columns: 1fr;
     }
     .panels {
       grid-template-columns: repeat(3, 1fr);
