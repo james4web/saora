@@ -79,17 +79,17 @@
       {
         "category": "portrait",
         "label": "Portraits",
-        "image": "panel-portrait.webp"
+        "image": "ballet.webp"
       },
       {
         "category": "landscape",
         "label": "Landscapes",
-        "image": "panel-landscape.webp"
+        "image": "boat-on-a-lake.webp"
       },
       {
         "category": "pop",
         "label": "Pop",
-        "image": "panel-pop.webp"
+        "image": "elvis-presley.webp"
       },
       {
         "category": "abstract",
