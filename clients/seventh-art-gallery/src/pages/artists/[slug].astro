@@ -74,9 +74,9 @@ const personSchema = {
                   {artist.paragraphs.map((p) => <p>{p}</p>)}
                 </div>
                 <div class="artist-bio__fade" aria-hidden="true" />
-                <a href="#" class="artist-bio__more" data-read-more data-more={t.readMore} data-less={t.readLess} hidden>
+                <button type="button" class="artist-bio__more" data-read-more data-more={t.readMore} data-less={t.readLess} aria-expanded="false" hidden>
                   {t.readMore}
-                </a>
+                </button>
               </div>
             )
           }
@@ -167,6 +167,10 @@ const personSchema = {
   }
   .artist-bio__more {
     display: inline-block;
+    border: 0;
+    padding: 0;
+    background: none;
+    cursor: pointer;
     margin-top: 24px;
     font-size: 14px;
     line-height: 16px;

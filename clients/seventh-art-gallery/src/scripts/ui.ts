@@ -66,10 +66,10 @@ export function initUI(): void {
       return;
     }
 
-    // Read more / less (artist bios)
+    // Read more / less (artist bios) — a <button>, not an <a href="#">: the
+    // view-transition router grabs hash links before we can preventDefault
     const more = el.closest?.('[data-read-more]');
     if (more) {
-      e.preventDefault();
       const box = more.closest('[data-clamp]')!;
       const expanded = box.classList.toggle('is-expanded');
       more.textContent = expanded ? more.getAttribute('data-less')! : more.getAttribute('data-more')!;
