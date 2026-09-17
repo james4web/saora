@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import config from '../data/site.config.json';
 import { t } from '../i18n';
+import { getFeatured } from '../data/artworks';
 import logo from '../assets/site/logo-footer.svg';
 import instagram from '../assets/site/icon-instagram.svg';
 import f1 from '../assets/site/footer-1.webp';
@@ -12,7 +13,9 @@ import f5 from '../assets/site/footer-5.webp';
 import f6 from '../assets/site/footer-6.webp';
 
 const { gallery, credit } = config;
-const strip = [f1, f2, f3, f4, f5, f6];
+// Six featured works keep the strip current; the static set is the fallback
+const featured = await getFeatured();
+const strip = featured.length >= 6 ? featured.slice(0, 6).map((w) => ({ img: w.image, alt: w.title, href: `/work/${w.slug}/` })) : [f1, f2, f3, f4, f5, f6].map((img) => ({ img, alt: '', href: '' }));
 const ig = gallery.social.find((s) => s.label.toLowerCase() === 'instagram');
 const path = Astro.url.pathname;
 const here = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
@@ -32,7 +35,15 @@ const here = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     </div>
 
     <div class="footer__strip">
-      {strip.map((img) => <Image src={img} alt="" width={400} height={400} loading="lazy" quality={70} />)}
+      {
+        strip.map((s) =>
+          s.href ? (
+            <a href={s.href}><Image src={s.img} alt={s.alt} width={400} height={400} loading="lazy" quality={70} /></a>
+          ) : (
+            <Image src={s.img} alt="" width={400} height={400} loading="lazy" quality={70} />
+          )
+        )
+      }
     </div>
 
     <div class="footer__grid">
@@ -93,6 +104,13 @@ const here = (p: string) => (p === '/' ? path === '/' : path.startsWith(p));
     grid-template-columns: repeat(6, 1fr);
     gap: 12px;
     margin: 40px 0;
+  }
+  .footer__strip a {
+    display: block;
+    transition: opacity var(--speed);
+  }
+  .footer__strip a:hover {
+    opacity: 0.8;
   }
   .footer__strip img {
     aspect-ratio: 1;

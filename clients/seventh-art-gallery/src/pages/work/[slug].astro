@@ -40,6 +40,12 @@ if (!related.length && work.categorySlugs[0]) {
   related = worksInCategory(all, work.categorySlugs[0]).filter((w) => w.slug !== work.slug);
   relatedLabel = `${t.moreFrom} ${work.categories[0]}`;
 }
+// Prev / next walk the same pool (artist first, else category), wrapping
+const pool = work.artistSlug ? worksByArtist(all, work.artistSlug) : work.categorySlugs[0] ? worksInCategory(all, work.categorySlugs[0]) : all;
+const idx = pool.findIndex((w) => w.slug === work.slug);
+const prev = pool.length > 1 ? pool[(idx - 1 + pool.length) % pool.length]! : null;
+const next = pool.length > 1 ? pool[(idx + 1) % pool.length]! : null;
+
 related = related.slice(0, 3);
 
 const title = `${work.title}${byline ? ` by ${byline}` : ''} — ${gallery.name}`;
@@ -142,6 +148,20 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
           {gallery.workTrust.map((line) => <li>{line}</li>)}
         </ul>
         {work.description && <p class="product__desc text-secondary">{work.description}</p>}
+        {
+          prev && next && (
+            <nav class="product__pn" aria-label={t.moreFrom}>
+              <a href={`/work/${prev.slug}/`} rel="prev">
+                <span class="product__pn-label text-small">← {t.previous}</span>
+                <span class="product__pn-title">{prev.title}</span>
+              </a>
+              <a href={`/work/${next.slug}/`} rel="next" class="product__pn-next">
+                <span class="product__pn-label text-small">{t.next} →</span>
+                <span class="product__pn-title">{next.title}</span>
+              </a>
+            </nav>
+          )
+        }
       </div>
     </section>
 
@@ -301,6 +321,39 @@ const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astr
   }
   .product__enquire {
     margin-top: 24px;
+  }
+  button.product__enquire:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .product__pn {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .product__pn a {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .product__pn-next {
+    text-align: right;
+  }
+  .product__pn-label {
+    opacity: 0.6;
+  }
+  .product__pn-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    text-transform: capitalize;
+    transition: color var(--speed);
+  }
+  .product__pn a:hover .product__pn-title {
+    color: var(--accent-text);
   }
   .product__trust {
     list-style: none;

@@ -14,7 +14,8 @@ import WorkCard from '../components/WorkCard.astro';
 import Accordion from '../components/Accordion.astro';
 import config from '../data/site.config.json';
 import { getArtworks, getFeatured } from '../data/artworks';
-import { categoryBySlug, categoryCover } from '../data/gallery';
+import { categoryBySlug, categoryCover, listedArtists } from '../data/gallery';
+import { t } from '../i18n';
 import heroImage from '../assets/site/hero-home.webp';
 import m1 from '../assets/site/marquee-1.webp';
 import m2 from '../assets/site/marquee-2.webp';
@@ -23,7 +24,10 @@ import m4 from '../assets/site/marquee-4.webp';
 
 const { gallery } = config;
 const all = await getArtworks();
-const featured = await getFeatured();
+const featured = (await getFeatured()).slice(0, 9);
+const artists = listedArtists(all);
+// Marquee: the represented artists, each linking to their page (values are the fallback)
+const marqueeItems = artists.length >= 4 ? artists.map((a) => ({ label: a.name, href: `/artists/${a.slug}/` })) : gallery.values.map((v) => ({ label: v, href: '' }));
 
 // Category panels: the sheet names the panel image; fall back to the
 // category's own cover (or its first work) so a panel never renders empty.
@@ -36,7 +40,6 @@ const panels = gallery.homePanels.map((p) => {
 });
 
 const marquee = [m1, m2, m3, m4];
-const values = gallery.values;
 
 // Service icons are tiny SVGs in src/assets/site, named in the config
 const iconModules = import.meta.glob<{ default: ImageMetadata }>('../assets/site/icon-*.svg', { eager: true });
@@ -106,6 +109,19 @@ const faqIntro = gallery.faqIntro.split('{email}');
         }
       </section>
 
+      <!-- ===== Featured works ===== -->
+      <section class="section pad-3 featured" id="featured">
+        <div class="container">
+          <h2 class="h2 reveal">{gallery.featuredTitle}</h2>
+          <div class="cards featured__grid">
+            {featured.map((w, i) => <WorkCard work={w} loading={i < 3 ? 'eager' : 'lazy'} />)}
+          </div>
+          <p class="featured__more reveal">
+            <a class="link" href={`/category/${panels[0]?.category ?? 'abstract'}/`}>{t.browseAll(all.length)} →</a>
+          </p>
+        </div>
+      </section>
+
       <!-- ===== Services ===== -->
       <section class="section dark pad-1 services">
         <div class="container">
@@ -121,28 +137,18 @@ const faqIntro = gallery.faqIntro.split('{email}');
       </section>
 
       <!-- ===== Marquee ===== -->
-      <section class="section dark marquee" aria-hidden="true">
+      <section class="section dark marquee" aria-label="Our artists">
         <div class="marquee__track">
           {
             [0, 1].map(() =>
-              values.map((v, i) => (
+              marqueeItems.map((m, i) => (
                 <>
                   <Image class="marquee__img" src={marquee[i % marquee.length]!} alt="" width={220} height={220} loading="lazy" quality={70} />
-                  <span class="marquee__word">{v}</span>
+                  {m.href ? <a class="marquee__word" href={m.href}>{m.label}</a> : <span class="marquee__word">{m.label}</span>}
                 </>
               ))
             )
           }
-        </div>
-      </section>
-
-      <!-- ===== Featured works ===== -->
-      <section class="section pad-3 featured" id="featured">
-        <div class="container">
-          <h2 class="h2 reveal">{gallery.featuredTitle}</h2>
-          <div class="cards featured__grid">
-            {featured.map((w, i) => <WorkCard work={w} loading={i < 3 ? 'eager' : 'lazy'} />)}
-          </div>
         </div>
       </section>
 
@@ -310,7 +316,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
     gap: 60px;
     width: max-content;
     padding-right: 60px;
-    animation: marquee 48s linear infinite;
+    animation: marquee 120s linear infinite;
   }
   .marquee:hover .marquee__track {
     animation-play-state: paused;
@@ -326,10 +332,14 @@ const faqIntro = gallery.faqIntro.split('{email}');
   .marquee__word {
     color: var(--off-white);
     text-transform: uppercase;
-    font-size: 110px;
+    font-size: 90px;
     font-weight: 300;
     line-height: 130px;
     white-space: nowrap;
+    transition: color var(--speed);
+  }
+  a.marquee__word:hover {
+    color: var(--accent-dark);
   }
   @keyframes marquee {
     to {
@@ -345,6 +355,10 @@ const faqIntro = gallery.faqIntro.split('{email}');
   /* ---- featured ---- */
   .featured__grid {
     margin-top: 60px;
+  }
+  .featured__more {
+    margin-top: 48px;
+    text-align: center;
   }
 
   /* ---- FAQ ---- */

@@ -12,6 +12,8 @@ interface Props {
   work: Artwork;
   /** Show the artist / attribution under the title (category pages) */
   showArtist?: boolean;
+  /** Show medium · dimensions under the title (artist + category pages) */
+  showMeta?: boolean;
   sizes?: string;
   loading?: 'lazy' | 'eager';
 }
@@ -19,11 +21,13 @@ interface Props {
 const {
   work,
   showArtist = false,
+  showMeta = false,
   sizes = '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 30vw',
   loading = 'lazy',
 } = Astro.props;
 
 const byline = work.artist || work.attribution;
+const meta = [work.medium, work.dimensions].filter(Boolean).join(' · ');
 const priceLine =
   work.status === 'sold' ? t.sold : work.status === 'nfs' ? t.nfs : work.price || t.poa;
 const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${work.medium}` : ''}`;
@@ -44,6 +48,7 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
   <div class="card__text">
     <p class="card__title">{work.title}</p>
     {showArtist && byline && <p class="card__by">{byline}</p>}
+    {showMeta && meta && <p class="card__meta">{meta}</p>}
     <p class="card__price">{priceLine}</p>
   </div>
 </a>
@@ -57,8 +62,8 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
   .card__media {
     aspect-ratio: 1;
     background: var(--white);
-    border: 2px solid #ddd;
-    padding: 19px;
+    border: 1px solid #e5e5e5;
+    padding: 14px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -87,8 +92,14 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
     opacity: 0.6;
     padding-top: 2px;
   }
-  .card__price {
+  .card__meta {
+    opacity: 0.6;
     text-transform: uppercase;
-    margin-top: 4px;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    padding-top: 2px;
+  }
+  .card__price {
+    margin-top: 6px;
   }
 </style>

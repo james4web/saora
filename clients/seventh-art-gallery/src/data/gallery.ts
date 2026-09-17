@@ -34,6 +34,8 @@ export interface Category {
   name: string;
   slug: string;
   order: number;
+  /** Optional blurb from the sheet's Description column */
+  description: string;
   image?: ImageMetadata;
 }
 
@@ -64,6 +66,7 @@ interface CategoryRow {
   name: string;
   slug?: string;
   order?: number;
+  description?: string;
   image?: string;
 }
 
@@ -92,6 +95,7 @@ export const CATEGORIES: Category[] = (categoryRows as CategoryRow[])
     name: r.name.trim(),
     slug: (r.slug || slugify(r.name)).trim(),
     order: r.order ?? 999,
+    description: (r.description ?? '').trim(),
     image: r.image ? coverByName.get(r.image) : undefined,
   }))
   .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name));
