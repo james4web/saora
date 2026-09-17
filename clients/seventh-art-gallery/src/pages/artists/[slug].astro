@@ -99,7 +99,7 @@ const personSchema = {
         {
           works.length ? (
             <div class="cards artist-works__grid">
-              {works.map((w, i) => <WorkCard work={w} showMeta loading={i < 3 ? 'eager' : 'lazy'} />)}
+              {works.map((w, i) => <WorkCard work={w} loading={i < 3 ? 'eager' : 'lazy'} />)}
             </div>
           ) : (
             <p class="artist-works__empty text-secondary">{t.noWorks}</p>

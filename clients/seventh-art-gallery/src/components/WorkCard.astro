@@ -12,7 +12,7 @@ interface Props {
   work: Artwork;
   /** Show the artist / attribution under the title (category pages) */
   showArtist?: boolean;
-  /** Show medium · dimensions under the title (artist + category pages) */
+  /** Show medium + dimensions under the title (on by default, like the Webflow cards) */
   showMeta?: boolean;
   sizes?: string;
   loading?: 'lazy' | 'eager';
@@ -21,13 +21,12 @@ interface Props {
 const {
   work,
   showArtist = false,
-  showMeta = false,
+  showMeta = true,
   sizes = '(max-width: 767px) 92vw, (max-width: 991px) 46vw, 30vw',
   loading = 'lazy',
 } = Astro.props;
 
 const byline = work.artist || work.attribution;
-const meta = [work.medium, work.dimensions].filter(Boolean).join(' · ');
 const priceLine =
   work.status === 'sold' ? t.sold : work.status === 'nfs' ? t.nfs : work.price || t.poa;
 const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${work.medium}` : ''}`;
@@ -48,7 +47,8 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
   <div class="card__text">
     <p class="card__title">{work.title}</p>
     {showArtist && byline && <p class="card__by">{byline}</p>}
-    {showMeta && meta && <p class="card__meta">{meta}</p>}
+    {showMeta && work.medium && <p class="card__meta">{work.medium}</p>}
+    {showMeta && work.dimensions && <p class="card__meta">{work.dimensions}</p>}
     <p class="card__price">{priceLine}</p>
   </div>
 </a>
@@ -94,9 +94,10 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
   }
   .card__meta {
     opacity: 0.6;
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    line-height: 1.4;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+  .card__meta:first-of-type {
     padding-top: 2px;
   }
   .card__price {

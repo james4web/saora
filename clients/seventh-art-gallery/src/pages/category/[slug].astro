@@ -80,7 +80,7 @@ const listSchema = {
         {
           works.length ? (
             <div class="cards">
-              {works.map((w, i) => <WorkCard work={w} showArtist showMeta loading={i < 3 ? 'eager' : 'lazy'} />)}
+              {works.map((w, i) => <WorkCard work={w} showArtist loading={i < 3 ? 'eager' : 'lazy'} />)}
             </div>
           ) : (
             <p class="cat-works__empty text-secondary">{t.noWorks}</p>
