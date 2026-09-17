@@ -81,26 +81,22 @@ const alt = `${work.title}${byline ? ` — ${byline}` : ''}${work.medium ? `, ${
   }
   .card__text {
     width: 80%;
-    padding-top: 15px;
+    padding-top: 14px;
     font-size: 0.9rem;
-    line-height: 1.5;
+    line-height: 1.4;
   }
   .card__title {
     text-transform: capitalize;
+    margin-bottom: 3px;
   }
-  .card__by {
-    opacity: 0.6;
-    padding-top: 2px;
-  }
+  /* artist + medium + dimensions: one quiet block, same size, tight leading */
+  .card__by,
   .card__meta {
     opacity: 0.6;
     font-size: 0.8rem;
-    line-height: 1.5;
-  }
-  .card__meta:first-of-type {
-    padding-top: 2px;
+    line-height: 1.35;
   }
   .card__price {
-    margin-top: 6px;
+    margin-top: 8px;
   }
 </style>
