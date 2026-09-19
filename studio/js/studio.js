@@ -382,7 +382,7 @@
       '</div><div class="preview-wrap desktop-only" id="pvDesk"></div></div>';
     $$('[data-pair]', main).forEach(function (b) { b.addEventListener('click', function () { state.appearance.pair = b.dataset.pair; save(); renderAppearance(); renderPubbar(); }); });
     $$('[data-pal]', main).forEach(function (b) { b.addEventListener('click', function () { state.appearance.pal = b.dataset.pal; save(); renderAppearance(); renderPubbar(); }); });
-    var pv = '<div class="preview-head"><span class="eyebrow faint">Your site · live preview</span><span>' + esc(state.domain) + '</span></div>' + siteHtml('site', 3);
+    var pv = '<div class="preview-head"><span class="eyebrow faint">Your site · live preview</span><span>' + esc(state.domain) + '</span></div>' + siteHtml('site', isDesktop() ? 4 : 3);
     if (isDesktop()) { $('#pvDesk').innerHTML = pv; $('#pvMobile').remove(); } else { $('#pvMobile').innerHTML = pv; $('#pvDesk').remove(); }
   }
   function siteHtml(cls, n) {

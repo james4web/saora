@@ -293,12 +293,13 @@ textarea.fval{resize:none;line-height:1.5}
   .add{max-width:800px;min-height:0}
   .stage{aspect-ratio:auto;height:520px;min-height:0}
   .stage.finder{height:460px}
-  .app-cols{display:grid;grid-template-columns:640px minmax(0,1fr);gap:40px;align-items:start}
+  .app-cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr);gap:40px;align-items:start}
   .swatches{grid-template-columns:repeat(4,minmax(0,1fr))}
   .preview-wrap{margin-top:0;position:sticky;top:calc(var(--top-h) + 36px)}
   .site{padding:30px 36px;gap:26px;min-height:520px}
   .site .sname{font-size:24px}.site .slinks,.site .slabel{font-size:10px}.site .shead{font-size:38px}
-  .site .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.site .sgrid img{height:150px}.site .st{font-size:14px}.site .sp{font-size:11px}
+  .site .sgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.site .sgrid img{height:auto;aspect-ratio:4/5}.site .st{font-size:14px}.site .sp{font-size:11px}
+  .swatch{padding:14px 12px 12px}.swatch.pal{padding:8px 8px 12px}.swatch .aa{font-size:38px}
   .wall-site .sgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .wall-site .shead{font-size:44px}
   .toast{bottom:calc(var(--pubbar-h) + 24px)}
