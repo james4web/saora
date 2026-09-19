@@ -169,7 +169,7 @@
     return '<span class="price">' + (x.sold ? '<span class="dot" title="Sold"></span><span class="sr">' : '<span>') + eur(x.price) + '</span></span>';
   }
   function listHtml() {
-    return '<div class="list"><div class="list-head"><span class="eyebrow faint">Work</span><span class="eyebrow faint col-wide">Year</span><span class="eyebrow faint col-wide">Category</span><span class="eyebrow faint col-wide">Medium</span><span class="eyebrow faint col-wide">Dimensions</span><span class="eyebrow faint col-wide">Series</span><span class="eyebrow faint right">Price</span><span class="eyebrow faint col-wide">On the wall</span><span></span></div>' +
+    return '<div class="list"><div class="list-head"><span class="eyebrow faint th-work">Work</span><span class="eyebrow faint col-wide">Year</span><span class="eyebrow faint col-wide">Category</span><span class="eyebrow faint col-wide">Medium</span><span class="eyebrow faint col-wide">Dimensions</span><span class="eyebrow faint col-wide">Series</span><span class="eyebrow faint right">Price</span><span class="eyebrow faint col-wide">On the wall</span><span></span></div>' +
       shown().map(function (x) {
         var st = x.draft ? '<span class="eyebrow draft-lbl">Draft</span>' : (x.sold ? '<span class="price"><span class="dot"></span>Sold</span>' : '<span class="price">Showing</span>');
         return '<div class="row" data-id="' + esc(x.id) + '"><button type="button" class="open" data-open="' + esc(x.id) + '">' +
