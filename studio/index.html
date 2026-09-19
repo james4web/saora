@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saora Studio</title>
+<meta name="description" content="The back room of your gallery site. Store, label and price your works; Saora hangs the show.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f0f0e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Lato:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@500;600&family=Libre+Baskerville:wght@400;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Work+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/studio.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to works</a>
+<header class="top">
+  <div class="top-inner">
+    <span class="eyebrow brass">Saora Studio</span>
+    <nav class="tabs" aria-label="Studio">
+      <a class="eyebrow tab" href="#works" data-tab="works">Works</a>
+      <a class="eyebrow tab" href="#appearance" data-tab="appearance">Appearance</a>
+    </nav>
+    <div class="top-right">
+      <span class="who" id="who"></span>
+      <a class="btn sm" href="#add">Add a work</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="main"></main>
+
+<div class="pubbar" id="pubbar" role="region" aria-label="Publish">
+  <div class="pub-text">
+    <span class="pub-line" id="pubLine">No changes</span>
+    <span class="eyebrow pub-sub" id="pubSub">Your site is up to date</span>
+  </div>
+  <div class="pub-actions">
+    <button class="btn" type="button" id="btnPreview">Preview</button>
+    <button class="btn fill" type="button" id="btnPublish">Publish</button>
+  </div>
+</div>
+
+<div class="veil" id="veil" hidden></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden></aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+
+<script src="js/studio.js" defer></script>
+</body>
+</html>
