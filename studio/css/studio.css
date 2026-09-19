@@ -274,6 +274,7 @@ textarea.fval{resize:none;line-height:1.5}
   .list-head{grid-template-columns:56px minmax(0,2fr) 60px minmax(0,1fr) minmax(0,1.1fr) 120px minmax(0,1.1fr) 100px 110px 36px;gap:18px}
   .list-head span{font:700 11px/1 var(--body);letter-spacing:1.5px;text-transform:uppercase;color:var(--faint);white-space:nowrap}
   .list-head .th-work{grid-column:2}
+  .rprice .draft-lbl{display:none}
   .row .open{grid-template-columns:56px minmax(0,2fr) 60px minmax(0,1fr) minmax(0,1.1fr) 120px minmax(0,1.1fr) 100px 110px;gap:18px}
   .col-wide{display:block;font-size:14px;color:var(--muted)}
   .row img{width:44px;height:54px}
