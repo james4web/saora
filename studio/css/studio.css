@@ -59,31 +59,51 @@ h1,h2,h3{font-family:var(--head);font-weight:400;margin:0}
 .seg:hover{color:var(--ink)}
 .seg[aria-pressed="true"]{color:var(--ink);background:var(--raised)}
 
+/* Category chips + filters */
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);background:none;color:var(--faint);cursor:pointer;white-space:nowrap;border-radius:0}
+.chip:hover{color:var(--ink);border-color:var(--faint)}
+.chip[aria-pressed="true"]{color:var(--ink);border-color:var(--ink)}
+.chip .n{color:var(--faint);font-weight:400;letter-spacing:0}
+.chip[aria-pressed="true"] .n{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:4px}
+.filters{display:flex;gap:8px;margin:16px calc(var(--gutter) * -1) 0;padding:0 var(--gutter) 6px;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.filter-note{margin:12px 0 0;font-size:13px;color:var(--faint)}
+
 /* Grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;margin-top:20px}
-.card{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);position:relative}
+.card{position:relative}
+.card .open{display:flex;flex-direction:column;gap:10px;background:none;border:0;padding:0;text-align:left;cursor:pointer;color:var(--ink);width:100%}
 .thumb{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--raised)}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .card.draft .thumb{outline:1px solid var(--brass);outline-offset:4px}
-.card:hover .thumb{outline:1px solid var(--line);outline-offset:4px}
-.card.draft:hover .thumb{outline-color:var(--brass)}
+.card .open:hover .thumb{outline:1px solid var(--line);outline-offset:4px}
+.card.draft .open:hover .thumb{outline-color:var(--brass)}
 .meta{display:flex;flex-direction:column;gap:3px}
 .title{font-family:var(--head);font-size:16px;line-height:1.25}
 .price{font-size:13px;line-height:16px;color:var(--muted);display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
 .dot{width:7px;height:7px;border-radius:50%;background:var(--sold);display:inline-block;flex:none}
 .draft-lbl{color:var(--brass);font-size:10px}
-.grip{position:absolute;top:10px;left:10px;width:28px;height:28px;background:var(--raised);border:1px solid var(--line);display:none;align-items:center;justify-content:center;color:var(--muted)}
-.card.dragging{opacity:.4}
-.card.drop-before .thumb{box-shadow:-12px 0 0 -10px var(--brass)}
-.card.drop-after .thumb{box-shadow:12px 0 0 -10px var(--brass)}
+/* Grab handle: hold and drag (touch or mouse), or arrow keys */
+.grip{position:absolute;top:8px;left:8px;width:36px;height:36px;background:rgba(15,15,14,.78);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;padding:0;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:0}
+.grip:hover{color:var(--ink);border-color:var(--faint)}
+.grip:active{cursor:grabbing}
+.grip-inline{display:inline-flex;vertical-align:-2px;margin-right:8px;color:var(--faint)}
+.card.dragging,.row.dragging{opacity:.3}
+.ghost{position:fixed;left:0;top:0;z-index:60;pointer-events:none;opacity:.92;transform-origin:top left;background:var(--paper)}
+.ghost .grip{display:none}
+.ghost.row{background:var(--raised);padding:8px 12px}
+body.reordering{cursor:grabbing;-webkit-user-select:none;user-select:none}
 .empty{margin-top:40px;padding:40px 20px;border:1px dashed var(--line);text-align:center;color:var(--muted)}
 
 /* List */
 .list{margin-top:18px;display:flex;flex-direction:column}
-.list-head{display:grid;grid-template-columns:40px minmax(0,1fr) 96px;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
+.list-head{display:grid;grid-template-columns:40px minmax(0,1fr) 96px 36px;gap:14px;padding-bottom:10px;border-bottom:1px solid var(--ink)}
 .list-head .right{text-align:right}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) 96px;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;text-align:left;cursor:pointer;color:var(--ink);width:100%}
-.row:hover .rtitle{color:var(--brass-tint)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.row .open{display:grid;grid-template-columns:40px minmax(0,1fr) 96px;gap:14px;align-items:center;padding:11px 0;background:none;border:0;text-align:left;cursor:pointer;color:var(--ink);width:100%;min-width:0}
+.row .grip{position:static;background:none;border-color:transparent}
+.row .open:hover .rtitle{color:var(--brass-tint)}
 .row img{width:40px;height:50px;object-fit:cover;background:var(--raised)}
 .rmain{display:flex;flex-direction:column;gap:3px;min-width:0}
 .rtitle{font-family:var(--head);font-size:16px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -244,11 +264,14 @@ textarea.fval{resize:none;line-height:1.5}
   .main{padding-top:36px;max-width:1440px;margin:0 auto}
   .page-head h1{font-size:40px}
   .page-sub .lede{font-size:14px}
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:28px}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:24px}
+  .filters{margin:22px 0 0;padding:0;overflow:visible;flex-wrap:wrap}
   @media (min-width:1400px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
   .thumb{aspect-ratio:9/10}
-  .card:hover .grip{display:flex}
-  .list-head,.row{grid-template-columns:56px minmax(0,2fr) 70px minmax(0,1.2fr) 130px minmax(0,1.2fr) 110px 90px;gap:20px}
+  .card .grip{opacity:0;transition:opacity .12s}
+  .card:hover .grip,.card .grip:focus-visible,.card.dragging .grip{opacity:1}
+  .list-head{grid-template-columns:56px minmax(0,2fr) 60px minmax(0,1fr) minmax(0,1.1fr) 120px minmax(0,1.1fr) 100px 90px 36px;gap:18px}
+  .row .open{grid-template-columns:56px minmax(0,2fr) 60px minmax(0,1fr) minmax(0,1.1fr) 120px minmax(0,1.1fr) 100px 90px;gap:18px}
   .col-wide{display:block;font-size:14px;color:var(--muted)}
   .row img{width:44px;height:54px}
   .rtitle{font-size:17px}

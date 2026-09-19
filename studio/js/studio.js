@@ -6,7 +6,7 @@
 
   var KEY = 'saora-studio-v1';
   var IMG = 'img/';
-  var SEED = [
+  var SEED; function seed() { return SEED || (SEED = [
     w('The Phoenix', 'the-phoenix.webp', 2024, 2400, 'Oil on canvas', '80 × 100 cm', 'Fire and Feather', 'A phoenix rising through warm ochres and burnt reds. Painted in the Valencia studio, spring 2024.'),
     w('Summer', 'summer.webp', 2023, 1650, 'Oil on canvas', '60 × 80 cm', 'Valencia light', '', { sold: true }),
     w('Golden Day', 'golden-day.webp', 2024, 980, 'Oil on board', '45 × 60 cm', 'Valencia light', '', { draft: true }),
@@ -20,10 +20,18 @@
     w('Boat on the Lake', 'boat-on-lake.webp', 2021, 640, 'Oil on paper', '35 × 50 cm', 'Albufera', '', { sold: true }),
     w('Birds of Paradise', 'birds-of-paradise.webp', 2024, 2200, 'Oil on canvas', '80 × 120 cm', 'Fire and Feather', ''),
     w('Two Boats', 'two-boats.webp', 2020, 520, 'Oil on board', '55 × 40 cm', 'Albufera', '')
-  ];
+  ]); }
   function w(title, img, year, price, medium, size, series, desc, extra) {
-    return Object.assign({ id: slug(title), title: title, img: IMG + img, year: year, price: price, medium: medium, size: size, series: series, desc: desc, sold: false, draft: false }, extra || {});
+    return Object.assign({ id: slug(title), title: title, img: IMG + img, year: year, price: price, medium: medium, size: size, series: series, desc: desc, cat: SEED_CATS[slug(title)] || '', sold: false, draft: false }, extra || {});
   }
+  // Categories are a curated list, chosen with one tap — the artist's words, not a free field.
+  var CATS = [
+    { id: 'portrait', name: 'Portrait' }, { id: 'figurative', name: 'Figurative' }, { id: 'landscape', name: 'Landscape' },
+    { id: 'still-life', name: 'Still life' }, { id: 'floral', name: 'Floral' }, { id: 'interior', name: 'Interior' },
+    { id: 'cityscape', name: 'Cityscape' }, { id: 'abstract', name: 'Abstract' }
+  ];
+  var SEED_CATS = { 'the-phoenix': 'figurative', 'summer': 'portrait', 'golden-day': 'figurative', 'luna': 'portrait', 'cherry-fields': 'portrait', 'portrait-of-a-woman': 'portrait', 'golden-girl': 'portrait', 'angel-of-spring': 'figurative', 'dreaming': 'portrait', 'covered-window': 'interior', 'boat-on-the-lake': 'landscape', 'birds-of-paradise': 'floral', 'two-boats': 'landscape' };
+  function catName(id) { for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name; return ''; }
   function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, ''); }
 
   var PAIRS = [
@@ -41,12 +49,16 @@
 
   /* ---------- state ---------- */
   var state = load() || fresh();
+  (function migrate() {
+    if (state.filter === undefined) state.filter = '';
+    state.works.forEach(function (x) { if (x.cat === undefined) x.cat = SEED_CATS[x.id] || ''; });
+  })();
   function fresh() {
-    var works = SEED.map(function (x) { return Object.assign({}, x); });
+    var works = seed().map(function (x) { return Object.assign({}, x); });
     var live = snapshot(works, { pair: 'editorial', pal: 'plaster' });
     // The seed has one price change pending, like the brief: Covered Window was €1,050 on the wall.
     live.works['covered-window'].price = 1050;
-    return { artist: 'Adele', domain: 'adele-art.com', works: works, appearance: { pair: 'editorial', pal: 'plaster' }, live: live, view: 'grid', add: null };
+    return { artist: 'Adele', domain: 'adele-art.com', works: works, appearance: { pair: 'editorial', pal: 'plaster' }, live: live, view: 'grid', filter: '', add: null };
   }
   function snapshot(works, ap) {
     var m = {};
@@ -110,55 +122,126 @@
   /* ---------- Works ---------- */
   function renderWorks() {
     var main = $('#main');
+    $$('.ghost').forEach(function (g) { g.remove(); }); document.body.classList.remove('reordering');
     var count = state.works.length;
     main.innerHTML =
       '<div class="page-head"><h1>Works</h1><a class="btn sm" href="#add">Add a work</a></div>' +
       '<div class="page-sub"><span class="lede">' + esc(state.artist) + ' · ' + count + (count === 1 ? ' work' : ' works') +
-      (isDesktop() ? ' · Hang the show: the order here is the order on your site. Drag a work to move it.' : '') + '</span>' +
+'</span>' +
       '<div class="seg-wrap" role="group" aria-label="View"><button class="eyebrow seg" type="button" data-view="grid" aria-pressed="' + (state.view === 'grid') + '">Grid</button><button class="eyebrow seg" type="button" data-view="list" aria-pressed="' + (state.view === 'list') + '">List</button></div></div>' +
+      filtersHtml() +
       (state.view === 'grid' ? gridHtml() : listHtml());
+    $$('[data-filter]', main).forEach(function (b) { b.addEventListener('click', function () { state.filter = b.dataset.filter; save(); renderWorks(); }); });
     $$('.seg', main).forEach(function (b) { b.addEventListener('click', function () { state.view = b.dataset.view; save(); renderWorks(); }); });
     $$('[data-open]', main).forEach(function (el) { el.addEventListener('click', function () { location.hash = '#work/' + el.dataset.open; }); });
-    if (state.view === 'grid' && isDesktop()) wireDrag(main);
+    if (!state.filter) wireReorder(main);
+  }
+  function shown() { return state.filter ? state.works.filter(function (x) { return x.cat === state.filter; }) : state.works; }
+  function filtersHtml() {
+    var counts = {}; state.works.forEach(function (x) { if (x.cat) counts[x.cat] = (counts[x.cat] || 0) + 1; });
+    var used = CATS.filter(function (c) { return counts[c.id]; });
+    if (!used.length) return orderNote();
+    if (state.filter && !counts[state.filter]) state.filter = '';
+    var chip = function (id, label, n) { return '<button type="button" class="eyebrow chip" data-filter="' + id + '" aria-pressed="' + (state.filter === id) + '">' + label + '<span class="n">' + n + '</span></button>'; };
+    return '<div class="filters" role="group" aria-label="Category">' + chip('', 'All', state.works.length) + used.map(function (c) { return chip(c.id, c.name, counts[c.id]); }).join('') + '</div>' +
+      orderNote();
+  }
+  function orderNote() {
+    if (state.filter) return '<p class="filter-note">Showing ' + esc(catName(state.filter).toLowerCase()) + ' only. Choose All to change the hanging order.</p>';
+    return '<p class="filter-note"><span class="grip-inline" aria-hidden="true">' + ICON_GRIP + '</span>Hold a handle to move a work. The order here is the order on your site.</p>';
   }
   function gridHtml() {
     if (!state.works.length) return '<div class="empty">No works yet. Add the first one — it takes a photo and two words.</div>';
-    return '<div class="grid" id="grid">' + state.works.map(function (x) {
-      return '<button type="button" class="card' + (x.draft ? ' draft' : '') + '" data-open="' + esc(x.id) + '" data-id="' + esc(x.id) + '"' + (isDesktop() ? ' draggable="true"' : '') + '>' +
-        '<span class="thumb"><img src="' + esc(x.img) + '" alt="" loading="lazy">' + (isDesktop() ? '<span class="grip" aria-hidden="true">' + ICON_GRIP + '</span>' : '') + '</span>' +
-        '<span class="meta"><span class="title">' + esc(x.title) + '</span>' + priceHtml(x) + '</span></button>';
+    return '<div class="grid" id="grid">' + shown().map(function (x) {
+      return '<div class="card' + (x.draft ? ' draft' : '') + '" data-id="' + esc(x.id) + '">' +
+        '<button type="button" class="open" data-open="' + esc(x.id) + '">' +
+        '<span class="thumb"><img src="' + esc(x.img) + '" alt="" loading="lazy"></span>' +
+        '<span class="meta"><span class="title">' + esc(x.title) + '</span>' + priceHtml(x) + '</span></button>' +
+        gripHtml(x) + '</div>';
     }).join('') + '</div>';
+  }
+  function gripHtml(x) {
+    if (state.filter) return '';
+    return '<button type="button" class="grip" data-grip="' + esc(x.id) + '" aria-label="Move ' + esc(x.title) + '. Hold and drag, or use the arrow keys." title="Hold to move">' + ICON_GRIP + '</button>';
   }
   function priceHtml(x) {
     if (x.draft) return '<span class="price">' + eur(x.price) + '<span class="eyebrow draft-lbl">Draft</span></span>';
     return '<span class="price">' + (x.sold ? '<span class="dot" title="Sold"></span><span class="sr">' : '<span>') + eur(x.price) + '</span></span>';
   }
   function listHtml() {
-    return '<div class="list"><div class="list-head"><span class="eyebrow faint">Work</span><span class="eyebrow faint col-wide">Year</span><span class="eyebrow faint col-wide">Medium</span><span class="eyebrow faint col-wide">Dimensions</span><span class="eyebrow faint col-wide">Series</span><span class="eyebrow faint right">Price</span><span class="eyebrow faint col-wide">On the wall</span></div>' +
-      state.works.map(function (x) {
+    return '<div class="list"><div class="list-head"><span class="eyebrow faint">Work</span><span class="eyebrow faint col-wide">Year</span><span class="eyebrow faint col-wide">Category</span><span class="eyebrow faint col-wide">Medium</span><span class="eyebrow faint col-wide">Dimensions</span><span class="eyebrow faint col-wide">Series</span><span class="eyebrow faint right">Price</span><span class="eyebrow faint col-wide">On the wall</span><span></span></div>' +
+      shown().map(function (x) {
         var st = x.draft ? '<span class="eyebrow draft-lbl">Draft</span>' : (x.sold ? '<span class="price"><span class="dot"></span>Sold</span>' : '<span class="price">Showing</span>');
-        return '<button type="button" class="row" data-open="' + esc(x.id) + '">' +
+        return '<div class="row" data-id="' + esc(x.id) + '"><button type="button" class="open" data-open="' + esc(x.id) + '">' +
           '<img src="' + esc(x.img) + '" alt="" loading="lazy">' +
-          '<span class="rmain"><span class="rtitle">' + esc(x.title) + '</span><span class="rsub">' + esc([x.year, x.size].filter(Boolean).join(' · ')) + '</span></span>' +
-          '<span class="col-wide">' + esc(x.year) + '</span><span class="col-wide">' + esc(x.medium) + '</span><span class="col-wide">' + esc(x.size) + '</span><span class="col-wide">' + esc(x.series) + '</span>' +
+          '<span class="rmain"><span class="rtitle">' + esc(x.title) + '</span><span class="rsub">' + esc([x.year, catName(x.cat), x.size].filter(Boolean).join(' · ')) + '</span></span>' +
+          '<span class="col-wide">' + esc(x.year) + '</span><span class="col-wide">' + esc(catName(x.cat)) + '</span><span class="col-wide">' + esc(x.medium) + '</span><span class="col-wide">' + esc(x.size) + '</span><span class="col-wide">' + esc(x.series) + '</span>' +
           '<span class="rprice"><span class="price">' + (x.sold ? '<span class="dot" title="Sold"></span>' : '') + eur(x.price) + '</span>' + (x.draft ? '<span class="eyebrow draft-lbl">Draft</span>' : '') + '</span>' +
-          '<span class="col-wide">' + st + '</span></button>';
+          '<span class="col-wide">' + st + '</span></button>' + gripHtml(x) + '</div>';
       }).join('') + '</div>';
   }
-  function wireDrag(root) {
-    var dragId = null;
-    $$('.card', root).forEach(function (card) {
-      card.addEventListener('dragstart', function (e) { dragId = card.dataset.id; card.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', dragId); } catch (err) {} });
-      card.addEventListener('dragend', function () { card.classList.remove('dragging'); $$('.card', root).forEach(function (c) { c.classList.remove('drop-before', 'drop-after'); }); });
-      card.addEventListener('dragover', function (e) { if (!dragId || dragId === card.dataset.id) return; e.preventDefault(); var r = card.getBoundingClientRect(); var before = e.clientX < r.left + r.width / 2; card.classList.toggle('drop-before', before); card.classList.toggle('drop-after', !before); });
-      card.addEventListener('dragleave', function () { card.classList.remove('drop-before', 'drop-after'); });
-      card.addEventListener('drop', function (e) {
-        e.preventDefault(); if (!dragId || dragId === card.dataset.id) return;
-        var r = card.getBoundingClientRect(); var before = e.clientX < r.left + r.width / 2;
-        var from = state.works.map(function (x) { return x.id; }).indexOf(dragId);
-        var item = state.works.splice(from, 1)[0];
-        var to = state.works.map(function (x) { return x.id; }).indexOf(card.dataset.id) + (before ? 0 : 1);
-        state.works.splice(to, 0, item); dragId = null; save(); renderWorks(); renderPubbar();
+  function wireReorder(root) {
+    var items = function () { return $$('.card, .row', root); };
+    var commit = function () {
+      var order = items().map(function (el) { return el.dataset.id; });
+      state.works.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+      save(); renderPubbar();
+    };
+    var moveBy = function (el, delta) {
+      var all = items(), i = all.indexOf(el), j = i + delta;
+      if (j < 0 || j >= all.length) return;
+      var ref = all[j];
+      ref.parentNode.insertBefore(el, delta > 0 ? ref.nextSibling : ref);
+      commit();
+      var g = $('.grip', el); if (g) g.focus();
+      el.scrollIntoView({ block: 'nearest' });
+    };
+    $$('.grip', root).forEach(function (grip) {
+      var el = grip.closest('.card, .row');
+      grip.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); moveBy(el, -1); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); moveBy(el, 1); }
+      });
+      grip.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        var r = el.getBoundingClientRect(), moved = false, ghost = null, raf = null, last = null;
+        var offX = e.clientX - r.left, offY = e.clientY - r.top;
+        var startGhost = function () {
+          ghost = el.cloneNode(true); ghost.className += ' ghost'; ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
+          document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('reordering');
+        };
+        var place = function (x, y) {
+          ghost.style.transform = 'translate(' + (x - offX) + 'px,' + (y - offY) + 'px)';
+          var under = document.elementFromPoint(x, y); var t = under && under.closest('.card, .row');
+          if (!t || t === el || !root.contains(t)) return;
+          var tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
+          var before = t.classList.contains('row') ? y < cy : (y < cy - tr.height / 4) || (Math.abs(y - cy) <= tr.height / 4 && x < cx);
+          t.parentNode.insertBefore(el, before ? t : t.nextSibling);
+        };
+        var tick = function () {
+          raf = null; if (!last || !ghost) return;
+          var edge = 90, dy = last.y < edge ? -(edge - last.y) / 6 : (last.y > innerHeight - edge - 120 ? (last.y - (innerHeight - edge - 120)) / 6 : 0);
+          if (dy) { window.scrollBy(0, dy); raf = requestAnimationFrame(tick); }
+        };
+        var onMove = function (ev) {
+          if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+          if (!moved) { moved = true; startGhost(); }
+          last = { x: ev.clientX, y: ev.clientY }; place(ev.clientX, ev.clientY);
+          if (!raf) raf = requestAnimationFrame(tick);
+        };
+        var done = false;
+        var onUp = function () {
+          if (done) return; done = true;
+          grip.removeEventListener('pointermove', onMove);
+          ['pointerup', 'pointercancel'].forEach(function (n) { grip.removeEventListener(n, onUp); window.removeEventListener(n, onUp, true); });
+          window.removeEventListener('blur', onUp);
+          if (raf) cancelAnimationFrame(raf);
+          if (ghost) { ghost.remove(); el.classList.remove('dragging'); document.body.classList.remove('reordering'); commit(); }
+        };
+        grip.addEventListener('pointermove', onMove);
+        ['pointerup', 'pointercancel'].forEach(function (n) { grip.addEventListener(n, onUp); window.addEventListener(n, onUp, true); });
+        window.addEventListener('blur', onUp);
       });
     });
   }
@@ -178,6 +261,8 @@
       '<div class="frow pair">' + fl('Year', 'year', x.year, ' inputmode="numeric"') + money('Price', 'price', x.price) + '</div>' +
       '<div class="frow pair">' + fl('Medium', 'medium', x.medium, ' class="fval sans"') + fl('Dimensions', 'size', x.size, ' class="fval sans"') + '</div>' +
       f('Series', 'series', x.series, ' class="fval sans"') +
+      '<div class="frow"><span class="eyebrow flab" id="catLbl">Category</span><div class="chips" role="group" aria-labelledby="catLbl">' +
+      CATS.map(function (c) { return '<button type="button" class="eyebrow chip" data-cat="' + c.id + '" aria-pressed="' + (x.cat === c.id) + '">' + c.name + '</button>'; }).join('') + '</div></div>' +
       '<label class="frow"><span class="eyebrow flab">Short description</span><textarea class="fval sans" rows="2" data-field="desc">' + esc(x.desc) + '</textarea></label>' +
       '<div class="sold-row"><div><div class="lbl">' + (x.sold ? '<span class="dot"></span>Sold' : 'Mark as sold') + '</div><div class="hint">' + (x.sold ? 'A red dot shows on your site. The price is hidden.' : 'Shows a red dot on your site and hides the price.') + '</div></div>' +
       '<button type="button" class="switch" role="switch" aria-checked="' + x.sold + '" aria-label="Mark as sold" id="dSold"><span></span></button></div>' +
@@ -193,6 +278,11 @@
       });
       inp.addEventListener('change', function () { renderWorks(); });
     });
+    $$('[data-cat]', d).forEach(function (b) { b.addEventListener('click', function () {
+      x.cat = x.cat === b.dataset.cat ? '' : b.dataset.cat; save();
+      $$('[data-cat]', d).forEach(function (o) { o.setAttribute('aria-pressed', o.dataset.cat === x.cat); });
+      $('#dSaved').textContent = 'Saved'; renderWorks();
+    }); });
     $('#dSold').addEventListener('click', function () { x.sold = !x.sold; save(); renderWorks(); renderPubbar(); openDrawer(id); $('#dSold').focus(); });
     $('#dDone').addEventListener('click', function () { history.length > 1 ? history.back() : (location.hash = '#works'); });
     $('#dClose').addEventListener('click', function () { history.length > 1 ? history.back() : (location.hash = '#works'); });
@@ -250,7 +340,7 @@
         e.preventDefault();
         var title = (a.title || '').trim() || 'Untitled';
         var id = slug(title) || 'work'; var base = id, n = 2; while (byId(id)) id = base + '-' + (n++);
-        state.works.unshift({ id: id, title: title, img: a.photo, year: new Date().getFullYear(), price: Number(String(a.price).replace(/[^\d.]/g, '')) || 0, medium: '', size: '', series: '', desc: '', sold: false, draft: true });
+        state.works.unshift({ id: id, title: title, img: a.photo, year: new Date().getFullYear(), price: Number(String(a.price).replace(/[^\d.]/g, '')) || 0, medium: '', size: '', series: '', cat: '', desc: '', sold: false, draft: true });
         state.add = null; save(); location.hash = '#works'; toast('Saved as a draft');
       });
       setTimeout(function () { $('#aTitle').focus(); }, 30);

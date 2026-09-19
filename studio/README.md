@@ -7,7 +7,10 @@ Static prototype — `index.html`, `css/studio.css`, `js/studio.js`. No build st
 launch config serves `saora/` on :3468, so the Studio is at `/studio/`).
 
 ## What works
-- Works grid / list, drafts (brass ring), sold (red dot), drag-to-reorder on desktop (grid order = hanging order).
+- Works grid / list, drafts (brass ring), sold (red dot). Every work has a grab handle: hold and drag (touch or mouse) or use
+  the arrow keys on it — grid order = hanging order on the site. Handles hide while a category filter is on.
+- Categories: a curated list (portrait, figurative, landscape, still life, floral, interior, cityscape, abstract) chosen with
+  one tap in the drawer; a quiet filter row on Works; a column in the desktop list. Edit `CATS` in `js/studio.js` to change the list.
 - Work drawer (bottom sheet on phone, side panel on desktop): edits save as you type; Mark as sold; Remove.
 - Add a work: camera on phones (`capture="environment"`), file picker / drop on desktop; photo downscaled to 1400px
   and stored as a JPEG data URL; saves as a draft with title + price only.
