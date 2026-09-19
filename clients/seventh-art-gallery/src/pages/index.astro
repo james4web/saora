@@ -178,13 +178,15 @@ const faqIntro = gallery.faqIntro.split('{email}');
 
 <style>
   /* ---- hero ---- */
+  /* hero fills exactly the viewport below the fixed nav; never shorter than 560px */
   .hero-wrap {
+    --hero-h: max(560px, calc(100svh - var(--nav-h)));
     background: var(--dark);
     margin-top: var(--nav-h);
-    margin-bottom: -94vh;
+    margin-bottom: calc(-1 * var(--hero-h));
   }
   .hero-spacer {
-    height: 94vh;
+    height: var(--hero-h);
   }
   .over-hero {
     position: relative;
@@ -195,7 +197,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
     top: 0;
     display: grid;
     grid-template-columns: 0.75fr 1fr;
-    grid-template-rows: minmax(auto, 96vh);
+    grid-template-rows: var(--hero-h);
     align-items: end;
     background: var(--dark);
     overflow: hidden;
@@ -236,7 +238,7 @@ const faqIntro = gallery.faqIntro.split('{email}');
   .home-hero__media {
     position: relative;
     width: 100%;
-    height: 99vh;
+    height: var(--hero-h);
     overflow: hidden;
   }
   .home-hero__media img {
@@ -408,7 +410,6 @@ const faqIntro = gallery.faqIntro.split('{email}');
   }
   @media (max-width: 991px) {
     .home-hero {
-      min-height: 90svh;
       grid-template-columns: 1fr 1fr;
     }
     .intro {
@@ -431,10 +432,17 @@ const faqIntro = gallery.faqIntro.split('{email}');
     }
   }
   @media (max-width: 767px) {
+    .hero-wrap {
+      --hero-h: auto;
+      margin-bottom: 0;
+    }
+    .hero-spacer {
+      display: none;
+    }
     .home-hero {
+      position: relative;
       grid-template-columns: 1fr;
       grid-template-rows: auto auto;
-      min-height: auto;
     }
     .home-hero__text {
       margin: 0 var(--gutter) 20px;
