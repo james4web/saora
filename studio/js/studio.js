@@ -139,7 +139,7 @@
         var st = x.draft ? '<span class="eyebrow draft-lbl">Draft</span>' : (x.sold ? '<span class="price"><span class="dot"></span>Sold</span>' : '<span class="price">Showing</span>');
         return '<button type="button" class="row" data-open="' + esc(x.id) + '">' +
           '<img src="' + esc(x.img) + '" alt="" loading="lazy">' +
-          '<span class="rmain"><span class="rtitle">' + esc(x.title) + '</span><span class="rsub">' + esc(x.year) + ' · ' + esc(x.size) + '</span></span>' +
+          '<span class="rmain"><span class="rtitle">' + esc(x.title) + '</span><span class="rsub">' + esc([x.year, x.size].filter(Boolean).join(' · ')) + '</span></span>' +
           '<span class="col-wide">' + esc(x.year) + '</span><span class="col-wide">' + esc(x.medium) + '</span><span class="col-wide">' + esc(x.size) + '</span><span class="col-wide">' + esc(x.series) + '</span>' +
           '<span class="rprice"><span class="price">' + (x.sold ? '<span class="dot" title="Sold"></span>' : '') + eur(x.price) + '</span>' + (x.draft ? '<span class="eyebrow draft-lbl">Draft</span>' : '') + '</span>' +
           '<span class="col-wide">' + st + '</span></button>';
