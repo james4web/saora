@@ -1,7 +1,8 @@
 ---
 /**
- * Contact — intro + phone/address beside the form (Netlify Forms), then the
- * map + hours block. Submissions email the gallery via the site's form hook.
+ * Contact — intro + typeset detail rows (phone / email / gallery / socials)
+ * beside an underlined-field form (Netlify Forms), then the map + hours block.
+ * Submissions email the gallery via the site's form hook.
  */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
@@ -9,8 +10,6 @@ import Footer from '../components/Footer.astro';
 import VisitHours from '../components/VisitHours.astro';
 import config from '../data/site.config.json';
 import { t } from '../i18n';
-import phoneIcon from '../assets/site/icon-phone.svg';
-import pinIcon from '../assets/site/icon-email.svg';
 
 const { gallery } = config;
 const title = `${t.contact} — ${gallery.name}, Valencia`;
@@ -23,21 +22,36 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
       <div class="container contact__grid">
         <div class="contact__lead">
           <h1 class="h2 reveal">{t.contact}</h1>
-          <p class="text-main reveal">{gallery.contactIntro}</p>
-          <div class="contact__details reveal">
-            <p class="contact__row text-secondary">
-              <img src={phoneIcon.src} width="20" height="20" alt="" />
-              <a class="link" href={`tel:${gallery.phone.replace(/\s+/g, '')}`}>{gallery.phone}</a>
-            </p>
-            <p class="contact__row text-secondary">
-              <img src={pinIcon.src} width="20" height="20" alt="" />
-              <a class="link" href={gallery.mapUrl} target="_blank" rel="noopener">{gallery.address}</a>
-            </p>
-          </div>
+          <p class="contact__intro reveal">{gallery.contactIntro}</p>
+          <dl class="contact__details reveal">
+            <div class="contact__row">
+              <dt>{t.phoneLabel}</dt>
+              <dd><a href={`tel:${gallery.phone.replace(/\s+/g, '')}`}>{gallery.phone}</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt>{t.emailLabel}</dt>
+              <dd><a href={`mailto:${gallery.email}`}>{gallery.email}</a></dd>
+            </div>
+            <div class="contact__row">
+              <dt>{t.addressLabel}</dt>
+              <dd>
+                <span>{gallery.address}</span>
+                <a class="contact__maps" href={gallery.mapUrl} target="_blank" rel="noopener">{t.openMaps} ↗</a>
+              </dd>
+            </div>
+            {
+              gallery.social?.map((s) => (
+                <div class="contact__row">
+                  <dt>{s.label}</dt>
+                  <dd><a href={s.url} target="_blank" rel="noopener">{s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd>
+                </div>
+              ))
+            }
+          </dl>
         </div>
 
         <div class="contact__form reveal">
-          <h2 class="h3 contact__form-title">{t.getInTouch}</h2>
+          <h2 class="eyebrow contact__form-title">{t.getInTouch}</h2>
           <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
             <input type="hidden" name="form-name" value="contact" />
             <p hidden>
@@ -52,7 +66,10 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
             <label class="label" for="cf-message">{t.message}</label>
             <textarea class="field field--area" id="cf-message" name="message" rows="4" required data-validate></textarea>
             <span class="field__error" data-error-for="message" aria-live="polite"></span>
-            <button class="button contact__submit" type="submit">{t.send}</button>
+            <div class="contact__actions">
+              <button class="button contact__submit" type="submit">{t.send}</button>
+              <span class="contact__note text-secondary">{t.replyNote}</span>
+            </div>
           </form>
           <p class="contact__success" data-form-success hidden tabindex="-1">{t.sent}</p>
         </div>
@@ -66,70 +83,145 @@ const title = `${t.contact} — ${gallery.name}, Valencia`;
 
 <style>
   .contact {
-    padding: calc(var(--nav-h) + 80px) 0 90px;
+    padding: calc(var(--nav-h) + 60px) 0 100px;
   }
   .contact__grid {
     display: grid;
-    grid-template-columns: 0.75fr 1fr;
-    gap: 82px 66px;
-    align-items: center;
+    grid-template-columns: 5fr 7fr;
+    gap: 60px 120px;
+    align-items: start;
   }
   .contact__lead h1 {
-    margin-bottom: 40px;
+    margin-bottom: 28px;
   }
-  .contact__details {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 30px;
-  }
-  .contact__row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-  .contact__row img {
-    flex: none;
+  .contact__intro {
+    max-width: 42ch;
+    line-height: 1.6;
   }
 
-  .contact__form {
-    background: #f5f5f5;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    border-radius: 5px;
-    padding: 20px 40px 40px;
+  /* Details as typeset rows: small caps label, hairline between rows */
+  .contact__details {
+    margin-top: 48px;
+    border-top: 1px solid var(--line);
   }
+  .contact__row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact__row dt {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--n600);
+    padding-top: 3px;
+  }
+  .contact__row dd {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    line-height: 1.5;
+  }
+  .contact__row dd a {
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--speed);
+    width: fit-content;
+  }
+  .contact__row dd a:hover {
+    border-bottom-color: var(--black);
+  }
+  .contact__maps {
+    font-size: var(--text-sm);
+    color: var(--accent-text);
+  }
+  .contact__row dd .contact__maps:hover {
+    border-bottom-color: var(--accent-text);
+  }
+
+  /* Form: no card. Underlined fields on white, one quiet eyebrow for the title */
   .contact__form-title {
-    margin: 20px 0 10px;
+    display: block;
+    font-family: var(--font-text);
+    font-weight: 400;
+    margin: 0 0 8px;
+    padding-top: 14px; /* optically aligns the eyebrow with the h1 cap height */
   }
   .contact__form form {
     display: flex;
     flex-direction: column;
   }
-  .contact__submit {
+  .contact__form .label {
+    margin-top: 28px;
+    margin-bottom: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--n600);
+  }
+  .contact__form .field {
+    height: 48px;
+    padding: 0;
+    font-size: 17px;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 0;
+    transition: border-color var(--speed);
+  }
+  .contact__form .field--area {
+    height: auto;
+    min-height: 120px;
+    padding: 12px 0;
+    line-height: 1.5;
+  }
+  .contact__form .field:hover {
+    border-bottom-color: rgba(0, 0, 0, 0.5);
+  }
+  .contact__form .field:focus-visible {
+    border-bottom-color: var(--black);
+  }
+  .contact__form .field[aria-invalid='true'] {
+    border-bottom-color: var(--accent-text);
+  }
+  .contact__actions {
     margin-top: 40px;
-    align-self: flex-start;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .contact__note {
+    color: var(--n600);
   }
   .contact__success {
     padding: 30px 0;
   }
 
   @media (max-width: 991px) {
-    .contact {
-      padding-top: calc(var(--nav-h) + 100px);
-    }
     .contact__grid {
       grid-template-columns: 1fr;
-      gap: 40px 70px;
+      gap: 56px;
+    }
+    .contact__form-title {
+      padding-top: 0;
     }
   }
   @media (max-width: 767px) {
     .contact {
-      padding-top: calc(var(--nav-h) + 60px);
+      padding: calc(var(--nav-h) + 40px) 0 70px;
     }
-    .contact__form {
-      border-radius: 0;
-      margin-inline: calc(var(--gutter) * -1);
-      padding: 10px 20px 30px;
+    .contact__row {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 14px 0;
+    }
+    .contact__submit {
+      width: 100%;
+      text-align: center;
     }
   }
 </style>
