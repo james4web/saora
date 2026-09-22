@@ -48,28 +48,30 @@ const personSchema = {
 <Base title={title} description={description} image={artist.portrait ?? works[0]?.image} schema={[personSchema]}>
   <Header />
   <main id="main">
-    <section class="artist-hero">
+    <section class="artist-hero" data-artist-hero>
       <div class="container artist-hero__grid">
         {
           artist.portrait && (
-            <Image
-              class="artist-hero__portrait"
-              src={artist.portrait}
-              alt={artist.name}
-              widths={[480, 800, 1200]}
-              sizes="(max-width: 767px) 92vw, 45vw"
-              loading="eager"
-              fetchpriority="high"
-              quality={78}
-            />
+            <div class="artist-hero__media hero-in">
+              <Image
+                class="artist-hero__portrait"
+                src={artist.portrait}
+                alt={artist.name}
+                widths={[480, 800, 1200]}
+                sizes="(max-width: 767px) 92vw, 45vw"
+                loading="eager"
+                fetchpriority="high"
+                quality={78}
+              />
+            </div>
           )
         }
         <div class="artist-hero__text">
-          <p class="eyebrow text-secondary">{t.artist}</p>
-          <h1 class="h2">{artist.name}</h1>
+          <p class="eyebrow text-secondary hero-in">{t.artist}</p>
+          <h1 class="h2 hero-in">{artist.name}</h1>
           {
             artist.paragraphs.length > 0 && (
-              <div class="artist-bio" data-clamp>
+              <div class="artist-bio hero-in" data-clamp>
                 <div class="artist-bio__inner" data-clamp-inner>
                   {artist.paragraphs.map((p) => <p>{p}</p>)}
                 </div>
@@ -82,7 +84,7 @@ const personSchema = {
           }
           {
             artist.website && (
-              <p class="artist-hero__site text-secondary">
+              <p class="artist-hero__site text-secondary hero-in">
                 <a class="link" href={artist.website} target="_blank" rel="noopener">
                   {artist.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
                 </a>
@@ -121,11 +123,17 @@ const personSchema = {
     gap: 16px 80px;
     align-items: start;
   }
+  /* onload: motion.ts wipes the frame open and settles the image inside it */
+  .artist-hero__media {
+    aspect-ratio: 1;
+    overflow: hidden;
+  }
   .artist-hero :global(.artist-hero__portrait) {
     aspect-ratio: 1;
     width: 100%;
-    height: auto;
+    height: 100%;
     object-fit: cover;
+    display: block;
   }
   .artist-hero__text .eyebrow {
     margin-bottom: 8px;

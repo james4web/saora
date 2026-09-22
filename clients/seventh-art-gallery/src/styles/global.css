@@ -360,15 +360,20 @@ button {
 
 /* ---- Reveals: html.js-reveal is set pre-paint by Base.astro (JS + motion
    allowed). Without JS the class never appears and everything stays visible. */
-.reveal {
+.reveal,
+.hero-in {
   will-change: transform, opacity;
 }
-html.js-reveal .reveal {
+html.js-reveal .reveal,
+html.js-reveal .hero-in {
   opacity: 0;
 }
-html.reduced-motion .reveal {
+html.reduced-motion .reveal,
+html.reduced-motion .hero-in {
   opacity: 1 !important;
   transform: none !important;
+  clip-path: none !important;
+  filter: none !important;
 }
 
 /* View transitions (card → work detail morph) */

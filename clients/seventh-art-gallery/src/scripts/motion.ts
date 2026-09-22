@@ -136,6 +136,37 @@ export function initMotion(): void {
     if (cta) tl.fromTo(cta, { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8 }, 1.15);
   }
 
+  // Artist page onload: the portrait frame wipes open from the top while the
+  // photograph settles from a slight zoom; then eyebrow → name → bio → site
+  // link rise into place. Runs on every arrival (first load and client navs).
+  const artistHero = document.querySelector<HTMLElement>('[data-artist-hero]');
+  if (artistHero) {
+    const media = artistHero.querySelector<HTMLElement>('.artist-hero__media');
+    const img = media?.querySelector<HTMLElement>('img');
+    const eyebrow = artistHero.querySelector<HTMLElement>('.eyebrow.hero-in');
+    const name = artistHero.querySelector<HTMLElement>('h1.hero-in');
+    const rest = artistHero.querySelectorAll<HTMLElement>('.artist-bio.hero-in, .artist-hero__site.hero-in');
+    const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    if (media && img) {
+      tl.fromTo(
+        media,
+        { clipPath: 'inset(0 0 100% 0)', autoAlpha: 1 },
+        { clipPath: 'inset(0 0 0% 0)', duration: 1.1, ease: 'power4.inOut' },
+        0
+      ).fromTo(img, { scale: 1.12 }, { scale: 1, duration: 1.8, ease: 'power3.out' }, 0);
+    }
+    if (eyebrow) tl.fromTo(eyebrow, { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7 }, 0.45);
+    if (name) {
+      tl.fromTo(
+        name,
+        { y: 30, autoAlpha: 0, filter: 'blur(8px)' },
+        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1.0 },
+        0.55
+      );
+    }
+    if (rest.length) tl.fromTo(rest, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.12 }, 0.85);
+  }
+
   // Home intro paragraph: words brighten as you scroll through it (the
   // Webflow "scroll text" interaction)
   const scrollText = document.querySelector<HTMLElement>('[data-scroll-text]');
