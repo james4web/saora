@@ -24,6 +24,8 @@ for (let i = 0; i < gallery.hours.length; ) {
   hourGroups.push({ days: i === j ? first : `${first} ${t.through} ${last}`, time: gallery.hours[i]!.time });
   i = j + 1;
 }
+// Aside breaks after its question: "…enquiry?" / "We’ll get back…"
+const asideLines = gallery.contactAside.split(/(?<=\?)\s+/);
 const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
 ---
 
@@ -34,7 +36,7 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
       <div class="container">
         <header class="cx__head">
           <h1 class="h1 cx__title reveal">{t.contact}</h1>
-          <p class="cx__aside reveal">{gallery.contactAside}</p>
+          <p class="cx__aside reveal">{asideLines.map((line, i) => <>{i > 0 && <br />}{line}</>)}</p>
         </header>
         <div class="cx__rule" aria-hidden="true"></div>
 
@@ -171,7 +173,6 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
     margin: 0;
   }
   .cx__aside {
-    max-width: 30ch;
     text-align: right;
     color: var(--n600);
     font-size: var(--text-secondary);
