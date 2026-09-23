@@ -85,7 +85,7 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
           </div>
 
           <div class="cx__card reveal">
-            <h2 class="cx__card-title">{gallery.contactFormTitle}</h2>
+            <h2 class="h3 cx__card-title">{gallery.contactFormTitle}</h2>
             <p class="cx__card-sub">{gallery.contactFormSub}</p>
             <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
               <input type="hidden" name="form-name" value="contact" />
@@ -166,7 +166,7 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
   /* ---- main grid: lead + map on the left, the card spanning both rows ---- */
   .cx__grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 5fr 6fr; /* form column slightly wider */
     grid-template-areas:
       'lead card'
       'map  card';
@@ -279,8 +279,8 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
     box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.35);
   }
   .cx__card-title {
-    font-size: clamp(2.2rem, 3.4vw, 3rem);
-    line-height: 1.12;
+    font-size: var(--h3); /* same size as the lead heading */
+    line-height: 1.2;
     margin-bottom: 24px;
   }
   .cx__card-sub {
