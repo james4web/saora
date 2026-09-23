@@ -140,7 +140,11 @@
       "Original work, signed by the artist",
       "Ships worldwide",
       "Framing available in-house"
-    ]
+    ],
+    "contactAside": "Questions, comments, or an artwork enquiry? We’ll get back to you within 24 hours.",
+    "contactHeading": "Let’s talk about art.",
+    "contactFormTitle": "Got something in mind? Let’s talk.",
+    "contactFormSub": "Tell us what caught your eye, and we’ll help with availability, details, or your visit."
   },
   "theme": {
     "accent": "#d34113",

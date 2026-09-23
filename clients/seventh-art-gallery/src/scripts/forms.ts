@@ -11,12 +11,14 @@ const MSG =
   lang === 'es'
     ? {
         required: 'Obligatorio',
+        agree: 'Marca la casilla para continuar',
         email: 'Introduce un correo válido',
         sending: 'Enviando…',
         error: 'No se pudo enviar. Inténtalo de nuevo o llámanos.',
       }
     : {
         required: 'Required',
+        agree: 'Please tick the box to continue',
         email: 'Enter a valid email address',
         sending: 'Sending…',
         error: "Couldn't send — please try again, or call us.",
@@ -34,7 +36,8 @@ export function initForms(): void {
     form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-validate]').forEach((input) => {
       const error = form.querySelector(`[data-error-for="${input.name}"]`);
       let msg = '';
-      if (input.required && !input.value.trim()) msg = MSG.required;
+      if (input.type === 'checkbox') msg = input.required && !(input as HTMLInputElement).checked ? MSG.agree : '';
+      else if (input.required && !input.value.trim()) msg = MSG.required;
       else if (input.type === 'email' && input.value && !EMAIL.test(input.value)) msg = MSG.email;
       if (error) error.textContent = msg;
       input.setAttribute('aria-invalid', msg ? 'true' : 'false');

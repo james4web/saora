@@ -1,244 +1,493 @@
 ---
 /**
- * Contact — intro + typeset detail rows (phone / email / gallery / socials)
- * beside an underlined-field form (Netlify Forms), then the map + hours block.
+ * Contact — large title with a reply promise, then a two-column layout:
+ * lead copy + contact rows + a map card on the left, a peach enquiry card
+ * (Netlify form "contact") on the right, and a one-line opening-hours strip.
  * Submissions email the gallery via the site's form hook.
  */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import VisitHours from '../components/VisitHours.astro';
 import config from '../data/site.config.json';
 import { t } from '../i18n';
 
 const { gallery } = config;
 const title = `${t.contact} — ${gallery.name}, Valencia`;
+
+// Collapse consecutive days with the same hours: "Monday – Friday"
+const hourGroups: { days: string; time: string }[] = [];
+for (let i = 0; i < gallery.hours.length; ) {
+  let j = i;
+  while (j + 1 < gallery.hours.length && gallery.hours[j + 1]!.time === gallery.hours[i]!.time) j++;
+  const first = gallery.hours[i]!.day;
+  const last = gallery.hours[j]!.day;
+  hourGroups.push({ days: i === j ? first : `${first} ${t.through} ${last}`, time: gallery.hours[i]!.time });
+  i = j + 1;
+}
+const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
 ---
 
 <Base title={title} description={gallery.contactIntro}>
   <Header />
   <main id="main">
-    <section class="contact">
-      <div class="container contact__grid">
-        <div class="contact__lead">
-          <h1 class="h2 reveal">{t.contact}</h1>
-          <p class="contact__intro reveal">{gallery.contactIntro}</p>
-          <dl class="contact__details reveal">
-            <div class="contact__row">
-              <dt>{t.phoneLabel}</dt>
-              <dd><a href={`tel:${gallery.phone.replace(/\s+/g, '')}`}>{gallery.phone}</a></dd>
-            </div>
-            <div class="contact__row">
-              <dt>{t.emailLabel}</dt>
-              <dd><a href={`mailto:${gallery.email}`}>{gallery.email}</a></dd>
-            </div>
-            <div class="contact__row">
-              <dt>{t.addressLabel}</dt>
-              <dd>
-                <span>{gallery.address}</span>
-                <a class="contact__maps" href={gallery.mapUrl} target="_blank" rel="noopener">{t.openMaps} ↗</a>
-              </dd>
-            </div>
+    <section class="cx">
+      <div class="container">
+        <header class="cx__head">
+          <h1 class="h1 cx__title reveal">{t.contact}</h1>
+          <p class="cx__aside reveal">{gallery.contactAside}</p>
+        </header>
+
+        <div class="cx__grid">
+          <div class="cx__lead reveal">
+            <h2 class="h3">{gallery.contactHeading}</h2>
+            <p class="cx__intro">{gallery.contactIntro}</p>
+
+            <ul class="cx__rows">
+              <li>
+                <span class="cx__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>
+                </span>
+                <span class="cx__label">{t.callUs}</span>
+                <a class="cx__value" href={`tel:${gallery.phone.replace(/\s+/g, '')}`}>{gallery.phone}</a>
+              </li>
+              {
+                gallery.email && (
+                  <li>
+                    <span class="cx__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                    </span>
+                    <span class="cx__label">{t.emailUs}</span>
+                    <a class="cx__value" href={`mailto:${gallery.email}`}>{gallery.email}</a>
+                  </li>
+                )
+              }
+              <li>
+                <span class="cx__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>
+                </span>
+                <span class="cx__label">{t.visitUs}</span>
+                <a class="cx__value" href={gallery.mapUrl} target="_blank" rel="noopener">{gallery.address}</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="cx__map reveal">
+            <iframe
+              src={gallery.mapEmbed}
+              title={`${gallery.name} on Google Maps`}
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen=""></iframe>
+            <a class="cx__map-label" href={gallery.mapUrl} target="_blank" rel="noopener">
+              <strong>{gallery.name}</strong>
+              <span>{shortAddress} · València</span>
+            </a>
+          </div>
+
+          <div class="cx__card reveal">
+            <h2 class="cx__card-title">{gallery.contactFormTitle}</h2>
+            <p class="cx__card-sub">{gallery.contactFormSub}</p>
+            <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+              <input type="hidden" name="form-name" value="contact" />
+              <p hidden>
+                <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
+              </p>
+              <label class="cx__flabel" for="cf-name">{t.yourName}</label>
+              <input class="cx__field" id="cf-name" name="name" type="text" autocomplete="name" required data-validate />
+              <span class="field__error" data-error-for="name" aria-live="polite"></span>
+
+              <label class="cx__flabel" for="cf-email">{t.yourEmail}</label>
+              <input class="cx__field" id="cf-email" name="email" type="email" autocomplete="email" required data-validate />
+              <span class="field__error" data-error-for="email" aria-live="polite"></span>
+
+              <label class="cx__flabel" for="cf-message">{t.yourMessage}</label>
+              <textarea class="cx__field cx__field--area" id="cf-message" name="message" rows="5" required data-validate></textarea>
+              <span class="field__error" data-error-for="message" aria-live="polite"></span>
+
+              <label class="cx__consent">
+                <input type="checkbox" name="consent" value="yes" required data-validate />
+                <span>{t.consent}</span>
+              </label>
+              <span class="field__error" data-error-for="consent" aria-live="polite"></span>
+
+              <button class="cx__submit" type="submit">{t.sendEnquiry} <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="cx__success" data-form-success hidden tabindex="-1">{t.sent}</p>
+          </div>
+        </div>
+
+        <div class="cx__hours reveal">
+          <h2 class="cx__hours-title">{t.visitGallery}</h2>
+          <dl>
             {
-              gallery.social?.map((s) => (
-                <div class="contact__row">
-                  <dt>{s.label}</dt>
-                  <dd><a href={s.url} target="_blank" rel="noopener">{s.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></dd>
+              hourGroups.map((g) => (
+                <div>
+                  <dt>{g.days}</dt>
+                  <dd>{g.time}</dd>
                 </div>
               ))
             }
           </dl>
         </div>
-
-        <div class="contact__form reveal">
-          <h2 class="eyebrow contact__form-title">{t.getInTouch}</h2>
-          <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-            <input type="hidden" name="form-name" value="contact" />
-            <p hidden>
-              <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
-            </p>
-            <label class="label" for="cf-name">{t.name}</label>
-            <input class="field" id="cf-name" name="name" type="text" autocomplete="name" required data-validate />
-            <span class="field__error" data-error-for="name" aria-live="polite"></span>
-            <label class="label" for="cf-email">{t.email}</label>
-            <input class="field" id="cf-email" name="email" type="email" autocomplete="email" required data-validate />
-            <span class="field__error" data-error-for="email" aria-live="polite"></span>
-            <label class="label" for="cf-message">{t.message}</label>
-            <textarea class="field field--area" id="cf-message" name="message" rows="4" required data-validate></textarea>
-            <span class="field__error" data-error-for="message" aria-live="polite"></span>
-            <div class="contact__actions">
-              <button class="button contact__submit" type="submit">{t.send}</button>
-              <span class="contact__note text-secondary">{t.replyNote}</span>
-            </div>
-          </form>
-          <p class="contact__success" data-form-success hidden tabindex="-1">{t.sent}</p>
-        </div>
       </div>
     </section>
-
-    <VisitHours />
   </main>
   <Footer />
 </Base>
 
 <style>
-  .contact {
-    padding: calc(var(--nav-h) + 60px) 0 100px;
-  }
-  .contact__grid {
-    display: grid;
-    grid-template-columns: 5fr 7fr;
-    gap: 60px 100px;
-    align-items: start;
-  }
-  .contact__lead h1 {
-    margin-bottom: 28px;
-  }
-  .contact__intro {
-    max-width: 40ch;
-    line-height: 1.6;
+  .cx {
+    padding: calc(var(--nav-h) + 80px) 0 120px;
   }
 
-  /* Details: stacked label / value pairs, no rules */
-  .contact__details {
-    margin-top: 48px;
+  /* ---- title row ---- */
+  .cx__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px 48px;
+    padding-bottom: 56px;
+    border-bottom: 1px solid var(--black);
+  }
+  .cx__title {
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 1;
+    margin: 0;
+  }
+  .cx__aside {
+    max-width: 30ch;
+    text-align: right;
+    color: var(--n600);
+    font-size: var(--text-secondary);
+    line-height: 1.6;
+    padding-bottom: 8px;
+  }
+
+  /* ---- main grid: lead + map on the left, the card spanning both rows ---- */
+  .cx__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      'lead card'
+      'map  card';
+    gap: 48px 80px;
+    padding: 56px 0;
+  }
+  .cx__lead {
+    grid-area: lead;
+  }
+  .cx__lead h2 {
+    margin-bottom: 24px;
+  }
+  .cx__intro {
+    max-width: 42ch;
+    color: var(--n600);
+    line-height: 1.65;
+  }
+
+  .cx__rows {
+    list-style: none;
+    padding: 0;
+    margin: 40px 0 0;
     display: flex;
     flex-direction: column;
-    gap: 26px;
+    gap: 24px;
   }
-  .contact__row {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
+  .cx__rows li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    column-gap: 18px;
+    align-items: center;
   }
-  .contact__row dt {
+  .cx__icon {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--black);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .cx__icon svg {
+    width: 20px;
+    height: 20px;
+  }
+  .cx__label {
     font-size: 12px;
-    letter-spacing: 1px;
+    letter-spacing: 0.8px;
     text-transform: uppercase;
     color: var(--n600);
+    align-self: end;
   }
-  .contact__row dd {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
+  .cx__value {
     font-size: var(--text-md);
-    line-height: 1.5;
-  }
-  .contact__row dd a {
-    text-decoration: none;
+    line-height: 1.4;
+    align-self: start;
+    width: fit-content;
     border-bottom: 1px solid transparent;
     transition: border-color var(--speed);
-    width: fit-content;
   }
-  .contact__row dd a:hover {
+  .cx__value:hover {
     border-bottom-color: var(--black);
   }
-  .contact__maps {
-    font-size: var(--text-sm);
-    color: var(--accent-text);
+
+  /* ---- map card ---- */
+  .cx__map {
+    grid-area: map;
+    align-self: end;
+    position: relative;
+    height: 380px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #ece9e3;
   }
-  .contact__row dd .contact__maps:hover {
-    border-bottom-color: var(--accent-text);
+  .cx__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: grayscale(0.9) contrast(1.05);
+  }
+  .cx__map-label {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.25);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  .cx__map-label strong {
+    font-weight: 600;
+  }
+  .cx__map-label span {
+    font-size: 13px;
+    color: var(--n600);
   }
 
-  /* Form: the site's dark block. Underlined fields, one eyebrow for the title */
-  .contact__form {
-    background: var(--dark);
-    color: var(--off-white);
-    padding: 48px 56px 56px;
+  /* ---- enquiry card ---- */
+  .cx__card {
+    grid-area: card;
+    background: var(--accent-wash);
+    border-radius: var(--radius-lg);
+    padding: 64px 64px 72px;
+    box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.35);
   }
-  .contact__form-title {
-    display: block;
-    font-family: var(--font-text);
-    font-weight: 400;
-    color: var(--accent-dark);
-    margin: 0;
+  .cx__card-title {
+    font-size: clamp(2.2rem, 3.4vw, 3rem);
+    line-height: 1.12;
+    margin-bottom: 24px;
   }
-  .contact__form form {
+  .cx__card-sub {
+    line-height: 1.6;
+    max-width: 48ch;
+  }
+  .cx__card form {
     display: flex;
     flex-direction: column;
   }
-  .contact__form .label {
-    margin-top: 32px;
-    margin-bottom: 2px;
-    font-size: 12px;
-    letter-spacing: 1px;
+  .cx__flabel {
+    margin-top: 36px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.6px;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.6);
   }
-  .contact__form .field {
-    height: 48px;
+  .cx__field {
+    width: 100%;
+    height: 52px;
     padding: 0;
+    font: inherit;
     font-size: 17px;
-    color: var(--white);
+    color: var(--black);
     background: transparent;
     border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    border-bottom: 1px solid rgba(17, 17, 17, 0.55);
     border-radius: 0;
-    transition: border-color var(--speed);
+    transition: border-color var(--speed), box-shadow var(--speed);
   }
-  .contact__form .field--area {
+  .cx__field--area {
     height: auto;
-    min-height: 120px;
+    min-height: 140px;
     padding: 12px 0;
     line-height: 1.5;
+    resize: vertical;
   }
-  .contact__form .field:hover {
-    border-bottom-color: rgba(255, 255, 255, 0.55);
+  .cx__field:hover {
+    border-bottom-color: var(--black);
   }
-  .contact__form .field:focus-visible {
-    border-bottom-color: var(--white);
+  .cx__field:focus-visible {
+    outline: none;
+    border-bottom-color: var(--black);
+    box-shadow: 0 1px 0 var(--black);
   }
-  .contact__form .field[aria-invalid='true'] {
-    border-bottom-color: var(--accent-dark);
+  .cx__field[aria-invalid='true'] {
+    border-bottom-color: var(--accent-text);
+    box-shadow: 0 1px 0 var(--accent-text);
   }
-  .contact__form .field__error {
-    color: var(--accent-dark);
-  }
-  .contact__actions {
-    margin-top: 44px;
-    display: flex;
-    align-items: center;
-    gap: 24px;
-    flex-wrap: wrap;
-  }
-  .contact__submit {
-    background: var(--white);
-    color: var(--black);
-    border-color: var(--white);
-  }
-  .contact__submit:hover {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-  }
-  .contact__note {
-    color: rgba(255, 255, 255, 0.6);
-  }
-  .contact__success {
-    padding: 30px 0 0;
+  .cx__card .field__error {
+    color: #8f2a0a;
   }
 
+  .cx__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 32px;
+    font-size: 14px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+  .cx__consent input {
+    flex: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    border: 1px solid var(--black);
+    border-radius: 3px;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .cx__consent input::after {
+    content: '';
+    width: 10px;
+    height: 6px;
+    border: solid var(--white);
+    border-width: 0 0 2px 2px;
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+  }
+  .cx__consent input:checked {
+    background: var(--black);
+  }
+  .cx__consent input:checked::after {
+    opacity: 1;
+  }
+  .cx__consent input:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+  }
+  .cx__consent input[aria-invalid='true'] {
+    border-color: #8f2a0a;
+    box-shadow: 0 0 0 1px #8f2a0a;
+  }
+
+  .cx__submit {
+    margin-top: 32px;
+    width: 100%;
+    height: 64px;
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--black);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--speed);
+  }
+  .cx__submit span {
+    display: inline-block;
+    margin-left: 6px;
+    transition: transform var(--speed);
+  }
+  .cx__submit:hover {
+    background: #333;
+  }
+  .cx__submit:hover span {
+    transform: translateX(4px);
+  }
+  .cx__submit:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+  .cx__success {
+    margin-top: 40px;
+    font-size: var(--text-lg);
+    line-height: 1.5;
+  }
+
+  /* ---- hours strip ---- */
+  .cx__hours {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 24px 80px;
+    align-items: start;
+    padding-top: 40px;
+    border-top: 1px solid var(--black);
+  }
+  .cx__hours-title {
+    font-size: var(--h3);
+    line-height: 1.1;
+  }
+  .cx__hours dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px 40px;
+    margin: 6px 0 0;
+  }
+  .cx__hours div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .cx__hours dt {
+    font-size: 13px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+  .cx__hours dd {
+    margin: 0;
+    font-size: var(--text-md);
+  }
+
+  /* ---- responsive ---- */
   @media (max-width: 991px) {
-    .contact__grid {
+    .cx__grid {
       grid-template-columns: 1fr;
-      gap: 56px;
+      grid-template-areas:
+        'lead'
+        'card'
+        'map';
+      gap: 48px;
     }
-    .contact__form {
-      padding: 40px;
+    .cx__card {
+      padding: 48px 40px 56px;
+    }
+    .cx__hours {
+      grid-template-columns: 1fr;
     }
   }
   @media (max-width: 767px) {
-    .contact {
-      padding: calc(var(--nav-h) + 40px) 0 0;
+    .cx {
+      padding: calc(var(--nav-h) + 48px) 0 80px;
     }
-    .contact__form {
-      margin-inline: calc(var(--gutter) * -1);
-      padding: 40px var(--gutter) 48px;
+    .cx__head {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-bottom: 32px;
     }
-    .contact__submit {
-      width: 100%;
-      text-align: center;
+    .cx__aside {
+      text-align: left;
+    }
+    .cx__grid {
+      padding: 40px 0;
+    }
+    .cx__card {
+      margin-inline: calc(var(--gutter) * -1 + 6px);
+      padding: 36px 24px 40px;
+    }
+    .cx__map {
+      height: 300px;
     }
   }
 </style>
