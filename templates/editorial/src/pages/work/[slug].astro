@@ -30,14 +30,14 @@ const next = works[(idx + 1) % works.length]!;
 
 const priceLine =
   work.status === 'sold'
-    ? 'Vendido'
+    ? 'Sold'
     : work.status === 'poa' || !work.price
-      ? 'Precio a consultar'
+      ? 'Price on request'
       : work.price;
 
 const alt = `${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`;
 const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
-  `Consulta: ${work.title}${work.year ? ` (${work.year})` : ''}`
+  `Enquiry: ${work.title}${work.year ? ` (${work.year})` : ''}`
 )}`;
 ---
 
@@ -49,7 +49,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
         <button
           class="detail__zoom"
           data-lightbox-open
-          aria-label="Ver imagen más grande"
+          aria-label="View larger image"
         >
           <Image
             transition:name={`work-${work.slug}`}
@@ -62,34 +62,34 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
             quality={75}
           />
         </button>
-        <figcaption class="detail__hint" aria-hidden="true">Haz clic para ampliar</figcaption>
+        <figcaption class="detail__hint" aria-hidden="true">Click to enlarge</figcaption>
       </figure>
 
       <aside class="detail__info">
-        <a class="detail__back" href={`/#${work.slug}`}><svg class="detail__back-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas las obras</a>
+        <a class="detail__back" href={`/#${work.slug}`}><svg class="detail__back-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>All works</a>
         <h1 class="detail__title">
           {work.title}{work.year && <span class="detail__year">, {work.year}</span>}
         </h1>
 
         <dl class="detail__facts">
           <div>
-            <dt>Técnica</dt>
+            <dt>Medium</dt>
             <dd>{work.medium}</dd>
           </div>
           <div>
-            <dt>Dimensiones</dt>
+            <dt>Dimensions</dt>
             <dd>{work.dimensions}</dd>
           </div>
           {
             work.series && (
               <div>
-                <dt>Serie</dt>
+                <dt>Series</dt>
                 <dd>{work.series}</dd>
               </div>
             )
           }
           <div>
-            <dt>{work.status === 'sold' ? 'Estado' : 'Precio'}</dt>
+            <dt>{work.status === 'sold' ? 'Status' : 'Price'}</dt>
             <dd class:list={['detail__price', { 'is-sold': work.status === 'sold' }]}>
               {work.status === 'sold' && <span class="detail__sold-dot" aria-hidden="true"></span>}
               {priceLine}
@@ -102,20 +102,20 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
         {
           work.status !== 'sold' && (
             <a class="detail__enquire" href={enquiry}>
-              Consultar esta obra →
+              Enquire about this work →
             </a>
           )
         }
       </aside>
     </div>
 
-    <nav class="detail__pn" aria-label="Más obra">
+    <nav class="detail__pn" aria-label="More works">
       <a href={`/work/${prev.slug}/`} rel="prev">
-        <span class="detail__pn-label">← Anterior</span>
+        <span class="detail__pn-label">← Previous</span>
         <span class="detail__pn-title">{prev.title}</span>
       </a>
       <a href={`/work/${next.slug}/`} rel="next" class="detail__pn-next">
-        <span class="detail__pn-label">Siguiente →</span>
+        <span class="detail__pn-label">Next →</span>
         <span class="detail__pn-title">{next.title}</span>
       </a>
     </nav>
@@ -124,7 +124,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
   </Shell>
 
   <dialog class="lightbox" id="lightbox" aria-label={`${work.title} — vista ampliada`}>
-    <button class="lightbox__close" data-lightbox-close aria-label="Cerrar">×</button>
+    <button class="lightbox__close" data-lightbox-close aria-label="Close">×</button>
     <Image
       data-lightbox-close
       src={work.image}

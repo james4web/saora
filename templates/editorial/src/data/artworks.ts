@@ -102,7 +102,7 @@ function parseFilename(filename: string): Parsed {
 
 /* ---------------- placeholder generation ---------------- */
 
-const MEDIUMS = ['Óleo sobre lino', 'Óleo sobre lienzo', 'Óleo sobre tabla'];
+const MEDIUMS = ['Oil on linen', 'Oil on canvas', 'Oil on panel'];
 const STATUS_CYCLE: ArtworkStatus[] = [
   'available', 'available', 'sold', 'available', 'poa', 'available', 'sold', 'available',
 ];
@@ -115,8 +115,8 @@ function placeholderDimensions(ratio: number): string {
 }
 
 function seriesFor(title: string): string {
-  if (/^Study\b/.test(title)) return 'Estudios';
-  if (/^Duet\b/.test(title)) return 'Dúo';
+  if (/^Study\b/.test(title)) return 'Studies';
+  if (/^Duet\b/.test(title)) return 'Duets';
   return '';
 }
 
@@ -133,7 +133,7 @@ export async function getArtworks(): Promise<Artwork[]> {
     const filename = path.split('/').pop()!;
     const image = mod.default;
     const parsed = parseFilename(filename);
-    const title = parsed.title ?? `Sin título ${ROMAN[untitledCount++] ?? untitledCount}`;
+    const title = parsed.title ?? `Untitled ${ROMAN[untitledCount++] ?? untitledCount}`;
     return { filename, image, title, year: parsed.year, dims: parsed.dimensions };
   });
 
@@ -173,12 +173,12 @@ export async function getArtworks(): Promise<Artwork[]> {
       year: e.year,
       medium,
       dimensions: e.dims ?? placeholderDimensions(ratio),
-      price: status === 'available' ? `${(4800 + (i % 6) * 900).toLocaleString('es-ES')} €` : '',
+      price: status === 'available' ? `€${(4800 + (i % 6) * 900).toLocaleString('en-GB')}` : '',
       status,
       series: seriesFor(e.title),
       description:
-        `«${e.title}» es una obra reciente en ${medium.toLowerCase()}, parte de un ` +
-        'conjunto de trabajo sobre la figura, el peso y la quietud.',
+        `‘${e.title}’ is a recent work in ${medium.toLowerCase()}, part of a ` +
+        'continuing body of work on the figure, weight and stillness.',
       order: i,
       image: e.image,
     };
