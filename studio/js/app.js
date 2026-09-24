@@ -1,0 +1,574 @@
+/* Saora Studio — UI.
+   Talks only to window.SaoraStore (js/store.js). Updates are optimistic: the screen changes at once,
+   the store call follows, and a failed save puts the change back with a plain-words message. */
+(function () {
+  'use strict';
+
+  var store = window.SaoraStore;
+  var S = null;                       // the studio as the UI sees it
+  var ui = loadUi();                  // per-device preferences (view)
+  var add = null;                     // add-a-work flow state
+  var pub = 'idle';                   // idle | publishing | published
+  var lastFocus = null;
+
+  /* ---------- tiny helpers ---------- */
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function eur(n) { return '€' + Number(n || 0).toLocaleString('en-IE', { maximumFractionDigits: 0 }); }
+  function num(v) { return Number(String(v).replace(/[^\d.]/g, '')) || 0; }
+  function byId(id) { for (var i = 0; i < S.works.length; i++) if (S.works[i].id === id) return S.works[i]; return null; }
+  function isDesktop() { return matchMedia('(min-width: 1080px)').matches; }
+  function loadUi() { try { return JSON.parse(localStorage.getItem('saora-studio-ui')) || { view: 'grid' }; } catch (e) { return { view: 'grid' }; } }
+  function saveUi() { try { localStorage.setItem('saora-studio-ui', JSON.stringify(ui)); } catch (e) {} }
+  var toastT;
+  function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600); }
+  function saveFailed() { toast('Couldn’t save that change. Check your connection and try again.'); }
+
+  var I = {
+    plus: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    grip: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/></svg>',
+    grid: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5"/><rect x="13.5" y="4" width="6.5" height="6.5"/><rect x="4" y="13.5" width="6.5" height="6.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5"/></svg>',
+    list: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+    x: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    back: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg>',
+    check: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7"/></svg>',
+    camera: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8 H8 L9.5 6 H14.5 L16 8 H20 V18 H4 Z"/><circle cx="12" cy="13" r="3.2"/></svg>',
+    photos: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M4 16 L9 11 L13 15 L16 12 L20 16"/></svg>',
+    chev: '<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10 L12 15 L17 10"/></svg>',
+    eyeOff: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C5.5 7.5 8.5 5.5 12 5.5 C15.5 5.5 18.5 7.5 21 12 C18.5 16.5 15.5 18.5 12 18.5 C8.5 18.5 5.5 16.5 3 12 Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 20 L20 4"/></svg>',
+    eye: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C5.5 7.5 8.5 5.5 12 5.5 C15.5 5.5 18.5 7.5 21 12 C18.5 16.5 15.5 18.5 12 18.5 C8.5 18.5 5.5 16.5 3 12 Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    alert: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.1"/></svg>'
+  };
+
+  /* ---------- routing ---------- */
+  function route() {
+    var h = location.hash.replace(/^#\/?/, '') || 'works';
+    var p = h.split('/');
+    var page = p[0];
+    document.body.classList.toggle('add-mode', page === 'add');
+    document.documentElement.dataset.theme = page === 'appearance' ? 'dark' : 'light';
+    $('meta[name="theme-color"]').setAttribute('content', page === 'appearance' ? '#0f0f0e' : '#f5f2ec');
+    $$('.tab').forEach(function (t) {
+      var on = t.dataset.tab === (page === 'appearance' ? 'appearance' : 'works');
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    var wasWork = !$('#drawer').hidden;
+    if (page !== 'work') closeDrawer();
+    // new page starts at the top; opening/closing a work keeps your place in the grid
+    if (page !== 'work' && !(wasWork && page === 'works')) scrollTo(0, 0);
+    closeModal();
+    if (page === 'appearance') renderAppearance();
+    else if (page === 'add') renderAdd();
+    else if (page === 'rehang') renderRehang();
+    else if (page === 'work' && p[1]) { if (!$('#main .works-page')) renderWorks(); openDrawer(decodeURIComponent(p[1])); }
+    else renderWorks();
+    renderPubbar();
+  }
+  window.addEventListener('hashchange', route);
+  function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
+  function closeToWorks() { go('#works'); }
+
+  /* ---------- Works ---------- */
+  function countLine() { var n = S.works.length; return esc(S.artist) + ' · ' + n + (n === 1 ? ' work' : ' works'); }
+
+  function renderWorks() {
+    var main = $('#main');
+    if (!S.works.length) { renderEmpty(); return; }
+    var desk = isDesktop();
+    main.innerHTML =
+      '<div class="works-page">' +
+      '<div class="head"><span class="micro">' + countLine() + '</span><h1>Works</h1>' +
+      '<p>' + (desk ? 'Hang the show. Drag works into the order visitors will see them on your site.' : 'In the order they hang on your site.') + '</p></div>' +
+      '<div class="toolbar"><div class="left">' +
+      '<a class="btn outline mob-only" href="#add"><span class="plus">' + I.plus + '</span>Add a work</a>' +
+      '<a class="rehang-btn mob-only" href="#rehang">' + I.grip + 'Rehang</a>' +
+      '</div><div class="viewtoggle" role="group" aria-label="View">' +
+      '<button type="button" data-view="grid" aria-label="Grid view" aria-pressed="' + (ui.view === 'grid') + '">' + I.grid + '</button>' +
+      '<button type="button" data-view="list" aria-label="List view" aria-pressed="' + (ui.view === 'list') + '">' + I.list + '</button>' +
+      '</div></div>' +
+      (ui.view === 'list' ? listHtml() : gridHtml()) +
+      '</div>';
+    $$('[data-view]', main).forEach(function (b) { b.addEventListener('click', function () { ui.view = b.dataset.view; saveUi(); renderWorks(); }); });
+    $$('[data-open]', main).forEach(function (b) { b.addEventListener('click', function () { lastFocus = b; go('#work/' + encodeURIComponent(b.dataset.open)); }); });
+    if (desk) wireReorder($('.grid, .list', main));
+  }
+
+  function statusHtml(x) {
+    if (x.hidden) return '<span class="micro">Hidden</span>';
+    if (x.draft) return '<span class="micro tag-draft">Draft</span>';
+    if (x.sold) return '<span class="sold">Sold</span>';
+    return '';
+  }
+  function cls(x) { return (x.draft ? ' draft' : '') + (x.hidden ? ' is-hidden' : ''); }
+  function alt(x) { return esc(x.title + (x.medium ? ', ' + x.medium.toLowerCase() : '')); }
+
+  function gridHtml() {
+    return '<div class="grid" id="grid">' + S.works.map(function (x) {
+      return '<div class="card' + cls(x) + '" data-id="' + esc(x.id) + '">' +
+        '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' +
+        '<span class="frame"><img src="' + esc(x.img) + '" alt="' + alt(x) + '" loading="lazy"></span>' +
+        '<span class="cap"><span class="t">' + esc(x.title) + '</span><span class="m"><span>' + eur(x.price) + '</span>' + statusHtml(x) + '</span></span>' +
+        '</button>' +
+        '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
+        '<span class="grip-hint micro" aria-hidden="true">Drag to rehang</span>' +
+        '</div>';
+    }).join('') + '</div>';
+  }
+
+  function listHtml(rehang) {
+    return '<div class="list' + (rehang ? ' rehang-list' : '') + '" id="list">' +
+      (rehang ? '' : '<div class="list-head"><span class="micro">Work</span><span class="micro">Price</span></div>') +
+      S.works.map(function (x) {
+        var sub = [x.year, x.series].filter(Boolean).join(' · ');
+        var st = x.hidden ? '<span class="micro">Hidden</span>' : x.draft ? '<span class="micro tag-draft">Draft</span>' : x.sold ? '<span class="sold">Sold</span>' : '<span class="st">Available</span>';
+        var inner = '<span class="mini"><img src="' + esc(x.img) + '" alt="" loading="lazy"></span>' +
+          '<span class="rmain"><span class="rt">' + esc(x.title) + '</span><span class="micro">' + esc(sub) + '</span></span>';
+        if (rehang) {
+          return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '">' + inner +
+            '<span class="micro moving-lbl" hidden>Moving</span>' +
+            '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button></div>';
+        }
+        return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '"><button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' + inner +
+          '<span class="rend"><span class="p">' + eur(x.price) + '</span>' + st + '</span></button></div>';
+      }).join('') + '</div>';
+  }
+
+  function renderRehang() {
+    var main = $('#main');
+    main.innerHTML =
+      '<div class="rehang">' +
+      '<div class="head"><span class="micro">Rehang the show</span>' +
+      '<div class="row-end"><h1>Works</h1><a class="btn fill" href="#works" style="padding:0 24px;font-size:15px">Done</a></div>' +
+      '<p>Drag a work by its handle. This is the order visitors see on your site.</p></div>' +
+      listHtml(true) + '</div>';
+    wireReorder($('#list', main));
+  }
+
+  function renderEmpty() {
+    $('#main').innerHTML =
+      '<div class="empty"><span class="micro">Your studio</span><h1>Welcome, ' + esc(S.artist) + '</h1>' +
+      '<p>This is where your works are kept, labelled and priced before they hang on your site.</p>' +
+      '<div class="empty-frames" aria-hidden="true"><span></span><span></span></div>' +
+      '<a class="btn fill first" href="#add">' + I.camera + 'Add your first work</a>' +
+      '<p class="note">Photograph a painting. We’ll straighten, crop and size it.</p></div>';
+  }
+
+  /* Drag to rehang: pointer (touch + mouse) with a ghost and live reflow, plus arrow keys on the handle. */
+  function wireReorder(root) {
+    if (!root) return;
+    var items = function () { return $$('[data-id]', root); };
+    var commit = function () {
+      var ids = items().map(function (el) { return el.dataset.id; });
+      S.works.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+      renderPubbar();
+      store.reorder(ids).catch(function () { saveFailed(); reload(); });
+    };
+    var moveBy = function (el, d) {
+      var all = items(), i = all.indexOf(el), j = i + d;
+      if (j < 0 || j >= all.length) return;
+      var ref = all[j]; ref.parentNode.insertBefore(el, d > 0 ? ref.nextSibling : ref);
+      commit(); var g = $('[data-grip]', el); if (g) g.focus(); el.scrollIntoView({ block: 'nearest' });
+    };
+    $$('[data-grip]', root).forEach(function (grip) {
+      var el = grip.closest('[data-id]');
+      grip.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); moveBy(el, -1); }
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); moveBy(el, 1); }
+      });
+      grip.addEventListener('pointerdown', function (e) {
+        if (e.button && e.button !== 0) return;
+        e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        var r = el.getBoundingClientRect(), moved = false, ghost = null, raf = null, last = null;
+        var offX = e.clientX - r.left, offY = e.clientY - r.top;
+        var lbl = $('.moving-lbl', el);
+        var start = function () {
+          ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = r.width + 'px'; ghost.style.height = r.height + 'px';
+          document.body.appendChild(ghost); el.classList.add('dragging'); document.body.classList.add('reordering');
+          if (lbl) lbl.hidden = false;
+        };
+        var place = function (x, y) {
+          ghost.style.transform = 'translate(' + (x - offX) + 'px,' + (y - offY) + 'px)';
+          var under = document.elementFromPoint(x, y), t = under && under.closest('[data-id]');
+          if (!t || t === el || !root.contains(t)) return;
+          var tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
+          var before = t.classList.contains('row') ? y < cy : (y < cy - tr.height / 4) || (Math.abs(y - cy) <= tr.height / 4 && x < cx);
+          t.parentNode.insertBefore(el, before ? t : t.nextSibling);
+        };
+        var tick = function () {
+          raf = null; if (!last || !ghost) return;
+          var edge = 90, dy = last.y < edge ? -(edge - last.y) / 6 : (last.y > innerHeight - edge - 100 ? (last.y - (innerHeight - edge - 100)) / 6 : 0);
+          if (dy) { scrollBy(0, dy); raf = requestAnimationFrame(tick); }
+        };
+        var onMove = function (ev) {
+          if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 6) return;
+          if (!moved) { moved = true; start(); }
+          last = { x: ev.clientX, y: ev.clientY }; place(ev.clientX, ev.clientY);
+          if (!raf) raf = requestAnimationFrame(tick);
+        };
+        var done = false;
+        var onUp = function () {
+          if (done) return; done = true;
+          grip.removeEventListener('pointermove', onMove);
+          ['pointerup', 'pointercancel'].forEach(function (n) { grip.removeEventListener(n, onUp); removeEventListener(n, onUp, true); });
+          if (raf) cancelAnimationFrame(raf);
+          if (ghost) { ghost.remove(); el.classList.remove('dragging'); document.body.classList.remove('reordering'); if (lbl) lbl.hidden = true; commit(); }
+        };
+        grip.addEventListener('pointermove', onMove);
+        ['pointerup', 'pointercancel'].forEach(function (n) { grip.addEventListener(n, onUp); addEventListener(n, onUp, true); });
+      });
+    });
+  }
+
+  /* ---------- Work drawer ---------- */
+  function openDrawer(id) {
+    var x = byId(id); if (!x) { closeToWorks(); return; }
+    var d = $('#drawer'), v = $('#veil');
+    var idx = S.works.indexOf(x) + 1;
+    var live = S.live.works[x.id];
+    var where = x.draft ? 'draft' : x.hidden ? 'hidden from your site' : 'on your site';
+    var series = store.series();
+    d.innerHTML =
+      '<div class="dhandle"><span></span></div>' +
+      '<div class="dhead"><span class="micro" id="drawerTitle">Work ' + idx + ' of ' + S.works.length + ' · ' + where + '</span>' +
+      '<button type="button" class="iconbtn" id="dClose" aria-label="Close">' + I.x + '</button></div>' +
+      '<p class="dnote">Changes are kept as you go. Nothing goes live until you publish.</p>' +
+      '<div class="dimg"><img id="dImg" src="' + esc(x.img) + '" alt="' + alt(x) + '"></div>' +
+      '<div class="dimg-acts"><button type="button" class="textbtn" id="dReplace">' + I.camera + 'Replace photo</button></div>' +
+      '<div class="fields">' +
+      row('Title', '<input id="f-title" class="title" data-f="title" value="' + esc(x.title) + '" autocomplete="off">', 'f-title') +
+      row('Year', '<input id="f-year" data-f="year" inputmode="numeric" value="' + esc(x.year) + '">', 'f-year') +
+      row('Medium', '<input id="f-medium" data-f="medium" value="' + esc(x.medium) + '" placeholder="Oil on canvas">', 'f-medium') +
+      row('Size', '<input id="f-size" data-f="size" value="' + esc(x.size) + '" placeholder="80 × 100 cm">', 'f-size') +
+      '<div class="frow price"><label class="micro" for="f-price">Price</label><div class="money' + (live && live.price !== x.price ? ' changed' : '') + '" id="moneyWrap">' +
+      '<div class="box"><span class="cur" aria-hidden="true">€</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
+      '<span class="was" id="f-was">' + wasLine(x) + '</span></div></div>' +
+      '<div class="frow" id="seriesRow"><label class="micro" for="f-series">Series</label>' + seriesSelect(series, x.series) + '</div>' +
+      '<div class="frow top"><label class="micro" for="f-desc">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
+      '<div class="soldrow"><div><div class="h">Mark as sold</div><div class="n" id="soldNote">' + soldNote(x) + '</div></div>' +
+      '<button type="button" class="switch" role="switch" id="dSold" aria-checked="' + x.sold + '" aria-label="Mark as sold"><span class="track"><span class="knob"></span></span></button></div>' +
+      '<div class="danger-zone"><div class="acts">' +
+      '<button type="button" class="btn" id="dHide">' + (x.hidden ? I.eye + 'Show on site' : I.eyeOff + 'Hide from site') + '</button>' +
+      '<button type="button" class="textbtn danger" id="dDelete">Delete work</button></div>' +
+      '<span class="n">' + (x.hidden ? 'Hidden works stay here in your studio. Show it to put it back on your site.' : 'Hidden works stay here in your studio but come off your site.') + '</span>' +
+      '<div id="confirmSlot"></div></div>' +
+      '</div>';
+
+    d.hidden = false;
+    if (!isDesktop()) { v.hidden = false; document.body.style.overflow = 'hidden'; }
+    document.body.classList.add('drawer-open');
+    $$('.card, .row', $('#main')).forEach(function (c) { c.classList.toggle('current', c.dataset.id === x.id); });
+
+    var patch = function (p) {
+      var before = {}; Object.keys(p).forEach(function (k) { before[k] = x[k]; x[k] = p[k]; });
+      renderPubbar(); refreshCard(x);
+      store.updateWork(x.id, p).catch(function () { Object.assign(x, before); saveFailed(); openDrawer(x.id); renderWorksIfShown(); });
+    };
+    $$('[data-f]', d).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var k = inp.dataset.f, val = inp.value;
+        if (k === 'price') { val = num(val); $('#f-was').innerHTML = wasLine(Object.assign({}, x, { price: val })); $('#moneyWrap').classList.toggle('changed', !!(live && live.price !== val)); }
+        if (k === 'year') val = String(val).replace(/[^\d]/g, '').slice(0, 4);
+        patch(o(k, val));
+      });
+    });
+    wireSeries(d, x, patch);
+    var ta = $('#f-desc', d), grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    ta.addEventListener('input', grow); grow();
+    $('#dSold').addEventListener('click', function () {
+      patch({ sold: !x.sold });
+      this.setAttribute('aria-checked', x.sold); $('#soldNote').textContent = soldNote(x);
+    });
+    $('#dHide').addEventListener('click', function () {
+      patch({ hidden: !x.hidden }); toast(x.hidden ? 'Hidden. It comes off your site when you publish.' : 'Back on show when you publish.'); openDrawer(x.id);
+    });
+    $('#dDelete').addEventListener('click', function () {
+      $('#confirmSlot').innerHTML = '<div class="confirm" role="alertdialog" aria-labelledby="cfH" aria-describedby="cfN">' +
+        '<div><div class="h" id="cfH">Delete ' + esc(x.title) + '?</div><div class="n" id="cfN">It leaves your studio for good, and comes off your site when you next publish.</div></div>' +
+        '<div class="acts"><button type="button" class="btn" id="cfKeep">Keep it</button><button type="button" class="btn danger" id="cfDel">Delete</button></div></div>';
+      $('#cfKeep').focus();
+      $('#cfKeep').addEventListener('click', function () { $('#confirmSlot').innerHTML = ''; $('#dDelete').focus(); });
+      $('#cfDel').addEventListener('click', function () {
+        var i = S.works.indexOf(x); S.works.splice(i, 1);
+        closeToWorks(); toast('Deleted ' + x.title);
+        store.deleteWork(x.id).catch(function () { S.works.splice(i, 0, x); saveFailed(); renderWorks(); renderPubbar(); });
+      });
+    });
+    $('#dReplace').addEventListener('click', function () {
+      pickPhoto(false, function (dataUrl) {
+        $('#dImg').style.opacity = 0.45;
+        store.uploadPhoto(dataUrl).then(function (r) { $('#dImg').src = r.url; $('#dImg').style.opacity = 1; patch({ img: r.url }); toast('Photo replaced'); })
+          .catch(function () { $('#dImg').style.opacity = 1; toast('Couldn’t upload that photo. Check your connection and try again.'); });
+      });
+    });
+    $('#dClose').addEventListener('click', closeToWorks);
+    v.onclick = closeToWorks;
+    setTimeout(function () { var c = $('#dClose'); if (c && !d.contains(document.activeElement)) c.focus(); }, 30);
+  }
+  function o(k, v) { var r = {}; r[k] = v; return r; }
+  function row(label, control, forId) { return '<div class="frow"><label class="micro" for="' + forId + '">' + label + '</label>' + control + '</div>'; }
+  function wasLine(x) { var l = S.live.works[x.id]; return l && l.price !== x.price ? 'Was ' + eur(l.price) + ' on your site' : (x.draft ? 'Shows when you publish' : 'As on your site'); }
+  function soldNote(x) { return x.sold ? 'A red dot now sits beside it on your site' : 'Adds the red dot beside it on your site'; }
+  function seriesSelect(list, cur) {
+    return '<div class="selwrap"><select id="f-series"><option value=""' + (cur ? '' : ' selected') + '>No series</option>' +
+      list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') +
+      '<option value="__new">+ New series</option></select>' + I.chev + '</div>';
+  }
+  function wireSeries(d, x, patch) {
+    var sel = $('#f-series', d);
+    sel.addEventListener('change', function () {
+      if (sel.value !== '__new') { patch({ series: sel.value }); return; }
+      var rowEl = $('#seriesRow', d);
+      rowEl.innerHTML = '<label class="micro" for="f-newseries">Series</label><div class="newseries"><input id="f-newseries" placeholder="Name the series" autocomplete="off"><button type="button" class="textbtn" id="nsOk">Add</button><button type="button" class="textbtn" id="nsCancel">Cancel</button></div>';
+      var inp = $('#f-newseries', d); inp.focus();
+      var finish = function (save) {
+        var name = inp.value.trim();
+        if (save && name) patch({ series: name });
+        rowEl.innerHTML = '<label class="micro" for="f-series">Series</label>' + seriesSelect(store.series().concat(save && name && store.series().indexOf(name) < 0 ? [name] : []), x.series);
+        wireSeries(d, x, patch);
+      };
+      $('#nsOk', d).addEventListener('click', function () { finish(true); });
+      $('#nsCancel', d).addEventListener('click', function () { finish(false); });
+      inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); finish(true); } if (e.key === 'Escape') { e.stopPropagation(); finish(false); } });
+    });
+  }
+  function refreshCard(x) {
+    var el = $('#main [data-id="' + CSS.escape(x.id) + '"]');
+    if (!el || !$('.works-page')) return;
+    var fresh = document.createElement('div');
+    fresh.innerHTML = ui.view === 'list' ? listHtml() : gridHtml();
+    var n = $('[data-id="' + CSS.escape(x.id) + '"]', fresh);
+    if (!n) return;
+    el.className = n.className + ' current';
+    var a = $('.cap, .rmain', el), b = $('.cap, .rmain', n); if (a && b) a.innerHTML = b.innerHTML;
+    var ra = $('.rend', el), rb = $('.rend', n); if (ra && rb) ra.innerHTML = rb.innerHTML;
+    var ia = $('img', el), ib = $('img', n); if (ia && ib && ia.getAttribute('src') !== ib.getAttribute('src')) ia.src = ib.getAttribute('src');
+  }
+  function renderWorksIfShown() { if ($('.works-page')) renderWorks(); }
+  function closeDrawer() {
+    var d = $('#drawer'); if (d.hidden) return;
+    d.hidden = true; $('#veil').hidden = true; document.body.style.overflow = '';
+    document.body.classList.remove('drawer-open');
+    renderWorksIfShown();
+    if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+  }
+
+  /* ---------- Add a work ---------- */
+  function steps(n) {
+    return '<div class="steps"><span class="micro">Add a work · ' + n + ' of 3</span><div class="bars">' +
+      [1, 2, 3].map(function (i) { return '<span' + (i <= n ? ' class="on"' : '') + '></span>'; }).join('') + '</div></div>';
+  }
+  function renderAdd() {
+    add = add || { step: 1 };
+    var main = $('#main');
+    if (add.step === 1) {
+      main.innerHTML =
+        '<div class="cam" id="cam"><img class="bg" src="img/studio-valencia.jpg" alt="">' +
+        '<div class="shade-t"></div><div class="shade-b"></div><div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>' +
+        '<div class="add-top"><a class="iconbtn" href="#works" aria-label="Close">' + I.x + '</a>' + steps(1) + '<span style="width:44px"></span></div>' +
+        '<div class="found"><span>' + I.check + (isDesktop() ? 'Drop a photo of the painting here' : 'Fill the frame, square-on') + '</span></div>' +
+        '<div class="shutter-row">' +
+        '<button type="button" class="side" id="pickLib">' + I.photos + 'Photos</button>' +
+        '<button type="button" class="shutter" id="shutter" aria-label="Take the photo"><span></span></button>' +
+        '<span class="side muted">We straighten and crop it</span></div></div>';
+      $('#shutter').addEventListener('click', function () { pickPhoto(true, gotPhoto); });
+      $('#pickLib').addEventListener('click', function () { pickPhoto(false, gotPhoto); });
+      var cam = $('#cam');
+      cam.addEventListener('dragover', function (e) { e.preventDefault(); cam.classList.add('drop-over'); });
+      cam.addEventListener('dragleave', function () { cam.classList.remove('drop-over'); });
+      cam.addEventListener('drop', function (e) { e.preventDefault(); cam.classList.remove('drop-over'); var f = e.dataTransfer.files[0]; if (f) readFile(f, gotPhoto); });
+      $('#shutter').focus();
+      return;
+    }
+    if (add.step === 2) {
+      var failed = add.failed, busy = add.busy;
+      main.innerHTML =
+        '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(2) + '<span style="width:44px"></span></div>' +
+        '<div class="add-body"><div class="stage' + (failed ? ' failed' : '') + '"><img src="' + esc(add.photo) + '" alt="Your photo, straightened"></div>' +
+        (failed
+          ? '<div class="alert" role="alert">' + I.alert + '<p>Couldn’t upload that photo. Check your connection and try again.</p></div>'
+          : '<h1>Straightened and cropped</h1><p class="okline">' + I.check + 'We’ll handle colour and sizing.</p>') +
+        '</div><div class="add-foot"><button type="button" class="btn big" id="aRetake">Retake</button>' +
+        '<button type="button" class="btn fill big" id="aUse"' + (busy ? ' disabled' : '') + '>' + (failed ? 'Retry' : busy ? 'Uploading…' : 'Use this photo') + '</button></div></div>';
+      $('#aBack').addEventListener('click', function () { add = { step: 1 }; renderAdd(); });
+      $('#aRetake').addEventListener('click', function () { add = { step: 1 }; renderAdd(); });
+      $('#aUse').addEventListener('click', function () {
+        add.busy = true; add.failed = false; renderAdd();
+        store.uploadPhoto(add.photo).then(function (r) { add.url = r.url; add.busy = false; add.step = 3; renderAdd(); })
+          .catch(function () { add.busy = false; add.failed = true; renderAdd(); $('#aUse').focus(); });
+      });
+      return;
+    }
+    main.innerHTML =
+      '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(3) + '<span style="width:44px"></span></div>' +
+      '<form class="add-body" id="aForm" novalidate>' +
+      '<div class="draftcard"><span class="mini"><img src="' + esc(add.url) + '" alt=""></span><div><span class="micro tag-draft">Draft</span><div class="n">Not on your site until<br>you publish.</div></div></div>' +
+      '<h1 style="margin-top:34px">Name it and price it</h1>' +
+      '<div class="bigfields"><div class="bigfield"><label class="micro" for="aTitle">Title</label><input class="t" id="aTitle" placeholder="Untitled" autocomplete="off" value="' + esc(add.title || '') + '"></div>' +
+      '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">€</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div>' +
+      '<p class="hint">Year, medium, size and series can be added any time from the work itself.</p></div>' +
+      '<div class="add-foot" style="padding-left:0;padding-right:0"><button type="submit" class="btn fill big" id="aSave">Save as draft</button></div></form></div>';
+    $('#aBack').addEventListener('click', function () { add.step = 2; renderAdd(); });
+    $('#aTitle').addEventListener('input', function (e) { add.title = e.target.value; });
+    $('#aPrice').addEventListener('input', function (e) { add.price = e.target.value; });
+    $('#aForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var btn = $('#aSave'); btn.disabled = true; btn.textContent = 'Saving…';
+      store.addWork({ title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url })
+        .then(function (x) { S.works.unshift(x); add = null; go('#works'); toast('Saved as a draft'); })
+        .catch(function () { btn.disabled = false; btn.textContent = 'Save as draft'; saveFailed(); });
+    });
+    setTimeout(function () { $('#aTitle').focus(); }, 30);
+  }
+  function gotPhoto(dataUrl) { add = { step: 2, photo: dataUrl }; renderAdd(); scrollTo(0, 0); }
+
+  var photoCb = null;
+  function pickPhoto(camera, cb) {
+    var inp = $('#photoInput'); photoCb = cb;
+    if (camera) inp.setAttribute('capture', 'environment'); else inp.removeAttribute('capture');
+    inp.value = ''; inp.click();
+  }
+  $('#photoInput').addEventListener('change', function (e) { var f = e.target.files[0]; if (f && photoCb) readFile(f, photoCb); });
+  function readFile(file, cb) {
+    if (!/^image\//.test(file.type)) { toast('That isn’t a photo. Try a JPEG or PNG.'); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      // "We'll handle sizing": 1600px on the long edge keeps drafts light on a phone.
+      var max = 1600, s = Math.min(1, max / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      cb(c.toDataURL('image/jpeg', 0.86));
+    };
+    img.onerror = function () { toast('Couldn’t read that photo. Try another.'); };
+    img.src = url;
+  }
+
+  /* ---------- Appearance ---------- */
+  var fontsLoaded = false;
+  function loadPreviewFonts() {
+    if (fontsLoaded) return; fontsLoaded = true;
+    var l = document.createElement('link'); l.rel = 'stylesheet';
+    l.href = 'https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@540&family=Inter:wght@400&family=Fraunces:opsz,wght@9..144,460&family=Hanken+Grotesk:wght@400&family=Newsreader:opsz,wght@6..72,420&family=Archivo:wght@400&family=Bodoni+Moda:opsz,wght@6..96,560&family=Lora:wght@400&display=swap';
+    document.head.appendChild(l);
+  }
+  function palettes() { return S.custom ? store.PALS.concat([Object.assign({ id: 'custom' }, S.custom)]) : store.PALS; }
+  function pairOf(id) { return store.PAIRS.filter(function (p) { return p.id === id; })[0] || store.PAIRS[0]; }
+  function palOf(id) { return palettes().filter(function (p) { return p.id === id; })[0] || store.PALS[0]; }
+  function tagFor(on, isLive) { return on ? 'Selected' : isLive ? 'On your site' : ''; }
+
+  function siteHtml(cls, n) {
+    var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal);
+    var works = S.works.filter(function (x) { return !x.hidden; }).slice(0, n || 99);
+    return '<div class="pv-site ' + (cls || '') + '" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + '">' +
+      '<div class="pv-nav"><span class="n" style="font-family:' + P.head + ';font-weight:' + P.w + '">' + esc(S.artist) + '</span>' +
+      '<span class="l" style="color:' + C.muted + '"><span>Works</span><span>Exhibitions</span><span>About</span></span></div>' +
+      '<h2 style="font-family:' + P.head + ';font-weight:' + P.w + '">Recent works</h2>' +
+      '<div class="pv-works">' + works.map(function (x) {
+        return '<div class="w"><div class="im"><img src="' + esc(x.img) + '" alt="' + esc(x.title) + '"></div><span class="c" style="color:' + C.muted + '">' + esc(x.title) + (x.sold ? ' · Sold' : '') + '</span></div>';
+      }).join('') + '</div>' +
+      '<div class="pv-foot" style="color:' + C.muted + '"><span>' + esc(S.artist) + ' · paintings</span><span class="enq" style="color:' + C.accent + '">Enquire</span></div></div>';
+  }
+
+  function renderAppearance() {
+    loadPreviewFonts();
+    var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal), L = S.live.appearance;
+    var summary = P.name + ' type on ' + C.name;
+    var preview = '<div class="pv-head"><span class="micro">Your site, previewed</span><span class="sum">' + esc(summary) + '</span></div>' +
+      '<div class="pv"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div>' + siteHtml('', isDesktop() ? 3 : 3) + '</div>';
+    var typeCards = store.PAIRS.map(function (t) {
+      var on = t.id === S.appearance.pair;
+      return '<button type="button" class="opt type" data-pair="' + t.id + '" aria-pressed="' + on + '">' +
+        '<span class="micro tag">' + tagFor(on, t.id === L.pair) + '</span>' +
+        '<span class="aa" style="font-family:' + t.head + ';font-weight:' + t.w + '">Aa</span>' +
+        '<span style="display:flex;flex-direction:column;gap:6px"><span class="nm" style="font-family:' + t.body + '">' + t.name + '</span><span class="micro fn">' + t.fonts + '</span></span></button>';
+    }).join('');
+    var palCard = function (p) {
+      var on = p.id === S.appearance.pal;
+      return '<button type="button" class="opt pal' + (p.id === 'custom' ? ' custom' : '') + '" data-pal="' + p.id + '" aria-pressed="' + on + '">' +
+        '<span class="micro tag">' + tagFor(on, p.id === L.pal) + '</span>' +
+        '<span class="wall" style="background:' + p.bg + '"><i style="border-color:' + p.muted + '"></i><i style="border-color:' + p.muted + '"></i></span>' +
+        '<span class="body"><span class="dots"><i style="background:' + p.bg + '"></i><i style="background:' + p.ink + '"></i><i style="background:' + p.accent + '"></i></span>' +
+        '<span class="nm">' + esc(p.name) + '</span><span class="micro ds">' + esc(p.desc) + '</span></span></button>';
+    };
+    var palCards = store.PALS.map(palCard).join('') + (S.custom ? palCard(Object.assign({ id: 'custom' }, S.custom)) +
+      '<p class="custom-note">Custom palettes are set up by Saora. <a href="mailto:info@saora.co?subject=My%20site%20colours">Email us</a> to adjust.</p>' : '');
+    $('#main').innerHTML =
+      '<div class="ap-wrap"><div>' +
+      '<div class="head ap-intro"><span class="micro">How your site is dressed</span><h1>Appearance</h1><p class="lede">Every combination is designed by Saora.</p></div>' +
+      '<div class="mob-only">' + preview + '</div>' +
+      '<section class="ap-sec" aria-labelledby="tyH"><h2 class="micro" id="tyH">Type</h2><div class="cards2">' + typeCards + '</div></section>' +
+      '<section class="ap-sec" aria-labelledby="paH"><h2 class="micro" id="paH">Palette</h2><div class="cards2">' + palCards + '</div></section>' +
+      '<p class="ap-foot">Choose one of each. Nothing changes on your site until you publish.</p>' +
+      '</div><div class="pv-col desk-only" style="display:' + (isDesktop() ? 'block' : 'none') + '">' + preview + '</div></div>';
+    var setAp = function (p) {
+      var before = Object.assign({}, S.appearance); Object.assign(S.appearance, p);
+      renderAppearance(); renderPubbar();
+      store.setAppearance(p).catch(function () { S.appearance = before; saveFailed(); renderAppearance(); renderPubbar(); });
+    };
+    $$('[data-pair]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pair: b.dataset.pair }); $('[data-pair="' + b.dataset.pair + '"]').focus(); }); });
+    $$('[data-pal]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pal: b.dataset.pal }); $('[data-pal="' + b.dataset.pal + '"]').focus(); }); });
+  }
+
+  /* ---------- Publish ---------- */
+  var pubT;
+  function renderPubbar() {
+    var bar = $('#pubbar');
+    if (location.hash.indexOf('#add') === 0) { bar.hidden = true; return; }
+    if (pub === 'publishing') {
+      bar.hidden = false; bar.classList.remove('leaving');
+      bar.innerHTML = '<span class="progress" aria-hidden="true"></span><div class="txt" role="status"><span class="micro">Publishing</span><span class="line">Publishing… your site updates in about a minute</span></div>' +
+        '<button type="button" class="btn fill" disabled>Publish</button>';
+      return;
+    }
+    if (pub === 'published') {
+      bar.hidden = false;
+      bar.innerHTML = '<div class="done" role="status">' + I.check + 'Live on your site</div><a class="textbtn" href="' + esc(S.siteUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">View your site ↗</a>';
+      return;
+    }
+    var p = store.pending(S);
+    if (!p.length) { bar.hidden = true; return; }
+    var apOnly = p.length === 1 && p[0] === 'new appearance';
+    bar.hidden = false; bar.classList.remove('leaving');
+    bar.innerHTML = '<div class="txt"><span class="micro">' + (apOnly ? 'New appearance · not yet live' : 'Waiting to publish') + '</span><span class="line">' + esc(p.join(' · ')) + '</span></div>' +
+      '<div class="acts"><button type="button" class="textbtn" id="bPreview">Preview</button><button type="button" class="btn fill" id="bPublish">Publish</button></div>';
+    $('#bPreview').addEventListener('click', openPreview);
+    $('#bPublish').addEventListener('click', doPublish);
+  }
+  function doPublish() {
+    pub = 'publishing'; renderPubbar();
+    store.publish().then(function (fresh) {
+      S = fresh; pub = 'published'; route();
+      clearTimeout(pubT);
+      pubT = setTimeout(function () {
+        var bar = $('#pubbar'); bar.classList.add('leaving');
+        setTimeout(function () { pub = 'idle'; renderPubbar(); }, 400);
+      }, 4000);
+    }).catch(function () { pub = 'idle'; renderPubbar(); toast('Couldn’t publish just now. Your changes are safe; try again in a minute.'); });
+  }
+  function openPreview() {
+    var m = $('#modal'), C = palOf(S.appearance.pal);
+    m.innerHTML = '<div class="wall-bar"><span class="micro" style="color:var(--muted)">Preview · how your site will look</span><button type="button" class="iconbtn" id="mClose" aria-label="Close preview">' + I.x + '</button></div>' + siteHtml('wall-site');
+    m.style.background = C.bg; m.hidden = false; document.body.style.overflow = 'hidden';
+    $('#mClose').addEventListener('click', closeModal); $('#mClose').focus();
+  }
+  function closeModal() { var m = $('#modal'); if (m.hidden) return; m.hidden = true; if ($('#drawer').hidden) document.body.style.overflow = ''; var b = $('#bPreview'); if (b) b.focus(); }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!$('#modal').hidden) closeModal();
+    else if (!$('#drawer').hidden) closeToWorks();
+  });
+
+  /* ---------- boot ---------- */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function reload() { return store.load().then(function (s) { S = s; route(); }); }
+  var mq = matchMedia('(min-width: 1080px)'), wasDesk = mq.matches;
+  addEventListener('resize', function () { if (mq.matches !== wasDesk) { wasDesk = mq.matches; route(); } });
+  store.load().then(function (s) {
+    S = s;
+    $('#viewSite').href = S.siteUrl;
+    route();
+  });
+  window.SaoraStudio = { reset: function () { store.reset(); localStorage.removeItem('saora-studio-ui'); location.hash = '#works'; location.reload(); } };
+})();
