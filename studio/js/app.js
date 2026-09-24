@@ -47,8 +47,6 @@
     var p = h.split('/');
     var page = p[0];
     document.body.classList.toggle('add-mode', page === 'add');
-    document.documentElement.dataset.theme = page === 'appearance' ? 'dark' : 'light';
-    $('meta[name="theme-color"]').setAttribute('content', page === 'appearance' ? '#0f0f0e' : '#f5f2ec');
     $$('.tab').forEach(function (t) {
       var on = t.dataset.tab === (page === 'appearance' ? 'appearance' : 'works');
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
@@ -545,7 +543,7 @@
     if (!p.length) { bar.hidden = true; return; }
     var apOnly = p.length === 1 && p[0] === 'new appearance';
     bar.hidden = false; bar.classList.remove('leaving');
-    bar.innerHTML = '<div class="txt"><span class="micro">' + (apOnly ? 'New appearance · not yet live' : 'Waiting to publish') + '</span><span class="line">' + esc(p.join(' · ')) + '</span></div>' +
+    bar.innerHTML = '<div class="txt"><span class="micro">' + (apOnly ? 'New appearance · not yet live' : 'Waiting to publish') + '</span><span class="line">' + esc(apOnly ? pairOf(S.appearance.pair).name + ' type on ' + palOf(S.appearance.pal).name : p.join(' · ')) + '</span></div>' +
       '<div class="acts"><button type="button" class="textbtn" id="bPreview">Preview</button><button type="button" class="btn fill" id="bPublish">Publish</button></div>';
     $('#bPreview').addEventListener('click', openPreview);
     $('#bPublish').addEventListener('click', doPublish);
