@@ -3,8 +3,8 @@
  *
  * `works.json` is generated from her Google Sheet's Works tab (order = row
  * order = display order). This module only joins each entry with its image
- * file and derives the slug. To update the site: re-export the sheet,
- * regenerate works.json, rebuild.
+ * file and derives the slug. `npm run sync` (scripts/sync-sheet.mjs) rewrites
+ * works.json from the sheet; Netlify runs it on every build.
  */
 import type { ImageMetadata } from 'astro';
 import worksData from './works.json';
@@ -65,25 +65,26 @@ let cache: Artwork[] | null = null;
 export async function getArtworks(): Promise<Artwork[]> {
   if (cache) return cache;
   const slugs = new Set<string>();
-  cache = (worksData as RawWork[]).map((w, i) => {
+  cache = [];
+  for (const w of worksData as RawWork[]) {
     const image = imageByName[w.filename];
+    // A row whose photo hasn't arrived yet is left off the site, not a failed build.
     if (!image) {
-      throw new Error(
-        `Artwork "${w.title}" references missing image file: ${w.filename}`
-      );
+      console.warn(`[artworks] skipping "${w.title}": no image file "${w.filename}"`);
+      continue;
     }
     let slug = slugify(w.title);
     while (slugs.has(slug)) slug = `${slug}-2`;
     slugs.add(slug);
-    return {
+    cache.push({
       ...w,
       status: w.status as ArtworkStatus,
       year: w.year,
       slug,
-      order: i,
+      order: cache.length,
       image,
-    };
-  });
+    });
+  }
   return cache;
 }
 

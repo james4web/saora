@@ -1,11 +1,13 @@
 /**
  * Series (bodies of work) — Adele Mohsenin.
- * SERIES order/intros come from her Google Sheet's Series tab.
+ * SERIES order/intros come from her Google Sheet's Series tab (series.json,
+ * written by scripts/sync-sheet.mjs).
  * Works carry their seriesSlug in works.json; anything untagged
  * lands in the automatic "Other works" group.
  */
 import type { Artwork } from './artworks';
 import { t } from '../i18n';
+import seriesData from './series.json';
 
 export interface SeriesMeta {
   slug: string;
@@ -20,22 +22,7 @@ export interface Series extends SeriesMeta {
   coverWork: Artwork;
 }
 
-export const SERIES: SeriesMeta[] = [
-  {
-    slug: 'portraits',
-    title: 'Portraits',
-    intro:
-      'From rich, evocative oil paintings to delicate watercolors accented with gold leaf, I blend classical artistry with deep emotional resonance. Each custom portrait I paint is a unique, heartfelt celebration of your loved ones, your pets, and the moments that connect them.',
-    cover: 'Alejandra-II.avif',
-  },
-  {
-    slug: 'landscapes',
-    title: 'Landscapes',
-    intro:
-      'In my landscape work, I explore the dynamic relationship between nature, architecture, and open skies. Through rich oil textures and sweeping brushstrokes, I aim to capture the breathtaking beauty of the world around us and the quiet moments that take our breath away.',
-    cover: 'Two-boats.avif',
-  },
-];
+export const SERIES: SeriesMeta[] = seriesData as SeriesMeta[];
 
 function yearsLabel(works: Artwork[]): string {
   const years = works.map((w) => w.year).filter((y): y is number => y !== null);

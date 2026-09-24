@@ -47,8 +47,9 @@ Add `?fail=upload` to the URL to see the upload-failed state.
 
 ## Build plan
 1. ✅ Front end to the design, data behind `store.js`.
-2. Publishing foundation: client sites build on Netlify from their Google Sheet, triggered by a build hook
-   (also removes James's manual redeploys).
+2. 🟡 Publishing foundation: client sites build on Netlify from their Google Sheet, triggered by a build hook
+   (also removes James's manual redeploys). Code done for Adele (Sep 2026): `clients/adele/scripts/sync-sheet.mjs`,
+   `netlify.toml`, sheet button in `docs/sheet-publishing/`. Waiting on: sheet shared + Netlify linked to GitHub.
 3. Back end: Netlify Functions read/write the sheet + Drive (service account), magic-link sign-in (email via
    Resend), server-side photo processing (sharp), Publish → build hook. Needs from James: Google Cloud service
    account, Resend account.
