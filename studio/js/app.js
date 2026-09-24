@@ -500,8 +500,8 @@
       var on = p.id === S.appearance.pal;
       return '<button type="button" class="opt pal' + (p.id === 'custom' ? ' custom' : '') + '" data-pal="' + p.id + '" aria-pressed="' + on + '">' +
         '<span class="micro tag">' + tagFor(on, p.id === L.pal) + '</span>' +
-        '<span class="wall" style="background:' + p.bg + '"><i style="border-color:' + p.muted + '"></i><i style="border-color:' + p.muted + '"></i></span>' +
-        '<span class="body"><span class="dots"><i style="background:' + p.bg + '"></i><i style="background:' + p.ink + '"></i><i style="background:' + p.accent + '"></i></span>' +
+        '<span class="strip" aria-hidden="true"><i style="background:' + p.bg + '"></i><i style="background:' + p.ink + '"></i><i style="background:' + p.accent + '"></i></span>' +
+        '<span class="body">' +
         '<span class="nm">' + esc(p.name) + '</span><span class="micro ds">' + esc(p.desc) + '</span></span></button>';
     };
     var palCards = store.PALS.map(palCard).join('') + (S.custom ? palCard(Object.assign({ id: 'custom' }, S.custom)) +

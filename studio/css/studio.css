@@ -373,15 +373,13 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .opt.type .aa { font-size: 46px; line-height: 1; }
 .opt.type .nm { font-size: 15px; }
 .opt.type .fn { color: var(--faint); line-height: 1.4; }
-.opt.pal .wall { height: 86px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-.opt.pal .wall i { display: block; border: 1px solid; }
-.opt.pal .wall i:first-child { width: 26px; height: 34px; }
-.opt.pal .wall i:last-child { width: 34px; height: 26px; }
+/* Palette = its colours as one flush strip: walls, text, accent. */
+.opt.pal .strip { height: 86px; display: flex; }
+.opt.pal .strip i { flex: 1; }
+.opt.pal .strip i:first-child { flex: 2; } /* the wall colour is half the strip */
 .opt.pal .tag:empty { display: none; }
 .opt.pal .tag { position: absolute; top: 10px; right: 10px; padding: 3px 6px; background: color-mix(in srgb, var(--bg) 85%, transparent); }
 .opt.pal .body { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 14px; }
-.opt.pal .dots { display: flex; gap: 6px; }
-.opt.pal .dots i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--line-strong); }
 .opt.pal .nm { font-size: 15px; }
 .opt.pal .ds { color: var(--faint); }
 .opt.custom { grid-column: 1 / -1; }
