@@ -5,13 +5,13 @@
 :root,
 [data-theme='light'] {
   --bg: #f5f5f5;
-  --raised: #ebe7df;
-  --raised-2: #e3ded3;
+  --raised: #ebebeb;
+  --raised-2: #e2e2e2;
   --ink: #1d1c19;
   --muted: #5c574e;
   --faint: #6e685d;
-  --line: #e0dbd1;
-  --line-strong: #cbc4b6;
+  --line: #e0e0e0;
+  --line-strong: #cacaca;
   --brass: #c9a24d;
   --brass-text: #86651f;
   --on-brass: #16140f;
