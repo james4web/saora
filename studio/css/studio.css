@@ -4,7 +4,7 @@
 
 :root,
 [data-theme='light'] {
-  --bg: #f5f2ec;
+  --bg: #e5e5e5;
   --raised: #ebe7df;
   --raised-2: #e3ded3;
   --ink: #1d1c19;
@@ -212,7 +212,7 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 /* ---------- publish bar ---------- */
 .pubbar {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  background: var(--raised); border-top: 1px solid var(--line);
+  background: #e5e5e5; border-top: 1px solid var(--line-strong);
   padding: 14px 20px calc(18px + env(safe-area-inset-bottom));
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   transition: transform 0.35s ease, opacity 0.35s;
