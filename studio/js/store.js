@@ -52,6 +52,10 @@
     var appearance = { pair: 'reading-room', pal: 'custom' };
     var studio = {
       artist: 'Adele',
+      artistFull: 'Adele Mohsenin',
+      location: 'Painter · Valencia',
+      statement: 'Portraits, Persian miniatures and landscapes, painted in Valencia.',
+      bio: 'Born in Tehran and trained in Persian miniature, Adele paints portraits and landscapes that blend Persian and Spanish influences.',
       siteUrl: 'https://adele-mohsenin.com',
       works: works,
       appearance: appearance,
@@ -77,7 +81,14 @@
     try { localStorage.setItem(KEY, JSON.stringify(state)); return true; }
     catch (e) { return false; } // quota — photos are data URLs in the local version
   }
-  function ensure() { if (!state) state = read() || seed(); return state; }
+  function ensure() {
+    if (!state) {
+      state = read() || seed();
+      var d = seed(); // fill fields added after a studio was first saved on this device
+      ['artistFull', 'location', 'statement', 'bio'].forEach(function (k) { if (state[k] === undefined) state[k] = d[k]; });
+    }
+    return state;
+  }
   function find(id) { var s = ensure(); for (var i = 0; i < s.works.length; i++) if (s.works[i].id === id) return s.works[i]; return null; }
   function ok(v) { return Promise.resolve(v === undefined ? clone(state) : v); }
   function fail(msg) { return Promise.reject(new Error(msg)); }

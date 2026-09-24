@@ -457,17 +457,32 @@
   function palOf(id) { return palettes().filter(function (p) { return p.id === id; })[0] || store.PALS[0]; }
   function tagFor(on, isLive) { return on ? 'Selected' : isLive ? 'On your site' : ''; }
 
-  function siteHtml(cls, n) {
+  /* A miniature of the artist's real home page: nav, statement hero with a featured work, a tight grid of
+     works with captions and prices, an about line and a button. Enough type sizes (display, heading, body,
+     caption, label) and colour roles (wall, ink, muted, accent, rule) to actually judge a combination.
+     Sizes scale with the box it sits in (container query units), so the same markup serves the
+     side panel, the phone and the full-screen Preview. */
+  function siteHtml(cls) {
     var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal);
-    var works = S.works.filter(function (x) { return !x.hidden; }).slice(0, n || 99);
-    return '<div class="pv-site ' + (cls || '') + '" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + '">' +
-      '<div class="pv-nav"><span class="n" style="font-family:' + P.head + ';font-weight:' + P.w + '">' + esc(S.artist) + '</span>' +
-      '<span class="l" style="color:' + C.muted + '"><span>Works</span><span>Exhibitions</span><span>About</span></span></div>' +
-      '<h2 style="font-family:' + P.head + ';font-weight:' + P.w + '">Recent works</h2>' +
-      '<div class="pv-works">' + works.map(function (x) {
-        return '<div class="w"><div class="im"><img src="' + esc(x.img) + '" alt="' + esc(x.title) + '"></div><span class="c" style="color:' + C.muted + '">' + esc(x.title) + (x.sold ? ' · Sold' : '') + '</span></div>';
+    var works = S.works.filter(function (x) { return !x.hidden; });
+    var hero = works[0], grid = works.slice(1, 9);
+    var head = 'font-family:' + P.head + ';font-weight:' + P.w;
+    var rule = 'color-mix(in srgb, ' + C.ink + ' 14%, transparent)';
+    var price = function (x) { return x.sold ? '<span class="sd" style="background:' + C.accent + '"></span>Sold' : eur(x.price); };
+    return '<div class="pv-site ' + (cls || '') + '" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + ';--rule:' + rule + ';--muted:' + C.muted + ';--acc:' + C.accent + '">' +
+      '<div class="pv-nav"><span class="n" style="' + head + '">' + esc(S.artistFull || S.artist) + '</span>' +
+      '<span class="l"><span class="on">Works</span><span>Exhibitions</span><span>About</span><span>Contact</span></span></div>' +
+      (hero ? '<div class="pv-hero"><div class="tx"><span class="lab" style="color:' + C.accent + '">' + esc(S.location || 'Paintings') + '</span>' +
+        '<h2 style="' + head + '">' + esc(S.statement || 'Paintings from the studio.') + '</h2>' +
+        '<p>' + esc(S.bio || '') + '</p>' +
+        '<span class="cta"><span class="btn-f" style="background:' + C.accent + ';color:' + C.bg + '">View the works</span><span class="lnk">About the artist</span></span></div>' +
+        '<figure class="fe"><img src="' + esc(hero.img) + '" alt=""><figcaption><span style="' + head + '">' + esc(hero.title) + '</span><span class="mu">' + esc([hero.medium, hero.year].filter(Boolean).join(', ')) + '</span></figcaption></figure></div>' : '') +
+      '<div class="pv-sec"><span class="h3" style="' + head + '">Recent works</span><span class="all">See all ' + works.length + ' →</span></div>' +
+      '<div class="pv-works">' + grid.map(function (x) {
+        return '<div class="w"><div class="im"><img src="' + esc(x.img) + '" alt="" loading="lazy"></div>' +
+          '<span class="t" style="' + head + '">' + esc(x.title) + '</span><span class="mu">' + esc(x.medium || '') + '</span><span class="pr">' + price(x) + '</span></div>';
       }).join('') + '</div>' +
-      '<div class="pv-foot" style="color:' + C.muted + '"><span>' + esc(S.artist) + ' · paintings</span><span class="enq" style="color:' + C.accent + '">Enquire</span></div></div>';
+      '<div class="pv-foot"><span>© ' + esc(S.artistFull || S.artist) + '</span><span class="enq">Enquire about a work</span></div></div>';
   }
 
   function renderAppearance() {
@@ -475,7 +490,7 @@
     var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal), L = S.live.appearance;
     var summary = P.name + ' type on ' + C.name;
     var preview = '<div class="pv-head"><span class="micro">Your site, previewed</span><span class="sum">' + esc(summary) + '</span></div>' +
-      '<div class="pv"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div>' + siteHtml('', isDesktop() ? 3 : 3) + '</div>';
+      '<div class="pv"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div>' + siteHtml('') + '</div>';
     var typeCards = store.PAIRS.map(function (t) {
       var on = t.id === S.appearance.pair;
       return '<button type="button" class="opt type" data-pair="' + t.id + '" aria-pressed="' + on + '">' +
