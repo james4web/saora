@@ -249,14 +249,15 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .dimg-acts .ico { width: 18px; height: 18px; color: var(--muted); }
 .fields { padding: 6px 20px 0; }
 .frow { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-.frow.top { align-items: flex-start; padding: 14px 0; }
+.frow.tall { align-items: flex-start; padding: 14px 0; }
 .frow label, .frow .flab { width: 92px; flex: none; color: var(--muted); }
-.frow.top label { padding-top: 3px; }
+.frow.tall label { padding-top: 3px; }
 .frow input, .frow select, .frow textarea { flex: 1; min-width: 0; background: none; border: 0; padding: 0; outline: none; color: var(--ink); }
 .frow input { height: 40px; font-size: 15px; }
 .frow input.title { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; }
 .frow input:focus-visible, .frow select:focus-visible, .frow textarea:focus-visible { outline: none; box-shadow: 0 1px 0 var(--brass); }
-.frow textarea { resize: none; font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 15px; line-height: 1.5; color: var(--muted); min-height: 3em; }
+.frow textarea { resize: none; font-size: 15px; line-height: 1.5; min-height: 3em; padding-top: 2px; }
+.frow input::placeholder, .frow textarea::placeholder { color: var(--faint); opacity: 1; }
 .money { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .money .box { display: flex; align-items: center; gap: 6px; height: 40px; border-bottom: 1px solid var(--line-strong); }
 .money.changed .box { border-bottom-color: var(--brass); }
@@ -352,7 +353,7 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .cam.drop-over .corners { border-color: #c9a24d; background: rgba(201,162,77,.16); }
 
 /* ---------- appearance ---------- */
-.ap-intro p.lede { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-size: 16px; color: var(--muted); }
+.ap-intro p.lede { font-size: 16px; line-height: 1.5; color: var(--muted); }
 .pv-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; }
 .pv-head .sum { font-size: 14px; color: var(--faint); text-align: right; }
 .pv { border: 1px solid var(--line-strong); }

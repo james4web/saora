@@ -242,7 +242,7 @@
       '<div class="box"><span class="cur" aria-hidden="true">€</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
       '<span class="was" id="f-was">' + wasLine(x) + '</span></div></div>' +
       '<div class="frow" id="seriesRow"><label class="micro" for="f-series">Series</label>' + seriesSelect(series, x.series) + '</div>' +
-      '<div class="frow top"><label class="micro" for="f-desc">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
+      '<div class="frow tall"><label class="micro" for="f-desc">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
       '<div class="soldrow"><div><div class="h">Mark as sold</div><div class="n" id="soldNote">' + soldNote(x) + '</div></div>' +
       '<button type="button" class="switch" role="switch" id="dSold" aria-checked="' + x.sold + '" aria-label="Mark as sold"><span class="track"><span class="knob"></span></span></button></div>' +
       '<div class="danger-zone"><div class="acts">' +
