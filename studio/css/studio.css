@@ -110,7 +110,7 @@ button { cursor: pointer; }
 .tabs { grid-area: tabs; display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin: 0 -20px; padding: 0 20px; }
 .tab {
   display: flex; align-items: center; height: 46px; font-size: 15px; text-decoration: none;
-  color: var(--muted); border-bottom: 1px solid transparent; margin-bottom: -1px;
+  color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px;
 }
 .tab[aria-current='page'] { color: var(--ink); border-bottom-color: var(--brass); }
 .desk-only { display: none; }
