@@ -6,6 +6,15 @@ Design canvas (current): https://claude.ai/artifact/Mfzo2ynShQQ5wzzj5fHbhb
 
 **Status: private build, not released.** Phase 1 (front end to the design) done Sep 2026. Plan below.
 
+## Online preview
+https://saora-studio.netlify.app — Netlify site `saora-studio` (`bd7543bc-1059-49e3-995d-9c3af4f78d64`). Unlinked, `noindex` (meta + `_headers`).
+Data lives in each visitor's own browser (localStorage), so nothing anyone does there reaches a real site.
+Deploy (from a clean copy, so this README isn't served):
+
+```
+D=$(mktemp -d) && rsync -a --exclude README.md --exclude .netlify ./studio/ "$D"/ && netlify deploy --dir="$D" --prod --no-build --site bd7543bc-1059-49e3-995d-9c3af4f78d64
+```
+
 ## Run it
 No build step. The `saora-lab` launch config serves `saora/` on :3468, so the Studio is at
 `http://localhost:3468/studio/`. `SaoraStudio.reset()` in the console restores the sample data (Adele's works).
