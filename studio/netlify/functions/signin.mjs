@@ -19,16 +19,30 @@ async function siteByEmail(email) {
   return null;
 }
 
-async function sendLink(to, name, link) {
+const MAIL = {
+  en: (first, min) => ({
+    subject: 'Your Saora Studio sign-in link', lead: `Hello${first ? ' ' + first : ''},`,
+    body: `Here is your link to Saora Studio. It works once, for the next ${min} minutes.`, button: 'Open my studio',
+    foot: "If you didn't ask for it, you can ignore this email.",
+  }),
+  es: (first, min) => ({
+    subject: 'Tu enlace para entrar en Saora Studio', lead: `Hola${first ? ' ' + first : ''}:`,
+    body: `Aquí tienes tu enlace a Saora Studio. Funciona una vez, durante los próximos ${min} minutos.`, button: 'Abrir mi estudio',
+    foot: 'Si no lo has pedido, puedes ignorar este correo.',
+  }),
+};
+
+async function sendLink(to, name, link, lang) {
+  const m = (MAIL[lang] || MAIL.en)(name ? name.split(' ')[0] : '', LINK_MINUTES);
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: process.env.SAORA_MAIL_FROM,
       to: [to],
-      subject: 'Your Saora Studio sign-in link',
-      text: `Hello${name ? ' ' + name.split(' ')[0] : ''},\n\nHere is your link to Saora Studio. It works once, for the next ${LINK_MINUTES} minutes:\n\n${link}\n\nIf you didn't ask for it, you can ignore this email.\n\nSaora`,
-      html: `<p>Hello${name ? ' ' + name.split(' ')[0] : ''},</p><p>Here is your link to Saora Studio. It works once, for the next ${LINK_MINUTES} minutes.</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#1d1c19;color:#f5f5f5;text-decoration:none;border-radius:2px">Open my studio</a></p><p style="color:#6e685d">If you didn't ask for it, you can ignore this email.</p>`,
+      subject: m.subject,
+      text: `${m.lead}\n\n${m.body}\n\n${link}\n\n${m.foot}\n\nSaora`,
+      html: `<p>${m.lead}</p><p>${m.body}</p><p><a href="${link}" style="display:inline-block;padding:12px 20px;background:#1d1c19;color:#f5f5f5;text-decoration:none;border-radius:2px">${m.button}</a></p><p style="color:#6e685d">${m.foot}</p>`,
     }),
   });
   return r.ok;
@@ -70,7 +84,8 @@ export default async (req) => {
     const token = newToken();
     await limits.setJSON(sha(token), { site: site.id, expires: new Date(Date.now() + LINK_MINUTES * 6e4).toISOString() });
     const origin = new URL(req.url).origin;
-    await sendLink(email, site.name, `${origin}/?signin=${token}`);
+    const doc = await store('studios').get(site.id, { type: 'json' });
+    await sendLink(email, site.name, `${origin}/?signin=${token}`, doc?.uiLang || body.lang);
   }
   return json({ ok: true });
 };

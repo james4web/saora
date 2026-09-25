@@ -86,7 +86,7 @@ if (!hook) hook = netlify('createSiteBuildHook', { site_id: conf.netlify, body: 
 step('build hook ready');
 
 // 6. Studio
-await studio('PUT', '/api/admin/site', { id: conf.studio || id, name: conf.artist.name, url: conf.url, hook: hook.url, ...(email ? { email } : {}) });
+await studio('PUT', '/api/admin/site', { id: conf.studio || id, name: conf.artist.name, url: conf.url, hook: hook.url, lang: conf.language, ...(email ? { email } : {}) });
 let exists = true;
 try { await studio('GET', '/api/studio', undefined, conf.studio || id); } catch { exists = false; }
 if (!exists) {

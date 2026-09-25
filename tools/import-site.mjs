@@ -46,7 +46,7 @@ const A = cfg.artist, T = cfg.theme || {};
 const ig = (A.social || []).map((s) => s.url).find((u) => /instagram\.com\//.test(u));
 const custom = T.colors ? { name: 'Your colours', desc: 'Designed for you', bg: T.colors.paper, ink: T.colors.ink, muted: T.colors['ink-muted'], accent: T.accent } : null;
 const pairFor = { classic: 'reading-room', modern: 'white-cube', editorial: 'print-room' };
-await studio('PUT', '/api/admin/site', { id: a.site, name: A.name, url: cfg.url || '', ...(a.email ? { email: a.email } : {}) });
+await studio('PUT', '/api/admin/site', { id: a.site, name: A.name, url: cfg.url || '', lang: cfg.language === 'es' ? 'es' : 'en', ...(a.email ? { email: a.email } : {}) });
 await studio('PUT', '/api/studio', { init: {
   artist: A.name.split(' ')[0], artistFull: A.name, location: A.location || '',
   statement: A.statement || '', bio: (A.aboutLong || [A.bio]).filter(Boolean).join('\n\n'),

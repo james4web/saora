@@ -1,6 +1,6 @@
 /* Saora's own admin API (admin key only; used by tools/*.mjs, never by the artist app).
    GET  /api/admin/sites                  → every artist record, with how many sign-in keys each has
-   PUT  /api/admin/site   {id, name, url, hook, email}  → create or update an artist record
+   PUT  /api/admin/site   {id, name, url, hook, email, lang}  → create or update an artist record (lang = the site's language)
    POST /api/admin/key    {site, label}   → a new private sign-in link key (shown once, only its hash is kept)
    POST /api/admin/revoke {site}          → switch off every link and session for that artist
    GET  /api/admin/history?site=<id>      → published versions and hourly backups kept for that artist
@@ -43,6 +43,7 @@ export default async (req) => {
       url: str(body.url ?? prev.url, 300),
       hook: str(body.hook ?? prev.hook, 300),
       email,
+      lang: (body.lang ?? prev.lang) === 'es' ? 'es' : 'en', // the site's language
       updatedAt: new Date().toISOString(),
     };
     await store('sites').setJSON(id, rec);

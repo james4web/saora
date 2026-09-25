@@ -107,6 +107,19 @@ button { cursor: pointer; }
 .top-right { grid-area: right; display: flex; align-items: center; gap: 20px; }
 .viewsite { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; color: var(--muted); text-decoration: none; }
 .viewsite:hover { color: var(--ink); }
+/* Studio language: EN · ES */
+.langsw { display: inline-flex; align-items: center; gap: 2px; }
+.langsw button { min-width: 36px; min-height: 44px; padding: 0 6px; border: 0; background: none; font-size: 12px; letter-spacing: 0.08em; color: var(--faint); }
+.langsw button[aria-pressed='true'] { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--brass); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.langsw button:hover { color: var(--ink); }
+.viewsite { white-space: nowrap; }
+@media (max-width: 420px) {
+  .top-right { gap: 10px; }
+  .langsw button { min-width: 30px; padding: 0 4px; }
+}
+/* Very narrow phones: just the language you can switch to */
+@media (max-width: 380px) { .langsw button[aria-pressed='true'] { display: none; } }
+.lang-nudge { margin: 12px 0 0; padding: 10px 14px; border-left: 2px solid var(--brass); background: var(--raised); font-size: 14px; line-height: 1.5; color: var(--ink); }
 .tabs { grid-area: tabs; display: flex; gap: 28px; border-bottom: 1px solid var(--line); margin: 0 -20px; padding: 0 20px; }
 .tab {
   display: flex; align-items: center; height: 46px; font-size: 15px; text-decoration: none;

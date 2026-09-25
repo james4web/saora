@@ -13,7 +13,11 @@ export default async (req) => {
   const docs = store('studios');
   const doc = await docs.get(site, { type: 'json' });
 
-  if (req.method === 'GET') return doc ? json({ ...doc, rev: doc.rev || 1 }) : json({ error: 'no-studio' }, 404);
+  if (req.method === 'GET') {
+    if (!doc) return json({ error: 'no-studio' }, 404);
+    const { lang } = await siteSettings(site); // the site's language (Saora sets it), separate from the Studio's
+    return json({ ...doc, rev: doc.rev || 1, siteLang: lang === 'es' ? 'es' : 'en' });
+  }
   if (req.method !== 'PUT') return json({ error: 'method' }, 405);
 
   let body;
@@ -53,6 +57,7 @@ export default async (req) => {
     doc.works = cleanWorks(body.works, site);
     doc.appearance = cleanAppearance(body.appearance, doc);
     if (body.about) Object.assign(doc, cleanAbout(body.about, doc));
+    if (body.uiLang === 'en' || body.uiLang === 'es') doc.uiLang = body.uiLang; // the artist's Studio language
     doc.rev = rev + 1;
   } catch (e) {
     return json({ error: e.message }, 400);

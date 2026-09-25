@@ -16,7 +16,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function eur(n) { return '€' + Number(n || 0).toLocaleString('en-IE', { maximumFractionDigits: 0 }); }
+  function eur(n) { return window.SaoraI18n ? SaoraI18n.money(n) : '€' + Number(n || 0).toLocaleString('en-IE', { maximumFractionDigits: 0 }); }
   function num(v) { return Number(String(v).replace(/[^\d.]/g, '')) || 0; }
   function byId(id) { for (var i = 0; i < S.works.length; i++) if (S.works[i].id === id) return S.works[i]; return null; }
   function isDesktop() { return matchMedia('(min-width: 1080px)').matches; }
@@ -80,6 +80,13 @@
   function go(hash) { if (location.hash === hash) route(); else location.hash = hash; }
   function closeToWorks() { go('#works'); }
 
+  /* When the Studio and the site speak different languages, say which language the site's words are in. */
+  function langNudge() {
+    var site = (S && S.siteLang) || 'en', ui = window.SaoraI18n ? SaoraI18n.lang : 'en';
+    if (site === ui) return '';
+    return '<p class="lang-nudge">' + (site === 'es' ? 'Your site is in Spanish, so write these words in Spanish.' : 'Your site is in English, so write these words in English.') + '</p>';
+  }
+
   /* ---------- Works ---------- */
   function countLine() { var n = S.works.length; return esc(S.artist) + ' · ' + n + (n === 1 ? ' work' : ' works'); }
 
@@ -119,7 +126,7 @@
       return '<div class="card' + cls(x) + '" data-id="' + esc(x.id) + '">' +
         '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' +
         '<span class="frame"><img src="' + esc(x.thumb || x.img) + '" alt="' + alt(x) + '" loading="lazy"></span>' +
-        '<span class="cap"><span class="t">' + esc(x.title) + '</span><span class="m"><span>' + (x.nfs ? 'Not for sale' : eur(x.price)) + '</span>' + statusHtml(x) + '</span></span>' +
+        '<span class="cap"><span class="t" translate="no">' + esc(x.title) + '</span><span class="m"><span>' + (x.nfs ? 'Not for sale' : eur(x.price)) + '</span>' + statusHtml(x) + '</span></span>' +
         '</button>' +
         '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
         '<span class="grip-hint micro" aria-hidden="true">Drag to rehang</span>' +
@@ -134,7 +141,7 @@
         var sub = [x.year, x.series].filter(Boolean).join(' · ');
         var st = x.hidden ? '<span class="micro">Hidden</span>' : x.draft ? '<span class="micro tag-draft">Draft</span>' : x.sold ? '<span class="sold">Sold</span>' : x.nfs ? '<span class="st">Not for sale</span>' : '<span class="st">Available</span>';
         var inner = '<span class="mini"><img src="' + esc(x.thumb || x.img) + '" alt="" loading="lazy"></span>' +
-          '<span class="rmain"><span class="rt">' + esc(x.title) + '</span><span class="micro">' + esc(sub) + '</span></span>';
+          '<span class="rmain"><span class="rt" translate="no">' + esc(x.title) + '</span><span class="micro" translate="no">' + esc(sub) + '</span></span>';
         if (rehang) {
           return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '">' + inner +
             '<span class="micro moving-lbl" hidden>Moving</span>' +
@@ -279,7 +286,7 @@
       '<div class="dhandle"><span></span></div>' +
       '<div class="dhead"><span class="micro" id="drawerTitle">Work ' + idx + ' of ' + S.works.length + ' · ' + where + '</span>' +
       '<button type="button" class="iconbtn" id="dClose" aria-label="Close">' + I.x + '</button></div>' +
-      '<p class="dnote">Changes are kept as you go. Nothing goes live until you publish.</p>' +
+      '<p class="dnote">Changes are kept as you go. Nothing goes live until you publish.</p>' + langNudge() +
       '<div class="dimg"><img id="dImg" src="' + esc(x.img) + '" alt="' + alt(x) + '"></div>' +
       '<div class="dimg-acts"><button type="button" class="textbtn" id="dCrop">' + I.crop + 'Adjust crop</button><button type="button" class="textbtn" id="dReplace">' + I.camera + 'Replace photo</button></div>' +
       '<div class="fields">' +
@@ -291,7 +298,7 @@
       '<div class="box"><span class="cur" aria-hidden="true">€</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
       '<span class="was" id="f-was">' + wasLine(x) + '</span></div></div>' +
       '<div class="frow" id="seriesRow"><label class="micro" for="f-series">Series</label>' + seriesSelect(series, x.series) + '</div>' +
-      '<div class="frow tall"><label class="micro" for="f-desc">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
+      '<div class="frow tall"><label class="micro" for="f-desc" data-es="Descripción">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
       '<div class="soldrow"><div><div class="h">Mark as sold</div><div class="n" id="soldNote">' + soldNote(x) + '</div></div>' +
       '<button type="button" class="switch" role="switch" id="dSold" aria-checked="' + x.sold + '" aria-label="Mark as sold"><span class="track"><span class="knob"></span></span></button></div>' +
       '<div class="soldrow nfsrow"><div><div class="h">Not for sale</div><div class="n" id="nfsNote">' + nfsNote(x) + '</div></div>' +
@@ -367,7 +374,7 @@
   function soldNote(x) { return x.sold ? 'A red dot now sits beside it on your site' : 'Adds the red dot beside it on your site'; }
   function seriesSelect(list, cur, pre) {
     return '<div class="selwrap"><select id="' + (pre || 'f') + '-series"><option value=""' + (cur ? '' : ' selected') + '>No series</option>' +
-      list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') +
+      list.map(function (s) { return '<option translate="no"' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') +
       '<option value="__new">+ New series</option></select>' + I.chev + '</div>';
   }
   function wireSeries(d, x, patch, pre) {
@@ -471,7 +478,7 @@
       '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(3) + '<span style="width:44px"></span></div>' +
       '<form class="add-body" id="aForm" novalidate>' +
       '<div class="draftcard"><span class="mini"><img src="' + esc(add.url) + '" alt=""></span><div><span class="micro tag-draft">Draft</span><div class="n">Not on your site until<br>you publish.</div></div></div>' +
-      '<h1 style="margin-top:34px">Name it and price it</h1>' +
+      '<h1 style="margin-top:34px">Name it and price it</h1>' + langNudge() +
       '<div class="bigfields"><div class="bigfield"><label class="micro" for="aTitle">Title</label><input class="t" id="aTitle" placeholder="Untitled" autocomplete="off" value="' + esc(add.title || '') + '"></div>' +
       '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">€</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div></div>' +
       '<section class="add-more" aria-labelledby="aMoreH"><div class="more-head"><h2 class="micro" id="aMoreH">More details</h2><p>Optional. Add them now or any time later.</p></div>' +
@@ -480,7 +487,7 @@
       '<div class="frow has-chips"><label class="micro" for="a-medium">Medium</label><input id="a-medium" data-a="medium" autocomplete="off"' + (suggestions('medium').length ? '' : ' placeholder="Oil on canvas"') + ' value="' + esc(add.medium || '') + '">' + chipRow('medium') + '</div>' +
       '<div class="frow has-chips"><label class="micro" for="a-size">Size</label><input id="a-size" data-a="size" autocomplete="off"' + (suggestions('size').length ? '' : ' placeholder="80 × 100 cm"') + ' value="' + esc(add.size || '') + '">' + chipRow('size') + '</div>' +
       '<div class="frow"><label class="micro" for="a-series">Series</label>' + seriesSelect(store.series(), add.series || '', 'a') + '</div>' +
-      '<div class="frow tall"><label class="micro" for="a-desc">About</label><textarea id="a-desc" data-a="desc" rows="2" placeholder="A line or two about this work">' + esc(add.desc || '') + '</textarea></div>' +
+      '<div class="frow tall"><label class="micro" for="a-desc" data-es="Descripción">About</label><textarea id="a-desc" data-a="desc" rows="2" placeholder="A line or two about this work">' + esc(add.desc || '') + '</textarea></div>' +
       '</div></section>' +
       '<div class="add-foot add-save"><button type="submit" class="btn fill big" id="aSave">Save as draft</button></div></form></div>';
     $('#aBack').addEventListener('click', function () { add.step = 2; renderAdd(); });
@@ -631,8 +638,8 @@
   }
   function exLine(e) {
     var where = [e.venue, e.city].filter(Boolean).join(', ');
-    return '<span class="y">' + esc(e.year || '') + '</span><span class="tx"><span class="t">' + (esc(e.title) || '<span class="ph">Untitled show</span>') + '</span>' +
-      '<span class="m">' + esc([where, e.type === 'solo' ? 'Solo' : 'Group'].filter(Boolean).join(' · ')) + '</span></span>';
+    return '<span class="y">' + esc(e.year || '') + '</span><span class="tx"><span class="t"' + (e.title ? ' translate="no">' + esc(e.title) : '><span class="ph">Untitled show</span>') + '</span>' +
+      '<span class="m">' + (where ? '<span translate="no">' + esc(where) + '</span> · ' : '') + (e.type === 'solo' ? 'Solo' : 'Group') + '</span></span>';
   }
   function exHtml() {
     var list = exList();
@@ -646,7 +653,7 @@
           row('Title', '<input id="ex-title" data-exf="title" autocomplete="off" value="' + esc(e.title) + '" placeholder="Name of the show">', 'ex-title') +
           row('Venue', '<input id="ex-venue" data-exf="venue" autocomplete="off" value="' + esc(e.venue) + '" placeholder="Gallery or space">', 'ex-venue') +
           row('City', '<input id="ex-city" data-exf="city" autocomplete="off" value="' + esc(e.city) + '">', 'ex-city') +
-          '<div class="frow"><span class="micro flab" id="exTypeL">Type</span><div class="crop-seg ex-type" role="group" aria-labelledby="exTypeL">' +
+          '<div class="frow"><span class="micro flab" id="exTypeL" data-es="Tipo">Type</span><div class="crop-seg ex-type" role="group" aria-labelledby="exTypeL">' +
           '<button type="button" data-type="solo" aria-pressed="' + (e.type === 'solo') + '">Solo show</button><button type="button" data-type="group" aria-pressed="' + (e.type !== 'solo') + '">Group show</button></div></div>' +
           '</div><div class="ex-acts" id="exActs"><button type="button" class="textbtn" id="exDone">Done</button><button type="button" class="textbtn danger" id="exRemove">Remove</button></div></div>' : '') +
         '</div>';
@@ -656,7 +663,7 @@
     var main = $('#main');
     main.innerHTML =
       '<div class="about-page"><div class="head"><span class="micro">Your words on your site</span><h1>About</h1>' +
-      '<p>Changes are kept as you go. Nothing goes live until you publish.</p></div>' +
+      '<p>Changes are kept as you go. Nothing goes live until you publish.</p>' + langNudge() + '</div>' +
       '<section class="ab-sec"><label class="micro" for="abStatement">Statement</label><p class="ab-hint" id="abStatementH">The line under your name on your homepage.</p>' +
       '<textarea class="ab-field ab-lead" id="abStatement" data-ab="statement" rows="2" maxlength="400" aria-describedby="abStatementH">' + esc(S.statement || '') + '</textarea></section>' +
       '<section class="ab-sec"><label class="micro" for="abBio">Bio</label><p class="ab-hint" id="abBioH">Your About page. Leave an empty line between paragraphs.</p>' +
@@ -764,27 +771,33 @@
      caption, label) and colour roles (wall, ink, muted, accent, rule) to actually judge a combination.
      Sizes scale with the box it sits in (container query units), so the same markup serves the
      side panel, the phone and the full-screen Preview. */
+  var SITE_WORDS = {
+    en: { works: 'Works', exhibitions: 'Exhibitions', about: 'About', contact: 'Contact', paintings: 'Paintings', fallback: 'Paintings from the studio.', view: 'View the works', artist: 'About the artist', recent: 'Recent works', all: 'See all', sold: 'Sold', enquire: 'Enquire about a work' },
+    es: { works: 'Obra', exhibitions: 'Exposiciones', about: 'Sobre', contact: 'Contacto', paintings: 'Pintura', fallback: 'Pintura desde el estudio.', view: 'Ver la obra', artist: 'Sobre la artista', recent: 'Obra reciente', all: 'Ver las', sold: 'Vendido', enquire: 'Consultar una obra' }
+  };
   function siteHtml(cls) {
     var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal);
+    var W = SITE_WORDS[S.siteLang === 'es' ? 'es' : 'en'];
     var works = S.works.filter(function (x) { return !x.hidden; });
     var hero = works[0], grid = works.slice(1, 9);
     var head = 'font-family:' + P.head + ';font-weight:' + P.w;
     var rule = 'color-mix(in srgb, ' + C.ink + ' 14%, transparent)';
-    var price = function (x) { return x.sold ? '<span class="sd" style="background:' + C.accent + '"></span>Sold' : eur(x.price); };
-    return '<div class="pv-site ' + (cls || '') + '" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + ';--rule:' + rule + ';--muted:' + C.muted + ';--acc:' + C.accent + '">' +
+    // Prices as the site shows them (the site's format, not the Studio's).
+    var price = function (x) { return x.sold ? '<span class="sd" style="background:' + C.accent + '"></span>' + W.sold : x.nfs ? '' : '€' + Number(x.price || 0).toLocaleString('en-US'); };
+    return '<div class="pv-site ' + (cls || '') + '" translate="no" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + ';--rule:' + rule + ';--muted:' + C.muted + ';--acc:' + C.accent + '">' +
       '<div class="pv-nav"><span class="n" style="' + head + '">' + esc(S.artistFull || S.artist) + '</span>' +
-      '<span class="l"><span class="on">Works</span><span>Exhibitions</span><span>About</span><span>Contact</span></span></div>' +
-      (hero ? '<div class="pv-hero"><div class="tx"><span class="lab" style="color:' + C.accent + '">' + esc(S.location || 'Paintings') + '</span>' +
-        '<h2 style="' + head + '">' + esc(S.statement || 'Paintings from the studio.') + '</h2>' +
+      '<span class="l"><span class="on">' + W.works + '</span><span>' + W.exhibitions + '</span><span>' + W.about + '</span><span>' + W.contact + '</span></span></div>' +
+      (hero ? '<div class="pv-hero"><div class="tx"><span class="lab" style="color:' + C.accent + '">' + esc(S.location || W.paintings) + '</span>' +
+        '<h2 style="' + head + '">' + esc(S.statement || W.fallback) + '</h2>' +
         '<p>' + esc(S.bio || '') + '</p>' +
-        '<span class="cta"><span class="btn-f" style="background:' + C.accent + ';color:' + C.bg + '">View the works</span><span class="lnk">About the artist</span></span></div>' +
+        '<span class="cta"><span class="btn-f" style="background:' + C.accent + ';color:' + C.bg + '">' + W.view + '</span><span class="lnk">' + W.artist + '</span></span></div>' +
         '<figure class="fe"><img src="' + esc(hero.img) + '" alt=""><figcaption><span style="' + head + '">' + esc(hero.title) + '</span><span class="mu">' + esc([hero.medium, hero.year].filter(Boolean).join(', ')) + '</span></figcaption></figure></div>' : '') +
-      '<div class="pv-sec"><span class="h3" style="' + head + '">Recent works</span><span class="all">See all ' + works.length + ' →</span></div>' +
+      '<div class="pv-sec"><span class="h3" style="' + head + '">' + W.recent + '</span><span class="all">' + W.all + ' ' + works.length + ' →</span></div>' +
       '<div class="pv-works">' + grid.map(function (x) {
         return '<div class="w"><div class="im"><img src="' + esc(x.thumb || x.img) + '" alt="" loading="lazy"></div>' +
           '<span class="t" style="' + head + '">' + esc(x.title) + '</span><span class="mu">' + esc(x.medium || '') + '</span><span class="pr">' + price(x) + '</span></div>';
       }).join('') + '</div>' +
-      '<div class="pv-foot"><span>© ' + esc(S.artistFull || S.artist) + '</span><span class="enq">Enquire about a work</span></div></div>';
+      '<div class="pv-foot"><span>© ' + esc(S.artistFull || S.artist) + '</span><span class="enq">' + W.enquire + '</span></div></div>';
   }
 
   /* The real site, restyled on the spot. Studio-connected sites carry a dormant script that wakes when
@@ -848,7 +861,7 @@
       return '<button type="button" class="opt type" data-pair="' + t.id + '" aria-pressed="' + on + '">' +
         '<span class="micro tag">' + tagFor(on, t.id === L.pair) + '</span>' +
         '<span class="aa" style="font-family:' + t.head + ';font-weight:' + t.w + '">Aa</span>' +
-        '<span style="display:flex;flex-direction:column;gap:6px"><span class="nm" style="font-family:' + t.body + '">' + t.name + '</span><span class="micro fn">' + t.fonts + '</span></span></button>';
+        '<span style="display:flex;flex-direction:column;gap:6px"><span class="nm" translate="no" style="font-family:' + t.body + '">' + t.name + '</span><span class="micro fn" translate="no">' + t.fonts + '</span></span></button>';
     }).join('');
     var palCard = function (p) {
       var on = p.id === S.appearance.pal;
@@ -856,7 +869,7 @@
         '<span class="micro tag">' + tagFor(on, p.id === L.pal) + '</span>' +
         '<span class="strip" aria-hidden="true"><i style="background:' + p.bg + '"></i><i style="background:' + p.ink + '"></i><i style="background:' + p.accent + '"></i></span>' +
         '<span class="body">' +
-        '<span class="nm">' + esc(p.name) + '</span><span class="micro ds">' + esc(p.desc) + '</span></span></button>';
+        '<span class="nm"' + (p.id === 'custom' ? '' : ' translate="no"') + '>' + esc(p.name) + '</span><span class="micro ds">' + esc(p.desc) + '</span></span></button>';
     };
     var palCards = store.PALS.map(palCard).join('') + (S.custom ? palCard(Object.assign({ id: 'custom' }, S.custom)) +
       '<p class="custom-note">Custom palettes are set up by Saora. <a href="mailto:info@saora.co?subject=My%20site%20colours">Email us</a> to adjust.</p>' : '');
@@ -962,8 +975,22 @@
   function reload() { return store.load().then(function (s) { S = s; route(); }); }
   var mq = matchMedia('(min-width: 1080px)'), wasDesk = mq.matches;
   addEventListener('resize', function () { if (mq.matches !== wasDesk) { wasDesk = mq.matches; route(); } });
+  // EN · ES: remembered on this device and in the artist's studio, then the Studio redraws in that language.
+  $$('.langsw [data-lang]').forEach(function (b) {
+    b.setAttribute('aria-pressed', String(b.dataset.lang === SaoraI18n.lang));
+    b.addEventListener('click', function () {
+      var l = b.dataset.lang;
+      if (l === SaoraI18n.lang) return;
+      SaoraI18n.set(l, true);
+      var saved = S && store.setUiLang ? store.setUiLang(l) : Promise.resolve();
+      saved.then(function () { location.reload(); }, function () { location.reload(); });
+    });
+  });
   store.load().then(function (s) {
     S = s;
+    // A studio remembers its artist's language: on a new device, switch to it.
+    if (store.live && S.uiLang && S.uiLang !== SaoraI18n.lang) { SaoraI18n.set(S.uiLang); return; }
+    if (store.live && !S.uiLang) store.setUiLang(SaoraI18n.lang).catch(function () {});
     $('#viewSite').href = S.siteUrl;
     $('#signinLink').hidden = store.live;
     route();

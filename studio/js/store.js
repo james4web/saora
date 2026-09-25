@@ -102,6 +102,7 @@
       statement: "Paintings made from direct observation — light on water, the geometry of southern towns, the particular silence of a harbour at midday.",
       bio: "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town seen from the road below.\n\nHer practice is organised in series: sustained bodies of work made by returning to the same places across seasons and years. A series may take three summers to finish; some are never finished, only paused. The paintings are made on location and rarely touched afterwards — what the day gave is what remains.\n\nHer work has been exhibited in Copenhagen, Edinburgh and Marseille, and is held in private collections across Europe. She works from Copenhagen and is usually somewhere else.",
       siteUrl: 'https://saora-studio-test.netlify.app',
+      siteLang: 'en',
       availability: 'Prints available · commissions open',
       email: 'studio@example.com',
       instagram: '',
@@ -152,7 +153,7 @@
     if (!waiting) {
       waiting = chain.then(function () {
         waiting = null;
-        return api('PUT', '/api/studio', JSON.stringify({ rev: state.rev, works: state.works, appearance: state.appearance, about: aboutOf(state) }))
+        return api('PUT', '/api/studio', JSON.stringify({ rev: state.rev, works: state.works, appearance: state.appearance, about: aboutOf(state), uiLang: state.uiLang }))
           .then(function (r) { if (r && r.rev) state.rev = r.rev; return r; });
       });
       chain = waiting.catch(function () {});
@@ -261,6 +262,8 @@
       return persist();
     },
     ABOUT: ABOUT,
+    /* The artist's Studio language, kept in their studio so it follows them to every device. */
+    setUiLang: function (l) { var s = ensure(); if (l !== 'en' && l !== 'es') return ok(); s.uiLang = l; return persist(); },
     updateAbout: function (patch) {
       var s = ensure();
       Object.keys(patch).forEach(function (k) { if (ABOUT.indexOf(k) >= 0) s[k] = clone(patch[k]); });
@@ -311,6 +314,6 @@
     signOut: function () { try { localStorage.removeItem(KEYSTORE); } catch (e) {} },
     /* Ask for an emailed sign-in link. Rejects with status 503 when email sign-in isn't switched on. */
     lastError: function () { var e = lastErr; lastErr = null; return e; },
-    requestSignin: function (email) { return api('POST', '/api/signin', JSON.stringify({ email: email })); }
+    requestSignin: function (email) { return api('POST', '/api/signin', JSON.stringify({ email: email, lang: window.SaoraI18n ? SaoraI18n.lang : 'en' })); }
   };
 })();

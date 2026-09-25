@@ -20,6 +20,18 @@ Deploy from inside `studio/` (static files from a clean copy so README/scripts a
 D=$(mktemp -d) && rsync -a --exclude README.md --exclude .netlify --exclude netlify --exclude node_modules --exclude scripts --exclude 'package*.json' --exclude netlify.toml ./ "$D"/ && netlify deploy --dir="$D" --functions=netlify/functions --prod --no-build --site bd7543bc-1059-49e3-995d-9c3af4f78d64
 ```
 
+## Languages
+Two separate settings. **Studio language** (EN/ES switch in the top bar): the artist's choice, saved in their studio
+(`uiLang`) so it follows them to every device; first visit follows the phone's language. **Site language**: what
+visitors read, set by Saora in `sites/<id>.json` (`language`) and reported to the app as `siteLang`.
+`js/i18n.js` holds the Spanish (Castilian). English is the source text; in Spanish the layer translates the Studio's
+own words as they appear on screen. Anything the artist wrote (titles, series, their bio, the preview of their site)
+sits inside `translate="no"` and is never touched. A label whose English word means different things in different
+places carries its own Spanish in `data-es`. When the two languages differ, the About tab, Add a work and the work
+panel say which language the site's words should be written in. Sign-in emails go out in the Studio language.
+New Studio text: add its Spanish to `ES` (or a pattern to `RX` if it includes a number or a name); anything
+missing simply stays in English.
+
 ## Back end (live mode)
 Netlify Functions in `netlify/functions`, storage in Netlify Blobs (no external accounts). Details in `netlify/lib/core.mjs`.
 - `GET/PUT /api/studio` (signed in): load / save works + appearance + about. Every save carries the revision it was
