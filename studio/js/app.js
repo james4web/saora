@@ -39,6 +39,7 @@
     chev: '<svg class="ico chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10 L12 15 L17 10"/></svg>',
     eyeOff: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C5.5 7.5 8.5 5.5 12 5.5 C15.5 5.5 18.5 7.5 21 12 C18.5 16.5 15.5 18.5 12 18.5 C8.5 18.5 5.5 16.5 3 12 Z"/><circle cx="12" cy="12" r="2.8"/><path d="M4 20 L20 4"/></svg>',
     eye: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 C5.5 7.5 8.5 5.5 12 5.5 C15.5 5.5 18.5 7.5 21 12 C18.5 16.5 15.5 18.5 12 18.5 C8.5 18.5 5.5 16.5 3 12 Z"/><circle cx="12" cy="12" r="2.8"/></svg>',
+    crop: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3 V17 H21 M3 7 H17 V21"/></svg>',
     alert: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.1"/></svg>'
   };
 
@@ -269,7 +270,7 @@
       '<button type="button" class="iconbtn" id="dClose" aria-label="Close">' + I.x + '</button></div>' +
       '<p class="dnote">Changes are kept as you go. Nothing goes live until you publish.</p>' +
       '<div class="dimg"><img id="dImg" src="' + esc(x.img) + '" alt="' + alt(x) + '"></div>' +
-      '<div class="dimg-acts"><button type="button" class="textbtn" id="dReplace">' + I.camera + 'Replace photo</button></div>' +
+      '<div class="dimg-acts"><button type="button" class="textbtn" id="dCrop">' + I.crop + 'Adjust crop</button><button type="button" class="textbtn" id="dReplace">' + I.camera + 'Replace photo</button></div>' +
       '<div class="fields">' +
       row('Title', '<input id="f-title" class="title" data-f="title" value="' + esc(x.title) + '" autocomplete="off">', 'f-title') +
       row('Year', '<input id="f-year" data-f="year" inputmode="numeric" value="' + esc(x.year) + '">', 'f-year') +
@@ -329,11 +330,14 @@
         store.deleteWork(x.id).catch(function () { S.works.splice(i, 0, x); saveFailed(); renderWorks(); renderPubbar(); });
       });
     });
+    var photoSaved = function (msg) { return function (r) { patch({ img: r.img, orig: r.orig, crop: r.crop }); openDrawer(x.id); toast(msg); }; };
+    $('#dCrop').addEventListener('click', function () {
+      // Works from before cropping existed have no original: their current photo is the whole photo.
+      openCropModal({ title: 'Adjust crop', src: x.orig || x.img, crop: x.orig ? x.crop : { mode: 'whole' }, isNew: false, onSaved: photoSaved('Crop saved') });
+    });
     $('#dReplace').addEventListener('click', function () {
       pickPhoto(false, function (dataUrl) {
-        $('#dImg').style.opacity = 0.45;
-        store.uploadPhoto(dataUrl).then(function (r) { $('#dImg').src = r.url; $('#dImg').style.opacity = 1; patch({ img: r.url }); toast('Photo replaced'); })
-          .catch(function () { $('#dImg').style.opacity = 1; toast('Couldn’t upload that photo. Check your connection and try again.'); });
+        openCropModal({ title: 'New photo', src: dataUrl, crop: { mode: 'crop', pts: SaoraCrop.DEFAULT }, isNew: true, onSaved: photoSaved('Photo replaced') });
       });
     });
     $('#dClose').addEventListener('click', closeToWorks);
@@ -417,21 +421,25 @@
       return;
     }
     if (add.step === 2) {
-      var failed = add.failed, busy = add.busy;
+      var failed = add.failed;
       main.innerHTML =
         '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(2) + '<span style="width:44px"></span></div>' +
-        '<div class="add-body"><div class="stage' + (failed ? ' failed' : '') + '"><img src="' + esc(add.photo) + '" alt="Your photo"></div>' +
-        (failed
-          ? '<div class="alert" role="alert">' + I.alert + '<p>Couldn’t upload that photo. Check your connection and try again.</p></div>'
-          : '<h1>Check the photo</h1><p class="okline">' + I.check + 'Make sure the whole painting is in and sharp. We’ll handle sizing.</p>') +
+        '<div class="add-body crop-body" id="aCrop">' + SaoraCrop.html({ mode: add.crop.mode }) +
+        (failed ? '<div class="alert" role="alert">' + I.alert + '<p>Couldn’t save that photo. Check your connection and try again.</p></div>' : '') +
         '</div><div class="add-foot"><button type="button" class="btn big" id="aRetake">Retake</button>' +
-        '<button type="button" class="btn fill big" id="aUse"' + (busy ? ' disabled' : '') + '>' + (failed ? 'Retry' : busy ? 'Uploading…' : 'Use this photo') + '</button></div></div>';
-      $('#aBack').addEventListener('click', function () { add = { step: 1 }; renderAdd(); });
-      $('#aRetake').addEventListener('click', function () { add = { step: 1 }; renderAdd(); });
+        '<button type="button" class="btn fill big" id="aUse">' + (failed ? 'Retry' : 'Use this photo') + '</button></div></div>';
+      var ctl = SaoraCrop.mount($('#aCrop'), { src: add.photo, crop: add.crop, onChange: function (c) { add.crop = c; } });
+      var restart = function () { ctl.destroy(); add = { step: 1 }; renderAdd(); };
+      $('#aBack').addEventListener('click', restart);
+      $('#aRetake').addEventListener('click', restart);
       $('#aUse').addEventListener('click', function () {
-        add.busy = true; add.failed = false; renderAdd();
-        store.uploadPhoto(add.photo).then(function (r) { add.url = r.url; add.busy = false; add.step = 3; renderAdd(); })
-          .catch(function () { add.busy = false; add.failed = true; renderAdd(); $('#aUse').focus(); });
+        var b = this; b.disabled = true; b.textContent = add.crop.mode === 'crop' ? 'Straightening…' : 'Saving…';
+        add.crop = ctl.get();
+        setTimeout(function () { // let the button repaint before the straightening work
+          finishPhoto(add.photo, add.crop, true).then(function (r) {
+            ctl.destroy(); add.url = r.img; add.orig = r.orig; add.failed = false; add.step = 3; renderAdd();
+          }).catch(function () { ctl.destroy(); add.failed = true; renderAdd(); $('#aUse').focus(); });
+        }, 30);
       });
       return;
     }
@@ -485,7 +493,7 @@
       var btn = $('#aSave'); btn.disabled = true; btn.textContent = 'Saving…';
       var yr = parseInt(add.year, 10);
       store.addWork({
-        title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url,
+        title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url, orig: add.orig || add.url, crop: add.crop,
         year: Number.isFinite(yr) ? yr : null, medium: (add.medium || '').trim(), size: (add.size || '').trim(),
         series: add.series || '', desc: (add.desc || '').trim()
       })
@@ -499,7 +507,42 @@
     S.works.forEach(function (w) { var v = String(w[k] || '').trim(); if (v) count[v] = (count[v] || 0) + 1; });
     return Object.keys(count).sort(function (p, q) { return count[q] - count[p]; }).slice(0, 3);
   }
-  function gotPhoto(dataUrl) { add = { step: 2, photo: dataUrl }; renderAdd(); scrollTo(0, 0); }
+  function gotPhoto(dataUrl) { add = { step: 2, photo: dataUrl, crop: { mode: 'crop', pts: SaoraCrop.DEFAULT } }; renderAdd(); scrollTo(0, 0); }
+
+  /* Turn a photo + crop choice into the site image. The original is always kept, so the crop can be
+     changed later. isNew = the original still needs uploading (a fresh photo, not one already stored). */
+  function finishPhoto(src, crop, isNew) {
+    var keep = isNew ? store.uploadPhoto(src) : Promise.resolve({ url: src });
+    // "Whole photo" keeps the last corners, so switching back to cropping picks up where they left off.
+    if (!crop || crop.mode !== 'crop') return keep.then(function (k) { return { img: k.url, orig: k.url, crop: { mode: 'whole', pts: crop && crop.pts } }; });
+    var cut = SaoraCrop.render(src, crop, store.live ? 2000 : 1600).then(function (d) { return store.uploadPhoto(d); });
+    return Promise.all([keep, cut]).then(function (r) { return { img: r[1].url, orig: r[0].url, crop: crop }; });
+  }
+
+  /* The same crop editor as the add flow, over everything: for "Adjust crop" and "Replace photo". */
+  function openCropModal(o) {
+    var m = $('#modal');
+    modalReturn = document.activeElement;
+    m.setAttribute('aria-label', o.title);
+    m.style.background = 'var(--bg)';
+    m.innerHTML = '<div class="crop-modal"><div class="wall-bar"><span class="micro" style="color:var(--muted)">' + esc(o.title) + '</span>' +
+      '<button type="button" class="iconbtn" id="cmClose" aria-label="Close without saving">' + I.x + '</button></div>' +
+      '<div class="crop-modal-body" id="cmBody">' + SaoraCrop.html({ mode: o.crop && o.crop.mode }) + '</div>' +
+      '<div class="add-foot crop-modal-foot"><button type="button" class="btn big" id="cmCancel">Cancel</button><button type="button" class="btn fill big" id="cmSave">Save</button></div></div>';
+    m.hidden = false; document.body.style.overflow = 'hidden';
+    var ctl = SaoraCrop.mount($('#cmBody'), { src: o.src, crop: o.crop });
+    modalCleanup = ctl.destroy;
+    $('#cmClose').addEventListener('click', closeModal);
+    $('#cmCancel').addEventListener('click', closeModal);
+    $('#cmSave').addEventListener('click', function () {
+      var b = this, crop = ctl.get(); b.disabled = true; b.textContent = crop.mode === 'crop' ? 'Straightening…' : 'Saving…';
+      setTimeout(function () {
+        finishPhoto(o.src, crop, o.isNew).then(function (r) { closeModal(); o.onSaved(r); })
+          .catch(function () { b.disabled = false; b.textContent = 'Save'; toast('Couldn’t save that photo. Check your connection and try again.'); });
+      }, 30);
+    });
+    $('#cmSave').focus();
+  }
 
   var photoCb = null;
   function pickPhoto(camera, cb) {
@@ -513,7 +556,7 @@
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
       // "We'll handle sizing": 1600px on the long edge keeps drafts light on a phone.
-      var max = 1600, s = Math.min(1, max / Math.max(img.width, img.height));
+      var max = store.live ? 2400 : 1600, s = Math.min(1, max / Math.max(img.width, img.height));
       var c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
@@ -647,7 +690,16 @@
     m.style.background = C.bg; m.hidden = false; document.body.style.overflow = 'hidden';
     $('#mClose').addEventListener('click', closeModal); $('#mClose').focus();
   }
-  function closeModal() { var m = $('#modal'); if (m.hidden) return; m.hidden = true; if ($('#drawer').hidden) document.body.style.overflow = ''; var b = $('#bPreview'); if (b) b.focus(); }
+  var modalReturn = null, modalCleanup = null;
+  function closeModal() {
+    var m = $('#modal'); if (m.hidden) return;
+    if (modalCleanup) { modalCleanup(); modalCleanup = null; }
+    m.hidden = true; m.innerHTML = ''; m.setAttribute('aria-label', 'Preview');
+    if ($('#drawer').hidden || isDesktop()) document.body.style.overflow = '';
+    var b = modalReturn && document.body.contains(modalReturn) ? modalReturn : $('#bPreview');
+    modalReturn = null;
+    if (b) b.focus();
+  }
 
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

@@ -47,12 +47,15 @@ export function cleanWorks(list, site) {
     if (!id || seen.has(id)) throw new Error('every work needs a unique id');
     seen.add(id);
     const img = str(w.img, 300);
-    if (img && !img.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
+    const orig = str(w.orig, 300);
+    for (const u of [img, orig]) if (u && !u.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
     const y = w.year === '' || w.year == null ? null : parseInt(w.year, 10);
     return {
       id,
       title: str(w.title, 200).trim() || 'Untitled',
       img,
+      orig: orig || img,
+      crop: cleanCrop(w.crop),
       year: Number.isFinite(y) ? y : null,
       medium: str(w.medium, 200),
       size: str(w.size, 100),
@@ -64,6 +67,17 @@ export function cleanWorks(list, site) {
       draft: !!w.draft,
     };
   });
+}
+
+/** The artist's crop: 'whole', or four corners (0–1 across the original photo). */
+function cleanCrop(c) {
+  if (!c || typeof c !== 'object' || (c.mode !== 'crop' && c.mode !== 'whole')) return null;
+  const pts = Array.isArray(c.pts) && c.pts.length === 4
+    ? c.pts.map((p) => (Array.isArray(p) ? p.slice(0, 2).map((v) => Math.round(Math.max(0, Math.min(1, Number(v) || 0)) * 10000) / 10000) : null))
+    : null;
+  const ok = pts && pts.every((p) => p && p.length === 2);
+  if (c.mode === 'whole') return ok ? { mode: 'whole', pts } : { mode: 'whole' }; // keeps the last corners for next time
+  return ok ? { mode: 'crop', pts } : null;
 }
 
 /** Curated only: a pairing and palette from the menu, or the artist's own Saora-designed palette. */
