@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import type { Artwork } from '../data/artworks';
+import { t } from '../i18n';
+
+interface Props {
+  work: Artwork;
+  sizes?: string;
+  loading?: 'lazy' | 'eager';
+  widths?: number[];
+}
+
+const {
+  work,
+  sizes = '(max-width: 860px) 92vw, 50vw',
+  loading = 'lazy',
+  widths = [480, 800, 1200, 1600],
+} = Astro.props;
+
+const meta = [work.year, work.medium].filter(Boolean).join(' · ');
+---
+
+<a class="work-card reveal" id={work.slug} href={`/work/${work.slug}/`}>
+  <figure>
+    <div class="work-card__media">
+      <Image
+        transition:name={`work-${work.slug}`}
+        src={work.image}
+        alt={`${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`}
+        widths={widths}
+        sizes={sizes}
+        loading={loading}
+        quality={75}
+      />
+    </div>
+    <figcaption class="work-card__caption">
+      <span class="work-card__title">{work.title}</span>
+      <span class="work-card__meta">{meta}</span>
+      {
+        work.status === 'sold' && (
+          <span class="work-card__sold">
+            <span class="work-card__sold-dot" aria-hidden="true" />
+            {t.sold}
+          </span>
+        )
+      }
+    </figcaption>
+  </figure>
+</a>
+
+<style>
+  .work-card {
+    display: block;
+  }
+
+  .work-card__media {
+    overflow: hidden;
+    background: var(--paper-raised);
+  }
+
+  .work-card__media img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.7s var(--ease);
+  }
+
+  .work-card:hover .work-card__media img {
+    transform: scale(1.02);
+  }
+
+  .work-card__caption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+    padding-top: var(--space-2);
+    font-size: var(--text--1);
+    line-height: 1.5;
+  }
+
+  .work-card__title {
+    font-weight: 500;
+    transition: box-shadow var(--speed) var(--ease);
+  }
+
+  .work-card:hover .work-card__title {
+    box-shadow: 0 1px 0 var(--accent);
+  }
+
+  .work-card__meta {
+    color: var(--ink-muted);
+  }
+
+  /* gallery-style sold marker */
+  .work-card__sold {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-muted);
+  }
+
+  .work-card__sold-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+</style>

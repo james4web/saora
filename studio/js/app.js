@@ -9,6 +9,7 @@
   var ui = loadUi();                  // per-device preferences (view)
   var add = null;                     // add-a-work flow state
   var pub = 'idle';                   // idle | publishing | published
+  var pubSlow = false;                // published, but the site hadn't caught up yet
   var lastFocus = null;
 
   /* ---------- tiny helpers ---------- */
@@ -530,13 +531,13 @@
     if (location.hash.indexOf('#add') === 0) { bar.hidden = true; return; }
     if (pub === 'publishing') {
       bar.hidden = false; bar.classList.remove('leaving');
-      bar.innerHTML = '<span class="progress" aria-hidden="true"></span><div class="txt" role="status"><span class="micro">Publishing</span><span class="line">Publishing… your site updates in about a minute</span></div>' +
+      bar.innerHTML = '<span class="progress" aria-hidden="true" style="animation-duration:' + store.publishEta + 's"></span><div class="txt" role="status"><span class="micro">Publishing</span><span class="line">Publishing… your site updates in ' + (store.live ? 'a minute or two' : 'about a minute') + '</span></div>' +
         '<button type="button" class="btn fill" disabled>Publish</button>';
       return;
     }
     if (pub === 'published') {
       bar.hidden = false;
-      bar.innerHTML = '<div class="done" role="status">' + I.check + 'Live on your site</div><a class="textbtn" href="' + esc(S.siteUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">View your site ↗</a>';
+      bar.innerHTML = '<div class="done" role="status">' + I.check + (pubSlow ? 'Saved. Your site will update in a few minutes' : 'Live on your site') + '</div><a class="textbtn" href="' + esc(S.siteUrl) + '" target="_blank" rel="noopener" style="text-decoration:none">View your site ↗</a>';
       return;
     }
     var p = store.pending(S);
@@ -551,6 +552,7 @@
   function doPublish() {
     pub = 'publishing'; renderPubbar();
     store.publish().then(function (fresh) {
+      pubSlow = !!fresh._slow; delete fresh._slow;
       S = fresh; pub = 'published'; route();
       clearTimeout(pubT);
       pubT = setTimeout(function () {
@@ -582,6 +584,14 @@
     S = s;
     $('#viewSite').href = S.siteUrl;
     route();
+  }, function (e) {
+    // Live mode only: the private link was wrong or has been switched off, or the studio isn't set up yet.
+    $('#pubbar').hidden = true;
+    $('#main').innerHTML = '<div class="head"><h1>' + (e && e.status === 401 ? 'This sign-in link isn’t working' : 'Your studio couldn’t load') + '</h1>' +
+      '<p>' + (e && e.status === 401 ? 'Ask James for a fresh link to your studio.' : 'Check your connection and try again in a minute.') + '</p></div>';
   });
-  window.SaoraStudio = { reset: function () { store.reset(); localStorage.removeItem('saora-studio-ui'); location.hash = '#works'; location.reload(); } };
+  window.SaoraStudio = {
+    reset: function () { store.reset(); localStorage.removeItem('saora-studio-ui'); location.hash = '#works'; location.reload(); },
+    signOut: function () { store.signOut(); location.href = location.pathname; }
+  };
 })();

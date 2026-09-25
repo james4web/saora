@@ -14,6 +14,32 @@
   var KEY = 'saora-studio-v2';
   var IMG = 'img/';
 
+  /* Two modes, same API:
+     - demo (no key): sample studio in this browser's localStorage. What the public link shows.
+     - live (opened with ?key=… from a private sign-in link): the artist's real studio via /api. */
+  var KEYSTORE = 'saora-studio-key';
+  var API_KEY = (function () {
+    var q = new URLSearchParams(location.search), k = q.get('key');
+    try {
+      if (k) {
+        localStorage.setItem(KEYSTORE, k);
+        q.delete('key');
+        var qs = q.toString();
+        history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+      }
+      return k || localStorage.getItem(KEYSTORE);
+    } catch (e) { return k; }
+  })();
+  var LIVE = !!API_KEY;
+  function api(method, path, body, type) {
+    var h = { Authorization: 'Bearer ' + API_KEY };
+    if (body !== undefined) h['Content-Type'] = type || 'application/json';
+    return fetch(path, { method: method, headers: h, body: body, cache: 'no-store' }).then(function (r) {
+      if (!r.ok) { var e = new Error(r.status === 401 ? 'signed-out' : 'http-' + r.status); e.status = r.status; throw e; }
+      return r.json();
+    });
+  }
+
   /* The curated menu. These ids are the SAME ones the Saora templates render (data-pairing / palette),
      so whatever the artist picks here is something their site can actually wear. Never free values. */
   var PAIRS = [
@@ -92,7 +118,32 @@
   function find(id) { var s = ensure(); for (var i = 0; i < s.works.length; i++) if (s.works[i].id === id) return s.works[i]; return null; }
   function ok(v) { return Promise.resolve(v === undefined ? clone(state) : v); }
   function fail(msg) { return Promise.reject(new Error(msg)); }
-  function persist(v) { return write() ? ok(v) : fail('storage-full'); }
+  /* Live saves go out one at a time, in order, each carrying the whole list of works (small, and
+     it means a later save can never be overtaken by an earlier one). If a save fails, the store
+     re-reads the server so it matches what the UI puts back. */
+  var chain = Promise.resolve();
+  function persist(v) {
+    if (!LIVE) return write() ? ok(v) : fail('storage-full');
+    var body = JSON.stringify({ works: state.works, appearance: state.appearance });
+    var p = chain.then(function () { return api('PUT', '/api/studio', body); });
+    chain = p.catch(function () {});
+    return p.then(function () { return v === undefined ? clone(state) : v; }, function (e) {
+      return api('GET', '/api/studio').then(function (d) { state = d; }, function () {}).then(function () { throw e; });
+    });
+  }
+  /* After Publish, the site rebuilds (about a minute). Its studio-version.json says which publish it shows. */
+  function waitLive(id) {
+    var url = String(state.siteUrl || '').replace(/\/$/, '') + '/studio-version.json', t0 = Date.now();
+    return new Promise(function (res) {
+      function next() { if (Date.now() - t0 > 6 * 60 * 1000) res(false); else setTimeout(tick, 5000); }
+      function tick() {
+        fetch(url + '?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (j) { if (j && j.publishId === id) res(true); else next(); }, next);
+      }
+      setTimeout(tick, 15000);
+    });
+  }
   function uniqueId(title) {
     var base = slug(title), id = base, n = 2;
     while (find(id)) id = base + '-' + (n++);
@@ -136,7 +187,14 @@
     PALS: PALS,
     slug: slug,
 
-    load: function () { ensure(); return ok(); },
+    live: LIVE,
+    /* Seconds the Publish progress bar runs for. */
+    publishEta: LIVE ? 75 : 1.8,
+
+    load: function () {
+      if (!LIVE) { ensure(); return ok(); }
+      return api('GET', '/api/studio').then(function (d) { state = d; return clone(state); });
+    },
     /* Pure: works on whatever studio object the UI holds, so it stays right under optimistic updates. */
     pending: function (s) { return pending(s); },
 
@@ -173,12 +231,24 @@
     /* Photos: the product version uploads to the artist's Drive via a function and gets back a URL.
        Locally the downscaled data URL is the "upload". */
     uploadPhoto: function (dataUrl) {
+      if (LIVE) {
+        return fetch(dataUrl).then(function (r) { return r.blob(); })
+          .then(function (b) { return api('POST', '/api/photo', b, b.type || 'image/jpeg'); });
+      }
       if (/[?&]fail=upload/.test(location.search)) return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('network')); }, 700); });
       return new Promise(function (res) { setTimeout(function () { res({ url: dataUrl }); }, 450); });
     },
 
-    /* Publish: product version writes the sheet and calls the site's Netlify build hook. */
+    /* Publish: live = /api/publish (snapshot + the site's build hook), then wait for the site to show it. */
     publish: function () {
+      if (LIVE) {
+        return chain.then(function () { return api('POST', '/api/publish'); }).then(function (r) {
+          state = r.doc;
+          var fresh = clone(state);
+          if (!r.building) { fresh._slow = true; return fresh; }
+          return waitLive(r.publishId).then(function (done) { if (!done) fresh._slow = true; return fresh; });
+        });
+      }
       var s = ensure();
       return new Promise(function (res) {
         setTimeout(function () {
@@ -189,6 +259,7 @@
       });
     },
 
-    reset: function () { localStorage.removeItem(KEY); state = null; }
+    reset: function () { localStorage.removeItem(KEY); state = null; },
+    signOut: function () { try { localStorage.removeItem(KEYSTORE); } catch (e) {} }
   };
 })();

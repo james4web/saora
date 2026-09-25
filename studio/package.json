@@ -1,0 +1,9 @@
+{
+  "name": "saora-studio",
+  "private": true,
+  "type": "module",
+  "description": "Saora Studio: static front end + Netlify Functions back end (Netlify Blobs storage).",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.1"
+  }
+}

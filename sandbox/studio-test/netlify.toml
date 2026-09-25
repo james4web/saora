@@ -1,0 +1,8 @@
+# Saora Studio test site. Builds ONLY when the Studio's Publish button calls the build hook
+# (the repo is connected with a read-only deploy key and no push webhook).
+[build]
+  command = "npm run build:ci"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

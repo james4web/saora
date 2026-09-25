@@ -6,14 +6,34 @@ Design canvas (current): https://claude.ai/artifact/Mfzo2ynShQQ5wzzj5fHbhb
 
 **Status: private build, not released.** Phase 1 (front end to the design) done Sep 2026. Plan below.
 
-## Online preview
-https://saora-studio.netlify.app — Netlify site `saora-studio` (`bd7543bc-1059-49e3-995d-9c3af4f78d64`). Unlinked, `noindex` (meta + `_headers`).
-Data lives in each visitor's own browser (localStorage), so nothing anyone does there reaches a real site.
-Deploy (from a clean copy, so this README isn't served):
+## Online
+https://saora-studio.netlify.app — Netlify site `saora-studio` (`bd7543bc-1059-49e3-995d-9c3af4f78d64`). Unlinked, `noindex`.
+
+Two modes, one app (`js/store.js` decides):
+- **Demo** (no key): sample studio in the visitor's own localStorage. What the public/portfolio link shows.
+- **Live** (opened with `?key=…`, a private sign-in link): the artist's real studio through `/api`. The key is
+  saved on the device and removed from the address bar. `SaoraStudio.signOut()` forgets it.
+
+Deploy from inside `studio/` (static files from a clean copy so README/scripts aren't served; functions bundled):
 
 ```
-D=$(mktemp -d) && rsync -a --exclude README.md --exclude .netlify ./studio/ "$D"/ && netlify deploy --dir="$D" --prod --no-build --site bd7543bc-1059-49e3-995d-9c3af4f78d64
+D=$(mktemp -d) && rsync -a --exclude README.md --exclude .netlify --exclude netlify --exclude node_modules --exclude scripts --exclude 'package*.json' --exclude netlify.toml ./ "$D"/ && netlify deploy --dir="$D" --functions=netlify/functions --prod --no-build --site bd7543bc-1059-49e3-995d-9c3af4f78d64
 ```
+
+## Back end (live mode)
+Netlify Functions in `netlify/functions`, storage in Netlify Blobs (no external accounts). Details in `netlify/lib/core.mjs`.
+- `GET/PUT /api/studio` (signed in): load / save works + appearance. Appearance is validated against the curated menu.
+- `POST /api/photo` (signed in), `GET /api/photo/<site>/<file>` (public).
+- `POST /api/publish` (signed in): drafts go live, snapshot written, the site's build hook called.
+- `GET /api/published/<site>` (public): what the site builds from (hidden works excluded).
+Env vars on the saora-studio site: `STUDIO_KEYS` = {sha256(key): site}, `STUDIO_SITES` = {site: {url, hook}}.
+New artist: generate a key (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`),
+add its hash to STUDIO_KEYS, add the site to STUDIO_SITES, redeploy.
+
+## Test site (user testing)
+`sandbox/studio-test` → https://saora-studio-test.netlify.app (site `c2bfa946-c3db-483c-8d1e-642641abd575`).
+Collection template; sample art = Mackintosh watercolours (public domain). It builds ONLY from the Studio's Publish
+(build hook; repo read via a read-only GitHub deploy key, no push webhook). Seeded with `scripts/seed-test-site.mjs`.
 
 ## Run it
 No build step. The `saora-lab` launch config serves `saora/` on :3468, so the Studio is at
@@ -50,7 +70,7 @@ Add `?fail=upload` to the URL to see the upload-failed state.
 2. 🟡 Publishing foundation: client sites build on Netlify from their Google Sheet, triggered by a build hook
    (also removes James's manual redeploys). Code done for Adele (Sep 2026): `clients/adele/scripts/sync-sheet.mjs`,
    `netlify.toml`, sheet button in `docs/sheet-publishing/`. Waiting on: sheet shared + Netlify linked to GitHub.
-3. Back end: Netlify Functions read/write the sheet + Drive (service account), magic-link sign-in (email via
-   Resend), server-side photo processing (sharp), Publish → build hook. Needs from James: Google Cloud service
-   account, Resend account.
+3. 🟡 Back end: DONE for the test site (Sep 2026) on Netlify Functions + Blobs, private-link sign-in, Publish →
+   build hook → site rebuilds from the Studio. Still to do: email sign-in links (Resend), sheet import/export,
+   server-side photo processing.
 4. Private beta with Adele, unlinked URL.

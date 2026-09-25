@@ -1,0 +1,4 @@
+# Saora Studio: static front end (published from a clean copy, see README) + functions.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
