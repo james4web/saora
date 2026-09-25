@@ -155,10 +155,33 @@
       '<p class="note">Photograph a painting. We’ll straighten, crop and size it.</p></div>';
   }
 
-  /* Drag to rehang: pointer (touch + mouse) with a ghost and live reflow, plus arrow keys on the handle. */
+  /* Drag to rehang: pointer (touch + mouse) with a ghost and live reflow, plus arrow keys on the handle.
+     The dragged item stays in the list as the drop slot; its neighbours slide (FLIP) to open the gap. */
   function wireReorder(root) {
     if (!root) return;
     var items = function () { return $$('[data-id]', root); };
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Where an item sits in the layout, ignoring any slide animation in progress (keeps hit-testing steady).
+    var home = function (n) {
+      var r = n.getBoundingClientRect(), m = new DOMMatrixReadOnly(getComputedStyle(n).transform);
+      return { left: r.left - m.m41, top: r.top - m.m42, width: r.width, height: r.height };
+    };
+    var slide = function (moving, mutate) {
+      var all = items(), was = all.map(home);
+      mutate();
+      if (reduce) return;
+      all.forEach(function (n, i) {
+        if (n === moving) return;
+        var now = home(n), dx = was[i].left - now.left, dy = was[i].top - now.top;
+        if (!dx && !dy) return;
+        n.style.transition = 'none';
+        n.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        n.getBoundingClientRect(); // commit the start position
+        n.style.transition = 'transform 200ms cubic-bezier(0.2, 0.7, 0.3, 1)';
+        n.style.transform = '';
+        n.addEventListener('transitionend', function end() { n.style.transition = ''; n.removeEventListener('transitionend', end); });
+      });
+    };
     var commit = function () {
       var ids = items().map(function (el) { return el.dataset.id; });
       S.works.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
@@ -168,7 +191,8 @@
     var moveBy = function (el, d) {
       var all = items(), i = all.indexOf(el), j = i + d;
       if (j < 0 || j >= all.length) return;
-      var ref = all[j]; ref.parentNode.insertBefore(el, d > 0 ? ref.nextSibling : ref);
+      var ref = all[j];
+      slide(el, function () { ref.parentNode.insertBefore(el, d > 0 ? ref.nextSibling : ref); });
       commit(); var g = $('[data-grip]', el); if (g) g.focus(); el.scrollIntoView({ block: 'nearest' });
     };
     $$('[data-grip]', root).forEach(function (grip) {
@@ -179,7 +203,7 @@
       });
       grip.addEventListener('pointerdown', function (e) {
         if (e.button && e.button !== 0) return;
-        e.preventDefault(); try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
         var r = el.getBoundingClientRect(), moved = false, ghost = null, raf = null, last = null;
         var offX = e.clientX - r.left, offY = e.clientY - r.top;
         var lbl = $('.moving-lbl', el);
@@ -190,11 +214,19 @@
         };
         var place = function (x, y) {
           ghost.style.transform = 'translate(' + (x - offX) + 'px,' + (y - offY) + 'px)';
-          var under = document.elementFromPoint(x, y), t = under && under.closest('[data-id]');
-          if (!t || t === el || !root.contains(t)) return;
-          var tr = t.getBoundingClientRect(), cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
+          var t = null, tr = null;
+          items().some(function (n) {
+            if (n === el) return false;
+            var h = home(n);
+            if (x >= h.left && x <= h.left + h.width && y >= h.top && y <= h.top + h.height) { t = n; tr = h; return true; }
+            return false;
+          });
+          if (!t) return;
+          var cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
           var before = t.classList.contains('row') ? y < cy : (y < cy - tr.height / 4) || (Math.abs(y - cy) <= tr.height / 4 && x < cx);
-          t.parentNode.insertBefore(el, before ? t : t.nextSibling);
+          var ref = before ? t : t.nextSibling;
+          if (ref === el || ref === el.nextSibling) return; // already in that slot
+          slide(el, function () { t.parentNode.insertBefore(el, ref); });
         };
         var tick = function () {
           raf = null; if (!last || !ghost) return;
@@ -210,13 +242,15 @@
         var done = false;
         var onUp = function () {
           if (done) return; done = true;
-          grip.removeEventListener('pointermove', onMove);
-          ['pointerup', 'pointercancel'].forEach(function (n) { grip.removeEventListener(n, onUp); removeEventListener(n, onUp, true); });
+          removeEventListener('pointermove', onMove, true);
+          ['pointerup', 'pointercancel'].forEach(function (n) { removeEventListener(n, onUp, true); });
           if (raf) cancelAnimationFrame(raf);
           if (ghost) { ghost.remove(); el.classList.remove('dragging'); document.body.classList.remove('reordering'); if (lbl) lbl.hidden = true; commit(); }
         };
-        grip.addEventListener('pointermove', onMove);
-        ['pointerup', 'pointercancel'].forEach(function (n) { grip.addEventListener(n, onUp); addEventListener(n, onUp, true); });
+        // Listen on the window, not the handle: moving the item in the page makes the browser drop the
+        // handle's pointer capture, which froze the drag mid-way.
+        addEventListener('pointermove', onMove, true);
+        ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, onUp, true); });
       });
     });
   }

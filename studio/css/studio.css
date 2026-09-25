@@ -198,6 +198,9 @@ body.add-mode .top, body.add-mode .pubbar { display: none !important; }
 .ghost { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; opacity: 0.92; box-shadow: var(--shadow); background: var(--bg); }
 .dragging { opacity: 0.35; }
 .rehang .dragging { opacity: 1; }
+/* Works page: the dragged item becomes the drop slot, a muted block the neighbours slide around. */
+.works-page .dragging { opacity: 1; background: var(--raised-2); border-radius: 2px; border-bottom-color: transparent; }
+.works-page .dragging > * { visibility: hidden; }
 body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing; }
 
 /* ---------- empty ---------- */
