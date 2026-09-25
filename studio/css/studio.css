@@ -259,6 +259,7 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .frow.tall label { padding-top: 3px; }
 .frow input, .frow select, .frow textarea { flex: 1; min-width: 0; background: none; border: 0; padding: 0; outline: none; color: var(--ink); }
 .frow input { height: 40px; font-size: 15px; }
+@media (max-width: 1079px) { .frow input, .frow select, .frow textarea { font-size: 16px; } }
 .frow input.title { font-family: 'Playfair Display', Georgia, serif; font-size: 21px; }
 .frow input:focus-visible, .frow select:focus-visible, .frow textarea:focus-visible { outline: none; box-shadow: 0 1px 0 var(--brass); }
 .frow textarea { resize: none; font-size: 15px; line-height: 1.5; min-height: 3em; padding-top: 2px; }
@@ -329,6 +330,20 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .bigfield .pricebox span { font-size: 22px; color: var(--muted); }
 .bigfield .pricebox input { border: 0; padding: 0; font-size: 22px; font-variant-numeric: tabular-nums; flex: 1; min-width: 0; }
 .add .hint { font-size: 14px; line-height: 1.6; color: var(--faint); margin: 0; }
+/* Add a work, step 3: optional details under the title + price */
+.add-more { margin-top: 44px; }
+.add-more .more-head { display: flex; flex-direction: column; gap: 6px; padding: 0 4px 12px; border-bottom: 1px solid var(--line-strong); }
+.add-more .more-head h2 { margin: 0; color: var(--ink); }
+.add-more .more-head p { margin: 0; font-size: 14px; color: var(--muted); }
+.add-more .fields { padding: 0 4px; }
+.frow.has-chips { flex-wrap: wrap; }
+.frow.has-chips .chips { flex-basis: 100%; display: flex; gap: 8px; padding: 2px 0 10px 104px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.frow.has-chips .chips::-webkit-scrollbar { display: none; }
+.chip { flex: none; white-space: nowrap; min-height: 40px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 999px; background: none; color: var(--ink); font-size: 14px; }
+.chip:hover { border-color: var(--ink); }
+.chip[hidden] { display: none; }
+/* Save stays reachable however far down they scroll */
+.add-save { position: sticky; bottom: 0; z-index: 5; margin: 28px -20px 0; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); }
 
 /* camera (always dark: it's a viewfinder) */
 .cam { position: fixed; inset: 0; z-index: 70; background: #000; color: #ece7dc; }

@@ -344,26 +344,27 @@
   function row(label, control, forId) { return '<div class="frow"><label class="micro" for="' + forId + '">' + label + '</label>' + control + '</div>'; }
   function wasLine(x) { var l = S.live.works[x.id]; return l && l.price !== x.price ? 'Was ' + eur(l.price) + ' on your site' : (x.draft ? 'Shows when you publish' : 'As on your site'); }
   function soldNote(x) { return x.sold ? 'A red dot now sits beside it on your site' : 'Adds the red dot beside it on your site'; }
-  function seriesSelect(list, cur) {
-    return '<div class="selwrap"><select id="f-series"><option value=""' + (cur ? '' : ' selected') + '>No series</option>' +
+  function seriesSelect(list, cur, pre) {
+    return '<div class="selwrap"><select id="' + (pre || 'f') + '-series"><option value=""' + (cur ? '' : ' selected') + '>No series</option>' +
       list.map(function (s) { return '<option' + (s === cur ? ' selected' : '') + '>' + esc(s) + '</option>'; }).join('') +
       '<option value="__new">+ New series</option></select>' + I.chev + '</div>';
   }
-  function wireSeries(d, x, patch) {
-    var sel = $('#f-series', d);
+  function wireSeries(d, x, patch, pre) {
+    pre = pre || 'f';
+    var sel = $('#' + pre + '-series', d);
     sel.addEventListener('change', function () {
       if (sel.value !== '__new') { patch({ series: sel.value }); return; }
-      var rowEl = $('#seriesRow', d);
-      rowEl.innerHTML = '<label class="micro" for="f-newseries">Series</label><div class="newseries"><input id="f-newseries" placeholder="Name the series" autocomplete="off"><button type="button" class="textbtn" id="nsOk">Add</button><button type="button" class="textbtn" id="nsCancel">Cancel</button></div>';
-      var inp = $('#f-newseries', d); inp.focus();
+      var rowEl = sel.closest('.frow');
+      rowEl.innerHTML = '<label class="micro" for="' + pre + '-newseries">Series</label><div class="newseries"><input id="' + pre + '-newseries" placeholder="Name the series" autocomplete="off"><button type="button" class="textbtn" data-ns="ok">Add</button><button type="button" class="textbtn" data-ns="cancel">Cancel</button></div>';
+      var inp = $('#' + pre + '-newseries', d); inp.focus();
       var finish = function (save) {
         var name = inp.value.trim();
         if (save && name) patch({ series: name });
-        rowEl.innerHTML = '<label class="micro" for="f-series">Series</label>' + seriesSelect(store.series().concat(save && name && store.series().indexOf(name) < 0 ? [name] : []), x.series);
-        wireSeries(d, x, patch);
+        rowEl.innerHTML = '<label class="micro" for="' + pre + '-series">Series</label>' + seriesSelect(store.series().concat(save && name && store.series().indexOf(name) < 0 ? [name] : []), x.series, pre);
+        wireSeries(d, x, patch, pre);
       };
-      $('#nsOk', d).addEventListener('click', function () { finish(true); });
-      $('#nsCancel', d).addEventListener('click', function () { finish(false); });
+      $('[data-ns="ok"]', rowEl).addEventListener('click', function () { finish(true); });
+      $('[data-ns="cancel"]', rowEl).addEventListener('click', function () { finish(false); });
       inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); finish(true); } if (e.key === 'Escape') { e.stopPropagation(); finish(false); } });
     });
   }
@@ -434,26 +435,69 @@
       });
       return;
     }
+    if (add.year === undefined) add.year = String(new Date().getFullYear());
+    var chipRow = function (k) {
+      var list = suggestions(k).filter(function (v) { return v !== (add[k] || ''); });
+      return list.length ? '<div class="chips" data-chips="' + k + '">' + list.map(function (v) {
+        return '<button type="button" class="chip" data-chip="' + k + '" data-v="' + esc(v) + '">' + esc(v) + '</button>';
+      }).join('') + '</div>' : '';
+    };
     main.innerHTML =
       '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(3) + '<span style="width:44px"></span></div>' +
       '<form class="add-body" id="aForm" novalidate>' +
       '<div class="draftcard"><span class="mini"><img src="' + esc(add.url) + '" alt=""></span><div><span class="micro tag-draft">Draft</span><div class="n">Not on your site until<br>you publish.</div></div></div>' +
       '<h1 style="margin-top:34px">Name it and price it</h1>' +
       '<div class="bigfields"><div class="bigfield"><label class="micro" for="aTitle">Title</label><input class="t" id="aTitle" placeholder="Untitled" autocomplete="off" value="' + esc(add.title || '') + '"></div>' +
-      '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">€</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div>' +
-      '<p class="hint">Year, medium, size and series can be added any time from the work itself.</p></div>' +
-      '<div class="add-foot" style="padding-left:0;padding-right:0"><button type="submit" class="btn fill big" id="aSave">Save as draft</button></div></form></div>';
+      '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">€</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div></div>' +
+      '<section class="add-more" aria-labelledby="aMoreH"><div class="more-head"><h2 class="micro" id="aMoreH">More details</h2><p>Optional. Add them now or any time later.</p></div>' +
+      '<div class="fields">' +
+      row('Year', '<input id="a-year" data-a="year" inputmode="numeric" autocomplete="off" value="' + esc(add.year || '') + '">', 'a-year') +
+      '<div class="frow has-chips"><label class="micro" for="a-medium">Medium</label><input id="a-medium" data-a="medium" autocomplete="off"' + (suggestions('medium').length ? '' : ' placeholder="Oil on canvas"') + ' value="' + esc(add.medium || '') + '">' + chipRow('medium') + '</div>' +
+      '<div class="frow has-chips"><label class="micro" for="a-size">Size</label><input id="a-size" data-a="size" autocomplete="off"' + (suggestions('size').length ? '' : ' placeholder="80 × 100 cm"') + ' value="' + esc(add.size || '') + '">' + chipRow('size') + '</div>' +
+      '<div class="frow"><label class="micro" for="a-series">Series</label>' + seriesSelect(store.series(), add.series || '', 'a') + '</div>' +
+      '<div class="frow tall"><label class="micro" for="a-desc">About</label><textarea id="a-desc" data-a="desc" rows="2" placeholder="A line or two about this work">' + esc(add.desc || '') + '</textarea></div>' +
+      '</div></section>' +
+      '<div class="add-foot add-save"><button type="submit" class="btn fill big" id="aSave">Save as draft</button></div></form></div>';
     $('#aBack').addEventListener('click', function () { add.step = 2; renderAdd(); });
     $('#aTitle').addEventListener('input', function (e) { add.title = e.target.value; });
     $('#aPrice').addEventListener('input', function (e) { add.price = e.target.value; });
+    $$('[data-a]', main).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var k = inp.dataset.a;
+        if (k === 'year') { inp.value = inp.value.replace(/[^\d]/g, '').slice(0, 4); }
+        add[k] = inp.value;
+        var chips = $('[data-chips="' + k + '"]', main);
+        if (chips) $$('.chip', chips).forEach(function (c) { c.hidden = c.dataset.v === inp.value; });
+      });
+    });
+    $$('.chip', main).forEach(function (c) {
+      c.addEventListener('click', function () {
+        var k = c.dataset.chip, inp = $('#a-' + k, main);
+        inp.value = c.dataset.v; add[k] = c.dataset.v;
+        $$('.chip', c.parentNode).forEach(function (o) { o.hidden = o.dataset.v === c.dataset.v; });
+      });
+    });
+    wireSeries($('#aForm'), add, function (p) { Object.assign(add, p); }, 'a');
+    var aTa = $('#a-desc', main), aGrow = function () { aTa.style.height = 'auto'; aTa.style.height = aTa.scrollHeight + 'px'; };
+    aTa.addEventListener('input', aGrow); aGrow();
     $('#aForm').addEventListener('submit', function (e) {
       e.preventDefault();
       var btn = $('#aSave'); btn.disabled = true; btn.textContent = 'Saving…';
-      store.addWork({ title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url })
+      var yr = parseInt(add.year, 10);
+      store.addWork({
+        title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url,
+        year: Number.isFinite(yr) ? yr : null, medium: (add.medium || '').trim(), size: (add.size || '').trim(),
+        series: add.series || '', desc: (add.desc || '').trim()
+      })
         .then(function (x) { S.works.unshift(x); add = null; go('#works'); toast('Saved as a draft'); })
         .catch(function () { btn.disabled = false; btn.textContent = 'Save as draft'; saveFailed(); });
     });
     setTimeout(function () { $('#aTitle').focus(); }, 30);
+  }
+  function suggestions(k) {
+    var count = {};
+    S.works.forEach(function (w) { var v = String(w[k] || '').trim(); if (v) count[v] = (count[v] || 0) + 1; });
+    return Object.keys(count).sort(function (p, q) { return count[q] - count[p]; }).slice(0, 3);
   }
   function gotPhoto(dataUrl) { add = { step: 2, photo: dataUrl }; renderAdd(); scrollTo(0, 0); }
 
