@@ -24,7 +24,7 @@ Saora Studio   ─────┘   the artist's works, words, exhibitions, phot
 | `studio/` | Saora Studio: static app + Netlify Functions + Blobs storage. See `studio/README.md`. |
 | `tools/` | The command line: new site, import, seed demos, check all, rebuild all, thumbnails. |
 | `site-redesign/` | saora.co (one HTML page). Deployed by hand. |
-| `clients/` | Legacy per-client copies. `adele` retires once her site builds from the engine; `seventh-art-gallery` (Pedro) is a bespoke build and stays separate. |
+| `clients/` | Bespoke builds only: `seventh-art-gallery` (Pedro). Every other artist is a settings file in `sites/`. |
 | `marketing/`, `docs/`, `examples/`, `homepage-lab/` | Sales material, plans, demo spreadsheets, prototypes. |
 
 ## Everyday commands (repo root, on James's Mac)

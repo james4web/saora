@@ -1,3 +1,6 @@
+> **Superseded (Sep 25 2026):** artists now edit and publish in Saora Studio; sites build from `engine/`.
+> The sheet route below is kept only as a reference for importing a client's first batch.
+
 # Sheet publishing (Studio phase 2)
 
 A client site rebuilds itself from the artist's Google Sheet. The artist edits the sheet, clicks

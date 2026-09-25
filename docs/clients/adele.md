@@ -1,3 +1,6 @@
+> **Sep 25 2026:** Adele's site now builds from `engine/` with her settings in `sites/adele.json` and her content in
+> Saora Studio (studio id `adele`). The old copied-template folder and the Google Sheet pipeline are retired. Notes below are history.
+
 # Adele Mohsenin — CLIENT #1
 
 ## Site

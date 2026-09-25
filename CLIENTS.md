@@ -4,7 +4,7 @@ One line per client. Settings live in `sites/<id>.json`; older notes in each `cl
 
 | Client | Domain | Built from | Status (Sep 2026) | Renewal |
 |--------|--------|------------|-------------------|---------|
-| Adele Mohsenin (`sites/adele.json`) | adele-mohsenin.com (Netlify `bb10f85d-6b20-4610-9a06-5818438fa573`) | Live from `clients/adele` (copy). Ready on the engine + Studio: studio imported, all 39 pages verified identical; switches over on James's go | Live since Jul 2026 | €200/yr |
+| Adele Mohsenin (`sites/adele.json`) | adele-mohsenin.com (Netlify `bb10f85d-6b20-4610-9a06-5818438fa573`) | Engine + Saora Studio (studio `adele`), since Sep 25 2026. Notes: `docs/clients/adele.md` | Live since Jul 2026 · Studio beta | €200/yr |
 | The Seventh Art Gallery — Pedro (`clients/seventh-art-gallery/`) | theseventhartgallery.com at launch · preview saora-seventh-art.netlify.app (`b15a1464-dcb8-4ff9-86f8-c5f1b4fd2c54`) | Bespoke build (Collection engine + ported Webflow skin), deployed by hand | On board, arranging funding (Sep 25 2026) | €200/yr (quoted) |
 
 ## Demo sites (not clients)
