@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy — Saora</title>
+<meta name="description" content="How Saora handles your personal data: what we collect on saora.co and in Saora Studio, why, who helps us, and your rights.">
+<link rel="canonical" href="https://saora.co/privacy.html">
+<meta name="theme-color" content="#0f0f0e">
+<link rel="icon" href="/favicon.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/playfair-display-500-600-700.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/lato-400.woff2">
+<style>
+  @font-face{ font-family: 'Playfair Display'; font-weight: 500 700; font-display: swap; src: url('fonts/playfair-display-500-600-700.woff2') format('woff2'); }
+  @font-face{ font-family: 'Lato'; font-weight: 400; font-display: swap; src: url('fonts/lato-400.woff2') format('woff2'); }
+  @font-face{ font-family: 'Lato'; font-weight: 700; font-display: swap; src: url('fonts/lato-700.woff2') format('woff2'); }
+  @font-face{ font-family: 'Cormorant Garamond'; font-weight: 500; font-display: swap; src: url('fonts/cormorant-garamond-500.woff2') format('woff2'); }
+  :root{
+    --paper: #0f0f0e; --ink: #f5f3ee; --ink-soft: #cfcdc6; --muted: #a9a7a0; --line: #2a2a27;
+    --warm: #191916; --accent: #c9a24d; --dark: #050505; --dark-soft: #bcbab4; --dark-faint: #8a8883; --dark-line: #302f2c;
+    --head: 'Playfair Display', Georgia, serif;
+    --body: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+    --wordmark: 'Cormorant Garamond', Georgia, serif;
+    --gutter: clamp(20px, 4.5vw, 72px);
+  }
+  html{ background: var(--paper); color-scheme: dark; -webkit-text-size-adjust: 100%; }
+  *{ box-sizing: border-box; margin: 0; }
+  body{ background: var(--paper); color: var(--ink); font: 400 16px/1.75 var(--body); -webkit-font-smoothing: antialiased; padding-top: 58px; }
+  a{ color: inherit; }
+  a:focus-visible, button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    height: 58px; padding: 0 var(--gutter); background: var(--warm); border-bottom: 1px solid var(--line);
+  }
+  .wordmark{ font: 500 25px/1 var(--wordmark); letter-spacing: .01em; text-decoration: none; }
+  .nav-right{ display: flex; align-items: center; gap: 20px; }
+  .back{ font: 600 13px/1 var(--body); text-decoration: none; }
+  .back:hover{ color: var(--muted); }
+  .lang-toggle{ display: flex; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: var(--paper); }
+  .lang-toggle button{ font: 600 11px/1 var(--body); letter-spacing: .06em; padding: 7px 13px; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+  .lang-toggle button[data-active="true"]{ color: var(--paper); background: var(--ink); }
+
+  main{ max-width: 720px; margin: 0 auto; padding: clamp(56px, 10vh, 120px) var(--gutter) clamp(80px, 12vh, 140px); }
+  .eyebrow{ font: 600 13px/1 var(--body); letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 22px; }
+  h1{ font: 600 clamp(34px, 5vw, 52px)/1.08 var(--head); letter-spacing: -0.02em; margin-bottom: 18px; }
+  .updated{ color: var(--muted); font-size: 14px; margin-bottom: 44px; }
+  .lead{ font-size: 18px; color: var(--ink-soft); margin-bottom: 8px; }
+  h2{ font: 600 22px/1.3 var(--head); margin: 48px 0 14px; }
+  p, li{ color: var(--ink-soft); }
+  p + p{ margin-top: 12px; }
+  ul{ padding-left: 20px; margin-top: 10px; }
+  li + li{ margin-top: 8px; }
+  strong{ color: var(--ink); font-weight: 700; }
+  main a{ color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; }
+
+  footer{
+    background: var(--dark); border-top: 1px solid var(--dark-line); padding: 44px var(--gutter) 56px;
+    display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap;
+  }
+  footer .wordmark{ color: #fff; font-size: 21px; }
+  footer .fine{ font: 400 12.5px/1.7 var(--body); color: var(--dark-faint); }
+  footer .fine a{ color: var(--dark-soft); text-decoration-color: var(--dark-line); }
+  @media (max-width: 520px){ .back{ display: none; } }
+</style>
+</head>
+<body>
+  <nav>
+    <a class="wordmark" href="./">Saora</a>
+    <div class="nav-right">
+      <a class="back" href="./"><span data-en>Back to saora.co</span><span data-es hidden>Volver a saora.co</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-lang="EN" data-active="true">EN</button>
+        <button type="button" data-lang="ES" data-active="false">ES</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <article lang="en" data-en>
+      <p class="eyebrow">Privacy</p>
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated: September 2026</p>
+
+      <p class="lead">Saora makes and runs portfolio websites for artists. This page explains what personal data we handle, why, and what you can ask us to do with it. We collect as little as we can.</p>
+
+      <h2>Who we are</h2>
+      <p>Saora is run by James Doran, based in Spain. We are responsible for the personal data described here. Email <a href="mailto:info@saora.co">info@saora.co</a> for anything about your data.</p>
+
+      <h2>On saora.co</h2>
+      <p><strong>The contact form.</strong> When you ask for a free preview, we receive your name, your email, and, if you add them, your Instagram or website and a message. We use them only to reply to you and to build your preview. We hold them because you asked us to, and we delete them within 12 months if you don't become a client.</p>
+      <p><strong>Images you send us</strong> for a preview are used only to build that preview. If you don't go ahead, we delete them.</p>
+      <p><strong>No tracking.</strong> saora.co has no analytics, no advertising and no tracking cookies. The only thing your browser stores is your language choice (English or Spanish), so the site remembers it next time.</p>
+
+      <h2>If you're a Saora client</h2>
+      <p>To run your website and your Saora Studio, we store your works and their photos, your texts, your prices, and your name and email. We use them only to run your site and Studio, and to contact you about your account. We hold them because they're needed for the service you signed up for. If you leave, we delete them within 90 days, after sending you a copy if you'd like one.</p>
+      <p><strong>Messages from your site's visitors</strong> (through your contact form) are sent to your email. You decide what to do with them. We keep a copy only to deliver them and to filter spam.</p>
+
+      <h2>Who helps us</h2>
+      <p>We use a small number of service providers, who handle data only on our instructions:</p>
+      <ul>
+        <li><strong>Netlify</strong> hosts saora.co and our clients' websites, receives contact-form messages, and stores Saora Studio content. Like every web host, it keeps short-lived technical logs (such as IP addresses) for security.</li>
+        <li><strong>An email delivery service</strong> sends Saora Studio sign-in emails, when those are switched on.</li>
+      </ul>
+      <p>Some providers are based in the United States. Where data leaves the EU, it's protected by the EU–US Data Privacy Framework or the European Commission's standard contractual clauses.</p>
+      <p>We never sell your data, and we never share it for advertising.</p>
+
+      <h2>Your rights</h2>
+      <p>You can ask us at any time to see the data we hold about you, correct it, delete it, limit how we use it, object to how we use it, or send you a copy. Email <a href="mailto:info@saora.co">info@saora.co</a> and we'll reply within a month.</p>
+      <p>If you're not happy with how we've handled your data, you can complain to the Spanish data protection authority, the <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+
+      <h2>Changes</h2>
+      <p>If we change this policy, we'll update this page and the date above. If a change affects clients, we'll email them first.</p>
+    </article>
+
+    <article lang="es" data-es hidden>
+      <p class="eyebrow">Privacidad</p>
+      <h1>Política de privacidad</h1>
+      <p class="updated">Última actualización: septiembre de 2026</p>
+
+      <p class="lead">Saora crea y gestiona webs de porfolio para artistas. Esta página explica qué datos personales tratamos, para qué, y qué puedes pedirnos que hagamos con ellos. Recogemos lo mínimo posible.</p>
+
+      <h2>Quiénes somos</h2>
+      <p>Saora está gestionada por James Doran, con sede en España. Somos los responsables de los datos personales descritos aquí. Para cualquier cuestión sobre tus datos, escribe a <a href="mailto:info@saora.co">info@saora.co</a>.</p>
+
+      <h2>En saora.co</h2>
+      <p><strong>El formulario de contacto.</strong> Cuando pides una vista previa gratuita, recibimos tu nombre, tu email y, si los añades, tu Instagram o web y un mensaje. Solo los usamos para responderte y preparar tu vista previa. Los tratamos porque nos lo has pedido, y los borramos en un plazo de 12 meses si no te haces cliente.</p>
+      <p><strong>Las imágenes que nos envías</strong> para una vista previa solo se usan para prepararla. Si no sigues adelante, las borramos.</p>
+      <p><strong>Sin seguimiento.</strong> saora.co no usa analítica, publicidad ni cookies de seguimiento. Lo único que guarda tu navegador es el idioma que eliges (inglés o español), para recordarlo la próxima vez.</p>
+
+      <h2>Si eres cliente de Saora</h2>
+      <p>Para gestionar tu web y tu Saora Studio, guardamos tus obras y sus fotos, tus textos, tus precios, y tu nombre y email. Solo los usamos para el funcionamiento de tu web y tu Studio, y para contactarte sobre tu cuenta. Los tratamos porque son necesarios para el servicio que has contratado. Si te das de baja, los borramos en un plazo de 90 días, después de enviarte una copia si la quieres.</p>
+      <p><strong>Los mensajes de los visitantes de tu web</strong> (a través de tu formulario de contacto) se envían a tu email. Tú decides qué hacer con ellos. Solo guardamos una copia para entregarlos y filtrar el spam.</p>
+
+      <h2>Quién nos ayuda</h2>
+      <p>Trabajamos con pocos proveedores, que solo tratan los datos siguiendo nuestras instrucciones:</p>
+      <ul>
+        <li><strong>Netlify</strong> aloja saora.co y las webs de nuestros clientes, recibe los mensajes de los formularios de contacto y guarda el contenido de Saora Studio. Como cualquier alojamiento web, conserva durante poco tiempo registros técnicos (como direcciones IP) por seguridad.</li>
+        <li><strong>Un servicio de envío de emails</strong> manda los emails de acceso a Saora Studio, cuando están activados.</li>
+      </ul>
+      <p>Algunos proveedores están en Estados Unidos. Cuando los datos salen de la UE, están protegidos por el Marco de Privacidad de Datos UE-EE. UU. o por las cláusulas contractuales tipo de la Comisión Europea.</p>
+      <p>Nunca vendemos tus datos ni los compartimos con fines publicitarios.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Puedes pedirnos en cualquier momento ver los datos que tenemos sobre ti, corregirlos, borrarlos, limitar su uso, oponerte a su uso o recibir una copia. Escribe a <a href="mailto:info@saora.co">info@saora.co</a> y te responderemos en un plazo de un mes.</p>
+      <p>Si no estás conforme con cómo hemos tratado tus datos, puedes reclamar ante la <a href="https://www.aepd.es" rel="noopener">Agencia Española de Protección de Datos</a>.</p>
+
+      <h2>Cambios</h2>
+      <p>Si cambiamos esta política, actualizaremos esta página y la fecha de arriba. Si un cambio afecta a los clientes, se lo comunicaremos antes por email.</p>
+    </article>
+  </main>
+
+  <footer>
+    <a class="wordmark" href="./">Saora</a>
+    <p class="fine"><span data-en>© 2026 Saora, portfolio websites for artists</span><span data-es hidden>© 2026 Saora, webs de porfolio para artistas</span> · <a href="mailto:info@saora.co">info@saora.co</a></p>
+  </footer>
+
+<script>
+  // Same language memory as the home page (localStorage 'saora_lang'); English unless ES was chosen there or here.
+  function applyLang(lang){
+    document.documentElement.lang = lang === 'ES' ? 'es' : 'en';
+    document.title = lang === 'ES' ? 'Política de privacidad — Saora' : 'Privacy policy — Saora';
+    document.querySelectorAll('[data-en]').forEach((el) => { el.hidden = lang === 'ES'; });
+    document.querySelectorAll('[data-es]').forEach((el) => { el.hidden = lang !== 'ES'; });
+    document.querySelectorAll('.lang-toggle button').forEach((b) => b.setAttribute('data-active', String(b.dataset.lang === lang)));
+    try { localStorage.setItem('saora_lang', lang); } catch (e) {}
+  }
+  let lang = 'EN';
+  try { if (localStorage.getItem('saora_lang') === 'ES') lang = 'ES'; } catch (e) {}
+  applyLang(lang);
+  document.querySelectorAll('.lang-toggle button').forEach((b) => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+</script>
+</body>
+</html>
