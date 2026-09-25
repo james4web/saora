@@ -22,13 +22,19 @@ D=$(mktemp -d) && rsync -a --exclude README.md --exclude .netlify --exclude netl
 
 ## Back end (live mode)
 Netlify Functions in `netlify/functions`, storage in Netlify Blobs (no external accounts). Details in `netlify/lib/core.mjs`.
-- `GET/PUT /api/studio` (signed in): load / save works + appearance. Appearance is validated against the curated menu.
-- `POST /api/photo` (signed in), `GET /api/photo/<site>/<file>` (public).
-- `POST /api/publish` (signed in): drafts go live, snapshot written, the site's build hook called.
+- `GET/PUT /api/studio` (signed in): load / save works + appearance + about. Every save carries the revision it was
+  based on; if another device saved first the answer is 409 with the newer studio (nothing is overwritten).
+  Hourly backups of the working studio; every published version is kept (`history`).
+- `POST /api/photo` (signed in), `GET /api/photo/<site>/<file>` (public). The app uploads the site image, the
+  original (for re-cropping) and a 640px thumbnail for its own grid.
+- `POST /api/publish` (signed in): drafts go live, snapshot + history written, the site's build hook called.
 - `GET /api/published/<site>` (public): what the site builds from (hidden works excluded).
-Env vars on the saora-studio site: `STUDIO_KEYS` = {sha256(key): site}, `STUDIO_SITES` = {site: {url, hook}}.
-New artist: generate a key (`node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"`),
-add its hash to STUDIO_KEYS, add the site to STUDIO_SITES, redeploy.
+- `/api/admin/*` (admin key only, used by `tools/`): artist records, sign-in keys, revoke, history, restore.
+- `POST /api/signin` + `/api/signin/verify`: email sign-in links. Dormant until `RESEND_API_KEY` and
+  `SAORA_MAIL_FROM` (e.g. "Saora Studio <studio@saora.co>", domain verified in Resend) are set on this site.
+Artist records and keys live in storage (`sites`, `keys`); the old env vars STUDIO_KEYS / STUDIO_SITES are still
+read as a fallback. Admin key: `~/.saora/admin.json` on James's Mac; only its hash (`ADMIN_KEY_HASH`) is on Netlify.
+New artist: `node tools/new-site.mjs …` (see the repo README).
 
 ## Test site (user testing)
 `sandbox/studio-test` → https://saora-studio-test.netlify.app (site `c2bfa946-c3db-483c-8d1e-642641abd575`).
