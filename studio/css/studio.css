@@ -292,8 +292,11 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .confirm .n { font-size: 14px; color: var(--muted); }
 .confirm .acts { display: flex; gap: 10px; }
 .btn.danger { border-color: var(--sold); color: var(--sold); font-weight: 700; }
-.newseries { display: flex; gap: 8px; align-items: center; flex: 1; }
+.newseries { display: flex; flex-direction: column; align-items: stretch; gap: 12px; flex: 1; min-width: 0; padding: 4px 0 8px; }
 .newseries input { border-bottom: 1px solid var(--brass) !important; }
+/* Two targets, clearly apart: a real button to confirm, a quiet text button to back out */
+.ns-acts { display: flex; align-items: center; gap: 28px; }
+.ns-acts .btn { height: 44px; padding: 0 18px; }
 
 /* ---------- add a work ---------- */
 .add { max-width: 520px; margin: 0 auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }

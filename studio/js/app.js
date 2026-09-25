@@ -152,7 +152,7 @@
       '<p>This is where your works are kept, labelled and priced before they hang on your site.</p>' +
       '<div class="empty-frames" aria-hidden="true"><span></span><span></span></div>' +
       '<a class="btn fill first" href="#add">' + I.camera + 'Add your first work</a>' +
-      '<p class="note">Photograph a painting. We’ll straighten, crop and size it.</p></div>';
+      '<p class="note">Photograph a painting. We’ll size it for your site.</p></div>';
   }
 
   /* Drag to rehang: pointer (touch + mouse) with a ghost and live reflow, plus arrow keys on the handle.
@@ -355,7 +355,7 @@
     sel.addEventListener('change', function () {
       if (sel.value !== '__new') { patch({ series: sel.value }); return; }
       var rowEl = sel.closest('.frow');
-      rowEl.innerHTML = '<label class="micro" for="' + pre + '-newseries">Series</label><div class="newseries"><input id="' + pre + '-newseries" placeholder="Name the series" autocomplete="off"><button type="button" class="textbtn" data-ns="ok">Add</button><button type="button" class="textbtn" data-ns="cancel">Cancel</button></div>';
+      rowEl.innerHTML = '<label class="micro" for="' + pre + '-newseries">Series</label><div class="newseries"><input id="' + pre + '-newseries" placeholder="Name the series" autocomplete="off"><div class="ns-acts"><button type="button" class="btn" data-ns="ok">Add series</button><button type="button" class="textbtn" data-ns="cancel">Cancel</button></div></div>';
       var inp = $('#' + pre + '-newseries', d); inp.focus();
       var finish = function (save) {
         var name = inp.value.trim();
@@ -406,7 +406,7 @@
         '<div class="shutter-row">' +
         '<button type="button" class="side" id="pickLib">' + I.photos + 'Photos</button>' +
         '<button type="button" class="shutter" id="shutter" aria-label="Take the photo"><span></span></button>' +
-        '<span class="side muted">We straighten and crop it</span></div></div>';
+        '<span class="side muted">Square-on, in soft daylight</span></div></div>';
       $('#shutter').addEventListener('click', function () { pickPhoto(true, gotPhoto); });
       $('#pickLib').addEventListener('click', function () { pickPhoto(false, gotPhoto); });
       var cam = $('#cam');
@@ -420,10 +420,10 @@
       var failed = add.failed, busy = add.busy;
       main.innerHTML =
         '<div class="add"><div class="add-top"><button type="button" class="iconbtn" id="aBack" aria-label="Back">' + I.back + '</button>' + steps(2) + '<span style="width:44px"></span></div>' +
-        '<div class="add-body"><div class="stage' + (failed ? ' failed' : '') + '"><img src="' + esc(add.photo) + '" alt="Your photo, straightened"></div>' +
+        '<div class="add-body"><div class="stage' + (failed ? ' failed' : '') + '"><img src="' + esc(add.photo) + '" alt="Your photo"></div>' +
         (failed
           ? '<div class="alert" role="alert">' + I.alert + '<p>Couldn’t upload that photo. Check your connection and try again.</p></div>'
-          : '<h1>Straightened and cropped</h1><p class="okline">' + I.check + 'We’ll handle colour and sizing.</p>') +
+          : '<h1>Check the photo</h1><p class="okline">' + I.check + 'Make sure the whole painting is in and sharp. We’ll handle sizing.</p>') +
         '</div><div class="add-foot"><button type="button" class="btn big" id="aRetake">Retake</button>' +
         '<button type="button" class="btn fill big" id="aUse"' + (busy ? ' disabled' : '') + '>' + (failed ? 'Retry' : busy ? 'Uploading…' : 'Use this photo') + '</button></div></div>';
       $('#aBack').addEventListener('click', function () { add = { step: 1 }; renderAdd(); });

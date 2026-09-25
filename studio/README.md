@@ -54,7 +54,7 @@ Add `?fail=upload` to the URL to see the upload-failed state.
 - Work drawer (bottom sheet on phones, 440px side panel on desktop): autosave note, replace photo, title, year,
   medium, size, € price with "Was €X on your site", series picker with "+ New series", about, mark as sold,
   hide from site, delete with inline confirm.
-- Add a work: camera (dark viewfinder) → straightened confirm (with upload-failed + Retry) → title + price → draft.
+- Add a work: camera (dark viewfinder) → check the photo (with upload-failed + Retry) → title + price, optional details → draft.
 - Empty state for a brand-new artist.
 - Appearance: curated type pairings × palettes (the SAME ids the templates render: white-cube / print-room /
   reading-room / catalogue × gesso / limestone / umber / porcelain) + a read-only "Your colours · designed for you"
@@ -62,7 +62,7 @@ Add `?fail=upload` to the URL to see the upload-failed state.
 - Publish bar: plain-words diff → Publishing (progress) → "Live on your site" → collapses after 4s.
 
 ## What is mocked
-- Straightening/cropping (visual only), uploads (the downscaled photo is kept locally), publish (local snapshot),
+- No cropping/straightening yet (the viewfinder corners are decorative), uploads (the downscaled photo is kept locally), publish (local snapshot),
   no sign-in.
 
 ## Build plan
