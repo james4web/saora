@@ -406,6 +406,13 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .cam.drop-over .corners { border-color: #c9a24d; background: rgba(201,162,77,.16); }
 
 /* ---------- appearance ---------- */
+/* ---------- Sign in ---------- */
+.signin { max-width: 520px; }
+.si-form { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+.si-form .btn { margin-top: 8px; }
+.si-sent { margin: 18px 0 0; padding: 18px; border: 1px solid var(--line-strong); font-size: 16px; line-height: 1.55; }
+.ab-signout { margin: 48px 0 0; font-size: 14px; color: var(--faint); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
 /* ---------- About tab ---------- */
 .about-page { max-width: 720px; }
 .ab-sec { padding-top: 32px; display: flex; flex-direction: column; gap: 8px; }

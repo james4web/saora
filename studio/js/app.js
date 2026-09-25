@@ -24,7 +24,16 @@
   function saveUi() { try { localStorage.setItem('saora-studio-ui', JSON.stringify(ui)); } catch (e) {} }
   var toastT;
   function toast(msg) { var t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600); }
-  function saveFailed() { toast('Couldn’t save that change. Check your connection and try again.'); }
+  function saveFailed() {
+    var e = store.lastError && store.lastError();
+    if (e && e.status === 409) {
+      // Another device (or a second tab) saved first. The store now holds that version; show it.
+      toast('Your studio was changed on another device. It now shows the latest version.');
+      setTimeout(function () { reload(); }, 50);
+      return;
+    }
+    toast('Couldn’t save that change. Check your connection and try again.');
+  }
 
   var I = {
     plus: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
@@ -60,6 +69,7 @@
     closeModal();
     if (page === 'appearance') renderAppearance();
     else if (page === 'about') renderAbout();
+    else if (page === 'signin') renderSignin();
     else if (page === 'add') renderAdd();
     else if (page === 'rehang') renderRehang();
     else if (page === 'work' && p[1]) { if (!$('#main .works-page')) renderWorks(); openDrawer(decodeURIComponent(p[1])); }
@@ -108,7 +118,7 @@
     return '<div class="grid" id="grid">' + S.works.map(function (x) {
       return '<div class="card' + cls(x) + '" data-id="' + esc(x.id) + '">' +
         '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' +
-        '<span class="frame"><img src="' + esc(x.img) + '" alt="' + alt(x) + '" loading="lazy"></span>' +
+        '<span class="frame"><img src="' + esc(x.thumb || x.img) + '" alt="' + alt(x) + '" loading="lazy"></span>' +
         '<span class="cap"><span class="t">' + esc(x.title) + '</span><span class="m"><span>' + eur(x.price) + '</span>' + statusHtml(x) + '</span></span>' +
         '</button>' +
         '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
@@ -123,7 +133,7 @@
       S.works.map(function (x) {
         var sub = [x.year, x.series].filter(Boolean).join(' · ');
         var st = x.hidden ? '<span class="micro">Hidden</span>' : x.draft ? '<span class="micro tag-draft">Draft</span>' : x.sold ? '<span class="sold">Sold</span>' : '<span class="st">Available</span>';
-        var inner = '<span class="mini"><img src="' + esc(x.img) + '" alt="" loading="lazy"></span>' +
+        var inner = '<span class="mini"><img src="' + esc(x.thumb || x.img) + '" alt="" loading="lazy"></span>' +
           '<span class="rmain"><span class="rt">' + esc(x.title) + '</span><span class="micro">' + esc(sub) + '</span></span>';
         if (rehang) {
           return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '">' + inner +
@@ -331,7 +341,7 @@
         store.deleteWork(x.id).catch(function () { S.works.splice(i, 0, x); saveFailed(); renderWorks(); renderPubbar(); });
       });
     });
-    var photoSaved = function (msg) { return function (r) { patch({ img: r.img, orig: r.orig, crop: r.crop }); openDrawer(x.id); toast(msg); }; };
+    var photoSaved = function (msg) { return function (r) { patch({ img: r.img, orig: r.orig, thumb: r.thumb, crop: r.crop }); openDrawer(x.id); toast(msg); }; };
     $('#dCrop').addEventListener('click', function () {
       // Works from before cropping existed have no original: their current photo is the whole photo.
       openCropModal({ title: 'Adjust crop', src: x.orig || x.img, crop: x.orig ? x.crop : { mode: 'whole' }, isNew: false, onSaved: photoSaved('Crop saved') });
@@ -438,7 +448,7 @@
         add.crop = ctl.get();
         setTimeout(function () { // let the button repaint before the straightening work
           finishPhoto(add.photo, add.crop, true).then(function (r) {
-            ctl.destroy(); add.url = r.img; add.orig = r.orig; add.failed = false; add.step = 3; renderAdd();
+            ctl.destroy(); add.url = r.img; add.orig = r.orig; add.thumb = r.thumb; add.failed = false; add.step = 3; renderAdd();
           }).catch(function () { ctl.destroy(); add.failed = true; renderAdd(); $('#aUse').focus(); });
         }, 30);
       });
@@ -494,7 +504,7 @@
       var btn = $('#aSave'); btn.disabled = true; btn.textContent = 'Saving…';
       var yr = parseInt(add.year, 10);
       store.addWork({
-        title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url, orig: add.orig || add.url, crop: add.crop,
+        title: (add.title || '').trim() || 'Untitled', price: num(add.price), img: add.url, orig: add.orig || add.url, thumb: add.thumb || '', crop: add.crop,
         year: Number.isFinite(yr) ? yr : null, medium: (add.medium || '').trim(), size: (add.size || '').trim(),
         series: add.series || '', desc: (add.desc || '').trim()
       })
@@ -514,10 +524,16 @@
      changed later. isNew = the original still needs uploading (a fresh photo, not one already stored). */
   function finishPhoto(src, crop, isNew) {
     var keep = isNew ? store.uploadPhoto(src) : Promise.resolve({ url: src });
-    // "Whole photo" keeps the last corners, so switching back to cropping picks up where they left off.
-    if (!crop || crop.mode !== 'crop') return keep.then(function (k) { return { img: k.url, orig: k.url, crop: { mode: 'whole', pts: crop && crop.pts } }; });
-    var cut = SaoraCrop.render(src, crop, store.live ? 2000 : 1600).then(function (d) { return store.uploadPhoto(d); });
-    return Promise.all([keep, cut]).then(function (r) { return { img: r[1].url, orig: r[0].url, crop: crop }; });
+    var whole = !crop || crop.mode !== 'crop';
+    // The site image: the original as it is, or the straightened crop.
+    var final = whole ? Promise.resolve(src) : SaoraCrop.render(src, crop, store.live ? 2000 : 1600);
+    var cut = whole ? keep : final.then(function (d) { return store.uploadPhoto(d); });
+    // A small copy for the Studio's grid and lists, so they load fast on phone data.
+    var thumb = final.then(function (d) { return SaoraCrop.render(d, { mode: 'whole' }, 640); }).then(function (d) { return store.uploadPhoto(d); });
+    return Promise.all([keep, cut, thumb]).then(function (r) {
+      // "Whole photo" keeps the last corners, so switching back to cropping picks up where they left off.
+      return { img: r[1].url, orig: r[0].url, thumb: r[2].url, crop: whole ? { mode: 'whole', pts: crop && crop.pts } : crop };
+    });
   }
 
   /* The same crop editor as the add flow, over everything: for "Adjust crop" and "Replace photo". */
@@ -565,6 +581,37 @@
     };
     img.onerror = function () { toast('Couldn’t read that photo. Try another.'); };
     img.src = url;
+  }
+
+  /* ---------- Sign in (emailed link) ---------- */
+  function renderSignin() {
+    $('#pubbar').hidden = true;
+    if (store.live) {
+      $('#main').innerHTML = '<div class="head signin"><span class="micro">Saora Studio</span><h1>You’re signed in</h1>' +
+        '<p>This device stays signed in. <a href="#works">Go to your works</a>.</p></div>';
+      return;
+    }
+    $('#main').innerHTML = '<div class="head signin"><span class="micro">Saora Studio</span><h1>Sign in to your studio</h1>' +
+      '<p>Enter the email address Saora has for you. We’ll send a link that opens your studio. No password needed.</p>' +
+      '<form id="siForm" class="si-form" novalidate><label class="micro" for="siEmail">Email</label>' +
+      '<input id="siEmail" class="ab-field" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" required>' +
+      '<button type="submit" class="btn fill big" id="siGo">Email me a link</button>' +
+      '<p class="ab-hint" id="siMsg" role="status" aria-live="polite"></p></form>' +
+      '<p class="ab-hint">Just looking? <a href="#works">See the demo studio</a>.</p></div>';
+    var f = $('#siForm'), msg = $('#siMsg'), go = $('#siGo'), em = $('#siEmail');
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var v = em.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { msg.textContent = 'That email address doesn’t look complete.'; msg.classList.add('warn'); em.focus(); return; }
+      go.disabled = true; go.textContent = 'Sending…'; msg.classList.remove('warn'); msg.textContent = '';
+      store.requestSignin(v).then(function () {
+        f.innerHTML = '<p class="si-sent">Check your email. If <strong>' + esc(v) + '</strong> belongs to a Saora artist, a link is on its way. It works once, for the next 20 minutes.</p>';
+      }, function (e) {
+        go.disabled = false; go.textContent = 'Email me a link'; msg.classList.add('warn');
+        msg.textContent = e && e.status === 503 ? 'Email sign-in isn’t switched on yet. Ask James for your private link.' : 'That didn’t go through. Check your connection and try again.';
+      });
+    });
+    setTimeout(function () { em.focus(); }, 30);
   }
 
   /* ---------- About (the artist's words on their site) ---------- */
@@ -616,7 +663,8 @@
       '</div><p class="ab-hint" id="abEmailH">Enquiries about your works go to this email.</p></section>' +
       '<section class="ab-sec" aria-labelledby="abExH"><div class="ab-exh-head"><h2 class="micro" id="abExH">Exhibitions</h2>' +
       '<button type="button" class="btn outline" id="abAddEx"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add an exhibition</button></div>' +
-      '<p class="ab-hint">Newest first on your site.</p><div class="ex-list" id="exList">' + exHtml() + '</div></section></div>';
+      '<p class="ab-hint">Newest first on your site.</p><div class="ex-list" id="exList">' + exHtml() + '</div></section>' +
+      (store.live ? '<p class="ab-signout">Signed in on this device. <button type="button" class="textbtn" id="abSignOut">Sign out</button></p>' : '') + '</div>';
 
     var grow = function (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
     $$('textarea', main).forEach(function (ta) { grow(ta); ta.addEventListener('input', function () { grow(ta); }); });
@@ -642,6 +690,7 @@
       list.unshift({ year: new Date().getFullYear(), title: '', venue: '', city: '', type: 'group' });
       openEx = 0; saveAbout({ exhibitions: list }); drawEx(); var t = $('#ex-title'); if (t) t.focus();
     });
+    var so = $('#abSignOut'); if (so) so.addEventListener('click', function () { window.SaoraStudio.signOut(); });
     drawEx();
   }
   function drawEx() {
@@ -726,7 +775,7 @@
         '<figure class="fe"><img src="' + esc(hero.img) + '" alt=""><figcaption><span style="' + head + '">' + esc(hero.title) + '</span><span class="mu">' + esc([hero.medium, hero.year].filter(Boolean).join(', ')) + '</span></figcaption></figure></div>' : '') +
       '<div class="pv-sec"><span class="h3" style="' + head + '">Recent works</span><span class="all">See all ' + works.length + ' →</span></div>' +
       '<div class="pv-works">' + grid.map(function (x) {
-        return '<div class="w"><div class="im"><img src="' + esc(x.img) + '" alt="" loading="lazy"></div>' +
+        return '<div class="w"><div class="im"><img src="' + esc(x.thumb || x.img) + '" alt="" loading="lazy"></div>' +
           '<span class="t" style="' + head + '">' + esc(x.title) + '</span><span class="mu">' + esc(x.medium || '') + '</span><span class="pr">' + price(x) + '</span></div>';
       }).join('') + '</div>' +
       '<div class="pv-foot"><span>© ' + esc(S.artistFull || S.artist) + '</span><span class="enq">Enquire about a work</span></div></div>';
@@ -910,12 +959,16 @@
   store.load().then(function (s) {
     S = s;
     $('#viewSite').href = S.siteUrl;
+    $('#signinLink').hidden = store.live;
     route();
   }, function (e) {
     // Live mode only: the private link was wrong or has been switched off, or the studio isn't set up yet.
     $('#pubbar').hidden = true;
-    $('#main').innerHTML = '<div class="head"><h1>' + (e && e.status === 401 ? 'This sign-in link isn’t working' : 'Your studio couldn’t load') + '</h1>' +
-      '<p>' + (e && e.status === 401 ? 'Ask James for a fresh link to your studio.' : 'Check your connection and try again in a minute.') + '</p></div>';
+    var st = e && e.status, link = st === 401 || st === 410 || st === 400;
+    $('#main').innerHTML = '<div class="head"><h1>' + (st === 410 ? 'That sign-in link has expired' : link ? 'This sign-in link isn’t working' : 'Your studio couldn’t load') + '</h1>' +
+      '<p>' + (link ? 'Links work once, for 20 minutes. <a href="#signin" id="bootSignin">Get a new link</a>, or ask James for your private link.' : 'Check your connection and try again in a minute.') + '</p></div>';
+    var bs = $('#bootSignin');
+    if (bs) bs.addEventListener('click', function (ev) { ev.preventDefault(); store.signOut(); location.hash = '#signin'; location.reload(); });
   });
   window.SaoraStudio = {
     reset: function () { store.reset(); localStorage.removeItem('saora-studio-ui'); location.hash = '#works'; location.reload(); },

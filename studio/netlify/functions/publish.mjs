@@ -4,7 +4,7 @@ import { store, json, siteFor, siteSettings, snapshot, publicShape } from '../li
 
 export default async (req) => {
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
-  const site = siteFor(req);
+  const site = await siteFor(req);
   if (!site) return json({ error: 'not-signed-in' }, 401);
   const docs = store('studios');
   const doc = await docs.get(site, { type: 'json' });
@@ -14,11 +14,14 @@ export default async (req) => {
   doc.publishId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
   doc.publishedAt = new Date().toISOString();
   doc.live = snapshot(doc);
+  doc.rev = (doc.rev || 1) + 1;
   await docs.setJSON(site, doc);
-  await store('published').setJSON(site, publicShape(doc));
+  const pub = publicShape(doc);
+  await store('published').setJSON(site, pub);
+  await store('history').setJSON(`${site}/${doc.publishId}`, pub); // every published version is kept
 
   let building = false;
-  const { hook } = siteSettings(site);
+  const { hook } = await siteSettings(site);
   if (hook) {
     try {
       const r = await fetch(`${hook}?trigger_title=${encodeURIComponent('Publish from Saora Studio')}`, { method: 'POST' });

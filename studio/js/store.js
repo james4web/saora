@@ -11,32 +11,46 @@
 (function () {
   'use strict';
 
-  var KEY = 'saora-studio-v2';
+  var KEY = 'saora-studio-v3'; // v3: demo is Maren Holt (public-domain watercolours), not a client's work
   var IMG = 'img/';
 
   /* Two modes, same API:
      - demo (no key): sample studio in this browser's localStorage. What the public link shows.
      - live (opened with ?key=… from a private sign-in link): the artist's real studio via /api. */
+  // Live is entered by a private link (?key=…) or an emailed sign-in link (?signin=…, swapped once for a key
+  // that stays on this device). Both are removed from the address bar straight away.
   var KEYSTORE = 'saora-studio-key';
+  var SIGNIN = null;
   var API_KEY = (function () {
     var q = new URLSearchParams(location.search), k = q.get('key');
+    SIGNIN = q.get('signin');
     try {
-      if (k) {
-        localStorage.setItem(KEYSTORE, k);
-        q.delete('key');
+      if (k) localStorage.setItem(KEYSTORE, k);
+      if (k || SIGNIN) {
+        q.delete('key'); q.delete('signin');
         var qs = q.toString();
         history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
       }
       return k || localStorage.getItem(KEYSTORE);
     } catch (e) { return k; }
   })();
-  var LIVE = !!API_KEY;
+  var LIVE = !!(API_KEY || SIGNIN);
   function api(method, path, body, type) {
-    var h = { Authorization: 'Bearer ' + API_KEY };
+    var h = API_KEY ? { Authorization: 'Bearer ' + API_KEY } : {};
     if (body !== undefined) h['Content-Type'] = type || 'application/json';
     return fetch(path, { method: method, headers: h, body: body, cache: 'no-store' }).then(function (r) {
-      if (!r.ok) { var e = new Error(r.status === 401 ? 'signed-out' : 'http-' + r.status); e.status = r.status; throw e; }
-      return r.json();
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) { var e = new Error(r.status === 401 ? 'signed-out' : (data && data.error) || 'http-' + r.status); e.status = r.status; e.body = data; throw e; }
+        return data;
+      });
+    });
+  }
+  function redeemSignin() {
+    if (!SIGNIN) return Promise.resolve();
+    var t = SIGNIN; SIGNIN = null;
+    return api('POST', '/api/signin/verify', JSON.stringify({ token: t })).then(function (r) {
+      API_KEY = r.key;
+      try { localStorage.setItem(KEYSTORE, r.key); } catch (e) {}
     });
   }
 
@@ -64,46 +78,42 @@
     return Object.assign({ id: slug(title), title: title, img: IMG + img, year: year, price: price, medium: medium, size: size, series: series, desc: desc, sold: false, hidden: false, draft: false }, extra || {});
   }
   function seed() {
+    // Demo: Charles Rennie Mackintosh's late watercolours (public domain), hung as "Maren Holt".
     var works = [
-      w('Angel of Spring', 'angel-of-spring.webp', 2026, 2100, 'Oil on canvas', '80 × 120 cm', 'Fire and Feather', '', { draft: true }),
-      w('The Phoenix', 'the-phoenix.webp', 2024, 2400, 'Oil on canvas', '80 × 100 cm', 'Fire and Feather', 'A phoenix rising through warm ochres and burnt reds. Painted in the Valencia studio, spring 2024.'),
-      w('Summer', 'summer.webp', 2023, 1650, 'Oil on canvas', '60 × 80 cm', 'Valencia light', '', { sold: true }),
-      w('Golden Day', 'golden-day.webp', 2024, 980, 'Oil on board', '45 × 60 cm', 'Valencia light', ''),
-      w('Luna', 'luna.jpg', 2022, 480, 'Oil on paper', '30 × 45 cm', 'Night studies', ''),
-      w('Cherry Fields', 'cherry-fields.webp', 2023, 1900, 'Oil on canvas', '70 × 100 cm', 'Orchards', '', { sold: true }),
-      w('Portrait of a Woman', 'portrait-of-woman.webp', 2021, 1200, 'Oil on canvas', '50 × 70 cm', 'Portraits', ''),
-      w('Golden Girl', 'golden-girl.webp', 2024, 1450, 'Oil on canvas', '60 × 85 cm', 'Portraits', ''),
-      w('Dreaming', 'dreaming.webp', 2022, 760, 'Oil on board', '60 × 45 cm', 'Night studies', ''),
-      w('Covered Window', 'covered-window.webp', 2023, 1100, 'Oil on canvas', '75 × 60 cm', 'Interiors', ''),
-      w('Boat on the Lake', 'boat-on-lake.webp', 2021, 640, 'Oil on paper', '35 × 50 cm', 'Albufera', '', { sold: true }),
-      w('Birds of Paradise', 'birds-of-paradise.webp', 2024, 2200, 'Oil on canvas', '80 × 120 cm', 'Fire and Feather', ''),
-      w('Two Boats', 'two-boats.webp', 2020, 520, 'Oil on board', '55 × 40 cm', 'Albufera', '')
+      w('The Little Bay, Port-Vendres', 'the-little-bay-port-vendres-1927.webp', 2026, 1850, 'Watercolour on paper', '38 × 38 cm', 'Ports & Harbours', '', { draft: true }),
+      w('La Rue du Soleil, Port-Vendres', 'la-rue-du-soleil-port-vendres-1927.webp', 2025, 2400, 'Watercolour on paper', '46 × 44 cm', 'Ports & Harbours', 'The harbour street in the flat light of midday, painted over three mornings from the quay.'),
+      w('Collioure', 'collioure-1925.webp', 2024, 1650, 'Watercolour on paper', '36 × 45 cm', 'Ports & Harbours', '', { sold: true }),
+      w('The Lighthouse, Cap Béar', 'the-lighthouse-cap-bear.webp', 2025, 980, 'Watercolour and gouache on paper', '36 × 50 cm', 'Ports & Harbours', ''),
+      w('Port-Vendres, la Ville', 'port-vendres-la-ville-1925.webp', 2024, 1400, 'Watercolour on paper', '45 × 44 cm', 'Ports & Harbours', ''),
+      w('A Hill Town in Southern France', 'a-hill-town-in-southern-france-1925.webp', 2025, 1900, 'Watercolour on paper', '44 × 44 cm', 'Hill Towns', '', { sold: true }),
+      w('Slate Roofs', 'slate-roofs-1925.webp', 2023, 1200, 'Watercolour on paper', '52 × 38 cm', 'Hill Towns', ''),
+      w('Palalda, Pyrénées-Orientales', 'palalda-pyrenees-orientales-1925.webp', 2024, 1450, 'Watercolour on paper', '44 × 44 cm', 'Hill Towns', ''),
+      w('The Village of La Llagonne', 'the-village-of-la-llagonne-1925.webp', 2023, 760, 'Watercolour on paper', '44 × 44 cm', 'Hill Towns', ''),
+      w('Mont Alba', 'mont-alba-1925.webp', 2024, 1100, 'Watercolour on paper', '38 × 44 cm', 'The High Country', ''),
+      w('The Road through the Rocks', 'the-road-through-the-rocks-fort-mailly-1925.webp', 2023, 640, 'Watercolour on paper', '36 × 50 cm', 'The High Country', '', { sold: true }),
+      w('A Spanish Farm', 'a-spanish-farm-1925.webp', 2025, 2200, 'Watercolour and gouache on paper', '36 × 50 cm', 'The High Country', ''),
+      w('The Rock, Anse de Béar', 'the-rock-anse-bear-1925.webp', 2022, 520, 'Watercolour on paper', '38 × 46 cm', 'Ports & Harbours', '')
     ];
     var appearance = { pair: 'reading-room', pal: 'custom' };
     var studio = {
-      artist: 'Adele',
-      artistFull: 'Adele Mohsenin',
-      location: 'Painter · Valencia',
-      statement: 'Portraits, Persian miniatures and landscapes, painted in Valencia.',
-      bio: 'Born in Tehran and trained in Persian miniature, Adele paints portraits and landscapes that blend Persian and Spanish influences.',
-      siteUrl: 'https://adele-mohsenin.com',
-      availability: 'Commissions open',
+      artist: 'Maren',
+      artistFull: 'Maren Holt',
+      location: 'Watercolourist · Copenhagen',
+      statement: "Paintings made from direct observation — light on water, the geometry of southern towns, the particular silence of a harbour at midday.",
+      bio: "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town seen from the road below.\n\nHer practice is organised in series: sustained bodies of work made by returning to the same places across seasons and years. A series may take three summers to finish; some are never finished, only paused. The paintings are made on location and rarely touched afterwards — what the day gave is what remains.\n\nHer work has been exhibited in Copenhagen, Edinburgh and Marseille, and is held in private collections across Europe. She works from Copenhagen and is usually somewhere else.",
+      siteUrl: 'https://saora-studio-test.netlify.app',
+      availability: 'Prints available · commissions open',
       email: 'studio@example.com',
       instagram: '',
-      exhibitions: [
-        { year: 2026, title: 'Top Selection Barcelona', venue: 'Picasso Museum', city: 'Barcelona, Spain', type: 'group' },
-        { year: 2026, title: 'Russafart Coto Público de Arte', venue: '7th Art Gallery', city: 'Valencia, Spain', type: 'group' },
-        { year: 2026, title: 'Vuelo', venue: 'Saya Cultural de Abasto', city: 'Valencia, Spain', type: 'solo' },
-        { year: 2025, title: 'Premio Artista d’Europa', venue: 'Scuola Grande San Giovanni', city: 'Venice, Italy', type: 'group' }
-      ],
+      exhibitions: [{"year":2026,"title":"Slow Looking","venue":"Galleri Nord","city":"Copenhagen","type":"solo"},{"year":2025,"title":"Southern Light","venue":"Open Eye Gallery","city":"Edinburgh","type":"group"},{"year":2024,"title":"Ports & Harbours","venue":"Galerie du Midi","city":"Marseille","type":"solo"},{"year":2023,"title":"Painted from Life","venue":"Albany Street Projects","city":"London","type":"group"}],
       works: works,
       appearance: appearance,
       custom: { name: 'Your colours', desc: 'Designed for you', bg: '#04556f', ink: '#EEF6F8', muted: '#B8D3DB', accent: '#E6BC85' },
       live: null
     };
     studio.live = snapshot(studio);
-    // One pending change, like the design: Covered Window was €1,050 on the wall.
-    studio.live.works['covered-window'].price = 1050;
+    // One pending change, like the design: Mont Alba was €1,050 on the wall.
+    studio.live.works['mont-alba'].price = 1050;
     return studio;
   }
 
@@ -135,19 +145,23 @@
   /* Live saves go out one at a time, in order, each carrying the whole list of works (small, and
      it means a later save can never be overtaken by an earlier one). If a save fails, the store
      re-reads the server so it matches what the UI puts back. */
-  var chain = Promise.resolve(), waiting = null;
+  var chain = Promise.resolve(), waiting = null, lastErr = null;
   function persist(v) {
     if (!LIVE) return write() ? ok(v) : fail('storage-full');
     // Typing fires many saves; they share one waiting request, which sends whatever is newest when it goes.
     if (!waiting) {
       waiting = chain.then(function () {
         waiting = null;
-        return api('PUT', '/api/studio', JSON.stringify({ works: state.works, appearance: state.appearance, about: aboutOf(state) }));
+        return api('PUT', '/api/studio', JSON.stringify({ rev: state.rev, works: state.works, appearance: state.appearance, about: aboutOf(state) }))
+          .then(function (r) { if (r && r.rev) state.rev = r.rev; return r; });
       });
       chain = waiting.catch(function () {});
     }
     var p = waiting;
     return p.then(function () { return v === undefined ? clone(state) : v; }, function (e) {
+      lastErr = e;
+      // Another device saved first: take its version (the server sends it) rather than overwrite it.
+      if (e.status === 409 && e.body && e.body.doc) { state = e.body.doc; return Promise.reject(e); }
       return api('GET', '/api/studio').then(function (d) { state = d; }, function () {}).then(function () { throw e; });
     });
   }
@@ -216,7 +230,7 @@
 
     load: function () {
       if (!LIVE) { ensure(); return ok(); }
-      return api('GET', '/api/studio').then(function (d) {
+      return redeemSignin().then(function () { return api('GET', '/api/studio'); }).then(function (d) {
         state = d;
         // Studios published before the About tab existed: treat today's words as what's live.
         if (state.live && !state.live.about) state.live.about = clone(aboutOf(state));
@@ -294,6 +308,9 @@
     },
 
     reset: function () { localStorage.removeItem(KEY); state = null; },
-    signOut: function () { try { localStorage.removeItem(KEYSTORE); } catch (e) {} }
+    signOut: function () { try { localStorage.removeItem(KEYSTORE); } catch (e) {} },
+    /* Ask for an emailed sign-in link. Rejects with status 503 when email sign-in isn't switched on. */
+    lastError: function () { var e = lastErr; lastErr = null; return e; },
+    requestSignin: function (email) { return api('POST', '/api/signin', JSON.stringify({ email: email })); }
   };
 })();

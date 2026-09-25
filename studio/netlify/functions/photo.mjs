@@ -28,7 +28,7 @@ export default async (req) => {
   }
 
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
-  const site = siteFor(req);
+  const site = await siteFor(req);
   if (!site) return json({ error: 'not-signed-in' }, 401);
   const type = (req.headers.get('content-type') || '').split(';')[0].trim();
   const ext = TYPES[type];

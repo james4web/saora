@@ -1,13 +1,17 @@
 /* Saora Studio back end — shared helpers for the functions in ../functions.
    Storage is Netlify Blobs (no external accounts):
-     studios   <site>              → the artist's working studio (draft), JSON
-     photos    <site>/<id>.<ext>   → uploaded photos (binary, metadata.type = mime)
-     published <site>              → the last published snapshot the site builds from, JSON
-   Access: a per-artist private key, sent as "Authorization: Bearer <key>". Only its SHA-256 hash
-   is stored, in the STUDIO_KEYS env var: {"<sha256 hex>": "<site>"}.
-   Per-site settings live in STUDIO_SITES: {"<site>": {"url": "https://…", "hook": "<build hook url>"}}. */
+     studios   <site>                → the artist's working studio (draft), JSON
+     photos    <site>/<id>.<ext>     → uploaded photos (binary, metadata.type = mime)
+     published <site>                → the last published snapshot the site builds from, JSON
+     history   <site>/<publishId>    → every published snapshot, kept (restore = copy one back)
+     backups   <site>/<iso time>     → the working studio as it was, at most one copy an hour
+     sites     <site>                → { name, url, hook, email } — the artist record
+     keys      <sha256 of key>       → { site, kind: 'link' | 'session', created, expires? }
+     logins    <sha256 of token>     → one-time email sign-in tokens, 20 minutes
+   Access: "Authorization: Bearer <key>". Only hashes are stored. Legacy env vars STUDIO_KEYS / STUDIO_SITES are
+   still read as a fallback. Saora's own tools use the admin key (hash in ADMIN_KEY_HASH) plus "X-Saora-Site". */
 import { getStore } from '@netlify/blobs';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 
 export const PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
 export const PALS = ['gesso', 'limestone', 'umber', 'porcelain'];
@@ -25,16 +29,39 @@ function env(name) {
   try { return JSON.parse(process.env[name] || '{}'); } catch { return {}; }
 }
 
-/** The site this request may act on, from its private key. null = not signed in. */
-export function siteFor(req) {
-  const m = (req.headers.get('authorization') || '').match(/^Bearer\s+([A-Za-z0-9_-]{20,200})$/);
-  if (!m) return null;
-  const hash = createHash('sha256').update(m[1]).digest('hex');
-  const site = env('STUDIO_KEYS')[hash];
-  return typeof site === 'string' && /^[a-z0-9-]{1,60}$/.test(site) ? site : null;
+export const SITE_ID = /^[a-z0-9-]{1,60}$/;
+export const sha = (v) => createHash('sha256').update(v).digest('hex');
+export const newToken = () => randomBytes(32).toString('base64url');
+const bearer = (req) => (req.headers.get('authorization') || '').match(/^Bearer\s+([A-Za-z0-9_-]{20,200})$/)?.[1] || null;
+
+/** True when the request carries Saora's admin key. */
+export function isAdmin(req) {
+  const k = bearer(req), want = process.env.ADMIN_KEY_HASH;
+  return !!(k && want && sha(k) === want);
 }
 
-export const siteSettings = (site) => env('STUDIO_SITES')[site] || {};
+/** The site this request may act on. Artist keys map to one site; the admin key may name any site. null = not signed in. */
+export async function siteFor(req) {
+  const k = bearer(req);
+  if (!k) return null;
+  const hash = sha(k);
+  if (process.env.ADMIN_KEY_HASH && hash === process.env.ADMIN_KEY_HASH) {
+    const s = req.headers.get('x-saora-site') || '';
+    return SITE_ID.test(s) ? s : null;
+  }
+  let site = env('STUDIO_KEYS')[hash];
+  if (!site) {
+    const rec = await store('keys').get(hash, { type: 'json' });
+    if (rec && (!rec.expires || Date.parse(rec.expires) > Date.now())) site = rec.site;
+  }
+  return typeof site === 'string' && SITE_ID.test(site) ? site : null;
+}
+
+/** The artist record: stored, with the legacy env var as a fallback. */
+export async function siteSettings(site) {
+  const rec = await store('sites').get(site, { type: 'json' });
+  return { ...(env('STUDIO_SITES')[site] || {}), ...(rec || {}) };
+}
 
 /* ---------- validation: the client can only ever send works + appearance ---------- */
 const str = (v, n) => String(v ?? '').slice(0, n);
@@ -48,13 +75,15 @@ export function cleanWorks(list, site) {
     seen.add(id);
     const img = str(w.img, 300);
     const orig = str(w.orig, 300);
-    for (const u of [img, orig]) if (u && !u.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
+    const thumb = str(w.thumb, 300);
+    for (const u of [img, orig, thumb]) if (u && !u.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
     const y = w.year === '' || w.year == null ? null : parseInt(w.year, 10);
     return {
       id,
       title: str(w.title, 200).trim() || 'Untitled',
       img,
       orig: orig || img,
+      thumb,
       crop: cleanCrop(w.crop),
       year: Number.isFinite(y) ? y : null,
       medium: str(w.medium, 200),
