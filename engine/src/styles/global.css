@@ -42,6 +42,8 @@ a {
 
 /* Native fallback when smooth scroll is off (reduced motion, JS failure) */
 #series,
+#work,
+#about,
 #contact,
 .work-card,
 .series-tile {

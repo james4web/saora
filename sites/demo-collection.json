@@ -1,0 +1,32 @@
+{
+  "_about": "Public demo of the Collection layout (linked from saora.co and outreach).",
+  "studio": "demo-collection",
+  "url": "https://saora-collection.netlify.app",
+  "netlify": "2561457c-6c6b-41ab-90f4-c1d3f936697c",
+  "layout": "collection",
+  "language": "en",
+  "robots": "index",
+  "demoPanel": true,
+  "artist": {
+    "name": "Maren Holt",
+    "tagline": "Watercolourist — landscape & place",
+    "location": "Copenhagen · travels extensively"
+  },
+  "credit": {
+    "show": true,
+    "label": "Made with Saora",
+    "url": "https://saora.co"
+  },
+  "press": [
+    {
+      "year": 2026,
+      "outlet": "Kunstavisen",
+      "title": "The slow eye — Maren Holt's harbours"
+    },
+    {
+      "year": 2024,
+      "outlet": "Watercolour Quarterly",
+      "title": "Painting the heat: southern towns in small formats"
+    }
+  ]
+}

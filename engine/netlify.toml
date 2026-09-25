@@ -1,0 +1,9 @@
+# Every Saora artist site builds from this one engine. Netlify sets SAORA_SITE per site (see sites/<id>.json).
+# Builds run when the artist presses Publish (build hook) or when tools/rebuild-all.mjs asks. The repo is read
+# with a read-only deploy key and has no push webhook, so pushing code never rebuilds anyone's site by itself.
+[build]
+  command = "npm run build:site"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

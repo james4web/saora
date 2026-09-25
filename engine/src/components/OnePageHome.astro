@@ -1,0 +1,22 @@
+---
+/**
+ * Home for the one-page layouts (editorial, grid, sidebar): everything on one scroll.
+ * The sidebar layout opens image-first, so it skips the hero.
+ */
+import Hero from './Hero.astro';
+import WorkGrid from './WorkGrid.astro';
+import About from './About.astro';
+import Exhibitions from './Exhibitions.astro';
+import ContactForm from './ContactForm.astro';
+import config from '../data/site.config.json';
+
+const sidebar = config.theme.layout === 'sidebar';
+---
+
+<main>
+  {!sidebar && <Hero />}
+  <WorkGrid featureFirst={sidebar} />
+  <About />
+  <Exhibitions />
+  <ContactForm />
+</main>

@@ -92,6 +92,7 @@ export function cleanWorks(list, site) {
       series: str(w.series, 100).trim(),
       desc: str(w.desc, 4000),
       sold: !!w.sold,
+      nfs: !!w.nfs && !w.sold, // not for sale (e.g. a commission or a family portrait)
       hidden: !!w.hidden,
       draft: !!w.draft,
     };
@@ -174,8 +175,8 @@ export function publicShape(doc) {
     custom: doc.custom || null,
     about: aboutOf(doc),
     series,
-    works: works.map(({ id, title, img, year, medium, size, price, series, desc, sold }) => ({
-      id, title, img, year, medium, size, price, series, desc, sold,
+    works: works.map(({ id, title, img, year, medium, size, price, series, desc, sold, nfs }) => ({
+      id, title, img, year, medium, size, price, series, desc, sold, nfs: !!nfs,
     })),
   };
 }

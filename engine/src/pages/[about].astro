@@ -9,6 +9,10 @@ import Shell from '../components/Shell.astro';
 import Exhibitions from '../components/Exhibitions.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/site.config.json';
+// Its own page on the collection layout; the one-page layouts have an About section on the home page instead.
+export function getStaticPaths() {
+  return config.theme.layout === 'collection' ? [{ params: { about: 'about' } }] : [];
+}
 import { getArtworks } from '../data/artworks';
 import { t } from '../i18n';
 

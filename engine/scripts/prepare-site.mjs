@@ -1,0 +1,157 @@
+#!/usr/bin/env node
+/**
+ * Get the engine ready to build ONE artist's site. Runs before every build.
+ *
+ *   SAORA_SITE=<id> node scripts/prepare-site.mjs      (Netlify sets SAORA_SITE per site)
+ *   node scripts/prepare-site.mjs --site <id>
+ *
+ * 1. Reads the artist's settings file: ../sites/<id>.json (Saora-owned: name, tagline, location, layout,
+ *    language, address, bespoke palette, credit, press, whether search engines may index it).
+ * 2. Reads what the artist last PUBLISHED in Saora Studio: <studioUrl>/api/published/<studio id>
+ *    (works, series, their words, exhibitions, type + palette).
+ * 3. Writes, all git-ignored:
+ *      src/assets/artwork/<work id>.<ext>    photos, downloaded fresh
+ *      src/data/works.json, series.json      hanging order = Studio order; hidden works never arrive
+ *      src/data/site.config.json             everything the pages read
+ *      public/studio-version.json            the Studio polls this to know the site is live
+ *      public/_headers                       noindex for test sites; lets the Studio read studio-version.json
+ * Any failure exits non-zero, so Netlify keeps the last good deploy.
+ */
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = path.resolve(ROOT, '..');
+const ART = path.join(ROOT, 'src/assets/artwork');
+const DATA = path.join(ROOT, 'src/data');
+const PUB = path.join(ROOT, 'public');
+const argSite = (() => { const i = process.argv.indexOf('--site'); return i > -1 ? process.argv[i + 1] : undefined; })();
+const SITE = argSite || process.env.SAORA_SITE || 'studio-test';
+
+const die = (m) => { console.error(`\n✗ Can't prepare "${SITE}": ${m}\n  Nothing was published. The live site stays as it is.\n`); process.exit(1); };
+
+// The curated palettes (same values as the Studio's and the templates' style panel).
+const PAL = {
+  gesso: { paper: '#F6F1E7', 'paper-raised': '#EFE7D8', ink: '#1C1814', 'ink-muted': '#6E675C', line: 'rgba(28,24,20,.12)', accent: '#B0502B', scheme: 'light' },
+  limestone: { paper: '#EFEFED', 'paper-raised': '#E6E6E3', ink: '#141414', 'ink-muted': '#6E6E6E', line: 'rgba(20,20,20,.11)', accent: '#46605E', scheme: 'light' },
+  umber: { paper: '#14120F', 'paper-raised': '#1D1A16', ink: '#E9E2D6', 'ink-muted': '#9B968D', line: 'rgba(233,226,214,.14)', accent: '#BE9057', scheme: 'dark' },
+  porcelain: { paper: '#FFFFFF', 'paper-raised': '#F4F4F3', ink: '#101010', 'ink-muted': '#6E6E6E', line: 'rgba(16,16,16,.10)', accent: '#2F4A8C', scheme: 'light' },
+};
+const PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
+const LAYOUTS = ['collection', 'editorial', 'grid', 'sidebar'];
+
+const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const euro = (n) => (n > 0 ? `€${n.toLocaleString('en-US')}` : '');
+const json = (v) => JSON.stringify(v, null, 2) + '\n';
+
+/* 1. Settings */
+let conf;
+try { conf = JSON.parse(await fs.readFile(path.join(REPO, 'sites', `${SITE}.json`), 'utf8')); }
+catch (e) { die(`no settings file sites/${SITE}.json (${e.message})`); }
+const studioUrl = (process.env.STUDIO_URL || conf.studioUrl || 'https://saora-studio.netlify.app').replace(/\/$/, '');
+const studioId = conf.studio || SITE;
+if (!LAYOUTS.includes(conf.layout)) die(`layout must be one of ${LAYOUTS.join(', ')}`);
+
+/* 2. What the artist published */
+let data;
+try {
+  const r = await fetch(`${studioUrl}/api/published/${studioId}`, { cache: 'no-store' });
+  if (!r.ok) throw new Error(`${r.status} ${r.statusText}`);
+  data = await r.json();
+} catch (e) {
+  die(`couldn't read ${studioUrl}/api/published/${studioId} (${e.message}). Has the artist published yet?`);
+}
+if (!Array.isArray(data.works)) die('the published data has no works list');
+
+/* 3a. Photos: download into a fresh folder, then swap it in */
+const TMP = ART + '.incoming';
+await fs.rm(TMP, { recursive: true, force: true });
+await fs.mkdir(TMP, { recursive: true });
+const fileFor = {};
+const queue = data.works.filter((w) => w.img);
+async function worker() {
+  for (let w = queue.shift(); w; w = queue.shift()) {
+    const r = await fetch(new URL(w.img, studioUrl + '/').href);
+    if (!r.ok) die(`couldn't download the photo for "${w.title}" (${r.status})`);
+    const ext = { 'image/png': 'png', 'image/webp': 'webp' }[r.headers.get('content-type')] || 'jpg';
+    fileFor[w.id] = `${w.id}.${ext}`;
+    await fs.writeFile(path.join(TMP, fileFor[w.id]), Buffer.from(await r.arrayBuffer()));
+  }
+}
+await Promise.all(Array.from({ length: 6 }, worker));
+await fs.writeFile(path.join(TMP, '.gitkeep'), '');
+await fs.rm(ART, { recursive: true, force: true });
+await fs.rename(TMP, ART);
+
+/* 3b. Works + series in the engine's shape */
+const works = data.works.filter((w) => fileFor[w.id]).map((w) => ({
+  title: w.title,
+  year: w.year ?? null,
+  medium: w.medium || '',
+  dimensions: w.size || '',
+  price: w.sold || w.nfs ? '' : euro(w.price),
+  status: w.sold ? 'sold' : w.nfs ? 'nfs' : w.price > 0 ? 'available' : 'poa',
+  filename: fileFor[w.id],
+  description: w.desc || '',
+  series: w.series || '',
+  seriesSlug: w.series ? slugify(w.series) : '',
+}));
+const series = (data.series || []).map((s) => ({
+  slug: slugify(s.title),
+  title: s.title,
+  intro: s.intro || '',
+  ...(s.cover && fileFor[s.cover] ? { cover: fileFor[s.cover] } : {}),
+}));
+
+/* 3c. The site config: Saora's settings + the artist's words + their chosen look */
+const about = data.about || {};
+const pair = PAIRS.includes(data.appearance?.pair) ? data.appearance.pair : conf.defaultPairing || 'reading-room';
+// A bespoke palette is designed by Saora, so it lives in the settings file, not the Studio.
+const bespoke = data.appearance?.pal === 'custom' && conf.customPalette ? conf.customPalette : null;
+const pal = bespoke || PAL[data.appearance?.pal] || PAL[conf.defaultPalette] || PAL.umber;
+const { accent, scheme, ...colors } = pal;
+const paras = String(about.bio || '').split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+const email = about.email || conf.artist?.email || '';
+const site = {
+  url: conf.url,
+  robots: conf.robots === 'noindex' ? 'noindex' : 'index',
+  language: conf.language === 'es' ? 'es' : 'en',
+  artist: {
+    name: conf.artist.name,
+    tagline: conf.artist.tagline || '',
+    location: conf.artist.location || '',
+    statement: about.statement || conf.artist.statement || '',
+    availability: about.availability || '',
+    email,
+    bio: paras[0] || conf.artist.bio || '',
+    aboutLong: paras.length ? paras : conf.artist.bio ? [conf.artist.bio] : [],
+    social: [
+      ...(about.instagram ? [{ label: 'Instagram', url: `https://instagram.com/${about.instagram}` }] : []),
+      ...(email ? [{ label: 'Email', url: `mailto:${email}` }] : []),
+    ],
+  },
+  theme: { accent, fontPairing: pair, layout: conf.layout, scheme, colors, ...(conf.demoPanel ? { demoPanel: true } : {}) },
+  credit: conf.credit || { show: true, label: 'Made with Saora', url: 'https://saora.co' },
+  exhibitions: (about.exhibitions || [])
+    .filter((e) => e.title)
+    .sort((x, y) => (y.year || 0) - (x.year || 0))
+    .map(({ year, title, venue, city, type }) => ({ year, title, venue, city, type })),
+  ...(conf.press ? { press: conf.press } : {}),
+};
+
+await fs.writeFile(path.join(DATA, 'works.json'), json(works));
+await fs.writeFile(path.join(DATA, 'series.json'), json(series));
+await fs.writeFile(path.join(DATA, 'site.config.json'), json(site));
+await fs.mkdir(PUB, { recursive: true });
+await fs.writeFile(path.join(PUB, 'studio-version.json'), json({ publishId: data.publishId, publishedAt: data.publishedAt }));
+await fs.writeFile(path.join(PUB, '_headers'), [
+  ...(site.robots === 'noindex' ? ['/*', '  X-Robots-Tag: noindex, nofollow', ''] : []),
+  '# Saora Studio polls this after Publish to know when the new version is live.',
+  '/studio-version.json',
+  '  Access-Control-Allow-Origin: *',
+  '  Cache-Control: no-cache',
+  '',
+].join('\n'));
+
+console.log(`✓ ${SITE}: ${works.length} works, ${series.length} series, ${conf.layout} layout, ${pair} on ${data.appearance?.pal} (publish ${data.publishId}).`);

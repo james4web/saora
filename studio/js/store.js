@@ -189,7 +189,7 @@
     s = s || ensure();
     var find = function (id) { for (var i = 0; i < s.works.length; i++) if (s.works[i].id === id) return s.works[i]; return null; };
     var add = 0, price = 0, sold = 0, hid = 0, shown = 0, edits = 0;
-    var FIELDS = ['title', 'year', 'medium', 'size', 'series', 'desc', 'img'];
+    var FIELDS = ['title', 'year', 'medium', 'size', 'series', 'desc', 'img', 'nfs'];
     s.works.forEach(function (x) {
       var l = s.live.works[x.id];
       if (x.draft || !l) { if (!x.hidden) add++; return; }

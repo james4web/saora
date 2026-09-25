@@ -1,0 +1,20 @@
+{
+  "_about": "Public demo of the Editorial layout.",
+  "studio": "demo-editorial",
+  "url": "https://saora-editorial.netlify.app",
+  "netlify": "4415aec8-04a5-4c05-905a-07c46c0a5eb9",
+  "layout": "editorial",
+  "language": "en",
+  "robots": "index",
+  "demoPanel": true,
+  "artist": {
+    "name": "Vivienne Marsh",
+    "tagline": "Figurative painter — oil on linen",
+    "location": "Valencia · working internationally"
+  },
+  "credit": {
+    "show": true,
+    "label": "Made with Saora",
+    "url": "https://saora.co"
+  }
+}

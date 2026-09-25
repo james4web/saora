@@ -119,7 +119,7 @@
       return '<div class="card' + cls(x) + '" data-id="' + esc(x.id) + '">' +
         '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' +
         '<span class="frame"><img src="' + esc(x.thumb || x.img) + '" alt="' + alt(x) + '" loading="lazy"></span>' +
-        '<span class="cap"><span class="t">' + esc(x.title) + '</span><span class="m"><span>' + eur(x.price) + '</span>' + statusHtml(x) + '</span></span>' +
+        '<span class="cap"><span class="t">' + esc(x.title) + '</span><span class="m"><span>' + (x.nfs ? 'Not for sale' : eur(x.price)) + '</span>' + statusHtml(x) + '</span></span>' +
         '</button>' +
         '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
         '<span class="grip-hint micro" aria-hidden="true">Drag to rehang</span>' +
@@ -132,7 +132,7 @@
       (rehang ? '' : '<div class="list-head"><span class="micro">Work</span><span class="micro">Price</span></div>') +
       S.works.map(function (x) {
         var sub = [x.year, x.series].filter(Boolean).join(' · ');
-        var st = x.hidden ? '<span class="micro">Hidden</span>' : x.draft ? '<span class="micro tag-draft">Draft</span>' : x.sold ? '<span class="sold">Sold</span>' : '<span class="st">Available</span>';
+        var st = x.hidden ? '<span class="micro">Hidden</span>' : x.draft ? '<span class="micro tag-draft">Draft</span>' : x.sold ? '<span class="sold">Sold</span>' : x.nfs ? '<span class="st">Not for sale</span>' : '<span class="st">Available</span>';
         var inner = '<span class="mini"><img src="' + esc(x.thumb || x.img) + '" alt="" loading="lazy"></span>' +
           '<span class="rmain"><span class="rt">' + esc(x.title) + '</span><span class="micro">' + esc(sub) + '</span></span>';
         if (rehang) {
@@ -143,7 +143,7 @@
         return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '">' +
           '<button type="button" class="grip lgrip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
           '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' + inner +
-          '<span class="rend"><span class="p">' + eur(x.price) + '</span>' + st + '</span></button></div>';
+          '<span class="rend"><span class="p">' + (x.nfs ? '—' : eur(x.price)) + '</span>' + st + '</span></button></div>';
       }).join('') + '</div>';
   }
 
@@ -294,6 +294,8 @@
       '<div class="frow tall"><label class="micro" for="f-desc">About</label><textarea id="f-desc" data-f="desc" rows="2" placeholder="A line or two about this work">' + esc(x.desc) + '</textarea></div>' +
       '<div class="soldrow"><div><div class="h">Mark as sold</div><div class="n" id="soldNote">' + soldNote(x) + '</div></div>' +
       '<button type="button" class="switch" role="switch" id="dSold" aria-checked="' + x.sold + '" aria-label="Mark as sold"><span class="track"><span class="knob"></span></span></button></div>' +
+      '<div class="soldrow nfsrow"><div><div class="h">Not for sale</div><div class="n" id="nfsNote">' + nfsNote(x) + '</div></div>' +
+      '<button type="button" class="switch" role="switch" id="dNfs" aria-checked="' + !!x.nfs + '" aria-label="Not for sale"><span class="track"><span class="knob"></span></span></button></div>' +
       '<div class="danger-zone"><div class="acts">' +
       '<button type="button" class="btn" id="dHide">' + (x.hidden ? I.eye + 'Show on site' : I.eyeOff + 'Hide from site') + '</button>' +
       '<button type="button" class="textbtn danger" id="dDelete">Delete work</button></div>' +
@@ -322,10 +324,13 @@
     wireSeries(d, x, patch);
     var ta = $('#f-desc', d), grow = function () { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
     ta.addEventListener('input', grow); grow();
-    $('#dSold').addEventListener('click', function () {
-      patch({ sold: !x.sold });
-      this.setAttribute('aria-checked', x.sold); $('#soldNote').textContent = soldNote(x);
-    });
+    // Sold and not-for-sale are either/or: switching one on switches the other off.
+    var syncSale = function () {
+      $('#dSold').setAttribute('aria-checked', String(!!x.sold)); $('#soldNote').textContent = soldNote(x);
+      $('#dNfs').setAttribute('aria-checked', String(!!x.nfs)); $('#nfsNote').textContent = nfsNote(x);
+    };
+    $('#dSold').addEventListener('click', function () { patch(x.sold ? { sold: false } : { sold: true, nfs: false }); syncSale(); });
+    $('#dNfs').addEventListener('click', function () { patch(x.nfs ? { nfs: false } : { nfs: true, sold: false }); syncSale(); });
     $('#dHide').addEventListener('click', function () {
       patch({ hidden: !x.hidden }); toast(x.hidden ? 'Hidden. It comes off your site when you publish.' : 'Back on show when you publish.'); openDrawer(x.id);
     });
@@ -358,6 +363,7 @@
   function o(k, v) { var r = {}; r[k] = v; return r; }
   function row(label, control, forId) { return '<div class="frow"><label class="micro" for="' + forId + '">' + label + '</label>' + control + '</div>'; }
   function wasLine(x) { var l = S.live.works[x.id]; return l && l.price !== x.price ? 'Was ' + eur(l.price) + ' on your site' : (x.draft ? 'Shows when you publish' : 'As on your site'); }
+  function nfsNote(x) { return x.nfs ? 'Shown on your site as not for sale, with no price' : 'For commissions and works you’re keeping'; }
   function soldNote(x) { return x.sold ? 'A red dot now sits beside it on your site' : 'Adds the red dot beside it on your site'; }
   function seriesSelect(list, cur, pre) {
     return '<div class="selwrap"><select id="' + (pre || 'f') + '-series"><option value=""' + (cur ? '' : ' selected') + '>No series</option>' +

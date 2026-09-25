@@ -1,0 +1,31 @@
+{
+  "_about": "Saora Studio test site (user testing). Mackintosh watercolours, public domain.",
+  "studio": "studio-test",
+  "url": "https://saora-studio-test.netlify.app",
+  "netlify": "c2bfa946-c3db-483c-8d1e-642641abd575",
+  "layout": "collection",
+  "language": "en",
+  "robots": "noindex",
+  "artist": {
+    "name": "Maren Holt",
+    "tagline": "Watercolourist — landscape & place",
+    "location": "Copenhagen · travels extensively"
+  },
+  "credit": {
+    "show": true,
+    "label": "Made with Saora",
+    "url": "https://saora.co"
+  },
+  "press": [
+    {
+      "year": 2026,
+      "outlet": "Kunstavisen",
+      "title": "The slow eye — Maren Holt's harbours"
+    },
+    {
+      "year": 2024,
+      "outlet": "Watercolour Quarterly",
+      "title": "Painting the heat: southern towns in small formats"
+    }
+  ]
+}

@@ -3,3 +3,12 @@ dist/
 .netlify/
 .astro/
 .DS_Store
+# Written by scripts/prepare-site.mjs for whichever site is being built
+src/data/site.config.json
+src/data/works.json
+src/data/series.json
+src/assets/artwork/*
+!src/assets/artwork/.gitkeep
+src/assets/artwork.incoming/
+public/_headers
+public/studio-version.json

@@ -1,4 +1,8 @@
 ---
+// Saora's internal style guide (every token and component). Built only for demo sites, never for clients.
+export function getStaticPaths() {
+  return (config as { theme?: { demoPanel?: boolean } }).theme?.demoPanel ? [{ params: { guide: 'styleguide' } }] : [];
+}
 /**
  * /styleguide — the design system, surfaced.
  *

@@ -3,15 +3,17 @@ import config from '../data/site.config.json';
 import { t } from '../i18n';
 const { name } = config.artist;
 const path = Astro.url.pathname;
-const isWork = path === '/' || path.startsWith('/series/') || path.startsWith('/work/');
-const isAbout = path.startsWith('/about');
+const onePage = config.theme.layout !== 'collection';
+const home = path === '/' ? '' : '/'; // one-page anchors route via the homepage from sub-pages
+const isWork = !onePage && (path === '/' || path.startsWith('/series/') || path.startsWith('/work/'));
+const isAbout = !onePage && path.startsWith('/about');
 ---
 
 <header class="site-header" id="top">
   <a class="site-header__name" href="/">{name}</a>
   <nav class="site-header__nav" aria-label={t.ariaMain}>
-    <a href="/" class:list={{ 'is-here': isWork }}>{t.work}</a>
-    <a href="/about/" class:list={{ 'is-here': isAbout }}>{t.about}</a>
+    <a href={onePage ? `${home}#work` : '/'} class:list={{ 'is-here': isWork }}>{t.work}</a>
+    <a href={onePage ? `${home}#about` : '/about/'} class:list={{ 'is-here': isAbout }}>{t.about}</a>
     <a href="/#contact">{t.contact}</a>
   </nav>
 </header>

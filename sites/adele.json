@@ -1,0 +1,29 @@
+{
+  "_about": "Adele Mohsenin — client since July 2026. Live at adele-mohsenin.com. Bespoke palette: petrol and gold.",
+  "studio": "adele",
+  "url": "https://adele-mohsenin.com",
+  "netlify": "bb10f85d-6b20-4610-9a06-5818438fa573",
+  "layout": "collection",
+  "language": "en",
+  "robots": "index",
+  "artist": {
+    "name": "Adele Mohsenin",
+    "tagline": "Painter · Valencia",
+    "location": "Valencia, Spain"
+  },
+  "customPalette": {
+    "paper": "#04556f",
+    "paper-raised": "#0A627D",
+    "ink": "#EEF6F8",
+    "ink-muted": "#B8D3DB",
+    "line": "rgba(238,246,248,0.18)",
+    "display-ink": "#E6BC85",
+    "accent": "#E6BC85",
+    "scheme": "dark"
+  },
+  "credit": {
+    "show": true,
+    "label": "Made with Saora",
+    "url": "https://saora.co"
+  }
+}
