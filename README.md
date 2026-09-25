@@ -25,7 +25,6 @@ Saora Studio   ─────┘   the artist's works, words, exhibitions, phot
 | `tools/` | The command line: new site, import, seed demos, check all, rebuild all, thumbnails. |
 | `site-redesign/` | saora.co (one HTML page). Deployed by hand. |
 | `clients/` | Legacy per-client copies. `adele` retires once her site builds from the engine; `seventh-art-gallery` (Pedro) is a bespoke build and stays separate. |
-| `templates/sidebar`, `templates/editorial`, `sandbox/studio-test` | Legacy copies, deleted once their live sites build from the engine. |
 | `marketing/`, `docs/`, `examples/`, `homepage-lab/` | Sales material, plans, demo spreadsheets, prototypes. |
 
 ## Everyday commands (repo root, on James's Mac)

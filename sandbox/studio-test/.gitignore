@@ -1,8 +1,0 @@
-node_modules/
-dist/
-.astro/
-# Written by scripts/pull-studio.mjs on every build
-src/assets/artwork/*
-!src/assets/artwork/.gitkeep
-src/assets/artwork.incoming/
-public/studio-version.json

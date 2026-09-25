@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 /**
+ * (Used once, Sep 2026, to move the three demos onto the engine; the old template folders it read are gone.
+ *  Kept as the recipe for seeding a demo studio from a folder of public-domain images.)
  * Fill a demo artist's studio with the sample works the old templates showed, so the demos look the same
  * on the engine. The images are public domain (Mackintosh, Schiele). Refuses if the studio already exists.
  *

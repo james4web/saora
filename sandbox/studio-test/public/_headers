@@ -1,7 +1,0 @@
-/*
-  X-Robots-Tag: noindex, nofollow
-
-# Saora Studio polls this after Publish to know when the new version is live.
-/studio-version.json
-  Access-Control-Allow-Origin: *
-  Cache-Control: no-cache

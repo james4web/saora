@@ -16,6 +16,7 @@ for (const t of targets) {
   if (s.build_settings?.base !== 'engine') { console.log(`– ${t.id}: not on the engine yet (skipped)`); continue; }
   const hook = netlify('listSiteBuildHooks', { site_id: t.conf.netlify }).find((h) => h.title === 'Saora Studio publish');
   if (!hook) { console.log(`– ${t.id}: no build hook (run tools/new-site.mjs --id ${t.id})`); continue; }
+  t.since = Date.now() - 5000; // only a deploy made after this counts as ours
   const r = await fetch(`${hook.url}?trigger_title=${encodeURIComponent('Engine update (rebuild-all)')}`, { method: 'POST' });
   console.log(`${r.ok ? '→' : '✗'} ${t.id}: build ${r.ok ? 'started' : 'refused ' + r.status}`);
   if (r.ok) started.push(t);
@@ -26,8 +27,9 @@ for (const t of started) {
   let state = 'building';
   while (Date.now() - t0 < 10 * 60e3) {
     await new Promise((res) => setTimeout(res, 8000));
-    const [d] = netlify('listSiteDeploys', { site_id: t.conf.netlify, per_page: 1 });
-    state = d?.state;
+    const d = netlify('listSiteDeploys', { site_id: t.conf.netlify, per_page: 5 }).find((x) => Date.parse(x.created_at) >= t.since && /rebuild-all/.test(x.title || ''));
+    if (!d) { state = 'waiting for Netlify to start'; continue; }
+    state = d.state;
     if (state === 'ready' || state === 'error') { if (state === 'error') state += ` (${d.error_message || 'see Netlify'})`; break; }
   }
   console.log(`${state.startsWith('ready') ? '✓' : '✗'} ${t.id}: ${state}  ${t.conf.url}`);
