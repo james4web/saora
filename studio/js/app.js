@@ -128,7 +128,9 @@
             '<span class="micro moving-lbl" hidden>Moving</span>' +
             '<button type="button" class="grip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button></div>';
         }
-        return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '"><button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' + inner +
+        return '<div class="row' + cls(x) + '" data-id="' + esc(x.id) + '">' +
+          '<button type="button" class="grip lgrip" data-grip aria-label="Move ' + esc(x.title) + '. Drag, or use the arrow keys.">' + I.grip + '</button>' +
+          '<button type="button" class="open" data-open="' + esc(x.id) + '" aria-label="' + esc(x.title) + ', edit">' + inner +
           '<span class="rend"><span class="p">' + eur(x.price) + '</span>' + st + '</span></button></div>';
       }).join('') + '</div>';
   }

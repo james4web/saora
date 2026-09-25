@@ -187,6 +187,8 @@ body.add-mode .top, body.add-mode .pubbar { display: none !important; }
   background: none; border: 1px solid var(--line-strong); border-radius: 2px; color: var(--ink); cursor: grab; touch-action: none;
 }
 .row .grip .ico { width: 20px; height: 20px; stroke-width: 2; }
+/* List view handle (desktop): quiet until the row is hovered. Phones rehang on their own screen. */
+.row .grip.lgrip { display: none; width: 32px; height: 48px; margin-left: -8px; border: 0; color: var(--faint); transition: color 0.15s; }
 .rehang .row.dragging, .row.moving {
   background: var(--raised); border: 1px solid var(--brass); border-radius: 2px; margin: 6px -12px; padding: 12px 8px 12px 12px;
 }
@@ -466,6 +468,9 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
   .cap .t { font-size: 17px; }
   .card:hover .grip, .card:focus-within .grip { display: flex; }
   .card:hover .grip-hint { display: block; }
+  .row .grip.lgrip { display: flex; }
+  .row:hover .grip.lgrip, .row .grip.lgrip:focus-visible { color: var(--ink); }
+  .list:not(.rehang-list) .list-head span:first-child { padding-left: 40px; }
   .pubbar { padding: 16px 48px; }
   body.drawer-open .main { margin-right: 440px; }
   body.drawer-open .pubbar { right: 440px; }
