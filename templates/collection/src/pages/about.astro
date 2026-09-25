@@ -62,7 +62,7 @@ const press = (config as Record<string, unknown>).press as
           </dl>
           <p class="about-page__status">
             <span class="about-page__dot" aria-hidden="true"></span>
-            {artist.availability}<br />{artist.location}
+            {artist.availability && <>{artist.availability}<br /></>}{artist.location}
           </p>
         </aside>
       </section>

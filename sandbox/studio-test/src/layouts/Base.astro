@@ -189,6 +189,49 @@ const schemaBlocks = schema.map((b) =>
         })();
       </script>
     )}
+    {!demoPanel && (
+      <script is:inline>
+        // Saora Studio live preview. Dormant for visitors: it only wakes when the Studio opens this site
+        // in its Appearance preview (?studio-preview=1), then applies the look the Studio sends. Only the
+        // curated type ids and plain colour values are accepted; nothing is saved outside this preview tab.
+        (function () {
+          var h = document.documentElement, KEY = 'saora-studio-look', on = /[?&]studio-preview=1\b/.test(location.search);
+          var look = null;
+          try {
+            if (on && !sessionStorage.getItem(KEY)) sessionStorage.setItem(KEY, '{}');
+            look = JSON.parse(sessionStorage.getItem(KEY) || 'null');
+          } catch (e) { look = on ? {} : null; }
+          if (!look) return;
+          var PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
+          var VARS = ['paper', 'paper-raised', 'ink', 'ink-muted', 'line', 'accent'];
+          var COLOUR = /^(#[0-9a-f]{3,8}|rgba?\([0-9.,\s%]+\))$/i;
+          function apply() {
+            if (PAIRS.indexOf(look.pairing) >= 0) h.setAttribute('data-pairing', look.pairing);
+            if (look.colors) VARS.forEach(function (k) {
+              var v = look.colors[k];
+              if (typeof v === 'string' && COLOUR.test(v)) h.style.setProperty('--' + k, v);
+            });
+            if (look.scheme === 'light' || look.scheme === 'dark' || look.scheme === 'white') h.setAttribute('data-scheme', look.scheme);
+          }
+          apply();
+          document.addEventListener('astro:after-swap', apply);
+          addEventListener('message', function (e) {
+            var d = e.data;
+            if (!d || d.type !== 'saora-look') return;
+            // Keep only valid values, so a bad message can never stick for the rest of the preview.
+            if (PAIRS.indexOf(d.pairing) >= 0) look.pairing = d.pairing;
+            if (d.scheme === 'light' || d.scheme === 'dark' || d.scheme === 'white') look.scheme = d.scheme;
+            if (d.colors && typeof d.colors === 'object') {
+              look.colors = look.colors || {};
+              VARS.forEach(function (k) { var v = d.colors[k]; if (typeof v === 'string' && COLOUR.test(v)) look.colors[k] = v; });
+            }
+            try { sessionStorage.setItem(KEY, JSON.stringify(look)); } catch (err) {}
+            apply();
+          });
+          if (window.parent !== window) window.parent.postMessage({ type: 'saora-preview-ready' }, '*');
+        })();
+      </script>
+    )}
   </head>
   <body>
     <slot />

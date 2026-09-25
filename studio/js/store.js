@@ -49,11 +49,15 @@
     { id: 'catalogue', name: 'Catalogue', fonts: 'Bodoni · Lora', head: "'Bodoni Moda', Didot, Georgia, serif", body: "'Lora', Georgia, serif", w: 560 }
   ];
   var PALS = [
-    { id: 'gesso', name: 'Gesso', desc: 'Warm white walls', bg: '#F6F1E7', ink: '#1C1814', muted: '#6E675C', accent: '#B0502B' },
-    { id: 'limestone', name: 'Limestone', desc: 'Cool grey walls', bg: '#EFEFED', ink: '#141414', muted: '#6E6E6E', accent: '#46605E' },
-    { id: 'umber', name: 'Umber', desc: 'Dark walls, brass', bg: '#14120F', ink: '#E9E2D6', muted: '#9B968D', accent: '#BE9057' },
-    { id: 'porcelain', name: 'Porcelain', desc: 'Pure white walls', bg: '#FFFFFF', ink: '#101010', muted: '#6E6E6E', accent: '#2F4A8C' }
+    { id: 'gesso', name: 'Gesso', desc: 'Warm white walls', bg: '#F6F1E7', raised: '#EFE7D8', ink: '#1C1814', muted: '#6E675C', line: 'rgba(28,24,20,.12)', accent: '#B0502B', scheme: 'light' },
+    { id: 'limestone', name: 'Limestone', desc: 'Cool grey walls', bg: '#EFEFED', raised: '#E6E6E3', ink: '#141414', muted: '#6E6E6E', line: 'rgba(20,20,20,.11)', accent: '#46605E', scheme: 'light' },
+    { id: 'umber', name: 'Umber', desc: 'Dark walls, brass', bg: '#14120F', raised: '#1D1A16', ink: '#E9E2D6', muted: '#9B968D', line: 'rgba(233,226,214,.14)', accent: '#BE9057', scheme: 'dark' },
+    { id: 'porcelain', name: 'Porcelain', desc: 'Pure white walls', bg: '#FFFFFF', raised: '#F4F4F3', ink: '#101010', muted: '#6E6E6E', line: 'rgba(16,16,16,.10)', accent: '#2F4A8C', scheme: 'light' }
   ];
+
+  /* The site's words the artist edits on the About tab. Name and design stay with Saora. */
+  var ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'];
+  function aboutOf(s) { var o = {}; ABOUT.forEach(function (k) { o[k] = k === 'exhibitions' ? (s[k] || []) : (s[k] || ''); }); return o; }
 
   function slug(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'work'; }
   function w(title, img, year, price, medium, size, series, desc, extra) {
@@ -83,6 +87,15 @@
       statement: 'Portraits, Persian miniatures and landscapes, painted in Valencia.',
       bio: 'Born in Tehran and trained in Persian miniature, Adele paints portraits and landscapes that blend Persian and Spanish influences.',
       siteUrl: 'https://adele-mohsenin.com',
+      availability: 'Commissions open',
+      email: 'studio@example.com',
+      instagram: '',
+      exhibitions: [
+        { year: 2026, title: 'Top Selection Barcelona', venue: 'Picasso Museum', city: 'Barcelona, Spain', type: 'group' },
+        { year: 2026, title: 'Russafart Coto Público de Arte', venue: '7th Art Gallery', city: 'Valencia, Spain', type: 'group' },
+        { year: 2026, title: 'Vuelo', venue: 'Saya Cultural de Abasto', city: 'Valencia, Spain', type: 'solo' },
+        { year: 2025, title: 'Premio Artista d’Europa', venue: 'Scuola Grande San Giovanni', city: 'Venice, Italy', type: 'group' }
+      ],
       works: works,
       appearance: appearance,
       custom: { name: 'Your colours', desc: 'Designed for you', bg: '#04556f', ink: '#EEF6F8', muted: '#B8D3DB', accent: '#E6BC85' },
@@ -98,7 +111,7 @@
   function snapshot(s) {
     var m = {}, order = [];
     s.works.forEach(function (x) { if (!x.draft) { m[x.id] = clone(x); order.push(x.id); } });
-    return { works: m, order: order, appearance: clone(s.appearance) };
+    return { works: m, order: order, appearance: clone(s.appearance), about: clone(aboutOf(s)) };
   }
 
   var state = null;
@@ -111,7 +124,8 @@
     if (!state) {
       state = read() || seed();
       var d = seed(); // fill fields added after a studio was first saved on this device
-      ['artistFull', 'location', 'statement', 'bio'].forEach(function (k) { if (state[k] === undefined) state[k] = d[k]; });
+      ['artistFull', 'location', 'statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'].forEach(function (k) { if (state[k] === undefined) state[k] = d[k]; });
+      if (state.live && !state.live.about) state.live.about = clone(aboutOf(state));
     }
     return state;
   }
@@ -121,12 +135,18 @@
   /* Live saves go out one at a time, in order, each carrying the whole list of works (small, and
      it means a later save can never be overtaken by an earlier one). If a save fails, the store
      re-reads the server so it matches what the UI puts back. */
-  var chain = Promise.resolve();
+  var chain = Promise.resolve(), waiting = null;
   function persist(v) {
     if (!LIVE) return write() ? ok(v) : fail('storage-full');
-    var body = JSON.stringify({ works: state.works, appearance: state.appearance });
-    var p = chain.then(function () { return api('PUT', '/api/studio', body); });
-    chain = p.catch(function () {});
+    // Typing fires many saves; they share one waiting request, which sends whatever is newest when it goes.
+    if (!waiting) {
+      waiting = chain.then(function () {
+        waiting = null;
+        return api('PUT', '/api/studio', JSON.stringify({ works: state.works, appearance: state.appearance, about: aboutOf(state) }));
+      });
+      chain = waiting.catch(function () {});
+    }
+    var p = waiting;
     return p.then(function () { return v === undefined ? clone(state) : v; }, function (e) {
       return api('GET', '/api/studio').then(function (d) { state = d; }, function () {}).then(function () { throw e; });
     });
@@ -179,6 +199,9 @@
     n(removed, 'removed', 'removed');
     if (liveOrder !== nowOrder) out.push('new hanging order');
     if (s.live.appearance.pair !== s.appearance.pair || s.live.appearance.pal !== s.appearance.pal) out.push('new appearance');
+    var la = s.live.about || {}, na = aboutOf(s);
+    if (JSON.stringify(la.exhibitions || []) !== JSON.stringify(na.exhibitions)) out.push('exhibitions updated');
+    if (['statement', 'bio', 'availability', 'email', 'instagram'].some(function (k) { return (la[k] || '') !== na[k]; })) out.push('About edited');
     return out;
   }
 
@@ -193,7 +216,12 @@
 
     load: function () {
       if (!LIVE) { ensure(); return ok(); }
-      return api('GET', '/api/studio').then(function (d) { state = d; return clone(state); });
+      return api('GET', '/api/studio').then(function (d) {
+        state = d;
+        // Studios published before the About tab existed: treat today's words as what's live.
+        if (state.live && !state.live.about) state.live.about = clone(aboutOf(state));
+        return clone(state);
+      });
     },
     /* Pure: works on whatever studio object the UI holds, so it stays right under optimistic updates. */
     pending: function (s) { return pending(s); },
@@ -216,6 +244,12 @@
     reorder: function (ids) {
       var s = ensure();
       s.works.sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+      return persist();
+    },
+    ABOUT: ABOUT,
+    updateAbout: function (patch) {
+      var s = ensure();
+      Object.keys(patch).forEach(function (k) { if (ABOUT.indexOf(k) >= 0) s[k] = clone(patch[k]); });
       return persist();
     },
     setAppearance: function (patch) {

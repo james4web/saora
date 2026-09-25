@@ -62,6 +62,13 @@ Add `?fail=upload` to the URL to see the upload-failed state.
 - Appearance: curated type pairings × palettes (the SAME ids the templates render: white-cube / print-room /
   reading-room / catalogue × gesso / limestone / umber / porcelain) + a read-only "Your colours · designed for you"
   card for bespoke clients. Live preview of their site. No free pickers, ever.
+- About tab: statement, bio (blank line = new paragraph), availability line, email (a half-typed address never
+  replaces a working one), Instagram, exhibitions (add, edit inline, remove with confirm; newest first on the site).
+  Name, tagline and design stay Saora-owned. Built into the site by `pull-studio.mjs`.
+- Appearance live preview: live studios show the REAL site in a frame (`?studio-preview=1`), restyled instantly by
+  postMessage as options are tapped (the template's Base.astro has a dormant script that only accepts curated type ids
+  and plain colours). Desktop has a Desktop | Phone toggle; phones get the phone site. The demo keeps the miniature.
+  Local testing: `localStorage.setItem('saora-preview-url', 'http://localhost:4331')` with the test site running.
 - Publish bar: plain-words diff → Publishing (progress) → "Live on your site" → collapses after 4s.
 
 ## What is mocked

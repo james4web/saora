@@ -80,6 +80,38 @@ function cleanCrop(c) {
   return ok ? { mode: 'crop', pts } : null;
 }
 
+/** The About tab: the artist's own words. Name, design and anything structural stay Saora-owned. */
+export const ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'];
+export function aboutOf(doc) {
+  const o = {};
+  for (const k of ABOUT) o[k] = k === 'exhibitions' ? (Array.isArray(doc[k]) ? doc[k] : []) : (doc[k] || '');
+  return o;
+}
+export function cleanAbout(a, prev = {}) {
+  if (!a || typeof a !== 'object') throw new Error('about must be an object');
+  let email = str(a.email, 200).trim();
+  // A half-typed address never replaces a working one (enquiries go to it).
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) email = prev.email || '';
+  const ex = Array.isArray(a.exhibitions) ? a.exhibitions.slice(0, 200) : [];
+  return {
+    statement: str(a.statement, 400).trim(),
+    bio: str(a.bio, 6000).replace(/\r/g, ''),
+    availability: str(a.availability, 120).trim(),
+    email,
+    instagram: str(a.instagram, 60).trim().replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9._]/g, ''),
+    exhibitions: ex.map((e) => {
+      const y = parseInt(e?.year, 10);
+      return {
+        year: Number.isFinite(y) && y > 1800 && y < 2200 ? y : null,
+        title: str(e?.title, 200).trim(),
+        venue: str(e?.venue, 200).trim(),
+        city: str(e?.city, 120).trim(),
+        type: e?.type === 'solo' ? 'solo' : 'group',
+      };
+    }).filter((e) => e.title || e.venue),
+  };
+}
+
 /** Curated only: a pairing and palette from the menu, or the artist's own Saora-designed palette. */
 export function cleanAppearance(a, doc) {
   const pair = PAIRS.includes(a?.pair) ? a.pair : null;
@@ -93,7 +125,7 @@ export function snapshot(doc) {
   const works = {};
   const order = [];
   for (const w of doc.works) if (!w.draft) { works[w.id] = { ...w }; order.push(w.id); }
-  return { works, order, appearance: { ...doc.appearance } };
+  return { works, order, appearance: { ...doc.appearance }, about: aboutOf(doc) };
 }
 
 /** The public build input: only what the site renders (hidden works never leave the studio). */
@@ -111,6 +143,7 @@ export function publicShape(doc) {
     publishedAt: doc.publishedAt,
     appearance: doc.appearance,
     custom: doc.custom || null,
+    about: aboutOf(doc),
     series,
     works: works.map(({ id, title, img, year, medium, size, price, series, desc, sold }) => ({
       id, title, img, year, medium, size, price, series, desc, sold,

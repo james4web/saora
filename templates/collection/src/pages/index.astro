@@ -28,7 +28,7 @@ const personSchema = {
       <section class="home-hero">
         <p class="home-hero__status reveal">
           <span class="home-hero__dot" aria-hidden="true"></span>
-          {artist.availability} · {artist.location}
+          {[artist.availability, artist.location].filter(Boolean).join(' · ')}
         </p>
         <h1 class="home-hero__name reveal">{artist.name}</h1>
         <p class="home-hero__statement reveal">{artist.statement}</p>

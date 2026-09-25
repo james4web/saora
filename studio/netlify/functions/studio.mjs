@@ -1,7 +1,7 @@
 /* GET  /api/studio  → the artist's studio (draft + what's live)
-   PUT  /api/studio  → save works + appearance. Everything else is Saora-owned and kept as stored.
+   PUT  /api/studio  → save works + appearance + about (the artist's words). Everything else is Saora-owned and kept as stored.
                        The very first PUT for a site may send { init: {...} } to create it (seeding). */
-import { store, json, siteFor, siteSettings, cleanWorks, cleanAppearance } from '../lib/core.mjs';
+import { store, json, siteFor, siteSettings, cleanWorks, cleanAppearance, cleanAbout } from '../lib/core.mjs';
 
 export default async (req) => {
   const site = siteFor(req);
@@ -39,6 +39,7 @@ export default async (req) => {
     }
     doc.works = cleanWorks(body.works, site);
     doc.appearance = cleanAppearance(body.appearance, doc);
+    if (body.about) Object.assign(doc, cleanAbout(body.about, doc));
   } catch (e) {
     return json({ error: e.message }, 400);
   }

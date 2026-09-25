@@ -5,7 +5,7 @@
  *   src/assets/artwork/<work id>.<ext>   (photos, downloaded fresh)
  *   src/data/works.json                  (hanging order = Studio order; hidden works never arrive)
  *   src/data/series.json
- *   src/data/site.config.json            → theme only (type pairing + palette from Appearance)
+ *   src/data/site.config.json            → theme (Appearance) + the artist's words and exhibitions (About tab)
  *   public/studio-version.json           (the Studio polls this to know the site is live)
  * Any failure exits non-zero, so Netlify keeps the last good deploy.
  */
@@ -99,6 +99,25 @@ const custom = data.appearance?.pal === 'custom' && data.custom
 const pal = custom || PAL[data.appearance?.pal] || PAL.umber;
 const { accent, scheme, ...colors } = pal;
 site.theme = { ...site.theme, fontPairing: pair, accent, scheme, colors };
+
+/* 5. About tab → the artist's words. Name, tagline and location stay as Saora set them. */
+const about = data.about;
+if (about) {
+  const a = site.artist;
+  if (about.statement) a.statement = about.statement; // never blank the homepage line
+  const paras = String(about.bio || '').split(/\n\s*\n/).map((p) => p.replace(/\s*\n\s*/g, ' ').trim()).filter(Boolean);
+  if (paras.length) { a.aboutLong = paras; a.bio = paras[0]; }
+  a.availability = about.availability || '';
+  if (about.email) a.email = about.email;
+  a.social = [
+    ...(about.instagram ? [{ label: 'Instagram', url: `https://instagram.com/${about.instagram}` }] : []),
+    ...(a.email ? [{ label: 'Email', url: `mailto:${a.email}` }] : []),
+  ];
+  site.exhibitions = (about.exhibitions || [])
+    .filter((e) => e.title)
+    .sort((x, y) => (y.year || 0) - (x.year || 0))
+    .map(({ year, title, venue, city, type }) => ({ year, title, venue, city, type }));
+}
 
 const json = (v) => JSON.stringify(v, null, 2) + '\n';
 await fs.writeFile(path.join(DATA, 'works.json'), json(works));

@@ -50,7 +50,7 @@
     var page = p[0];
     document.body.classList.toggle('add-mode', page === 'add');
     $$('.tab').forEach(function (t) {
-      var on = t.dataset.tab === (page === 'appearance' ? 'appearance' : 'works');
+      var on = t.dataset.tab === (page === 'appearance' || page === 'about' ? page : 'works');
       if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
     var wasWork = !$('#drawer').hidden;
@@ -59,6 +59,7 @@
     if (page !== 'work' && !(wasWork && page === 'works')) scrollTo(0, 0);
     closeModal();
     if (page === 'appearance') renderAppearance();
+    else if (page === 'about') renderAbout();
     else if (page === 'add') renderAdd();
     else if (page === 'rehang') renderRehang();
     else if (page === 'work' && p[1]) { if (!$('#main .works-page')) renderWorks(); openDrawer(decodeURIComponent(p[1])); }
@@ -566,6 +567,130 @@
     img.src = url;
   }
 
+  /* ---------- About (the artist's words on their site) ---------- */
+  var openEx = -1;
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function exList() { return S.exhibitions || (S.exhibitions = []); }
+  function saveAbout(patch) {
+    Object.keys(patch).forEach(function (k) { S[k] = JSON.parse(JSON.stringify(patch[k])); });
+    renderPubbar();
+    store.updateAbout(patch).catch(function () { saveFailed(); reload(); });
+  }
+  function exLine(e) {
+    var where = [e.venue, e.city].filter(Boolean).join(', ');
+    return '<span class="y">' + esc(e.year || '') + '</span><span class="tx"><span class="t">' + (esc(e.title) || '<span class="ph">Untitled show</span>') + '</span>' +
+      '<span class="m">' + esc([where, e.type === 'solo' ? 'Solo' : 'Group'].filter(Boolean).join(' · ')) + '</span></span>';
+  }
+  function exHtml() {
+    var list = exList();
+    if (!list.length) return '<p class="ab-empty">No exhibitions yet. Add your first show and it appears on your site when you publish.</p>';
+    return list.map(function (e, n) {
+      var open = n === openEx;
+      return '<div class="ex' + (open ? ' open' : '') + '" data-ex="' + n + '">' +
+        '<button type="button" class="ex-sum" aria-expanded="' + open + '" aria-controls="exEd' + n + '">' + exLine(e) + I.chev + '</button>' +
+        (open ? '<div class="ex-ed" id="exEd' + n + '"><div class="fields">' +
+          row('Year', '<input id="ex-year" data-exf="year" inputmode="numeric" autocomplete="off" value="' + esc(e.year || '') + '">', 'ex-year') +
+          row('Title', '<input id="ex-title" data-exf="title" autocomplete="off" value="' + esc(e.title) + '" placeholder="Name of the show">', 'ex-title') +
+          row('Venue', '<input id="ex-venue" data-exf="venue" autocomplete="off" value="' + esc(e.venue) + '" placeholder="Gallery or space">', 'ex-venue') +
+          row('City', '<input id="ex-city" data-exf="city" autocomplete="off" value="' + esc(e.city) + '">', 'ex-city') +
+          '<div class="frow"><span class="micro flab" id="exTypeL">Type</span><div class="crop-seg ex-type" role="group" aria-labelledby="exTypeL">' +
+          '<button type="button" data-type="solo" aria-pressed="' + (e.type === 'solo') + '">Solo show</button><button type="button" data-type="group" aria-pressed="' + (e.type !== 'solo') + '">Group show</button></div></div>' +
+          '</div><div class="ex-acts" id="exActs"><button type="button" class="textbtn" id="exDone">Done</button><button type="button" class="textbtn danger" id="exRemove">Remove</button></div></div>' : '') +
+        '</div>';
+    }).join('');
+  }
+  function renderAbout() {
+    var main = $('#main');
+    main.innerHTML =
+      '<div class="about-page"><div class="head"><span class="micro">Your words on your site</span><h1>About</h1>' +
+      '<p>Changes are kept as you go. Nothing goes live until you publish.</p></div>' +
+      '<section class="ab-sec"><label class="micro" for="abStatement">Statement</label><p class="ab-hint" id="abStatementH">The line under your name on your homepage.</p>' +
+      '<textarea class="ab-field ab-lead" id="abStatement" data-ab="statement" rows="2" maxlength="400" aria-describedby="abStatementH">' + esc(S.statement || '') + '</textarea></section>' +
+      '<section class="ab-sec"><label class="micro" for="abBio">Bio</label><p class="ab-hint" id="abBioH">Your About page. Leave an empty line between paragraphs.</p>' +
+      '<textarea class="ab-field" id="abBio" data-ab="bio" rows="6" maxlength="6000" aria-describedby="abBioH">' + esc(S.bio || '') + '</textarea></section>' +
+      '<section class="ab-sec"><label class="micro" for="abAvail">Availability</label><p class="ab-hint" id="abAvailH">A short line beside your location, like “Commissions open”. Leave it empty to hide it.</p>' +
+      '<input class="ab-field" id="abAvail" data-ab="availability" maxlength="120" autocomplete="off" aria-describedby="abAvailH" value="' + esc(S.availability || '') + '"></section>' +
+      '<section class="ab-sec" aria-labelledby="abContactH"><h2 class="micro" id="abContactH">Contact</h2><div class="fields">' +
+      row('Email', '<input id="abEmail" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="abEmailH" value="' + esc(S.email || '') + '">', 'abEmail') +
+      row('Instagram', '<span class="ig"><span aria-hidden="true">@</span><input id="abIg" autocapitalize="none" autocomplete="off" spellcheck="false" value="' + esc(S.instagram || '') + '"></span>', 'abIg') +
+      '</div><p class="ab-hint" id="abEmailH">Enquiries about your works go to this email.</p></section>' +
+      '<section class="ab-sec" aria-labelledby="abExH"><div class="ab-exh-head"><h2 class="micro" id="abExH">Exhibitions</h2>' +
+      '<button type="button" class="btn outline" id="abAddEx"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add an exhibition</button></div>' +
+      '<p class="ab-hint">Newest first on your site.</p><div class="ex-list" id="exList">' + exHtml() + '</div></section></div>';
+
+    var grow = function (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
+    $$('textarea', main).forEach(function (ta) { grow(ta); ta.addEventListener('input', function () { grow(ta); }); });
+    $$('[data-ab]', main).forEach(function (inp) {
+      inp.addEventListener('input', function () { var p = {}; p[inp.dataset.ab] = inp.value; saveAbout(p); });
+    });
+    var em = $('#abEmail'), emH = $('#abEmailH');
+    em.addEventListener('input', function () {
+      var v = em.value.trim(), okv = !v || EMAIL.test(v);
+      em.setAttribute('aria-invalid', String(!okv));
+      emH.textContent = okv ? 'Enquiries about your works go to this email.' : 'Finish the address and it saves. Enquiries keep going to your current email until then.';
+      emH.classList.toggle('warn', !okv);
+      if (okv) saveAbout({ email: v });
+    });
+    var ig = $('#abIg');
+    ig.addEventListener('input', function () {
+      var v = ig.value.replace(/^https?:\/\/(www\.)?instagram\.com\//i, '').replace(/^@/, '').replace(/[\/?].*$/, '').replace(/[^A-Za-z0-9._]/g, '');
+      if (v !== ig.value) ig.value = v;
+      saveAbout({ instagram: v });
+    });
+    $('#abAddEx').addEventListener('click', function () {
+      var list = exList().slice();
+      list.unshift({ year: new Date().getFullYear(), title: '', venue: '', city: '', type: 'group' });
+      openEx = 0; saveAbout({ exhibitions: list }); drawEx(); var t = $('#ex-title'); if (t) t.focus();
+    });
+    drawEx();
+  }
+  function drawEx() {
+    var box = $('#exList'); if (!box) return;
+    box.innerHTML = exHtml();
+    $$('.ex-sum', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.closest('.ex').dataset.ex;
+        openEx = openEx === n ? -1 : n;
+        if (openEx < 0) sortEx();
+        drawEx();
+        var s = $('[data-ex="' + n + '"] .ex-sum'); if (s && openEx < 0) s.focus(); else { var t = $('#ex-title'); if (t) t.focus(); }
+      });
+    });
+    if (openEx < 0) return;
+    var e = exList()[openEx], ed = $('[data-ex="' + openEx + '"]', box);
+    var put = function (k, v) { var list = exList().slice(); list[openEx] = Object.assign({}, list[openEx], (function () { var o = {}; o[k] = v; return o; })()); saveAbout({ exhibitions: list }); $('.ex-sum', ed).innerHTML = exLine(list[openEx]) + I.chev; };
+    $$('[data-exf]', ed).forEach(function (inp) {
+      inp.addEventListener('input', function () {
+        var k = inp.dataset.exf, v = inp.value;
+        if (k === 'year') { v = v.replace(/[^\d]/g, '').slice(0, 4); inp.value = v; v = v ? +v : null; }
+        put(k, v);
+      });
+    });
+    $$('[data-type]', ed).forEach(function (b) {
+      b.addEventListener('click', function () {
+        put('type', b.dataset.type);
+        $$('[data-type]', ed).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+      });
+    });
+    $('#exDone').addEventListener('click', function () { var n = openEx; openEx = -1; sortEx(); drawEx(); var s = $('.ex-sum', $('#exList')); if (s) s.focus(); });
+    $('#exRemove').addEventListener('click', function () {
+      var acts = $('#exActs');
+      acts.innerHTML = '<span class="ex-q">Remove ' + esc(e.title || 'this show') + '?</span><button type="button" class="btn" id="exKeep">Keep it</button><button type="button" class="btn danger" id="exDel">Remove</button>';
+      $('#exKeep').focus();
+      $('#exKeep').addEventListener('click', function () { drawEx(); });
+      $('#exDel').addEventListener('click', function () {
+        var list = exList().slice(); list.splice(openEx, 1); openEx = -1;
+        saveAbout({ exhibitions: list }); drawEx(); toast('Removed. It comes off your site when you publish.');
+        $('#abAddEx').focus();
+      });
+    });
+  }
+  // Newest first, once the artist has finished with a row (never while they're typing in it).
+  function sortEx() {
+    var list = exList().slice().sort(function (p, q) { return (q.year || 0) - (p.year || 0); });
+    if (JSON.stringify(list) !== JSON.stringify(exList())) saveAbout({ exhibitions: list });
+  }
+
   /* ---------- Appearance ---------- */
   var fontsLoaded = false;
   function loadPreviewFonts() {
@@ -607,12 +732,62 @@
       '<div class="pv-foot"><span>© ' + esc(S.artistFull || S.artist) + '</span><span class="enq">Enquire about a work</span></div></div>';
   }
 
+  /* The real site, restyled on the spot. Studio-connected sites carry a dormant script that wakes when
+     opened with ?studio-preview=1 and applies whatever look we post to it (see the template's Base.astro).
+     The demo studio (no real site of its own) keeps the drawn miniature. */
+  var previewDev = 'desktop';
+  function livePreviewUrl() {
+    var dev = ''; try { dev = localStorage.getItem('saora-preview-url') || ''; } catch (e) {} // local testing only
+    var base = dev || (store.live && S.siteUrl ? S.siteUrl : '');
+    return base ? base.replace(/\/$/, '') + '/?studio-preview=1' : '';
+  }
+  function lookMessage() {
+    var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal);
+    return {
+      type: 'saora-look', pairing: P.id, scheme: C.scheme || 'dark',
+      colors: { paper: C.bg, 'paper-raised': C.raised || C.bg, ink: C.ink, 'ink-muted': C.muted, line: C.line || 'rgba(127,127,127,.18)', accent: C.accent }
+    };
+  }
+  function sendLook() {
+    var f = $('#pvFrame'); if (!f || !f.contentWindow) return;
+    try { f.contentWindow.postMessage(lookMessage(), new URL(f.src).origin); } catch (e) {}
+  }
+  addEventListener('message', function (e) {
+    var f = $('#pvFrame');
+    if (e.data && e.data.type === 'saora-preview-ready' && f && e.source === f.contentWindow) sendLook();
+  });
+  // Fit the site into the preview box: a 1280px-wide desktop scaled down, or a 390px phone.
+  function fitPreview() {
+    var box = $('#pvBox'), f = $('#pvFrame'); if (!box || !f) return;
+    var bw = box.clientWidth, bh = box.clientHeight;
+    if (!isDesktop()) { f.style.cssText = 'width:100%;height:100%;transform:none;left:0'; return; }
+    var W = previewDev === 'desktop' ? 1280 : 390, H = previewDev === 'desktop' ? 0 : 844;
+    var s = previewDev === 'desktop' ? bw / W : Math.min(1, bh / H);
+    var w = W * s;
+    f.style.cssText = 'width:' + W + 'px;height:' + (bh / s) + 'px;transform:scale(' + s + ');left:' + Math.max(0, (bw - w) / 2) + 'px';
+    box.classList.toggle('is-phone', previewDev === 'phone');
+  }
+  addEventListener('resize', fitPreview);
+
+  function previewHtml(summary) {
+    var url = livePreviewUrl();
+    if (!url) {
+      return '<div class="pv-head"><span class="micro">Your site, previewed</span><span class="sum" id="pvSum">' + esc(summary) + '</span></div>' +
+        '<div class="pv"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div><div id="pvMini">' + siteHtml('') + '</div></div>';
+    }
+    return '<div class="pv-head"><span class="micro">Your site, live preview</span><span class="sum" id="pvSum">' + esc(summary) + '</span></div>' +
+      (isDesktop() ? '<div class="crop-seg pv-dev" role="group" aria-label="Preview size"><button type="button" data-dev="desktop" aria-pressed="' + (previewDev === 'desktop') + '">Desktop</button>' +
+        '<button type="button" data-dev="phone" aria-pressed="' + (previewDev === 'phone') + '">Phone</button></div>' : '') +
+      '<div class="pv pv-live"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div>' +
+      '<div class="pv-box" id="pvBox"><iframe id="pvFrame" src="' + esc(url) + '" title="Your site, dressed in the type and palette you’ve chosen"></iframe></div></div>' +
+      '<p class="pv-note">Your real site, in the look you’ve picked. Tap around. It only changes for visitors when you publish.</p>';
+  }
+
   function renderAppearance() {
     loadPreviewFonts();
     var P = pairOf(S.appearance.pair), C = palOf(S.appearance.pal), L = S.live.appearance;
     var summary = P.name + ' type on ' + C.name;
-    var preview = '<div class="pv-head"><span class="micro">Your site, previewed</span><span class="sum">' + esc(summary) + '</span></div>' +
-      '<div class="pv"><div class="pv-chrome" aria-hidden="true">' + esc(S.siteUrl.replace(/^https?:\/\//, '')) + '</div>' + siteHtml('') + '</div>';
+    var preview = previewHtml(summary);
     var typeCards = store.PAIRS.map(function (t) {
       var on = t.id === S.appearance.pair;
       return '<button type="button" class="opt type" data-pair="' + t.id + '" aria-pressed="' + on + '">' +
@@ -630,21 +805,41 @@
     };
     var palCards = store.PALS.map(palCard).join('') + (S.custom ? palCard(Object.assign({ id: 'custom' }, S.custom)) +
       '<p class="custom-note">Custom palettes are set up by Saora. <a href="mailto:info@saora.co?subject=My%20site%20colours">Email us</a> to adjust.</p>' : '');
+    // One preview only (an iframe must not load twice): top of the page on phones, side column on desktop.
+    var desk = isDesktop();
     $('#main').innerHTML =
       '<div class="ap-wrap"><div>' +
       '<div class="head ap-intro"><span class="micro">How your site is dressed</span><h1>Appearance</h1><p class="lede">Every combination is designed by Saora.</p></div>' +
-      '<div class="mob-only">' + preview + '</div>' +
+      (desk ? '' : '<div class="pv-mob">' + preview + '</div>') +
       '<section class="ap-sec" aria-labelledby="tyH"><h2 class="micro" id="tyH">Type</h2><div class="cards2">' + typeCards + '</div></section>' +
       '<section class="ap-sec" aria-labelledby="paH"><h2 class="micro" id="paH">Palette</h2><div class="cards2">' + palCards + '</div></section>' +
       '<p class="ap-foot">Choose one of each. Nothing changes on your site until you publish.</p>' +
-      '</div><div class="pv-col desk-only" style="display:' + (isDesktop() ? 'block' : 'none') + '">' + preview + '</div></div>';
+      '</div>' + (desk ? '<div class="pv-col">' + preview + '</div>' : '') + '</div>';
+
+    var frame = $('#pvFrame');
+    if (frame) { frame.addEventListener('load', sendLook); fitPreview(); }
+    $$('[data-dev]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        previewDev = b.dataset.dev;
+        $$('[data-dev]').forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
+        fitPreview();
+      });
+    });
+    var refresh = function () {
+      var P2 = pairOf(S.appearance.pair), C2 = palOf(S.appearance.pal), L2 = S.live.appearance;
+      $$('[data-pair]').forEach(function (b) { var on = b.dataset.pair === S.appearance.pair; b.setAttribute('aria-pressed', String(on)); $('.tag', b).textContent = tagFor(on, b.dataset.pair === L2.pair); });
+      $$('[data-pal]').forEach(function (b) { var on = b.dataset.pal === S.appearance.pal; b.setAttribute('aria-pressed', String(on)); $('.tag', b).textContent = tagFor(on, b.dataset.pal === L2.pal); });
+      var sum = $('#pvSum'); if (sum) sum.textContent = P2.name + ' type on ' + C2.name;
+      if (frame) sendLook(); else { var mini = $('#pvMini'); if (mini) mini.innerHTML = siteHtml(''); }
+    };
+    // Choosing only restyles; the page (and the live preview in it) stays put.
     var setAp = function (p) {
       var before = Object.assign({}, S.appearance); Object.assign(S.appearance, p);
-      renderAppearance(); renderPubbar();
-      store.setAppearance(p).catch(function () { S.appearance = before; saveFailed(); renderAppearance(); renderPubbar(); });
+      refresh(); renderPubbar();
+      store.setAppearance(p).catch(function () { S.appearance = before; saveFailed(); refresh(); renderPubbar(); });
     };
-    $$('[data-pair]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pair: b.dataset.pair }); $('[data-pair="' + b.dataset.pair + '"]').focus(); }); });
-    $$('[data-pal]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pal: b.dataset.pal }); $('[data-pal="' + b.dataset.pal + '"]').focus(); }); });
+    $$('[data-pair]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pair: b.dataset.pair }); }); });
+    $$('[data-pal]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pal: b.dataset.pal }); }); });
   }
 
   /* ---------- Publish ---------- */
