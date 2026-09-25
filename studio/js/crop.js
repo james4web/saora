@@ -11,6 +11,9 @@
 
   var DEFAULT = [[0.1, 0.1], [0.9, 0.1], [0.9, 0.9], [0.1, 0.9]];
   var NAMES = ['Top-left', 'Top-right', 'Bottom-right', 'Bottom-left'];
+  // The corner that shares each corner's top/bottom edge, and the one that shares its side edge.
+  var ROW = [1, 0, 3, 2], COL = [3, 2, 1, 0];
+  var SNAP = 12; // screen px: closer than this and an edge snaps exactly horizontal / vertical
   var clamp = function (v) { return Math.max(0, Math.min(1, v)); };
   var round = function (v) { return Math.round(v * 10000) / 10000; };
 
@@ -112,7 +115,8 @@
       '<button type="button" data-mode="crop" aria-pressed="' + crop + '">Crop to the painting</button>' +
       '<button type="button" data-mode="whole" aria-pressed="' + !crop + '">Whole photo</button></div>' +
       '<div class="crop-stage" data-stage><img data-cimg alt="' + ((o && o.alt) || 'Your photo') + '" draggable="false">' +
-      '<svg class="crop-svg" data-svg aria-hidden="true"><path class="crop-dim" data-dim fill-rule="evenodd"/><polygon class="crop-line" data-poly/></svg>' +
+      '<svg class="crop-svg" data-svg aria-hidden="true"><path class="crop-dim" data-dim fill-rule="evenodd"/><path class="crop-grid" data-grid/>' +
+      '<line class="crop-guide" data-gx/><line class="crop-guide" data-gy/><polygon class="crop-line" data-poly/></svg>' +
       NAMES.map(function (n, i) {
         return '<button type="button" class="crop-h" data-h="' + i + '" aria-label="' + n + ' corner. Drag it, or use the arrow keys."><span></span></button>';
       }).join('') +
@@ -130,6 +134,7 @@
     var stage = q('[data-stage]'), img = q('[data-cimg]'), svg = q('[data-svg]'), dim = q('[data-dim]'), poly = q('[data-poly]');
     var loupe = q('[data-loupe]'), lc = loupe.querySelector('canvas'), lctx = lc.getContext('2d'), hint = q('[data-hint]');
     var hs = qa('[data-h]'), box = { x: 0, y: 0, w: 0, h: 0 }, PAD = 26;
+    var grid = q('[data-grid]'), gx = q('[data-gx]'), gy = q('[data-gy]'), snap = {};
 
     function get() {
       return { mode: st.mode, pts: order(st.pts).map(function (p) { return [round(p[0]), round(p[1])]; }) };
@@ -156,9 +161,24 @@
         poly.setAttribute('points', pts.map(function (p) { return p.join(','); }).join(' '));
         dim.setAttribute('d', 'M' + box.x + ',' + box.y + 'h' + box.w + 'v' + box.h + 'h' + -box.w + 'Z M' +
           pts.map(function (p) { return p.join(','); }).join(' L') + 'Z');
+        // Thirds grid in the same perspective as the corners: if the painting's lines run with it,
+        // the straightened result will be square.
+        var m = homography([[0, 0], [1, 0], [1, 1], [0, 1]], pts);
+        if (m) {
+          var map = function (u, v) { var z = m[6] * u + m[7] * v + 1; return ((m[0] * u + m[1] * v + m[2]) / z) + ',' + ((m[3] * u + m[4] * v + m[5]) / z); };
+          grid.setAttribute('d', [1 / 3, 2 / 3].map(function (t) { return 'M' + map(t, 0) + 'L' + map(t, 1) + 'M' + map(0, t) + 'L' + map(1, t); }).join(''));
+        }
+        // Guides while a corner is snapped straight
+        var sp = snap.i != null ? P(snap.i) : null;
+        gx.classList.toggle('on', !!(sp && snap.x));
+        gy.classList.toggle('on', !!(sp && snap.y));
+        if (sp) {
+          gx.setAttribute('x1', sp[0]); gx.setAttribute('x2', sp[0]); gx.setAttribute('y1', box.y); gx.setAttribute('y2', box.y + box.h);
+          gy.setAttribute('y1', sp[1]); gy.setAttribute('y2', sp[1]); gy.setAttribute('x1', box.x); gy.setAttribute('x2', box.x + box.w);
+        }
       }
       hint.textContent = on
-        ? 'Drag the four corners onto the corners of the painting. We’ll straighten it.'
+        ? 'Drag the corners onto the corners of the painting. Edges snap straight as they line up.'
         : 'The whole photo goes on your site, just as it is.';
     }
     /* Magnifier above the finger, so the corner under it can be placed exactly. */
@@ -187,14 +207,22 @@
         stage.classList.add('is-dragging');
         var move = function (ev) {
           var rr = stage.getBoundingClientRect();
-          st.pts[i] = [clamp((ev.clientX - dx - rr.left - box.x) / box.w), clamp((ev.clientY - dy - rr.top - box.y) / box.h)];
+          var x = ev.clientX - dx - rr.left, y = ev.clientY - dy - rr.top;
+          var col = P(COL[i]), row = P(ROW[i]);
+          var sx = Math.abs(x - col[0]) <= SNAP, sy = Math.abs(y - row[1]) <= SNAP;
+          st.pts[i] = [
+            sx ? st.pts[COL[i]][0] : clamp((x - box.x) / box.w), // side edge exactly vertical
+            sy ? st.pts[ROW[i]][1] : clamp((y - box.y) / box.h), // top/bottom edge exactly horizontal
+          ];
+          if (((sx && !snap.x) || (sy && !snap.y)) && navigator.vibrate) { try { navigator.vibrate(8); } catch (err) {} }
+          snap = { i: i, x: sx, y: sy };
           draw(); showLoupe(i);
         };
         var up = function () {
           removeEventListener('pointermove', move, true);
           removeEventListener('pointerup', up, true);
           removeEventListener('pointercancel', up, true);
-          loupe.hidden = true; stage.classList.remove('is-dragging'); changed();
+          snap = {}; loupe.hidden = true; stage.classList.remove('is-dragging'); draw(); changed();
         };
         addEventListener('pointermove', move, true);
         addEventListener('pointerup', up, true);

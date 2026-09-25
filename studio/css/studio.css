@@ -325,6 +325,10 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .crop-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .crop-dim { fill: rgba(0, 0, 0, 0.55); }
 .crop-line { fill: none; stroke: var(--brass); stroke-width: 2; }
+.crop-grid { fill: none; stroke: rgba(255, 255, 255, 0.3); stroke-width: 1; transition: stroke 0.15s; }
+.crop-stage.is-dragging .crop-grid { stroke: rgba(255, 255, 255, 0.6); }
+.crop-guide { display: none; stroke: #fff; stroke-width: 1; stroke-dasharray: 5 4; }
+.crop-guide.on { display: inline; }
 .crop-stage.whole .crop-svg { display: none; }
 .crop-h { position: absolute; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: none; }
 .crop-h span { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid var(--brass); box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); transition: transform 0.15s; }
