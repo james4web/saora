@@ -15,8 +15,9 @@ export default async (req) => {
 
   if (req.method === 'GET') {
     if (!doc) return json({ error: 'no-studio' }, 404);
-    const { lang } = await siteSettings(site); // the site's language (Saora sets it), separate from the Studio's
-    return json({ ...doc, rev: doc.rev || 1, siteLang: lang === 'es' ? 'es' : 'en' });
+    // The artist record is the source of truth for the site's address and language (Saora sets both).
+    const { lang, url } = await siteSettings(site);
+    return json({ ...doc, rev: doc.rev || 1, siteUrl: url || doc.siteUrl || '', siteLang: lang === 'es' ? 'es' : 'en' });
   }
   if (req.method !== 'PUT') return json({ error: 'method' }, 405);
 
@@ -58,6 +59,7 @@ export default async (req) => {
     doc.appearance = cleanAppearance(body.appearance, doc);
     if (body.about) Object.assign(doc, cleanAbout(body.about, doc));
     if (body.uiLang === 'en' || body.uiLang === 'es') doc.uiLang = body.uiLang; // the artist's Studio language
+    else if (body.uiLang === null) delete doc.uiLang; // back to "follow the phone"
     doc.rev = rev + 1;
   } catch (e) {
     return json({ error: e.message }, 400);

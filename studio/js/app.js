@@ -990,7 +990,8 @@
     S = s;
     // A studio remembers its artist's language: on a new device, switch to it.
     if (store.live && S.uiLang && S.uiLang !== SaoraI18n.lang) { SaoraI18n.set(S.uiLang); return; }
-    if (store.live && !S.uiLang) store.setUiLang(SaoraI18n.lang).catch(function () {});
+    // (Only a tap on EN · ES saves a language to the studio. Until then each device follows its phone, so whoever
+    //  opens the link first, e.g. Saora testing it, doesn't decide the artist's language.)
     $('#viewSite').href = S.siteUrl;
     $('#signinLink').hidden = store.live;
     route();
