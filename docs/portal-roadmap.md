@@ -1,6 +1,6 @@
 # Artist portal — parked roadmap + UX brief
 
-*Status: PARKED (July 2026). Not to be built yet. Triggers below say when.*
+*Status: HISTORY. Superseded September 2026: Saora Studio (`studio/`) replaced the sheet-based ladder below. Current ideas live in [roadmap.md](roadmap.md).*
 
 The idea: let artists edit their content through something nicer than the raw Google Sheet +
 folder. The promise underneath Saora isn't "spreadsheet" — it's **"you never do web design, and
