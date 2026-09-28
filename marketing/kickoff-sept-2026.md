@@ -196,3 +196,17 @@ at the start of term. Happy to send a one-page summary you could pass to student
 
 Keep each preview under two hours of your time. If previews start eating your week, that's the
 signal to build the one-command preview script (see the architecture review).
+
+---
+
+## Parked for week 3 (decide then; things may change)
+
+**Galleries as a referral channel.** Idea from James, 28 Sep. Proposed shape, not yet agreed:
+- **The artist gets the discount:** "Artists from Gallery X: free setup."
+- **The gallery gets visibility:** a "Represented by Gallery X" link on each artist's site.
+- **Cash to the gallery is optional,** in euros (€50).
+- **Why not cash first:** paying a gallery per artist looks like a kickback, and some galleries don't want their artists selling on their own.
+- **Who to target:** artist-run spaces, co-ops and small independent galleries, plus framers, art supply shops and open-studio organisers. Not commercial galleries that guard their artists' sales.
+- **Proof:** lead with Adele's site.
+
+**Custom websites for galleries themselves: on hold.** Wait until Pedro's project shows how many hours it takes compared with what it earns.
