@@ -8,8 +8,8 @@ empty account.
 
 What's new since August, and worth using:
 - **Two real sites** to show: Adele (live) and Pedro's gallery (preview; ask before showing it).
-- **Saora Studio**: photograph a painting, straighten it, publish from your phone. It's in private
-  beta, so talk about it as "what we're building", not as something every client gets today.
+- **Saora Studio**: photograph a painting, straighten it, publish from your phone. It's live in beta
+  with Adele. Show it confidently, and say new clients get it as part of the service.
 
 ---
 
@@ -25,15 +25,16 @@ What's new since August, and worth using:
 
 ## Week 1
 
-**Mon: make the Instagram account exist (the blocker since July)**
-- Handle: `@saora.studio` (fallbacks: `@saora.sites`, `@saoraforartists`)
+**Mon: make the Instagram account exist (the blocker since July)** ✅ `@hello.saora` created 28 Sep
+- Handle: `@hello.saora` (the first account, `saora.co`, is locked; leave it alone)
 - Name field: `Saora · websites for artists`
 - Bio (copy as is):
   > Portfolio websites for artists.
   > You make the work. We hang the show.
   > Free preview with your own art ↓
 - Link: `saora.co`
-- Photo: the S monogram (saora.co's favicon, on its dark tile)
+- Photo: `~/Desktop/saora-instagram/saora-profile-dark.png` (the S monogram on its dark tile)
+- Switch to a Business account, stay logged in on the phone, and don't reset the password.
 - Post 1 and 2 today (see "The first nine posts" below).
 
 **Tue: record the Studio reel (script below), post it as post 3**
@@ -47,7 +48,9 @@ now and their teachers are back. Use `art-teacher-email.md` as is.
 **Thu: find and warm 10 artists (15 min find, 15 min warm)**
 Playbook Step 1 + 2. Log each in `outreach-tracker.csv`.
 
-**Fri: DM 5 of them** (openers below, all different). Post 4.
+**Fri: post 4. No DMs yet.** The account is days old, and new accounts that start DMing get
+locked (that's what happened to the first one). Keep liking and commenting on the artists you
+warmed on Thursday; the DMs start in week 2.
 
 ---
 
@@ -55,9 +58,10 @@ Playbook Step 1 + 2. Log each in `outreach-tracker.csv`.
 
 **Mon:** follow up on any school email with no reply (one line, see below). Post 5.
 **Tue:** find and warm 10 more artists.
-**Wed:** DM 5 (Thursday's warmed batch from week 1 that you didn't reach, first). Post 6.
+**Wed:** first DMs: 5 from Thursday's warmed batch in week 1. Never more than 10 a day in the
+first month. Post 6.
 **Thu:** 5 more school emails (Chelsea, Central Saint Martins, Slade, Glasgow, NCAD).
-**Fri:** follow up once on any DM from last week with no reply. Posts 7–9 over the weekend.
+**Fri:** DM 5 more. Posts 7–9 over the weekend. (Follow-ups on DMs start the week after.)
 **Every day:** reply to anything within the day. Speed is most of the conversion.
 
 **End of week 2, write four numbers in the tracker:** DMs sent · replies · previews made · clients.
@@ -79,14 +83,13 @@ You're too polite about follow-ups, so here they are.
 > rápida esta semana. Sin prisa y sin ningún compromiso.
 
 **Adele** (permission + referral in one message, since she's happy with her site):
-> Hi Adele, I hope the site is treating you well. Two small things. Would you be happy for me to
-> show your site and a few of your paintings on Saora's new Instagram? Say no if you'd rather not,
-> it's completely fine. And if you know another artist who needs a site, I'd love an introduction.
-> I'll build them a free preview, and as a thank-you your next year's renewal is on me.
+> Hi Adele, I hope the site and the new Studio are treating you well. Two small things. Would you
+> be happy for me to show your site and a few of your paintings on Saora's new Instagram? Say no if
+> you'd rather not, it's completely fine. And if you know another artist who needs a site, I'd love
+> an introduction. I'll build them a free preview.
 
-(The referral reward is a suggestion. One free year costs €200 and only happens if a client
-signs. Change it if you prefer something else, but keep a reward: referrals are the cheapest
-client you'll ever get.)
+(No referral reward for Adele: her arrangement is separate, and she may never be charged. Offer
+a reward to paying clients later, for example a free year for a referral that signs.)
 
 ---
 
