@@ -1,0 +1,1 @@
+{"name":"saora-motion","private":true,"type":"module","dependencies":{"ffmpeg-static":"^5.3.0","playwright":"^1.63.0"}}

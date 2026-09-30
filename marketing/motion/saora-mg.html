@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- Saora motion graphic, 1080×1920, 21s at 30fps. Every frame is drawn by renderAt(t), so rendering
+     is deterministic: render.mjs steps t frame by frame and screenshots each one. Beats land on a
+     120 BPM grid (0.5s), so music at that tempo syncs. -->
+<html><head><meta charset="utf-8"><style>
+@font-face{font-family:Playfair;font-weight:500 700;src:url(../../site-redesign/fonts/playfair-display-500-600-700.woff2)}
+@font-face{font-family:Lato;font-weight:400;src:url(../../site-redesign/fonts/lato-400.woff2)}
+@font-face{font-family:Lato;font-weight:700;src:url(../../site-redesign/fonts/lato-700.woff2)}
+@font-face{font-family:Corm;font-weight:500;src:url(../../site-redesign/fonts/cormorant-garamond-500.woff2)}
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0f0f0e}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0f0f0e;color:#f5f3ee;font-family:Lato}
+.abs{position:absolute}
+.scene{position:absolute;inset:0;visibility:hidden}
+.m{position:absolute;overflow:hidden;padding:0 4px 14px}
+.m>span{display:block;transform:translateY(110%);will-change:transform;white-space:nowrap}
+.h{font:600 128px/1.05 Playfair;letter-spacing:-.025em}
+.h2{font:600 96px/1.06 Playfair;letter-spacing:-.022em}
+.gold{color:#c9a24d}
+.eyebrow{font:700 26px/1 Lato;letter-spacing:4px;text-transform:uppercase;color:#c9a24d}
+img{display:block}
+#art{position:absolute;overflow:hidden;will-change:left,top,width,height}
+#art img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,14,0) 30%,rgba(15,15,14,.55) 55%,rgba(15,15,14,.92) 80%)}
+#flash{position:absolute;inset:0;background:#f5f3ee;opacity:0;pointer-events:none}
+.rule{position:absolute;height:2px;background:rgba(245,243,238,.18);transform-origin:0 50%}
+.row{position:absolute;left:84px;right:84px;display:flex;justify-content:space-between;font:400 30px/1 Lato;color:#cfcdc6}
+.row b{font-weight:400;color:#f5f3ee}
+.win{position:absolute;border-radius:18px;overflow:hidden;background:#1b1b18;box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.08)}
+.bar{height:38px;display:flex;align-items:center;gap:10px;padding:0 18px;background:rgba(0,0,0,.08)}
+.bar i{width:12px;height:12px;border-radius:50%;background:rgba(0,0,0,.22)}
+.shot{position:absolute;left:0;right:0;top:38px;bottom:0}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+#phone{position:absolute;left:110px;top:500px;width:460px;height:990px;border-radius:66px;background:#050505;padding:14px;box-shadow:0 50px 100px rgba(0,0,0,.6),0 0 0 2px rgba(255,255,255,.12)}
+#phone .scr{width:100%;height:100%;border-radius:52px;overflow:hidden}
+#phone .scr img{width:100%;height:100%;object-fit:cover;object-position:top}
+#ring{position:absolute;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:5px solid #c9a24d;background:rgba(201,162,77,.25)}
+#card{position:absolute;left:600px;top:660px;width:420px;border-radius:16px;overflow:hidden;background:#171613;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.1)}
+#card .bar{background:#23221e}#card .bar i{background:#4a4944}
+#card .nav{display:flex;justify-content:space-between;padding:20px 22px 16px;font:500 22px/1 Playfair;color:#f5f3ee}
+#card .nav span{font:700 12px/22px Lato;letter-spacing:2px;color:#a9a7a0}
+#slot{margin:0 22px;height:305px;background:#26251f}
+#card .meta{padding:20px 22px 26px}
+#card .t{font:600 34px/1.1 Playfair;margin-bottom:8px}
+#card .p{font:400 24px/1 Lato;color:#cfcdc6}
+#fly{position:absolute;overflow:hidden;will-change:left,top,width,height}
+#fly img{width:100%;height:100%;object-fit:cover}
+#chip{position:absolute;left:640px;top:1250px;padding:16px 26px;border-radius:40px;background:#f5f3ee;color:#0f0f0e;font:700 26px/1 Lato;display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+#chip i{width:14px;height:14px;border-radius:50%;background:#46b04a}
+#num{position:absolute;left:84px;top:640px;font:600 250px/1 Playfair;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#num small{font-size:110px;letter-spacing:-.01em;margin-left:18px;color:#a9a7a0}
+#track{position:absolute;left:84px;top:960px;width:912px;height:14px;border-radius:7px;background:rgba(245,243,238,.12);overflow:hidden}
+#fill{height:100%;border-radius:7px;background:#c9a24d;transform-origin:0 50%}
+#goldbg{position:absolute;inset:0;background:#c9a24d}
+#darkwipe{position:absolute;inset:0;background:#0f0f0e}
+#s6 .h,#s6 .h2{color:#0f0f0e}
+#price{position:absolute;left:0;right:0;top:470px;text-align:center;font:600 330px/1 Playfair;letter-spacing:-.05em;color:#0f0f0e;transform-origin:50% 60%}
+#mono{position:absolute;left:430px;top:500px;width:220px;height:220px;border-radius:50%;background:#16140F;border:2px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font:500 150px/1 Corm;padding-bottom:14px;color:#f5f3ee}
+.center{left:0;right:0;text-align:center}
+.center>span{text-align:center}
+.fade{opacity:0}
+</style></head><body>
+<div id="stage">
+
+  <!-- The painting: full-bleed in scene 1, framed on the site in scene 2 -->
+  <div class="scene" id="s12">
+    <div id="art"><img src="assets/collioure.jpg"></div>
+    <div id="shade"></div>
+    <!-- scene 1 headline -->
+    <div class="m" style="left:80px;top:1040px"><span class="h" id="h1a">Your work</span></div>
+    <div class="m" style="left:80px;top:1175px"><span class="h" id="h1b">deserves a</span></div>
+    <div class="m" style="left:80px;top:1310px"><span class="h gold" id="h1c">better frame.</span></div>
+    <!-- scene 2: the site builds around the painting -->
+    <div class="m" style="left:80px;top:240px"><span class="h2" id="h2a">Designed around</span></div>
+    <div class="m" style="left:80px;top:342px"><span class="h2 gold" id="h2b">your art.</span></div>
+    <div class="abs fade" id="nav" style="left:84px;right:84px;top:520px;display:flex;justify-content:space-between;align-items:baseline">
+      <span style="font:500 42px/1 Playfair">Maren Holt</span>
+      <span style="font:700 20px/1 Lato;letter-spacing:3px;color:#a9a7a0">WORK &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT</span>
+    </div>
+    <div class="rule" id="r0" style="left:84px;width:912px;top:590px"></div>
+    <div class="abs fade" id="ttl" style="left:84px;top:1405px;font:600 58px/1 Playfair">Collioure, <span style="color:#a9a7a0">2023</span></div>
+    <div class="row fade" id="row1" style="top:1500px"><span>Medium</span><b>Watercolour on paper</b></div>
+    <div class="rule" id="r1" style="left:84px;width:912px;top:1550px"></div>
+    <div class="row fade" id="row2" style="top:1580px"><span>Price</span><b>€650</b></div>
+    <div class="rule" id="r2" style="left:84px;width:912px;top:1630px"></div>
+  </div>
+
+  <!-- Scene 3: three looks -->
+  <div class="scene" id="s3">
+    <div class="abs" id="s3bg" style="inset:0"></div>
+    <div class="m" style="left:80px;top:240px"><span class="h2" id="h3a">Three looks.</span></div>
+    <div class="abs fade" id="h3b" style="left:84px;top:372px;font:400 36px/1.3 Lato">Each one tuned to the artist.</div>
+    <div class="win" id="win" style="left:60px;top:520px;width:960px;height:638px">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="shot" id="sh1"><img src="assets/editorial.jpg"></div>
+      <div class="shot" id="sh2"><img src="assets/gallery.jpg"></div>
+      <div class="shot" id="sh3"><img src="assets/collection.jpg"></div>
+    </div>
+    <div class="abs eyebrow" id="idx" style="left:84px;top:1230px">01 / 03</div>
+    <div class="m" style="left:80px;top:1275px"><span class="h" id="l1">Editorial</span></div>
+    <div class="m" style="left:80px;top:1275px"><span class="h" id="l2">Gallery</span></div>
+    <div class="m" style="left:80px;top:1275px"><span class="h" id="l3">Collection</span></div>
+  </div>
+
+  <!-- Scene 4: publish from the phone -->
+  <div class="scene" id="s4">
+    <div class="m" style="left:80px;top:240px"><span class="h2" id="h4a">Update it</span></div>
+    <div class="m" style="left:80px;top:342px"><span class="h2 gold" id="h4b">from your phone.</span></div>
+    <div id="card">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="nav">Maren Holt<span>WORK</span></div>
+      <div id="slot"></div>
+      <div class="meta"><div class="t">Collioure</div><div class="p">€650</div></div>
+    </div>
+    <div id="phone"><div class="scr"><img src="assets/phone.jpg"></div></div>
+    <div id="ring"></div>
+    <div id="fly"><img src="assets/collioure.jpg"></div>
+    <div id="chip"><i></i>Live on your site</div>
+  </div>
+
+  <!-- Scene 5: speed -->
+  <div class="scene" id="s5">
+    <div class="abs eyebrow fade" id="e5" style="left:84px;top:560px">Every photo, optimised</div>
+    <div id="num"><span id="nv">8.4</span><small>MB</small></div>
+    <div id="track"><div id="fill"></div></div>
+    <div class="m" style="left:80px;top:1080px"><span class="h" id="h5a">Fast on</span></div>
+    <div class="m" style="left:80px;top:1215px"><span class="h gold" id="h5b">every phone.</span></div>
+  </div>
+
+  <!-- Scene 6: price, on gold -->
+  <div class="scene" id="s6">
+    <div id="goldbg"></div>
+    <div id="price">€200</div>
+    <div class="m center" style="top:820px"><span class="h2" id="h6a">a year.</span></div>
+    <div class="rule" id="r6" style="left:290px;width:500px;top:1000px;background:rgba(15,15,14,.3)"></div>
+    <div class="m center" style="top:1060px"><span style="font:700 44px/1.2 Lato;color:#0f0f0e" id="h6b">No commission on your sales.</span></div>
+    <div class="m center" style="top:1135px"><span class="h2" id="h6c">Ever.</span></div>
+  </div>
+
+  <!-- Scene 7: end card -->
+  <div class="scene" id="s7">
+    <div id="darkwipe"></div>
+    <div id="mono">S</div>
+    <div class="m center" style="top:800px"><span class="h2" id="h7a">Portfolio websites</span></div>
+    <div class="m center" style="top:902px"><span class="h2" id="h7b">for artists.</span></div>
+    <div class="abs eyebrow center fade" id="e7" style="top:1080px">Free preview with your own work</div>
+    <div class="abs center fade" id="u7" style="top:1140px;font:700 72px/1 Lato;letter-spacing:.01em">saora.co</div>
+    <div class="abs center fade" id="i7" style="top:1245px;font:400 36px/1 Lato;color:#a9a7a0">@hello.saora</div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const P = (t, a, d) => clamp((t - a) / d);
+const L = (a, b, x) => a + (b - a) * x;
+const E = {
+  expo: (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x)),
+  out: (x) => 1 - Math.pow(1 - x, 3),
+  in: (x) => x * x * x,
+  io: (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2),
+  back: (x) => { const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); },
+};
+const show = (id, on) => { $(id).style.visibility = on ? 'visible' : 'hidden'; };
+// Masked line: slides up into view at tIn, and up out of view at tOut.
+function line(id, t, tIn, tOut, dur = 0.7) {
+  let y = 110 * (1 - E.expo(P(t, tIn, dur)));
+  if (tOut != null) y -= 115 * E.in(P(t, tOut, 0.35));
+  $(id).style.transform = `translateY(${y}%)`;
+}
+// Fade + rise.
+function rise(id, t, tIn, tOut, dy = 30) {
+  const a = E.out(P(t, tIn, 0.5)), b = tOut != null ? E.in(P(t, tOut, 0.3)) : 0;
+  const el = $(id); el.style.opacity = a * (1 - b); el.style.transform = `translateY(${(1 - a) * dy - b * dy}px)`;
+}
+function rule(id, t, tIn) { $(id).style.transform = `scaleX(${E.expo(P(t, tIn, 0.8))})`; }
+function box(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'; el.style.width = w + 'px'; el.style.height = h + 'px'; }
+const mix = (c1, c2, x) => c1.map((v, i) => Math.round(L(v, c2[i], x)));
+const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+const PAINT = 5184 / 4185;           // Collioure's aspect ratio
+const FRAME = { x: 84, y: 640, w: 912, h: 912 / PAINT };
+// Phone screen geometry (screen inset 14px inside the 460×990 phone at 110,500).
+const SCR = { x: 124, y: 514, w: 432, h: 962 };
+const THUMB = { cx: 0.267, cy: 0.485, w: 0.38, h: 0.14 };
+const PUB = { cx: 0.841, cy: 0.953 };
+
+window.renderAt = function (t) {
+  const stage = $('stage');
+
+  // ---------- Scenes 1 + 2 (0 → 5.75) ----------
+  const on12 = t < 5.8; show('s12', on12);
+  if (on12) {
+    const k = E.expo(P(t, 2.75, 0.85));                    // full-bleed → framed
+    const push = E.io(P(t, 5.4, 0.4));                      // push left into scene 3
+    const art = $('art');
+    box(art, L(0, FRAME.x, k) - push * 1080, L(0, FRAME.y, k), L(1080, FRAME.w, k), L(1920, FRAME.h, k));
+    const zoom = L(1.42, 1.12, E.expo(P(t, 0, 2.2)));
+    art.firstChild.style.transform = `scale(${L(zoom, 1, k)})`;
+    art.style.opacity = E.out(P(t, 0, 0.18));
+    $('shade').style.opacity = 1 - k;
+    line('h1a', t, 0.35, 2.4); line('h1b', t, 0.6, 2.45); line('h1c', t, 0.85, 2.5);
+    line('h2a', t, 3.35, 5.3); line('h2b', t, 3.5, 5.33);
+    rise('nav', t, 3.3, 5.3); rule('r0', t, 3.35);
+    rise('ttl', t, 3.6, 5.3); rise('row1', t, 3.75, 5.3); rule('r1', t, 3.8); rise('row2', t, 3.9, 5.3); rule('r2', t, 3.95);
+    const shift = `translateX(${-push * 1080}px)`;
+    for (const id of ['nav', 'ttl', 'row1', 'row2']) $(id).style.transform += ' ' + shift;
+    for (const id of ['r0', 'r1', 'r2']) $(id).style.transform += ' ' + shift;
+    for (const id of ['h2a', 'h2b']) $(id).parentNode.style.transform = shift;
+  }
+
+  // ---------- Scene 3: three looks (5.4 → 9.3) ----------
+  const on3 = t >= 5.4 && t < 9.3; show('s3', on3);
+  const BG1 = [239, 233, 221], BG2 = [255, 255, 255], BG3 = [21, 20, 18], DARK = [15, 15, 14];
+  let bg = DARK;
+  if (on3) {
+    const inx = E.io(P(t, 5.4, 0.4));
+    $('s3').style.transform = `translateX(${(1 - inx) * 1080}px)`;
+    bg = BG1;
+    bg = mix(bg, BG2, E.out(P(t, 6.75, 0.25)));
+    bg = mix(bg, BG3, E.out(P(t, 7.75, 0.25)));
+    bg = mix(bg, DARK, E.out(P(t, 8.95, 0.3)));
+    const lum = (bg[0] + bg[1] + bg[2]) / 3, ink = lum > 128 ? '#141412' : '#f5f3ee';
+    for (const id of ['h3a', 'l1', 'l2', 'l3']) $(id).style.color = ink;
+    $('h3b').style.color = lum > 128 ? '#55534d' : '#a9a7a0';
+    line('h3a', t, 5.7, 8.9); rise('h3b', t, 5.9, 8.9);
+    const w = $('win');
+    w.style.background = rgb(mix(bg, [0, 0, 0], 0.06));
+    const sc = L(0.9, 1, E.expo(P(t, 5.6, 0.8))) * L(1, 0.88, E.in(P(t, 8.9, 0.35)));
+    w.style.transform = `scale(${sc})`; w.style.opacity = 1 - E.in(P(t, 8.95, 0.3));
+    $('sh2').style.clipPath = `inset(${100 * (1 - E.expo(P(t, 6.75, 0.45)))}% 0 0 0)`;
+    $('sh3').style.clipPath = `inset(${100 * (1 - E.expo(P(t, 7.75, 0.45)))}% 0 0 0)`;
+    line('l1', t, 5.9, 6.7); line('l2', t, 6.85, 7.7); line('l3', t, 7.85, 8.9);
+    $('idx').textContent = t < 6.8 ? '01 / 03' : t < 7.8 ? '02 / 03' : '03 / 03';
+    rise('idx', t, 5.95, 8.9, 12);
+  }
+  if (on3) $('s3bg').style.background = rgb(bg);
+  stage.style.background = rgb(DARK);
+
+  // ---------- Scene 4: phone → site (9.25 → 12.75) ----------
+  const on4 = t >= 9.2 && t < 12.8; show('s4', on4);
+  if (on4) {
+    const out = E.in(P(t, 12.4, 0.35));
+    $('s4').style.transform = `translateY(${-out * 80}px)`; $('s4').style.opacity = 1 - out;
+    line('h4a', t, 9.35, null); line('h4b', t, 9.5, null);
+    const pin = E.expo(P(t, 9.25, 0.75));
+    $('phone').style.transform = `translateY(${(1 - pin) * 1000}px) rotate(${(1 - pin) * 7}deg)`;
+    const ci = E.expo(P(t, 10.3, 0.6));
+    $('card').style.transform = `translateX(${(1 - ci) * 260}px)`; $('card').style.opacity = ci;
+    // Tap on Publish
+    const tp = P(t, 10.35, 0.5), ring = $('ring');
+    ring.style.left = SCR.x + PUB.cx * SCR.w + 'px'; ring.style.top = SCR.y + PUB.cy * SCR.h + 'px';
+    ring.style.opacity = tp > 0 && tp < 1 ? 1 - E.out(tp) : 0; ring.style.transform = `scale(${L(0.3, 1.3, E.out(tp))})`;
+    // The painting flies from the phone grid into the site card
+    const f = E.io(P(t, 10.65, 0.75)), fly = $('fly'), slot = $('slot').getBoundingClientRect();
+    const sx = SCR.x + (THUMB.cx - THUMB.w / 2) * SCR.w, sy = SCR.y + (THUMB.cy - THUMB.h / 2) * SCR.h;
+    const x = L(sx, slot.left, f), y = L(sy, slot.top, f) - Math.sin(Math.PI * f) * 170;
+    box(fly, x, y, L(THUMB.w * SCR.w, slot.width, f), L(THUMB.h * SCR.h, slot.height, f));
+    fly.style.opacity = t >= 10.65 ? 1 : 0;
+    fly.style.boxShadow = `0 ${30 * Math.sin(Math.PI * f)}px ${60 * Math.sin(Math.PI * f)}px rgba(0,0,0,.5)`;
+    const cp = E.back(P(t, 11.45, 0.45));
+    $('chip').style.opacity = clamp(cp * 3); $('chip').style.transform = `scale(${L(0.6, 1, cp)})`;
+  }
+
+  // ---------- Scene 5: speed (12.75 → 15.25) ----------
+  const on5 = t >= 12.75 && t < 15.5; show('s5', on5);
+  if (on5) {
+    const out = E.in(P(t, 14.95, 0.3));
+    $('s5').style.transform = `translateY(${-out * 80}px)`; $('s5').style.opacity = 1 - out;
+    rise('e5', t, 12.85, null, 16);
+    const n = E.expo(P(t, 13.05, 1.0)), val = L(8.4, 0.18, n);
+    $('nv').textContent = val >= 1 ? val.toFixed(1) : val.toFixed(2);
+    const ni = E.expo(P(t, 12.8, 0.5)); $('num').style.opacity = ni; $('num').style.transform = `translateY(${(1 - ni) * 40}px)`;
+    $('fill').style.transform = `scaleX(${L(1, 0.18 / 8.4, n)})`;
+    $('fill').style.background = rgb(mix([120, 118, 112], [201, 162, 77], n));
+    $('track').style.opacity = E.out(P(t, 12.9, 0.4));
+    line('h5a', t, 13.95, null); line('h5b', t, 14.1, null);
+  }
+
+  // ---------- Scene 6: price on gold (15.1 → 17.75) ----------
+  const on6 = t >= 15.1 && t < 17.8; show('s6', on6);
+  if (on6) {
+    $('goldbg').style.clipPath = `inset(${100 * (1 - E.expo(P(t, 15.1, 0.45)))}% 0 0 0)`;
+    const pp = P(t, 15.45, 0.5);
+    $('price').style.opacity = clamp(pp * 4); $('price').style.transform = `scale(${L(1.35, 1, E.back(pp))})`;
+    line('h6a', t, 15.75, null); rule('r6', t, 15.95); line('h6b', t, 16.1, null); line('h6c', t, 16.4, null);
+  }
+
+  // ---------- Scene 7: end card (17.4 → 21) ----------
+  const on7 = t >= 17.4; show('s7', on7);
+  if (on7) {
+    $('darkwipe').style.clipPath = `inset(${100 * (1 - E.expo(P(t, 17.4, 0.5)))}% 0 0 0)`;
+    const mp = P(t, 17.85, 0.55);
+    $('mono').style.opacity = clamp(mp * 3); $('mono').style.transform = `scale(${E.back(mp)})`;
+    line('h7a', t, 18.15, null); line('h7b', t, 18.3, null);
+    rise('e7', t, 18.6, null, 16); rise('u7', t, 18.75, null, 20); rise('i7', t, 18.9, null, 16);
+  }
+
+  // A quick light flash on the very first frames for impact.
+  $('flash').style.opacity = 0.85 * (1 - E.out(P(t, 0, 0.3)));
+};
+window.DURATION = 21;
+renderAt(0);
+</script>
+</body></html>
