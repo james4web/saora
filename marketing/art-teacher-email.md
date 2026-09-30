@@ -7,6 +7,7 @@ students who need portfolio sites), plus the student-facing version they can for
 - Personalise the opener with something specific (course name, school, "your BA Fine Art finalists").
   Generic reads as mass-mail and halves your odds.
 - Student rate = **free setup, then €200/year** (standard is €120 setup + €200/year). Now live on saora.co.
+- Also link the Studio demo (saora-studio.netlify.app) so they can try the app.
 - Demo link = the Collection demo (closest to a real emerging-artist portfolio), or a flagship
   real-artist demo once built.
 
@@ -23,8 +24,9 @@ students who need portfolio sites), plus the student-facing version they can for
 > they need somewhere to show their work online, and the usual options (Squarespace, Wix, fighting
 > with Webflow) are expensive, generic, or a part-time job to keep running.
 >
-> Saora is built only for artists. The student fills in a spreadsheet and drops their images in a
-> folder, and I handle the design, the code, and the upkeep. Nothing for them to learn or maintain.
+> Saora is made only for artists. I design and build the site around their work, and they keep it
+> up to date themselves from their phone: photograph a new piece, give it a title, press Publish, and
+> it's live. There's nothing to learn or maintain.
 >
 > If it's useful, here's a site I recently built for a painter: adele-mohsenin.com. You or your
 > students can try the templates here: saora-collection.netlify.app. There's a panel
@@ -50,10 +52,10 @@ students who need portfolio sites), plus the student-facing version they can for
 >
 > [Your tutor / I heard you] might be putting your work online soon, so I thought I'd reach out.
 >
-> I run Saora. I build portfolio websites made just for artists. The idea is simple: you fill in a
-> spreadsheet with your pieces and drop your images in a folder, and I handle the design, the code,
-> and keeping it running. There's nothing to build or maintain, and it won't look like every other
-> Squarespace site.
+> I run Saora. I build portfolio websites made just for artists. I design the site around your work,
+> and you keep it up to date from your phone: photograph a new piece, give it a title, press Publish,
+> and it's live. There's nothing to build or maintain, and it won't look like every other Squarespace
+> site.
 >
 > Here's one I made for a painter: adele-mohsenin.com. You can try the templates here:
 > saora-collection.netlify.app. There's a panel to switch the fonts and colours and
@@ -72,5 +74,5 @@ students who need portfolio sites), plus the student-facing version they can for
 ## Short forwardable line (for a teacher to paste to students)
 
 > If you're building a portfolio site, this might help: Saora (saora.co) makes sites just for
-> artists. You keep it updated from a spreadsheet and they handle the rest. They'll build you a free
+> artists. You update it from your phone and they handle the rest. They'll build you a free
 > preview with your own work first, no cost. Live example: adele-mohsenin.com
