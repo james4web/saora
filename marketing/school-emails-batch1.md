@@ -129,3 +129,35 @@ Saora · saora.co
 Hi [Name], a quick nudge in case this got lost in the start of term. Happy to send a one-page summary you could pass to students, if that's easier.
 
 James
+
+---
+
+## 1b. Rupert Norfolk, via Camberwell enquiries (his direct address bounced)
+
+**To:** camberwell_enquiries@arts.ac.uk
+**Subject:** Please forward to Rupert Norfolk, Programme Director, School of Fine Art
+
+Hello,
+
+Could you please forward the message below to Rupert Norfolk, Programme Director for the School of Fine Art? I couldn't find a direct address for him. Thank you very much.
+
+Best,
+James Doran
+
+---
+
+Hi Rupert,
+
+I run Saora, a small service that builds and looks after portfolio websites for artists. I'm getting in touch because your Fine Art students across Camberwell, Chelsea and Wimbledon will need somewhere proper to show their work online, and the usual options are expensive, generic, or a part-time job to keep running.
+
+Saora is made only for artists. I design and build the site around their work, and they keep it up to date themselves from their phone: photograph a new piece, give it a title, press Publish, and it's live. There's nothing to learn or maintain.
+
+Here's a site I built for a painter: adele-mohsenin.com. You can also try the app students would use at saora-studio.netlify.app (it runs on sample work, so nothing you change goes anywhere).
+
+For students there's no setup fee, just €200 a year, and I'll build any interested student a free preview with their own work first, with no obligation.
+
+Would you be happy to pass this on to the course teams, or to your students? No pressure at all. If a one-page summary would be easier to share, I'll send one. You can reach me directly at info@saora.co.
+
+Thanks for your time,
+James Doran
+Saora · saora.co
