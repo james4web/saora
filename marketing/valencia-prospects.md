@@ -1,5 +1,7 @@
 # Valencia prospects: Russafart 2026 painters
 
+**PARKED (1 Oct 2026).** James lives in Jávea, has no car and doesn't speak Spanish. Saora targets English-speaking artists remotely (UK, Ireland, Europe, US). Keep this list only for a Spanish-speaking collaborator, or for a trip to Valencia with a good reason.
+
 Source: Russafart 2026 painting list (Disciplinas artísticas, PINTURA). These painters opened their Ruzafa studios to the public in May 2026.
 Checked 1 Oct 2026: none of the names below turned up a personal website in web searches.
 
