@@ -95,7 +95,9 @@ Rail type scale for a longer list (series titles can be long: wrap, don't trunca
 treatment above the feed. Mobile menu with the series list. Light scheme by default (it's the Gallery
 family); scheme stays configurable.
 
-**Phase 4: demo site.**
+**Phase 4: demo site.** Demo site DONE 7 Oct 2026: saora-folio.netlify.app (Netlify 136b932b-8f42-4a59-8f47-9f2a6b8addef), its own studio `demo-folio` (the Collection demo's works and words copied in with their own photos), Print Room on Gesso by default, style panel on, indexable. Still to do: the saora.co templates card (EN and ES), and whether Folio gets its own persona.
+
+**Gotcha:** tools/new-site.mjs links the repo before it sets SAORA_SITE, so Netlify's first automatic build uses the default site. Run `node tools/rebuild-all.mjs --only <id>` once after new-site.
 `sites/demo-folio.json`, own Netlify site, seeded demo persona (3 series, believable works),
 StylePanel on. Fourth card in the saora.co templates section, EN and ES.
 
