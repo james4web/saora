@@ -282,9 +282,10 @@ const onAbout = path.startsWith('/about');
     color: var(--ink-muted);
   }
 
+  /* the dot sits beside the first line, even when the status wraps */
   .rail__status {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-2);
     font-weight: 500;
     letter-spacing: 0.1em;
@@ -294,6 +295,7 @@ const onAbout = path.startsWith('/about');
 
   .rail__dot {
     flex: none;
+    margin-top: calc(0.5lh - 3.5px);
     width: 7px;
     height: 7px;
     border-radius: 50%;

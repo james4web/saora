@@ -28,7 +28,7 @@ function yearsLabel(works: Artwork[]): string {
   if (!years.length) return '';
   const min = Math.min(...years);
   const max = Math.max(...years);
-  return min === max ? `${min}` : `${min} — ${max}`;
+  return min === max ? `${min}` : `${min}–${max}`;
 }
 
 /** Works with no (or an unknown) series never disappear — they land here. */

@@ -19,7 +19,7 @@ const MSG =
         required: 'Required',
         email: 'Enter a valid email address',
         sending: 'Sending…',
-        error: "Couldn't send — please try again, or email me directly.",
+        error: "Couldn't send. Please try again, or email me directly.",
       };
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

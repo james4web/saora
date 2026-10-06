@@ -6,3 +6,6 @@ dist/
 
 # raw client image archives (large) — optimised copies live in src/assets
 clients/*/reference/webflow/images-original/
+
+# Client walkthrough videos (contain client artwork): keep out of git, store in Drive/Dropbox
+Tutorial videos/

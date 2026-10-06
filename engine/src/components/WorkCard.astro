@@ -26,7 +26,7 @@ const meta = [work.year, work.medium].filter(Boolean).join(' · ');
       <Image
         transition:name={`work-${work.slug}`}
         src={work.image}
-        alt={`${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`}
+        alt={`${work.title}${work.year ? `, ${work.year}` : ''}, ${work.medium}`}
         widths={widths}
         sizes={sizes}
         loading={loading}

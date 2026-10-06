@@ -47,7 +47,7 @@ const priceLine =
         ? t.poa
         : work.price;
 
-const alt = `${work.title}${work.year ? `, ${work.year}` : ''} — ${work.medium}`;
+const alt = `${work.title}${work.year ? `, ${work.year}` : ''}, ${work.medium}`;
 
 const workSchema = {
   '@context': 'https://schema.org',
@@ -154,7 +154,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
     <Footer />
   </Shell>
 
-  <dialog class="lightbox" id="lightbox" aria-label={`${work.title} — ${t.enlargedView}`}>
+  <dialog class="lightbox" id="lightbox" aria-label={`${work.title}, ${t.enlargedView}`}>
     <button class="lightbox__close" data-lightbox-close aria-label={t.close}>×</button>
     <Image
       data-lightbox-close

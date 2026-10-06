@@ -46,7 +46,7 @@ const years = works.map((w) => w.year).filter((y): y is number => y !== null);
 const yearRange = years.length
   ? Math.min(...years) === Math.max(...years)
     ? `${years[0]}`
-    : `${Math.min(...years)} — ${Math.max(...years)}`
+    : `${Math.min(...years)}–${Math.max(...years)}`
   : '';
 
 const rows: Row[] = [];

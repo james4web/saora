@@ -36,7 +36,7 @@ const series = seriesWithWorks(await getArtworks());
                 <Image
                   transition:name={`series-${s.slug}`}
                   src={s.coverWork.image}
-                  alt={`${s.title} — ${s.coverWork.title}`}
+                  alt={`${s.title}: ${s.coverWork.title}`}
                   widths={[480, 800, 1200, 1600]}
                   sizes="(max-width: 860px) 92vw, 60vw"
                   loading={i === 0 ? 'eager' : 'lazy'}

@@ -54,12 +54,12 @@ const STRINGS = {
     // contact
     contactTitle: 'Enquiries & commissions',
     contactSub: (first: string) =>
-      `For sales, commissions or exhibition enquiries, send a note — ${first} replies personally.`,
+      `For sales, commissions or exhibition enquiries, send a note. ${first} replies personally.`,
     name: 'Name',
     email: 'Email',
     message: 'Message',
     send: 'Send message',
-    sent: 'Thank you — your message has been sent. You’ll hear back soon.',
+    sent: 'Thank you, your message has been sent. You’ll hear back soon.',
     // footer
     reserved: 'All works reserved.',
     // aria
@@ -108,12 +108,12 @@ const STRINGS = {
     getInTouch: 'Escríbeme',
     contactTitle: 'Consultas y encargos',
     contactSub: (first: string) =>
-      `Para ventas, encargos o consultas de exposición, escríbeme — ${first} responde personalmente.`,
+      `Para ventas, encargos o consultas de exposición, escríbeme. ${first} responde personalmente.`,
     name: 'Nombre',
     email: 'Correo',
     message: 'Mensaje',
     send: 'Enviar mensaje',
-    sent: 'Gracias — tu mensaje se ha enviado. Te responderé pronto.',
+    sent: 'Gracias, tu mensaje se ha enviado. Te responderé pronto.',
     reserved: 'Todos los derechos reservados.',
     ariaMain: 'Principal',
     ariaSocial: 'Redes',
