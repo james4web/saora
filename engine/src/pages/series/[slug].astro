@@ -102,7 +102,7 @@ function sizeFor(kind: RowKind, index: number): string {
 >
   <Shell>
     {feed ? (
-    <main class="series-feed">
+    <main id="main" tabindex="-1" class="series-feed">
       <header class="series-feed__head">
         <h1 class="series__title series-feed__title reveal">{series.title}</h1>
         {metaLine && <p class="series__meta reveal">{metaLine}</p>}
@@ -111,7 +111,7 @@ function sizeFor(kind: RowKind, index: number): string {
       <WorkGrid works={series.works} showHead={false} />
     </main>
     ) : (
-    <main class="series">
+    <main id="main" tabindex="-1" class="series">
       <header class="series__head">
         <a class="series__back reveal" href={`/#${series.slug}`}>
           <svg class="series__back-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M11 5l-7 7 7 7M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{t.allSeries}

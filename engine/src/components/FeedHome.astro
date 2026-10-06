@@ -10,13 +10,26 @@ import config from '../data/site.config.json';
 import { t } from '../i18n';
 ---
 
-<main>
+<main id="main" tabindex="-1" class="feed-home">
   <h1 class="visually-hidden">{config.artist.name}</h1>
   <WorkGrid featureFirst heading={t.allWork} />
   <ContactForm />
 </main>
 
 <style>
+  /* The opening work fits on screen with its header and caption, so its title is never below the fold.
+     It is scaled, never cropped. */
+  .feed-home :global(.work-row--feature .work-card__media img) {
+    max-height: max(360px, calc(100svh - 280px));
+  }
+
+  /* On a phone the feed opens straight onto the first painting */
+  @media (max-width: 640px) {
+    .feed-home :global(.work__head) {
+      display: none;
+    }
+  }
+
   /* the rail carries the name visually; the h1 is for screen readers and search */
   .visually-hidden {
     position: absolute;

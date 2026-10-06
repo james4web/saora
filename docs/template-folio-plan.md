@@ -119,7 +119,13 @@ StylePanel on. Fourth card in the saora.co templates section, EN and ES.
   - Demo taglines and press titles.
   - `Tutorial videos/` is no longer tracked (it contains client artwork).
 - **Left as is:** the page-title separator ` — ` (browser tab and Google convention). Change it only if James asks.
-- **Proposals for the Phase 3 remainder (not built):**
+- **Design pass, built 7 Oct (James approved all five):**
+  - Limestone muted text darkened (4.43:1 to 4.84:1, every template).
+  - A skip link to the content on every template (focuses main; capture-phase handler so the page router doesn't swallow it).
+  - More space between rail series items.
+  - The Folio home's featured image is capped so it and its caption fit on screen.
+  - The Folio home's "All work" header is hidden on phones.
+- **Original proposals (now done, see above):**
   - Cap the home page's featured first image height (it runs past the fold on desktop) so its caption stays in view.
   - Hide the "All work · years" header on mobile so the feed opens image-first.
   - Phase 4 demo: a light palette and its own persona, so it doesn't look like the Collection demo.

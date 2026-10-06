@@ -66,7 +66,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
 
 <Base title={`${work.title}${work.year ? `, ${work.year}` : ''} — ${config.artist.name}`} description={work.description} image={work.image} schema={[workSchema]}>
   <Shell>
-    <main class:list={['detail', { 'detail--rail': sidebar }]}>
+    <main id="main" tabindex="-1" class:list={['detail', { 'detail--rail': sidebar }]}>
     <div class="detail__layout">
       <figure class="detail__media">
         <button

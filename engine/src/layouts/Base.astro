@@ -4,7 +4,7 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import config from '../data/site.config.json';
 import StylePanel from '../components/StylePanel.astro';
-import { lang } from '../i18n';
+import { lang, t } from '../i18n';
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '@fontsource-variable/fraunces';
@@ -117,7 +117,7 @@ const schemaBlocks = schema.map((b) =>
           };
           var PAL = {
             gesso: { p: '#F6F1E7', r: '#EFE7D8', i: '#1C1814', m: '#6E675C', l: 'rgba(28,24,20,.12)', a: '#B0502B', s: 'light' },
-            limestone: { p: '#EFEFED', r: '#E6E6E3', i: '#141414', m: '#6E6E6E', l: 'rgba(20,20,20,.11)', a: '#46605E', s: 'light' },
+            limestone: { p: '#EFEFED', r: '#E6E6E3', i: '#141414', m: '#686868', l: 'rgba(20,20,20,.11)', a: '#46605E', s: 'light' },
             umber: { p: '#14120F', r: '#1D1A16', i: '#E9E2D6', m: '#9B968D', l: 'rgba(233,226,214,.14)', a: '#BE9057', s: 'dark' },
             porcelain: { p: '#FFFFFF', r: '#F4F4F3', i: '#101010', m: '#6E6E6E', l: 'rgba(16,16,16,.10)', a: '#2F4A8C', s: 'light' },
           };
@@ -234,6 +234,20 @@ const schemaBlocks = schema.map((b) =>
     )}
   </head>
   <body>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <script is:inline>
+      // Move keyboard focus to the content, not just the scroll position (the page router handles hash links itself).
+      if (!window.__saoraSkip) { window.__saoraSkip = true;
+      window.addEventListener('click', function (e) {
+        var link = e.target.closest && e.target.closest('.skip-link');
+        var main = link && document.getElementById('main');
+        if (!main) return;
+        e.preventDefault();
+        e.stopPropagation();
+        main.focus();
+      }, true); // capture phase: runs before the page router's own link handling
+      } // once per page load: the router re-runs inline scripts on every navigation
+    </script>
     <slot />
     {demoPanel && <StylePanel />}
     <script>

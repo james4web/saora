@@ -66,6 +66,7 @@ const STRINGS = {
     ariaMain: 'Main',
     ariaSocial: 'Social',
     menu: 'Menu',
+    skipToContent: 'Skip to content',
   },
   es: {
     work: 'Obra',
@@ -118,6 +119,7 @@ const STRINGS = {
     ariaMain: 'Principal',
     ariaSocial: 'Redes',
     menu: 'Menú',
+    skipToContent: 'Saltar al contenido',
   },
 } as const;
 

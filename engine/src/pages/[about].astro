@@ -36,7 +36,7 @@ const press = (config as Record<string, unknown>).press as
 
 <Base title={`${t.about} — ${artist.name}`} description={artist.bio} image={firstWork?.image} schema={[personSchema]}>
   <Shell>
-    <main class:list={['about-page', { 'about-page--rail': layout.nav === 'rail' }]}>
+    <main id="main" tabindex="-1" class:list={['about-page', { 'about-page--rail': layout.nav === 'rail' }]}>
       <header class="about-page__head">
         <h1 class="eyebrow reveal">{t.aboutEyebrow}</h1>
         <p class="about-page__statement reveal">{artist.statement}</p>
