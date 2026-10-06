@@ -1,9 +1,11 @@
 {
-  "_about": "Preview of the Folio layout. Uses the Maren Holt demo persona's Studio data (demo-collection). Not deployed yet: no url or netlify id until Phase 4.",
-  "studio": "demo-collection",
+  "_about": "Public demo of the Folio layout (rail + series). Content copied from the Collection demo (Maren Holt, public-domain Mackintosh watercolours), light look by default.",
+  "studio": "demo-folio",
+  "url": "https://saora-folio.netlify.app",
+  "netlify": "136b932b-8f42-4a59-8f47-9f2a6b8addef",
   "layout": "folio",
   "language": "en",
-  "robots": "noindex",
+  "robots": "index",
   "demoPanel": true,
   "artist": {
     "name": "Maren Holt",
