@@ -354,6 +354,30 @@
   .you-note{ margin-top: 26px; font: 400 14px/1.8 var(--body); color: var(--muted); max-width: 40ch; }
   .you-note strong{ color: var(--ink); font-weight: 700; }
 
+  /* ---------- Saora Studio (phone app showcase) ---------- */
+  .studio-band{ background: var(--warm); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .studio-grid{ display: grid; grid-template-columns: 1fr 1.7fr; gap: clamp(48px, 6vw, 110px); align-items: center; }
+  .studio-copy .sec-title{ margin-bottom: 24px; }
+  .studio-lead{ font: 400 clamp(16px, 1.25vw, 18px)/1.75 var(--body); color: var(--ink-soft); max-width: 38ch; margin-bottom: 34px; }
+  .studio-try{ font-size: 12px; }
+  .studio-try::after{ content: " →"; }
+  .studio-note{ margin-top: 14px; font: 400 13px/1.6 var(--body); color: var(--faint); max-width: 36ch; }
+  .studio-phones{ display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 32px); }
+  .phone{ border-radius: 30px; background: #050505; padding: 7px; box-shadow: 0 30px 60px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.1); }
+  .phone img{ display: block; width: 100%; height: auto; border-radius: 24px; aspect-ratio: 560 / 1212; }
+  .studio-step{ margin-top: 22px; }
+  .studio-step .n{ font: 300 14px/1 var(--disp); color: var(--accent); display: block; margin-bottom: 10px; }
+  .studio-step h4{ font: 700 18px/1.3 var(--disp); margin-bottom: 6px; }
+  .studio-step p{ font: 400 14px/1.65 var(--body); color: var(--muted); }
+  @media (max-width: 900px){
+    .studio-grid{ grid-template-columns: 1fr; }
+    /* phones become a sideways swipe so the section stays short on a phone */
+    .studio-phones{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 18px;
+      margin: 0 calc(var(--gutter) * -1); padding: 6px var(--gutter) 10px; scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .studio-phones::-webkit-scrollbar{ display: none; }
+    .studio-phones > div{ flex: 0 0 62vw; max-width: 280px; scroll-snap-align: start; }
+  }
+
   /* ---------- templates (one generous row per template) ---------- */
   .sec-sub{
     font: 400 clamp(15px, 1.2vw, 17px)/1.8 var(--body); color: var(--muted); max-width: 52ch;
@@ -681,6 +705,7 @@
   <nav>
     <a class="wordmark" href="#top">Saora</a>
     <div class="nav-links">
+      <a href="#studio">Studio</a>
       <a href="#templates">Templates</a>
       <a href="#speed">Speed</a>
       <a href="#pricing">Pricing</a>
@@ -807,6 +832,35 @@
         </div>
       </div>
     </div>
+  </section>
+
+  <!-- ============ SAORA STUDIO ============ -->
+  <section class="studio-band" id="studio">
+   <div class="sec">
+    <div class="studio-grid">
+      <div class="studio-copy">
+        <p class="eyebrow rv">Saora Studio</p>
+        <h2 class="sec-title split" data-tkey="studio_h2">Your site, <span class="lt">from your phone.</span></h2>
+        <p class="studio-lead rv">Photograph a new painting and it’s on your site in about a minute. No laptop, nothing to learn, nothing to break.</p>
+        <a class="open studio-try rv" href="https://saora-studio.netlify.app/" target="_blank" rel="noopener">Try the Studio</a>
+        <p class="studio-note rv">It runs on sample work, so nothing you change goes anywhere.</p>
+      </div>
+      <div class="studio-phones">
+        <div class="rv">
+          <div class="phone"><img src="img/studio-1-photo.webp" width="560" height="1212" loading="lazy" decoding="async" alt="Saora Studio on a phone: a photo of a watercolour on a wall, with four corner handles snapped onto the painting's edges"></div>
+          <div class="studio-step"><span class="n">01</span><h4>Photograph it</h4><p>The corners snap straight and the crop is done for you.</p></div>
+        </div>
+        <div class="rv">
+          <div class="phone"><img src="img/studio-2-price.webp" width="560" height="1212" loading="lazy" decoding="async" alt="The Name it and price it screen, with the title Collioure and a price of 650 euros"></div>
+          <div class="studio-step"><span class="n">02</span><h4>Name it, price it</h4><p>Title, price and details. Mark it sold whenever you like.</p></div>
+        </div>
+        <div class="rv">
+          <div class="phone"><img src="img/studio-3-publish.webp" width="560" height="1212" loading="lazy" decoding="async" alt="The Studio's Works grid with the new painting as a draft, and a bar at the bottom with the Publish button"></div>
+          <div class="studio-step"><span class="n">03</span><h4>Press Publish</h4><p>It’s live on your site in about a minute.</p></div>
+        </div>
+      </div>
+    </div>
+   </div>
   </section>
 
   <!-- ============ TEMPLATES (compact) ============ -->
@@ -1122,6 +1176,15 @@
   // means editing these values only; no code changes.
   const T = {
     'Templates': 'Plantillas',
+    'Photograph a new painting and it’s on your site in about a minute. No laptop, nothing to learn, nothing to break.': 'Fotografía un cuadro nuevo y en un minuto está en tu web. Sin ordenador, nada que aprender, nada que se rompa.',
+    'Try the Studio': 'Prueba el Studio',
+    'It runs on sample work, so nothing you change goes anywhere.': 'Funciona con obras de ejemplo, así que nada de lo que cambies se publica.',
+    'Photograph it': 'Fotografíalo',
+    'The corners snap straight and the crop is done for you.': 'Las esquinas se enderezan solas y el recorte se hace por ti.',
+    'Name it, price it': 'Ponle nombre y precio',
+    'Title, price and details. Mark it sold whenever you like.': 'Título, precio y detalles. Márcalo como vendido cuando quieras.',
+    'Press Publish': 'Pulsa Publicar',
+    'It’s live on your site in about a minute.': 'En un minuto está en tu web.',
     'Style guide': 'Guía de estilo',
     'Freelance designer': 'Diseñador freelance',
     '~€1,500+ once': '~1.500 €+ una vez',
@@ -1242,6 +1305,7 @@
     cform_note: '¿Prefieres el correo? <a href="mailto:info@saora.co?subject=Vista%20previa%20gratuita">info@saora.co</a>, o escríbenos en Instagram <a href="https://www.instagram.com/hello.saora/" target="_blank" rel="noopener">@hello.saora</a>',
     footer_fine: '© 2026 Saora, webs de porfolio para artistas · <a href="mailto:info@saora.co">info@saora.co</a>',
     how_h2: 'Trabaja en tu arte, no en tu web.',
+    studio_h2: 'Tu web, <span class="lt">desde tu móvil.</span>',
     tpl_h2: 'Distintos estilos. <span class="lt">La misma experiencia sin esfuerzo.</span>',
     speed_h2: 'Se acabaron las horas optimizando imágenes. <span class="lt">Es automático.</span>',
     cmp_h2: 'La llevamos nosotros, <span class="lt">no una cosa más que llevar tú.</span>',
