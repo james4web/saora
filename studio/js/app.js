@@ -993,7 +993,9 @@
     // (Only a tap on EN · ES saves a language to the studio. Until then each device follows its phone, so whoever
     //  opens the link first, e.g. Saora testing it, doesn't decide the artist's language.)
     $('#viewSite').href = S.siteUrl;
-    $('#signinLink').hidden = store.live;
+    // Sign in only shows in the demo, and only once email sign-in is switched on (until then it would just fail).
+    $('#signinLink').hidden = true;
+    if (!store.live) fetch('/api/signin').then(function (r) { return r.json(); }).then(function (d) { $('#signinLink').hidden = !d.enabled; }, function () {});
     route();
   }, function (e) {
     // Live mode only: the private link was wrong or has been switched off, or the studio isn't set up yet.

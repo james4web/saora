@@ -5,7 +5,8 @@
    Switched on by two environment variables on the saora-studio site:
      RESEND_API_KEY   from resend.com (free tier: 3,000 emails a month)
      SAORA_MAIL_FROM  a sender on a domain verified in Resend, e.g. "Saora Studio <studio@saora.co>"
-   Without them, POST /api/signin answers 503 { error: 'email-off' } and the app says so plainly. */
+   Without them, POST /api/signin answers 503 { error: 'email-off' } and the app says so plainly.
+   GET /api/signin → { enabled } tells the demo whether to show its Sign in link. */
 import { store, json, sha, newToken } from '../lib/core.mjs';
 
 const LINK_MINUTES = 20, SESSION_DAYS = 120, MAX_PER_HOUR = 5;
@@ -49,6 +50,7 @@ async function sendLink(to, name, link, lang) {
 }
 
 export default async (req) => {
+  if (req.method === 'GET') return json({ enabled: !!(process.env.RESEND_API_KEY && process.env.SAORA_MAIL_FROM) });
   if (req.method !== 'POST') return json({ error: 'method' }, 405);
   const path = new URL(req.url).pathname;
   const body = await req.json().catch(() => ({}));
