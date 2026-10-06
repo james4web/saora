@@ -109,3 +109,18 @@ StylePanel on. Fourth card in the saora.co templates section, EN and ES.
    Phase 2 shows years and count (same as Collection); easy to drop in the design pass.
 3. Demo persona: which medium? The Sidebar demo is a watercolourist (Maren Holt). Something different
    widens the range, for example a printmaker or a ceramicist (photographed work).
+
+## Audit (7 Oct 2026, Claude Code)
+
+- **Regression check:** collection, editorial, grid and sidebar were built on the pre-Folio commit (efae3a5) and on HEAD, and every page and screenshot was compared. Editorial and grid are identical. Sidebar is visually identical (only the stylesheet bundling changed). Collection's only change is the intended upright text.
+- **Fixed in 1c34bc2:**
+  - No em dashes in generated copy: year ranges `2023–2026`, the contact text (EN/ES), the form error and alt text.
+  - The rail status dot aligns with the first line when the status wraps (Sidebar too).
+  - Demo taglines and press titles.
+  - `Tutorial videos/` is no longer tracked (it contains client artwork).
+- **Left as is:** the page-title separator ` — ` (browser tab and Google convention). Change it only if James asks.
+- **Proposals for the Phase 3 remainder (not built):**
+  - Cap the home page's featured first image height (it runs past the fold on desktop) so its caption stays in view.
+  - Hide the "All work · years" header on mobile so the feed opens image-first.
+  - Phase 4 demo: a light palette and its own persona, so it doesn't look like the Collection demo.
+- **Still waiting on James:** the go to rebuild Adele's site (`node tools/rebuild-all.mjs --only adele`). It will pick up the upright text and the em-dash fixes.
