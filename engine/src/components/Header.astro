@@ -1,9 +1,10 @@
 ---
 import config from '../data/site.config.json';
+import { layout } from '../layout';
 import { t } from '../i18n';
 const { name } = config.artist;
 const path = Astro.url.pathname;
-const onePage = config.theme.layout !== 'collection';
+const onePage = !layout.series;
 const home = path === '/' ? '' : '/'; // one-page anchors route via the homepage from sub-pages
 const isWork = !onePage && (path === '/' || path.startsWith('/series/') || path.startsWith('/work/'));
 const isAbout = !onePage && path.startsWith('/about');

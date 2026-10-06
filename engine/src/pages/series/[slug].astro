@@ -3,19 +3,23 @@
  * Series page — one body of work, framed by its intro text.
  * Works hang in a calm editorial rhythm: panoramic pieces run full-bleed,
  * portrait-format pieces alternate between offset duos and centered solos.
+ * Feed layouts (Folio) show the home feed filtered to this series instead:
+ * the rail lists every series, so there is no back link or prev/next series.
  */
 import Base from '../../layouts/Base.astro';
 import Shell from '../../components/Shell.astro';
 import Footer from '../../components/Footer.astro';
 import WorkCard from '../../components/WorkCard.astro';
+import WorkGrid from '../../components/WorkGrid.astro';
 import config from '../../data/site.config.json';
+import { layout } from '../../layout';
 import { getArtworks, type Artwork } from '../../data/artworks';
 import { seriesWithWorks, type Series } from '../../data/series';
 import { t, worksCount } from '../../i18n';
 
 export async function getStaticPaths() {
-  // Series pages belong to the collection layout; the one-page layouts show everything on the home page.
-  if (config.theme.layout !== 'collection') return [];
+  // Series pages belong to the multi-page layouts; the one-page layouts show everything on the home page.
+  if (!layout.series) return [];
   const all = seriesWithWorks(await getArtworks());
   return all.map((series, i) => ({
     params: { slug: series.slug },
@@ -30,6 +34,8 @@ interface Props {
 }
 
 const { series, prevS, nextS } = Astro.props;
+const feed = layout.home === 'feed';
+const metaLine = [series.yearsLabel, worksCount(series.works.length)].filter(Boolean).join(' · ');
 
 const collectionSchema = {
   '@context': 'https://schema.org',
@@ -95,6 +101,16 @@ function sizeFor(kind: RowKind, index: number): string {
   schema={[collectionSchema]}
 >
   <Shell>
+    {feed ? (
+    <main class="series-feed">
+      <header class="series-feed__head">
+        <h1 class="series__title series-feed__title reveal">{series.title}</h1>
+        {metaLine && <p class="series__meta reveal">{metaLine}</p>}
+        {series.intro && <p class="series-feed__intro reveal">{series.intro}</p>}
+      </header>
+      <WorkGrid works={series.works} showHead={false} />
+    </main>
+    ) : (
     <main class="series">
       <header class="series__head">
         <a class="series__back reveal" href={`/#${series.slug}`}>
@@ -130,11 +146,33 @@ function sizeFor(kind: RowKind, index: number): string {
         </a>
       </nav>
     </main>
+    )}
     <Footer />
   </Shell>
 </Base>
 
 <style>
+  /* ---- feed layouts (Folio) ---- */
+  .series-feed__head {
+    margin: 0 var(--gutter);
+    padding: var(--space-6) 0 var(--space-5);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .series-feed__head .series-feed__title {
+    font-size: var(--text-4);
+    max-width: 24ch;
+  }
+
+  /* upright sans for reading, not italic display type */
+  .series-feed__intro {
+    font-family: var(--font-text);
+    font-size: var(--text-1);
+    line-height: 1.55;
+    color: var(--ink-muted);
+    max-width: 52ch;
+  }
+
   .series {
     padding: var(--space-8) var(--gutter) 0;
   }
@@ -182,14 +220,13 @@ function sizeFor(kind: RowKind, index: number): string {
     margin-bottom: var(--space-4);
   }
 
+  /* upright body font for reading, same as Folio (not italic display type) */
   .series__intro {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-weight: var(--display-weight);
+    font-family: var(--font-text);
     font-size: var(--text-1);
-    line-height: 1.45;
+    line-height: 1.55;
     color: var(--ink-muted);
-    max-width: 44ch;
+    max-width: 52ch;
   }
 
   /* ---- hanging rhythm (mirrors the editorial grid) ---- */

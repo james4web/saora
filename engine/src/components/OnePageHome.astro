@@ -1,16 +1,16 @@
 ---
 /**
- * Home for the one-page layouts (editorial, grid, sidebar): everything on one scroll.
- * The sidebar layout opens image-first, so it skips the hero.
+ * Home for the one-page layouts: everything on one scroll.
+ * Rail layouts open image-first, so they skip the hero.
  */
 import Hero from './Hero.astro';
 import WorkGrid from './WorkGrid.astro';
 import About from './About.astro';
 import Exhibitions from './Exhibitions.astro';
 import ContactForm from './ContactForm.astro';
-import config from '../data/site.config.json';
+import { layout } from '../layout';
 
-const sidebar = config.theme.layout === 'sidebar';
+const sidebar = layout.nav === 'rail';
 ---
 
 <main>

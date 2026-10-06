@@ -9,9 +9,10 @@ import Shell from '../components/Shell.astro';
 import Exhibitions from '../components/Exhibitions.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/site.config.json';
-// Its own page on the collection layout; the one-page layouts have an About section on the home page instead.
+import { layout } from '../layout';
+// Its own page on the multi-page layouts; the one-page layouts have an About section on the home page instead.
 export function getStaticPaths() {
-  return config.theme.layout === 'collection' ? [{ params: { about: 'about' } }] : [];
+  return layout.series ? [{ params: { about: 'about' } }] : [];
 }
 import { getArtworks } from '../data/artworks';
 import { t } from '../i18n';
@@ -35,7 +36,7 @@ const press = (config as Record<string, unknown>).press as
 
 <Base title={`${t.about} — ${artist.name}`} description={artist.bio} image={firstWork?.image} schema={[personSchema]}>
   <Shell>
-    <main class="about-page">
+    <main class:list={['about-page', { 'about-page--rail': layout.nav === 'rail' }]}>
       <header class="about-page__head">
         <h1 class="eyebrow reveal">{t.aboutEyebrow}</h1>
         <p class="about-page__statement reveal">{artist.statement}</p>
@@ -271,6 +272,17 @@ const press = (config as Record<string, unknown>).press as
 
   .about-page__cta a:hover {
     color: var(--accent);
+  }
+
+  /* rail layouts have no fixed top header to clear — align with the rail */
+  .about-page--rail {
+    padding-top: var(--space-6);
+  }
+
+  @media (max-width: 980px) {
+    .about-page--rail {
+      padding-top: var(--space-5); /* shell already clears the mobile bar */
+    }
   }
 
   @media (max-width: 860px) {

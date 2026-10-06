@@ -1,13 +1,13 @@
 ---
 /**
- * Page chrome: the 'sidebar' layout gets the fixed left rail with content in a right column;
- * every other layout gets the top header.
+ * Page chrome: rail layouts get the fixed left rail with content in a right column;
+ * top-nav layouts get the header.
  */
-import config from '../data/site.config.json';
 import Header from './Header.astro';
 import SideRail from './SideRail.astro';
+import { layout } from '../layout';
 
-const sidebar = config.theme.layout === 'sidebar';
+const sidebar = layout.nav === 'rail';
 ---
 
 {

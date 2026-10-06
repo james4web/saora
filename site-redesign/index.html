@@ -552,7 +552,7 @@
   .founder-portrait{ --halo: 0; }
   .founder-portrait::before{
     content: ''; position: absolute; inset: -166%; z-index: 0; pointer-events: none;
-    background: url('img/adele-avatar.jpg') 50% 15% / cover no-repeat;
+    background: url('img/adele-avatar.webp') 50% 15% / cover no-repeat;
     border-radius: 50%;
     filter: blur(60px) saturate(1.8);
     opacity: calc(.21 * var(--halo));
@@ -654,8 +654,18 @@
   .cform-note{ font: 400 13px/1.6 var(--body); color: var(--dark-faint); margin-top: -6px; }
   .cform-note a{ color: var(--dark-soft); text-decoration: underline; text-decoration-color: var(--dark-line); }
   .cform-note a:hover{ color: #fff; }
-  .cform-sent{ max-width: 440px; }
-  .cform-sent h3{ font: 700 24px/1.25 var(--disp); color: #fff; margin-bottom: 12px; }
+  .cform[hidden], .cform-sent[hidden]{ display: none; }
+  .cform-sent{
+    max-width: 440px; padding: 28px 30px 30px;
+    background: rgba(74, 186, 120, .12); border: 1px solid rgba(74, 186, 120, .45);
+    border-left: 3px solid #4aba78; border-radius: 3px;
+  }
+  .cform-sent:focus{ outline: none; }
+  .cform-sent h3{ display: flex; align-items: center; gap: 12px; font: 700 24px/1.25 var(--disp); color: #fff; margin-bottom: 12px; }
+  .cform-sent h3::before{
+    content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; background: #4aba78
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 15px no-repeat;
+  }
   .cform-sent p{ font: 400 15px/1.7 var(--body); color: var(--dark-soft); }
   .cform-err{ display: none; font: 400 13.5px/1.6 var(--body); color: var(--accent-tint); }
   .cform-err.show{ display: block; }
@@ -1137,7 +1147,7 @@
             <p class="cform-note" data-tkey="cform_note">Prefer email? <a href="mailto:info@saora.co?subject=Free%20website%20preview">info@saora.co</a>, or message us on Instagram <a href="https://www.instagram.com/hello.saora/" target="_blank" rel="noopener">@hello.saora</a></p>
           </form>
 
-          <div class="cform-sent" id="previewSent" hidden>
+          <div class="cform-sent" id="previewSent" role="status" tabindex="-1" hidden>
             <h3>Got it, thank you.</h3>
             <p>We&rsquo;ll put together a private preview with your work and reply within a couple of days.</p>
           </div>
@@ -1507,6 +1517,8 @@
         if (!res.ok) throw new Error('bad status');
         form.hidden = true;
         sent.hidden = false;
+        sent.focus({ preventScroll: true });
+        sent.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
       }).catch(() => {
         btn.disabled = false;
         btn.style.opacity = '';
@@ -1585,5 +1597,6 @@
 })();
 </script>
 
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4238934185b245fe813eb7c737011b0e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

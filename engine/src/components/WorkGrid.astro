@@ -1,5 +1,6 @@
 ---
 import config from '../data/site.config.json';
+import { layout as traits } from '../layout';
 import { getArtworks, type Artwork } from '../data/artworks';
 import WorkCard from './WorkCard.astro';
 import { t } from '../i18n';
@@ -7,12 +8,18 @@ import { t } from '../i18n';
 interface Props {
   /** Sidebar feed: open image-first with the first work full-width */
   featureFirst?: boolean;
+  /** Works to hang, in order. Defaults to the whole hang; Folio series pages pass one series. */
+  works?: Artwork[];
+  /** Eyebrow above the works. Defaults to "Selected work". */
+  heading?: string;
+  /** false when the page already has its own heading (Folio series pages) */
+  showHead?: boolean;
 }
-const { featureFirst = false } = Astro.props;
+const { featureFirst = false, works: only, heading = t.selectedWork, showHead = true } = Astro.props;
 
-const works = await getArtworks();
-// 'sidebar' uses the editorial row compositions inside the feed column
-const layout = config.theme.layout === 'grid' ? 'grid' : 'editorial';
+const works = only ?? (await getArtworks());
+// rail layouts use the editorial row compositions inside the feed column
+const layout = traits.grid;
 
 /**
  * Editorial composition: chunk works into rows with intentional variety.
@@ -84,10 +91,14 @@ function sizeFor(kind: RowKind, index: number): string {
 ---
 
 <section class="work" id="work">
-  <header class="work__head">
-    <h2 class="eyebrow">{t.selectedWork}</h2>
-    {yearRange && <span class="work__range">{yearRange}</span>}
-  </header>
+  {
+    showHead && (
+      <header class="work__head">
+        <h2 class="eyebrow">{heading}</h2>
+        {yearRange && <span class="work__range">{yearRange}</span>}
+      </header>
+    )
+  }
 
   {
     layout === 'editorial' ? (

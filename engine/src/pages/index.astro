@@ -1,20 +1,22 @@
 ---
 /**
- * Home. The layout is a setting (theme.layout), not a separate codebase:
- *   collection            statement + series tiles, multi-page (series, about)
- *   editorial | grid       one page: hero, work, about, exhibitions, contact
- *   sidebar                one page with a fixed left rail
+ * Home. The layout is a setting (theme.layout), not a separate codebase.
+ * Each layout is a set of traits (src/layout-traits.mjs); the home reads layout.home:
+ *   tiles     statement + series tiles, multi-page (series, about)
+ *   onepage   hero (top nav only), work, about, exhibitions, contact
+ *   feed      every work in hang order, then contact (series and about are their own pages)
  */
 import Base from '../layouts/Base.astro';
 import Shell from '../components/Shell.astro';
 import CollectionHome from '../components/CollectionHome.astro';
 import OnePageHome from '../components/OnePageHome.astro';
+import FeedHome from '../components/FeedHome.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/site.config.json';
+import { layout } from '../layout';
 import { getArtworks } from '../data/artworks';
 
 const { artist } = config;
-const onePage = config.theme.layout !== 'collection';
 const works = await getArtworks();
 
 const personSchema = {
@@ -29,7 +31,7 @@ const personSchema = {
 
 <Base image={works[0]?.image} schema={[personSchema]}>
   <Shell>
-    {onePage ? <OnePageHome /> : <CollectionHome />}
+    {layout.home === 'tiles' ? <CollectionHome /> : layout.home === 'feed' ? <FeedHome /> : <OnePageHome />}
     <Footer />
   </Shell>
 </Base>

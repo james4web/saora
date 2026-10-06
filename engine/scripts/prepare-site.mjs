@@ -20,6 +20,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { LAYOUTS } from '../src/layout-traits.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(ROOT, '..');
@@ -39,7 +40,6 @@ const PAL = {
   porcelain: { paper: '#FFFFFF', 'paper-raised': '#F4F4F3', ink: '#101010', 'ink-muted': '#6E6E6E', line: 'rgba(16,16,16,.10)', accent: '#2F4A8C', scheme: 'light' },
 };
 const PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
-const LAYOUTS = ['collection', 'editorial', 'grid', 'sidebar'];
 
 const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 const euro = (n) => (n > 0 ? `€${n.toLocaleString('en-US')}` : '');

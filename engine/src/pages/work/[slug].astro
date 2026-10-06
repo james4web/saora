@@ -10,6 +10,7 @@ import Base from '../../layouts/Base.astro';
 import Shell from '../../components/Shell.astro';
 import Footer from '../../components/Footer.astro';
 import config from '../../data/site.config.json';
+import { layout } from '../../layout';
 import { getArtworks, type Artwork } from '../../data/artworks';
 import { t } from '../../i18n';
 
@@ -25,9 +26,9 @@ interface Props {
 const { work } = Astro.props;
 
 const all = await getArtworks();
-const onePage = config.theme.layout !== 'collection';
-const sidebar = config.theme.layout === 'sidebar';
-// Collection: neighbours within the same series ('' groups the unmapped works). One-page: the whole hang.
+const onePage = !layout.series;
+const sidebar = layout.nav === 'rail';
+// Multi-page: neighbours within the same series ('' groups the unmapped works). One-page: the whole hang.
 const pool = onePage ? all : all.filter((w) => w.seriesSlug === work.seriesSlug);
 const idx = pool.findIndex((w) => w.slug === work.slug);
 const prev = pool[(idx - 1 + pool.length) % pool.length]!;

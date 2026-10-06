@@ -1,19 +1,76 @@
 ---
+/**
+ * Fixed left rail for the rail layouts.
+ *   one page (Sidebar):     Work / About / Contact jump to sections, with a scrollspy
+ *   multi-page (Folio):     Work lists All work and every series, About is a page;
+ *                           the current page is marked with aria-current
+ */
 import config from '../data/site.config.json';
 import { t } from '../i18n';
+import { layout } from '../layout';
+import { getArtworks } from '../data/artworks';
+import { seriesWithWorks, OTHER_SLUG } from '../data/series';
 const { name, availability, location, email, social } = config.artist;
-const home = Astro.url.pathname === '/' ? '' : '/';
+const path = Astro.url.pathname;
+const home = path === '/' ? '' : '/';
 const socialLinks = social.filter((s) => !s.url.startsWith('mailto:'));
+
+const multiPage = layout.series;
+const works = multiPage ? await getArtworks() : [];
+const series = multiPage ? seriesWithWorks(works) : [];
+
+// Which Work entry is current: '' is All work, otherwise a series slug. On a work page its
+// series stays marked ('true': current within the set) so the visitor keeps their place.
+let currentSlug: string | null = null;
+let currentKind: 'page' | 'true' = 'page';
+if (path === '/') currentSlug = '';
+else if (path.startsWith('/series/')) currentSlug = path.split('/')[2] ?? null;
+else if (path.startsWith('/work/')) {
+  const work = works.find((w) => w.slug === path.split('/')[2]);
+  if (work) {
+    currentSlug = work.seriesSlug || OTHER_SLUG;
+    currentKind = 'true';
+  }
+}
+const mark = (slug: string) => (currentSlug === slug ? currentKind : undefined);
+const onAbout = path.startsWith('/about');
 ---
 
-<aside class="rail">
+<aside class:list={['rail', { 'rail--series': multiPage }]}>
   <div class="rail__top">
     <a class="rail__name" href={home || '#top'}>{name}</a>
-    <nav class="rail__nav" aria-label={t.ariaMain}>
-      <a href={`${home}#work`} data-spy="work">{t.work}</a>
-      <a href={`${home}#about`} data-spy="about">{t.about}</a>
-      <a href={`${home}#contact`} data-spy="contact">{t.contact}</a>
-    </nav>
+    {
+      multiPage ? (
+        <nav class="rail__nav" aria-label={t.ariaMain}>
+          <div class="rail__group">
+            <span class="rail__label">{t.work}</span>
+            <a class="rail__mobile-work" href="/" aria-current={currentSlug === '' ? 'page' : currentSlug !== null ? 'true' : undefined}>
+              {t.work}
+            </a>
+            <ul class="rail__series">
+              <li>
+                <a href="/" aria-current={mark('')}>{t.allWork}</a>
+              </li>
+              {series.map((s) => (
+                <li>
+                  <a href={`/series/${s.slug}/`} aria-current={mark(s.slug)}>
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <a href="/about/" aria-current={onAbout ? 'page' : undefined}>{t.about}</a>
+          <a href="/#contact">{t.contact}</a>
+        </nav>
+      ) : (
+        <nav class="rail__nav" aria-label={t.ariaMain}>
+          <a href={`${home}#work`} data-spy="work">{t.work}</a>
+          <a href={`${home}#about`} data-spy="about">{t.about}</a>
+          <a href={`${home}#contact`} data-spy="contact">{t.contact}</a>
+        </nav>
+      )
+    }
   </div>
   <div class="rail__foot">
     {availability && (
@@ -81,6 +138,71 @@ const socialLinks = social.filter((s) => !s.url.startsWith('mailto:'));
   .rail__nav a:hover,
   .rail__nav a.is-active {
     color: var(--ink);
+  }
+
+  /* ---- multi-page rail (Folio): the series are the navigation ---- */
+  .rail--series {
+    overflow-y: auto; /* a long series list scrolls instead of pushing the foot off-screen */
+  }
+
+  .rail--series .rail__nav {
+    gap: var(--space-4);
+  }
+
+  .rail--series .rail__name {
+    font-size: var(--text-2);
+  }
+
+  .rail__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .rail__label {
+    font-size: var(--text--1);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .rail__mobile-work {
+    display: none;
+  }
+
+  .rail__series {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  /* series titles can be long: they wrap, never truncate */
+  .rail__nav .rail__series a {
+    position: relative;
+    display: inline-block;
+    padding-left: 16px;
+    font-size: var(--text-0);
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    line-height: 1.35;
+  }
+
+  .rail__nav a[aria-current] {
+    color: var(--ink);
+  }
+
+  .rail__nav .rail__series a[aria-current]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.68em;
+    width: 9px;
+    height: 1px;
+    background: var(--accent);
   }
 
   .rail__foot {
@@ -158,6 +280,25 @@ const socialLinks = social.filter((s) => !s.url.startsWith('mailto:'));
 
     .rail__foot {
       display: none; /* status/contact live in About + Contact + footer on mobile */
+    }
+
+    /* multi-page rail in the top bar: Work goes to All work.
+       The series list moves into a mobile menu in the design pass. */
+    .rail--series {
+      overflow: visible;
+    }
+
+    .rail--series .rail__nav {
+      gap: var(--space-3);
+    }
+
+    .rail__label,
+    .rail__series {
+      display: none;
+    }
+
+    .rail__mobile-work {
+      display: inline;
     }
   }
 </style>
