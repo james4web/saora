@@ -64,7 +64,7 @@ img{display:block}
 
   <!-- The painting: full-bleed in scene 1, framed on the site in scene 2 -->
   <div class="scene" id="s12">
-    <div id="art"><img src="assets/collioure.jpg"></div>
+    <div id="art"><img src="assets/oconor-corn.jpg"></div>
     <div id="shade"></div>
     <!-- scene 1 headline -->
     <div class="m" style="left:80px;top:1040px"><span class="h" id="h1a">Your work</span></div>
@@ -74,15 +74,15 @@ img{display:block}
     <div class="m" style="left:80px;top:240px"><span class="h2" id="h2a">Designed around</span></div>
     <div class="m" style="left:80px;top:342px"><span class="h2 gold" id="h2b">your art.</span></div>
     <div class="abs fade" id="nav" style="left:84px;right:84px;top:520px;display:flex;justify-content:space-between;align-items:baseline">
-      <span style="font:500 42px/1 Playfair">Maren Holt</span>
+      <span style="font:500 42px/1 Playfair">Roderic O’Conor</span>
       <span style="font:700 20px/1 Lato;letter-spacing:3px;color:#a9a7a0">WORK &nbsp;&nbsp; ABOUT &nbsp;&nbsp; CONTACT</span>
     </div>
     <div class="rule" id="r0" style="left:84px;width:912px;top:590px"></div>
-    <div class="abs fade" id="ttl" style="left:84px;top:1405px;font:600 58px/1 Playfair">Collioure, <span style="color:#a9a7a0">2023</span></div>
-    <div class="row fade" id="row1" style="top:1500px"><span>Medium</span><b>Watercolour on paper</b></div>
-    <div class="rule" id="r1" style="left:84px;width:912px;top:1550px"></div>
-    <div class="row fade" id="row2" style="top:1580px"><span>Price</span><b>€650</b></div>
-    <div class="rule" id="r2" style="left:84px;width:912px;top:1630px"></div>
+    <div class="abs fade" id="ttl" style="left:84px;top:1462px;font:600 58px/1 Playfair">Field of Corn, <span style="color:#a9a7a0">1892</span></div>
+    <div class="row fade" id="row1" style="top:1545px"><span>Medium</span><b>Oil on canvas</b></div>
+    <div class="rule" id="r1" style="left:84px;width:912px;top:1595px"></div>
+    <div class="row fade" id="row2" style="top:1620px"><span>Painted in</span><b>Pont-Aven, Brittany</b></div>
+    <div class="rule" id="r2" style="left:84px;width:912px;top:1670px"></div>
   </div>
 
   <!-- Scene 3: three looks -->
@@ -179,8 +179,8 @@ function box(el, x, y, w, h) { el.style.left = x + 'px'; el.style.top = y + 'px'
 const mix = (c1, c2, x) => c1.map((v, i) => Math.round(L(v, c2[i], x)));
 const rgb = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
 
-const PAINT = 5184 / 4185;           // Collioure's aspect ratio
-const FRAME = { x: 84, y: 640, w: 912, h: 912 / PAINT };
+const PAINT = 4810 / 4830;           // Field of Corn's aspect ratio (scenes 1–2)
+const FRAME = { x: 140, y: 630, w: 800, h: 800 / PAINT };
 // Phone screen geometry (screen inset 14px inside the 460×990 phone at 110,500).
 const SCR = { x: 124, y: 514, w: 432, h: 962 };
 const THUMB = { cx: 0.267, cy: 0.485, w: 0.38, h: 0.14 };
