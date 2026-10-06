@@ -65,6 +65,7 @@ const STRINGS = {
     // aria
     ariaMain: 'Main',
     ariaSocial: 'Social',
+    menu: 'Menu',
   },
   es: {
     work: 'Obra',
@@ -116,6 +117,7 @@ const STRINGS = {
     reserved: 'Todos los derechos reservados.',
     ariaMain: 'Principal',
     ariaSocial: 'Redes',
+    menu: 'Menú',
   },
 } as const;
 

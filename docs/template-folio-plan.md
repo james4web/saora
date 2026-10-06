@@ -1,6 +1,6 @@
 # New template: "Folio" (build plan)
 
-**Status:** Phases 1 and 2 done (October 2026). Next: design pass.
+**Status:** Phases 1 and 2 done, Phase 3 under way (October 2026).
 **What it is:** the Sidebar look (fixed left rail, image-first) with Collection's series. For artists
 who want the quiet Gallery feel but whose work falls into bodies of work.
 
@@ -83,7 +83,14 @@ Add `folio` to the layout map. Series list in SideRail with active state (aria-c
 Series page variant in the rail shell: intro + WorkGrid filtered. About page in the rail shell.
 Work detail back link and prev/next scoped to the series.
 
-**Phase 3: design pass.**
+**Phase 3: design pass.** In progress. Done so far:
+- Type (James): rail name `--text-2` (desktop), series page title `--text-4`, series description upright
+  body font, never italic serif. Collection's series description and home statement/numbers are upright too.
+- Mobile menu: the top bar shows the name and a Menu button. It is a `<details>` element (works without
+  JavaScript) that drops a full-height panel: Work, All work + every series (current one marked), About,
+  Contact, then status, location, email, social. Closes on Escape and when a link is followed; the page
+  behind doesn't scroll while it's open; the demo style panel hides while it's open.
+Original scope:
 Rail type scale for a longer list (series titles can be long: wrap, don't truncate). Series intro
 treatment above the feed. Mobile menu with the series list. Light scheme by default (it's the Gallery
 family); scheme stays configurable.
