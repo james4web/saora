@@ -21,7 +21,7 @@ const MSG =
         agree: 'Please tick the box to continue',
         email: 'Enter a valid email address',
         sending: 'Sending…',
-        error: "Couldn't send — please try again, or call us.",
+        error: "Couldn't send. Please try again, or call us.",
       };
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;

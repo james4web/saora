@@ -90,7 +90,7 @@ const shortAddress = gallery.address.split(',').slice(0, 2).join(',').trim();
           <div class="cx__card reveal">
             <h2 class="h3 cx__card-title">{gallery.contactFormTitle}</h2>
             <p class="cx__card-sub">{gallery.contactFormSub}</p>
-            <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+            <form data-form name="contact" method="post" data-netlify="true" netlify-honeypot="bot-field" novalidate data-astro-reload>
               <input type="hidden" name="form-name" value="contact" />
               <p hidden>
                 <label>Don’t fill this out if you’re human: <input name="bot-field" /></label>
