@@ -73,10 +73,10 @@ const PAIRINGS = [
   { key: 'catalogue', name: 'Catalogue', display: 'Bodoni Moda', text: 'Lora', mood: 'Classical, auction catalogue' },
 ];
 const PALETTES = [
-  { key: 'gesso', name: 'Gesso', paper: '#F6F1E7', raised: '#EFE7D8', ink: '#1C1814', muted: '#6E675C', accent: '#B0502B' },
-  { key: 'limestone', name: 'Limestone', paper: '#EFEFED', raised: '#E6E6E3', ink: '#141414', muted: '#686868', accent: '#46605E' },
-  { key: 'umber', name: 'Umber', paper: '#14120F', raised: '#1D1A16', ink: '#E9E2D6', muted: '#9B968D', accent: '#BE9057' },
-  { key: 'porcelain', name: 'Porcelain', paper: '#FFFFFF', raised: '#F4F4F3', ink: '#101010', muted: '#6E6E6E', accent: '#2F4A8C' },
+  { key: 'gesso', name: 'Gesso', paper: '#F6F1E7', raised: '#EFE7D8', ink: '#1C1814', muted: '#6E675C', accent: '#B0502B', error: '#B42318' },
+  { key: 'limestone', name: 'Limestone', paper: '#EFEFED', raised: '#E6E6E3', ink: '#141414', muted: '#666666', accent: '#46605E', error: '#B42318' },
+  { key: 'umber', name: 'Umber', paper: '#14120F', raised: '#1D1A16', ink: '#E9E2D6', muted: '#9B968D', accent: '#BE9057', error: '#FFB0A3' },
+  { key: 'porcelain', name: 'Porcelain', paper: '#FFFFFF', raised: '#F4F4F3', ink: '#101010', muted: '#6E6E6E', accent: '#2F4A8C', error: '#B42318' },
 ];
 
 /* WCAG 2 contrast, computed at build for every palette (the live look is re-measured in the browser). */
@@ -95,7 +95,8 @@ const PAIRS = [
   { label: 'Ink on paper', use: 'Body text, headings', fg: 'ink', bg: 'paper' },
   { label: 'Muted on paper', use: 'Captions, meta, labels', fg: 'muted', bg: 'paper' },
   { label: 'Muted on raised', use: 'Text on cards and wells', fg: 'muted', bg: 'raised' },
-  { label: 'Accent on paper', use: 'Links, errors, focus', fg: 'accent', bg: 'paper' },
+  { label: 'Accent on paper', use: 'Links, focus, active', fg: 'accent', bg: 'paper' },
+  { label: 'Error on paper', use: 'Field errors', fg: 'error', bg: 'paper' },
   { label: 'Paper on ink', use: 'Send button', fg: 'paper', bg: 'ink' },
   { label: 'Paper on accent', use: 'Send button, hover', fg: 'paper', bg: 'accent' },
 ] as const;
@@ -116,6 +117,7 @@ const COLOR_TOKENS = [
   { varName: '--ink-muted', label: 'Ink muted', note: 'Captions, meta' },
   { varName: '--line', label: 'Line', note: 'Hairlines, dividers' },
   { varName: '--accent', label: 'Accent', note: 'Focus, links, active state' },
+  { varName: '--error', label: 'Error', note: 'Form errors only' },
 ];
 
 const PRINCIPLES = [
@@ -140,7 +142,7 @@ const BREAKPOINTS = [
 ];
 
 const USAGE = [
-  { ok: true, t: 'Use the accent for one job at a time: focus, the active nav item, a sold dot, a hover.' },
+  { ok: true, t: 'Use the accent for one job at a time: focus, the active nav item, a sold dot, a hover. Errors use their own colour.' },
   { ok: false, t: 'Use the accent for large fills, backgrounds or decoration.' },
   { ok: true, t: 'Show every work at its own proportions, on paper-raised if it needs a well.' },
   { ok: false, t: 'Crop, round, shadow or overlay text on an artwork.' },
@@ -156,7 +158,7 @@ const VOICE = [
 ];
 
 const CHANGELOG = [
-  { v: '2.1', d: 'Oct 2026', t: 'Principles, component states, live accessibility checks, motion, layout and usage documented. Form fields and the send button became shared primitives. Folio template added.' },
+  { v: '2.1', d: 'Oct 2026', t: 'Principles, component states, live accessibility checks, motion, layout and usage documented. Form fields and the send button became shared primitives. Errors got their own colour, separate from focus. Limestone’s muted ink darkened to pass AA everywhere. Folio template added.' },
   { v: '2.0', d: 'Sep 2026', t: 'One engine for every Saora site. Looks and content come from Saora Studio, so a template is a setting, not a copy of the code.' },
   { v: '1.1', d: 'Aug 2026', t: 'The design system published as a live page.' },
   { v: '1.0', d: 'Jul 2026', t: 'Tokens, four type pairings and four palettes, switchable through the Personalise panel.' },
@@ -454,7 +456,7 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
           <div class="sg-auto-row"><p class="sg-auto-what">Focus</p><p class="sg-auto-how">A 2px accent outline, offset 3px, on <code>:focus-visible</code> only, so mouse users never see it and keyboard users always do.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Skip link</p><p class="sg-auto-how">The first tab stop jumps past the navigation to the main content.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Reduced motion</p><p class="sg-auto-how">With <code>prefers-reduced-motion</code> set, smooth scrolling, reveals and page morphs are switched off and content is simply there.</p></div>
-          <div class="sg-auto-row"><p class="sg-auto-what">Forms</p><p class="sg-auto-how">Every field has a visible label. Errors are written next to the field, announced politely and set <code>aria-invalid</code>, never shown by colour alone.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Forms</p><p class="sg-auto-how">Every field has a visible label. Errors have their own colour, separate from the focus accent, a heavier underline and a written message, are announced politely and set <code>aria-invalid</code>.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Images</p><p class="sg-auto-how">Alt text is generated from title, year and medium, so no artwork ships without a description.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Status</p><p class="sg-auto-how">Sold is a dot and a word. Navigation marks the current page with an underline as well as a colour change.</p></div>
         </div>
@@ -638,7 +640,7 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
     const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
     return (x! + 0.05) / (y! + 0.05);
   };
-  const VAR: Record<string, string> = { paper: '--paper', raised: '--paper-raised', ink: '--ink', muted: '--ink-muted', accent: '--accent' };
+  const VAR: Record<string, string> = { paper: '--paper', raised: '--paper-raised', ink: '--ink', muted: '--ink-muted', accent: '--accent', error: '--error' };
 
   function measure() {
     const cs = getComputedStyle(document.documentElement);

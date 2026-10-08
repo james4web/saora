@@ -35,7 +35,7 @@ const die = (m) => { console.error(`\n✗ Can't prepare "${SITE}": ${m}\n  Nothi
 // The curated palettes (same values as the Studio's and the templates' style panel).
 const PAL = {
   gesso: { paper: '#F6F1E7', 'paper-raised': '#EFE7D8', ink: '#1C1814', 'ink-muted': '#6E675C', line: 'rgba(28,24,20,.12)', accent: '#B0502B', scheme: 'light' },
-  limestone: { paper: '#EFEFED', 'paper-raised': '#E6E6E3', ink: '#141414', 'ink-muted': '#686868', line: 'rgba(20,20,20,.11)', accent: '#46605E', scheme: 'light' },
+  limestone: { paper: '#EFEFED', 'paper-raised': '#E6E6E3', ink: '#141414', 'ink-muted': '#666666', line: 'rgba(20,20,20,.11)', accent: '#46605E', scheme: 'light' },
   umber: { paper: '#14120F', 'paper-raised': '#1D1A16', ink: '#E9E2D6', 'ink-muted': '#9B968D', line: 'rgba(233,226,214,.14)', accent: '#BE9057', scheme: 'dark' },
   porcelain: { paper: '#FFFFFF', 'paper-raised': '#F4F4F3', ink: '#101010', 'ink-muted': '#6E6E6E', line: 'rgba(16,16,16,.10)', accent: '#2F4A8C', scheme: 'light' },
 };

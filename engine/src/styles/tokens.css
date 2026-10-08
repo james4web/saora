@@ -12,6 +12,8 @@
   --ink-muted: #6f6a62;
   --line: rgba(28, 26, 23, 0.12);
   --accent: #8c3b2e; /* overridden inline from site.config.json */
+  /* Errors get their own colour so they never read as focus (which uses the accent). AA on every light palette. */
+  --error: #b42318;
 
   /* Spacing — 8px-based scale + fluid section rhythm */
   --space-1: 4px;
@@ -66,6 +68,7 @@
   --ink-muted: #a29b8f;
   --line: rgba(237, 233, 225, 0.13);
   color-scheme: dark;
+  --error: #ffb0a3; /* AA on Umber and on bespoke dark grounds such as petrol */
 }
 
 /* ---- Named pairings (the curated client-facing menu; see StylePanel) ---- */
