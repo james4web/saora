@@ -1,128 +1,249 @@
 ---
-// Saora's internal style guide (every token and component). Built only for demo sites, never for clients.
+// Saora's design system page (every token and component). Built only for demo sites, never for clients.
 export function getStaticPaths() {
   return (config as { theme?: { demoPanel?: boolean } }).theme?.demoPanel ? [{ params: { guide: 'styleguide' } }] : [];
 }
 /**
- * /styleguide — the design system, surfaced.
+ * /styleguide, the design system surfaced.
  *
  * Every swatch, type sample and component on this page renders from the SAME
- * tokens (tokens.css custom properties) and config (site.config.json) that
- * drive the rest of the site — it is a live view of the system, not a copy.
- * With the demo Personalise panel open, changing pairing/palette restyles
- * this page in real time.
+ * tokens (tokens.css custom properties), form primitives (form.css) and config
+ * (site.config.json) that drive the rest of the site. The type and spacing
+ * tables are parsed from tokens.css at build time, and the colour values and
+ * contrast checks are read from the live page, so with the demo Personalise
+ * panel open, changing pairing or palette restyles and re-measures this page.
  *
- * Demo-only: like StylePanel, it is gated on theme.demoPanel so client
- * builds never ship it (the route renders a redirect stub instead).
- * The page is deliberately unlinked from the nav — direct URL only.
+ * Demo-only: gated on theme.demoPanel so client builds never ship it.
+ * Also served at https://saora.co/design-system/ (a Netlify proxy on saora.co),
+ * which is why links are absolute and the canonical points there.
  */
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
 import config from '../data/site.config.json';
 import { getArtworks } from '../data/artworks';
+import tokensCss from '../styles/tokens.css?raw';
+import '../styles/form.css';
 
 const theme = config.theme as Record<string, unknown>;
 const demoPanel = theme.demoPanel === true;
+const demoUrl = (config as { url?: string }).url ?? 'https://saora-collection.netlify.app';
+const CANONICAL = 'https://saora.co/design-system/';
+const VERSION = '2.1';
+const UPDATED = 'October 2026';
 
 const works = await getArtworks();
 const sampleA = works.find((w) => w.status === 'available') ?? works[0]!;
 const sampleB = works.find((w) => w.status === 'sold' && w.slug !== sampleA.slug)
   ?? works.find((w) => w.slug !== sampleA.slug) ?? works[0]!;
 
-/* The curated client-facing menu — mirrors StylePanel's definitions. */
-const PAIRINGS = [
-  { key: 'white-cube', name: 'White Cube', sub: 'Schibsted Grotesk + Inter' },
-  { key: 'print-room', name: 'Print Room', sub: 'Fraunces + Hanken Grotesk' },
-  { key: 'reading-room', name: 'Reading Room', sub: 'Newsreader + Archivo' },
-  { key: 'catalogue', name: 'Catalogue', sub: 'Bodoni Moda + Lora' },
-];
-const PALETTES = [
-  { key: 'gesso', name: 'Gesso', ground: '#F6F1E7', ink: '#1C1814', accent: '#B0502B' },
-  { key: 'limestone', name: 'Limestone', ground: '#EFEFED', ink: '#141414', accent: '#46605E' },
-  { key: 'umber', name: 'Umber', ground: '#14120F', ink: '#E9E2D6', accent: '#BE9057' },
-  { key: 'porcelain', name: 'Porcelain', ground: '#FFFFFF', ink: '#101010', accent: '#2F4A8C' },
-];
+/* Saora mark for the tab icon (the demo artist's initial would be wrong here). */
+const favicon = 'data:image/svg+xml,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#0f0f0e"/>' +
+  '<text x="50" y="54" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="60" fill="#c9a24d">S</text></svg>'
+);
 
-const COLOR_TOKENS = [
-  { varName: '--paper', label: 'Paper', note: 'page ground' },
-  { varName: '--paper-raised', label: 'Paper raised', note: 'cards, media wells' },
-  { varName: '--ink', label: 'Ink', note: 'primary text' },
-  { varName: '--ink-muted', label: 'Ink muted', note: 'captions, meta' },
-  { varName: '--line', label: 'Line', note: 'hairlines, borders' },
-  { varName: '--accent', label: 'Accent', note: 'from site.config.json' },
-];
+/* ---------- read straight from tokens.css ---------- */
+const rem = (v: string) => (v.trim().endsWith('rem') ? parseFloat(v) * 16 : parseFloat(v));
+const clampOf = (name: string) => {
+  const m = tokensCss.match(new RegExp(`--${name}:\\s*clamp\\(([^,]+),[^,]+,\\s*([^)]+)\\)`));
+  return m ? { min: Math.round(rem(m[1]!)), max: Math.round(rem(m[2]!)) } : null;
+};
+const SPACES = [...tokensCss.matchAll(/--(space-\d):\s*(\d+)px/g)].map((m) => ({ varName: `--${m[1]}`, px: Number(m[2]) }));
+const ease = tokensCss.match(/--ease:\s*([^;]+);/)?.[1] ?? '';
+const speed = tokensCss.match(/--speed:\s*([^;]+);/)?.[1] ?? '';
+const bez = (ease.match(/cubic-bezier\(([^)]+)\)/)?.[1] ?? '0.22,0.61,0.36,1').split(',').map(Number);
+const gutter = clampOf('gutter');
+const section = clampOf('space-section');
 
 const TYPE_SCALE = [
-  { varName: '--text-display', label: 'display', note: 'artist name, hero' },
-  { varName: '--text-4', label: 'text-4', note: 'page titles' },
-  { varName: '--text-3', label: 'text-3', note: 'series titles' },
-  { varName: '--text-2', label: 'text-2', note: 'section headings' },
-  { varName: '--text-1', label: 'text-1', note: 'lead lines' },
-  { varName: '--text-0', label: 'text-0', note: 'body' },
-  { varName: '--text--1', label: 'text--1', note: 'meta, captions' },
+  { name: 'text-display', role: 'Artist name, hero', face: 'display', lh: '1.02' },
+  { name: 'text-4', role: 'Page titles', face: 'display', lh: '1.1' },
+  { name: 'text-3', role: 'Series titles', face: 'display', lh: '1.1' },
+  { name: 'text-2', role: 'Section headings', face: 'display', lh: '1.1' },
+  { name: 'text-1', role: 'Lead lines', face: 'text', lh: '1.5' },
+  { name: 'text-0', role: 'Body', face: 'text', lh: '1.6' },
+  { name: 'text--1', role: 'Meta, captions, labels', face: 'text', lh: '1.5' },
+].map((s) => ({ ...s, varName: `--${s.name}`, range: clampOf(s.name) }));
+
+/* ---------- the curated menu (mirrors StylePanel and PAL in scripts/prepare-site.mjs) ---------- */
+const PAIRINGS = [
+  { key: 'white-cube', name: 'White Cube', display: 'Schibsted Grotesk', text: 'Inter', mood: 'Contemporary, gallery white walls' },
+  { key: 'print-room', name: 'Print Room', display: 'Fraunces', text: 'Hanken Grotesk', mood: 'Warm, editorial' },
+  { key: 'reading-room', name: 'Reading Room', display: 'Newsreader', text: 'Archivo', mood: 'Literary, quiet' },
+  { key: 'catalogue', name: 'Catalogue', display: 'Bodoni Moda', text: 'Lora', mood: 'Classical, auction catalogue' },
+];
+const PALETTES = [
+  { key: 'gesso', name: 'Gesso', paper: '#F6F1E7', raised: '#EFE7D8', ink: '#1C1814', muted: '#6E675C', accent: '#B0502B' },
+  { key: 'limestone', name: 'Limestone', paper: '#EFEFED', raised: '#E6E6E3', ink: '#141414', muted: '#686868', accent: '#46605E' },
+  { key: 'umber', name: 'Umber', paper: '#14120F', raised: '#1D1A16', ink: '#E9E2D6', muted: '#9B968D', accent: '#BE9057' },
+  { key: 'porcelain', name: 'Porcelain', paper: '#FFFFFF', raised: '#F4F4F3', ink: '#101010', muted: '#6E6E6E', accent: '#2F4A8C' },
 ];
 
-const SPACES = [
-  { varName: '--space-1', px: 4 }, { varName: '--space-2', px: 8 },
-  { varName: '--space-3', px: 16 }, { varName: '--space-4', px: 24 },
-  { varName: '--space-5', px: 40 }, { varName: '--space-6', px: 64 },
-  { varName: '--space-7', px: 96 }, { varName: '--space-8', px: 144 },
+/* WCAG 2 contrast, computed at build for every palette (the live look is re-measured in the browser). */
+const lum = (hex: string) => {
+  const n = hex.replace('#', '');
+  const c = [0, 2, 4].map((i) => parseInt(n.slice(i, i + 2), 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
+};
+const ratio = (a: string, b: string) => {
+  const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+  return (x! + 0.05) / (y! + 0.05);
+};
+const grade = (r: number) => (r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'Fail');
+const PAIRS = [
+  { label: 'Ink on paper', use: 'Body text, headings', fg: 'ink', bg: 'paper' },
+  { label: 'Muted on paper', use: 'Captions, meta, labels', fg: 'muted', bg: 'paper' },
+  { label: 'Muted on raised', use: 'Text on cards and wells', fg: 'muted', bg: 'raised' },
+  { label: 'Accent on paper', use: 'Links, errors, focus', fg: 'accent', bg: 'paper' },
+  { label: 'Paper on ink', use: 'Send button', fg: 'paper', bg: 'ink' },
+  { label: 'Paper on accent', use: 'Send button, hover', fg: 'paper', bg: 'accent' },
+] as const;
+const MATRIX = PALETTES.map((p) => ({
+  name: p.name,
+  cells: PAIRS.map((q) => {
+    const r = ratio((p as Record<string, string>)[q.fg]!, (p as Record<string, string>)[q.bg]!);
+    return { r: r.toFixed(2), g: grade(r) };
+  }),
+}));
+const lowest = Math.min(...MATRIX.flatMap((m) => m.cells.map((c) => Number(c.r))));
+const misses = MATRIX.flatMap((m) => m.cells.map((c, i) => ({ m: m.name, p: PAIRS[i]!.label, ...c }))).filter((c) => c.g !== 'AA' && c.g !== 'AAA');
+
+const COLOR_TOKENS = [
+  { varName: '--paper', label: 'Paper', note: 'Page ground' },
+  { varName: '--paper-raised', label: 'Paper raised', note: 'Cards, image wells' },
+  { varName: '--ink', label: 'Ink', note: 'Primary text' },
+  { varName: '--ink-muted', label: 'Ink muted', note: 'Captions, meta' },
+  { varName: '--line', label: 'Line', note: 'Hairlines, dividers' },
+  { varName: '--accent', label: 'Accent', note: 'Focus, links, active state' },
 ];
 
-/* The spreadsheet contract — one row per sheet column, mapped to where it
-   surfaces. This is the "sheet → site" story, made visible. */
+const PRINCIPLES = [
+  { t: 'The artwork supplies the colour.', d: 'The interface stays near-monochrome so paintings read true. Colour is reserved for one accent, used sparingly.' },
+  { t: 'A frame, not a painting.', d: 'Type and layout sit beside the work, never on it. No crops, rounded corners, shadows or overlays on artwork.' },
+  { t: 'Curated choices, not controls.', d: 'Artists choose from designed pairings and palettes. Every combination is tested, so no choice can make a site worse.' },
+  { t: 'The sheet is the source.', d: 'Content lives in what the artist owns. Pages, images, metadata and structured data are generated from it.' },
+];
+
+const STATUSES = [
+  { s: 'Available', card: 'No marker. The work speaks first.', page: 'Price from the sheet, plus an enquire link.' },
+  { s: 'Sold', card: 'Accent dot plus the word Sold, never colour alone.', page: 'Sold, with the price hidden.' },
+  { s: 'Price on application', card: 'No marker.', page: 'Status poa, or a blank price, renders "Price on application".' },
+  { s: 'Not for sale', card: 'No marker.', page: 'Not for sale, and no enquire link.' },
+];
+
+const BREAKPOINTS = [
+  { px: 980, what: 'Side rail and work pages fold into a single column.' },
+  { px: 860, what: 'Twelve-column layouts collapse to one column. The most used breakpoint.' },
+  { px: 720, what: 'The Personalise panel docks to a pill at the foot of the screen.' },
+  { px: 640, what: 'Phone: header, hero and grids tighten their spacing and tracking.' },
+];
+
+const USAGE = [
+  { ok: true, t: 'Use the accent for one job at a time: focus, the active nav item, a sold dot, a hover.' },
+  { ok: false, t: 'Use the accent for large fills, backgrounds or decoration.' },
+  { ok: true, t: 'Show every work at its own proportions, on paper-raised if it needs a well.' },
+  { ok: false, t: 'Crop, round, shadow or overlay text on an artwork.' },
+  { ok: true, t: 'Add a new look by designing a pairing or palette that remaps the existing tokens.' },
+  { ok: false, t: 'Hard-code a colour or font in a component. Everything themeable is a token.' },
+];
+
+const VOICE = [
+  { say: 'Works, series, enquire', not: 'Products, collections, buy now' },
+  { say: 'Price on application', not: 'Contact for price' },
+  { say: 'Sold', not: 'Out of stock' },
+  { say: 'Name replies personally', not: 'Our team will get back to you' },
+];
+
+const CHANGELOG = [
+  { v: '2.1', d: 'Oct 2026', t: 'Principles, component states, live accessibility checks, motion, layout and usage documented. Form fields and the send button became shared primitives. Folio template added.' },
+  { v: '2.0', d: 'Sep 2026', t: 'One engine for every Saora site. Looks and content come from Saora Studio, so a template is a setting, not a copy of the code.' },
+  { v: '1.1', d: 'Aug 2026', t: 'The design system published as a live page.' },
+  { v: '1.0', d: 'Jul 2026', t: 'Tokens, four type pairings and four palettes, switchable through the Personalise panel.' },
+];
+
+/* The spreadsheet contract: one row per sheet column, mapped to where it surfaces. */
 const SHEET_MAP = [
   { col: 'Title', field: 'title', surfaces: 'Work page heading · browser tab · og:title · JSON-LD name' },
   { col: 'Year', field: 'year', surfaces: 'Caption meta line · JSON-LD dateCreated' },
-  { col: 'Medium', field: 'medium', surfaces: 'Caption + work page details · image alt text · JSON-LD artMedium' },
+  { col: 'Medium', field: 'medium', surfaces: 'Caption and work page details · image alt text · JSON-LD artMedium' },
   { col: 'Dimensions', field: 'dimensions', surfaces: 'Work page details' },
-  { col: 'Price', field: 'price', surfaces: 'Price line — blank + status POA renders "Price on application"' },
-  { col: 'Status', field: 'status', surfaces: 'Sold dot on cards · price line logic (available / sold / poa)' },
-  { col: 'Series', field: 'series', surfaces: 'Series grouping + pages · prev/next stays inside the series' },
+  { col: 'Price', field: 'price', surfaces: 'Price line. Blank renders "Price on application"' },
+  { col: 'Status', field: 'status', surfaces: 'Sold dot on cards · price line logic (available, sold, poa, nfs)' },
+  { col: 'Series', field: 'series', surfaces: 'Series grouping and pages · prev/next stays inside the series' },
   { col: 'Description', field: 'description', surfaces: 'Work page text · meta description' },
   { col: 'Order', field: 'order', surfaces: 'Sort position within its series' },
-  { col: 'Image file', field: 'image', surfaces: '4 widths (480–1600) + modern formats at build · og:image · lightbox' },
+  { col: 'Image file', field: 'image', surfaces: '4 widths (480 to 1600) and modern formats at build · og:image · lightbox' },
 ];
 
 const AUTOMATED = [
-  { what: 'Responsive images', how: 'Sharp at build: widths 480 / 800 / 1200 / 1600, sizes per layout, lazy below the fold, intrinsic dimensions — zero layout shift.' },
-  { what: 'Structured data', how: 'VisualArtwork JSON-LD generated per work page from the same data.' },
-  { what: 'Meta + share', how: 'Titles, descriptions, canonical URLs and og:image derived from config + artwork data.' },
-  { what: 'Sitemap + robots', how: '@astrojs/sitemap and a generated robots.txt pointing at it, on every build.' },
-  { what: 'Favicon', how: 'Inline SVG generated from the artist’s initial in their own palette.' },
-  { what: 'Site chrome language', how: 'Every built-in label flows through one dictionary — language: en | es in config.' },
+  { what: 'Responsive images', how: 'Sharp at build: widths 480, 800, 1200 and 1600, sizes per layout, lazy below the fold, intrinsic dimensions so nothing shifts.' },
+  { what: 'Structured data', how: 'VisualArtwork JSON-LD generated for every work page from the same data.' },
+  { what: 'Meta and sharing', how: 'Titles, descriptions, canonical URLs and og:image derived from config and artwork data.' },
+  { what: 'Sitemap and robots', how: '@astrojs/sitemap and a generated robots.txt pointing at it, on every build.' },
+  { what: 'Favicon', how: 'An SVG generated from the artist’s initial in their own palette.' },
+  { what: 'Site language', how: 'Every built-in label flows through one dictionary, English or Spanish, set in config.' },
 ];
+
+const SECTIONS = ['Principles', 'Colour', 'Type', 'Spacing', 'Layout', 'Components', 'Accessibility', 'Motion', 'Theming', 'Usage and voice', 'Content contract', 'Automation', 'Changelog'];
+const id = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, '-');
+const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
 ---
 
 {demoPanel ? (
-<Base title="Saora Template System — Design system" description="The tokens, type, components and data contract behind every Saora site — rendered live from the system itself.">
+<Base
+  title="Saora design system"
+  description="The principles, tokens, components and accessibility checks behind every Saora artist website, rendered live from the system itself."
+  canonicalUrl={CANONICAL}
+  favicon={favicon}
+>
     <header class="sg-top">
       <div class="sg-top-brand">
         <a href="https://saora.co" class="sg-top-mark">Saora</a>
         <span class="sg-top-sep" aria-hidden="true">·</span>
-        <span class="sg-top-label">Template System</span>
+        <span class="sg-top-label">Design system</span>
       </div>
-      <nav class="sg-top-nav" aria-label="Style guide">
-        <a href="/">Collection demo</a>
-        <a href="https://saora.co">saora.co &rarr;</a>
+      <nav class="sg-top-nav" aria-label="Design system">
+        <a href={demoUrl}>Live demo &#8599;</a>
+        <a href="https://saora.co">saora.co &#8599;</a>
       </nav>
     </header>
-    <main id="main" tabindex="-1" class="sg">
+    <main id="main" tabindex="-1" class="sg" data-sp-start="collapsed" data-demo-url={demoUrl}>
       <header class="sg-hero">
-        <p class="sg-eyebrow">Saora · Collection template</p>
+        <p class="sg-eyebrow">Saora · Version {VERSION} · {UPDATED}</p>
         <h1 class="sg-title">Design system</h1>
         <p class="sg-lead">
-          Everything on this page renders from the same tokens and config that drive the
-          whole site — it is a view of the system, not a copy of it. Open the Personalise
-          panel and watch this page restyle itself.
+          One system behind every Saora artist website. This page renders from the same tokens,
+          components and config that build the sites, so it is a view of the system rather than a copy of it.
+          Open the Personalise panel and the page restyles itself, values and contrast checks included.
         </p>
+        <nav class="sg-toc" aria-label="Sections">
+          {SECTIONS.map((s) => <a href={`#${id(s)}`}><span>{num(s)}</span>{s}</a>)}
+        </nav>
       </header>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Principles')}>
         <div class="sg-section-head">
-          <p class="sg-num">01</p>
-          <h2 class="sg-h2">Colour tokens</h2>
-          <p class="sg-note">Near-monochrome by design — the artwork supplies the colour. The accent is injected from <code>site.config.json</code>.</p>
+          <p class="sg-num">{num('Principles')}</p>
+          <h2 class="sg-h2">Principles</h2>
+          <p class="sg-note">Four rules that every token, component and template decision is checked against.</p>
+        </div>
+        <ol class="sg-principles">
+          {PRINCIPLES.map((p, i) => (
+            <li>
+              <span class="sg-principle-n">{i + 1}</span>
+              <p class="sg-principle-t">{p.t}</p>
+              <p class="sg-principle-d">{p.d}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="sg-section" id={id('Colour')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Colour')}</p>
+          <h2 class="sg-h2">Colour</h2>
+          <p class="sg-note">Six semantic tokens. Components only ever use these names, so a palette is simply a new set of values for them. The values shown are read from this page as it renders.</p>
         </div>
         <div class="sg-body">
           <div class="sg-swatches">
@@ -131,59 +252,68 @@ const AUTOMATED = [
                 <div class="sg-chip" style={`background: var(${c.varName})`}></div>
                 <p class="sg-token">{c.varName}</p>
                 <p class="sg-sub">{c.label} · {c.note}</p>
+                <p class="sg-value" data-token-value={c.varName}>&nbsp;</p>
               </div>
             ))}
           </div>
-          <p class="sg-caption">Curated palettes clients choose from — each remaps the same tokens:</p>
+          <p class="sg-caption">The four palettes artists choose from. Each remaps the same tokens:</p>
           <div class="sg-palettes">
             {PALETTES.map((p) => (
               <div class="sg-palette">
                 <div class="sg-palette-strip">
-                  <span style={`background:${p.ground}`}></span>
+                  <span style={`background:${p.paper}`}></span>
+                  <span style={`background:${p.raised}`}></span>
                   <span style={`background:${p.ink}`}></span>
+                  <span style={`background:${p.muted}`}></span>
                   <span style={`background:${p.accent}`}></span>
                 </div>
                 <p class="sg-token">{p.name}</p>
-                <p class="sg-sub">{p.ground} · {p.ink} · {p.accent}</p>
+                <p class="sg-sub">{p.paper} · {p.ink} · {p.accent}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Type')}>
         <div class="sg-section-head">
-          <p class="sg-num">02</p>
+          <p class="sg-num">{num('Type')}</p>
           <h2 class="sg-h2">Type</h2>
-          <p class="sg-note">A fluid modular scale — ~1.2 on mobile widening to ~1.333 on desktop — set in one display face and one text face. Four curated pairings switch both via a single data attribute.</p>
+          <p class="sg-note">A fluid modular scale, about 1.2 on phones widening to about 1.333 on desktop, set in one display face and one text face. Sizes are parsed from <code>tokens.css</code>; the face and current size are read live.</p>
         </div>
         <div class="sg-body">
           {TYPE_SCALE.map((s) => (
             <div class="sg-type-row">
               <div class="sg-spec">
                 <p class="sg-token">{s.varName}</p>
-                <p class="sg-sub">{s.note}</p>
+                <p class="sg-sub">{s.role}</p>
+                <p class="sg-sub sg-mono">{s.range ? `${s.range.min}–${s.range.max}px` : ''} · lh {s.lh}</p>
+                <p class="sg-sub sg-mono" data-type-live={s.face}>&nbsp;</p>
               </div>
-              <p class="sg-type-sample" style={`font-size: var(${s.varName})`}>Light on water</p>
+              <p
+                class={`sg-type-sample sg-face-${s.face}`}
+                style={`font-size: var(${s.varName}); line-height: ${s.lh}`}
+              >{s.face === 'display' ? 'Light on water' : 'Painted on location in small formats, returning to the same harbours across seasons.'}</p>
             </div>
           ))}
-          <p class="sg-caption">The pairings menu (also in the Personalise panel):</p>
+          <p class="sg-caption">Four pairings, switched by one attribute on <code>&lt;html&gt;</code>:</p>
           <div class="sg-pairings">
             {PAIRINGS.map((p) => (
               <div class="sg-pairing" data-sg-pairing={p.key}>
                 <p class="sg-pairing-name">{p.name}</p>
-                <p class="sg-sub">{p.sub}</p>
+                <p class="sg-sub">{p.display} + {p.text}</p>
+                <p class="sg-sub sg-pairing-mood">{p.mood}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Spacing')}>
         <div class="sg-section-head">
-          <p class="sg-num">03</p>
+          <p class="sg-num">{num('Spacing')}</p>
           <h2 class="sg-h2">Spacing</h2>
-          <p class="sg-note">An 8px-based scale, plus fluid section rhythm (<code>--space-section</code>, 96–200px) and gutters that breathe with the viewport.</p>
+          <p class="sg-note">An 8px-based scale for components. Page rhythm uses two fluid tokens instead, covered under Layout.</p>
         </div>
         <div class="sg-body">
           {SPACES.map((s) => (
@@ -198,26 +328,216 @@ const AUTOMATED = [
         </div>
       </section>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Layout')}>
         <div class="sg-section-head">
-          <p class="sg-num">04</p>
-          <h2 class="sg-h2">Components</h2>
-          <p class="sg-note">Live instances, not screenshots — these are the same components the site renders, fed by the same data module. The full chrome (Header, Footer, Exhibitions, ContactForm) is on view across the demo pages.</p>
+          <p class="sg-num">{num('Layout')}</p>
+          <h2 class="sg-h2">Layout</h2>
+          <p class="sg-note">Twelve columns on desktop, one on phones. Spacing between sections and at the page edges breathes with the viewport rather than jumping at breakpoints.</p>
         </div>
         <div class="sg-body">
-          <p class="sg-caption">WorkCard — the workhorse. Status drives the sold marker; the image ships in 4 widths:</p>
+          <div class="sg-kv">
+            <div><p class="sg-token">--gutter</p><p class="sg-sub">Page edges · {gutter ? `${gutter.min}–${gutter.max}px` : ''}</p></div>
+            <div><p class="sg-token">--space-section</p><p class="sg-sub">Between sections · {section ? `${section.min}–${section.max}px` : ''}</p></div>
+            <div><p class="sg-token">48–58ch</p><p class="sg-sub">Reading measure for bios and statements</p></div>
+            <div><p class="sg-token">12 columns</p><p class="sg-sub">Collection, About and work grids</p></div>
+          </div>
+          <p class="sg-caption">Breakpoints, widest first:</p>
+          {BREAKPOINTS.map((b) => (
+            <div class="sg-auto-row">
+              <p class="sg-auto-what sg-mono-strong">{b.px}px</p>
+              <p class="sg-auto-how">{b.what}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="sg-section" id={id('Components')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Components')}</p>
+          <h2 class="sg-h2">Components</h2>
+          <p class="sg-note">Live instances, not screenshots. The cards are the real component fed by the demo data; the fields and button use the production form styles in <code>form.css</code>. Header, footer, exhibitions and the contact form are on view across the <a href={demoUrl}>live demo</a>.</p>
+        </div>
+        <div class="sg-body">
+          <p class="sg-caption">WorkCard. Hover lifts the image 2%; sold works carry a dot and a word:</p>
           <div class="sg-cards">
             <WorkCard work={sampleA} loading="eager" sizes="(max-width: 860px) 92vw, 30vw" />
             <WorkCard work={sampleB} loading="eager" sizes="(max-width: 860px) 92vw, 30vw" />
           </div>
+
+          <p class="sg-caption">Field states:</p>
+          <div class="sg-states">
+            <div class="sg-state">
+              <div class="field"><label for="sg-f1">Name</label><input id="sg-f1" type="text" /></div>
+              <p class="sg-state-label">Default</p>
+            </div>
+            <div class="sg-state">
+              <div class="field"><label for="sg-f2">Name</label><input id="sg-f2" class="is-focus" type="text" tabindex="-1" /></div>
+              <p class="sg-state-label">Focus</p>
+            </div>
+            <div class="sg-state">
+              <div class="field"><label for="sg-f3">Email</label><input id="sg-f3" type="email" value="maren@studio.dk" /></div>
+              <p class="sg-state-label">Filled</p>
+            </div>
+            <div class="sg-state">
+              <div class="field">
+                <label for="sg-f4">Email</label>
+                <input id="sg-f4" type="email" value="maren@studio" aria-invalid="true" aria-describedby="sg-f4-e" />
+                <span class="field__error" id="sg-f4-e">Enter a valid email address</span>
+              </div>
+              <p class="sg-state-label">Error</p>
+            </div>
+          </div>
+
+          <p class="sg-caption">Send button states:</p>
+          <div class="sg-states sg-states-btn">
+            <div class="sg-state"><button class="contact__submit" type="button">Send message</button><p class="sg-state-label">Default</p></div>
+            <div class="sg-state"><button class="contact__submit is-hover" type="button" tabindex="-1">Send message</button><p class="sg-state-label">Hover</p></div>
+            <div class="sg-state"><button class="contact__submit sg-focus-demo" type="button" tabindex="-1">Send message</button><p class="sg-state-label">Keyboard focus</p></div>
+            <div class="sg-state"><button class="contact__submit" type="button" disabled>Sending…</button><p class="sg-state-label">Sending</p></div>
+          </div>
+
+          <p class="sg-caption">Work status, and where it shows:</p>
+          <div class="sg-table-wrap">
+            <table class="sg-table">
+              <thead><tr><th>Status</th><th>On the card</th><th>On the work page</th></tr></thead>
+              <tbody>
+                {STATUSES.map((r) => (
+                  <tr><td class="sg-td-col">{r.s}</td><td class="sg-td-surf">{r.card}</td><td class="sg-td-surf">{r.page}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Accessibility')}>
         <div class="sg-section-head">
-          <p class="sg-num">05</p>
-          <h2 class="sg-h2">The spreadsheet contract</h2>
-          <p class="sg-note">The artist owns a sheet; each column maps onto one field of the typed <code>Artwork</code> contract in <code>artworks.ts</code> — the only module that knows where data comes from. Everything downstream is generated.</p>
+          <p class="sg-num">{num('Accessibility')}</p>
+          <h2 class="sg-h2">Accessibility</h2>
+          <p class="sg-note">Contrast is checked against WCAG 2.2 for every text pairing in every palette. The panel below measures the look on screen right now, so it changes when you switch palette.</p>
+        </div>
+        <div class="sg-body">
+          <p class="sg-caption">The current look, measured live:</p>
+          <div class="sg-contrast" data-contrast-live>
+            {PAIRS.map((q) => (
+              <div class="sg-contrast-cell" data-fg={q.fg} data-bg={q.bg}>
+                <div class="sg-contrast-sample"><span>Aa</span></div>
+                <p class="sg-contrast-label">{q.label}</p>
+                <p class="sg-sub">{q.use}</p>
+                <p class="sg-contrast-result"><span class="sg-ratio">&nbsp;</span><span class="sg-badge">&nbsp;</span></p>
+              </div>
+            ))}
+          </div>
+
+          <p class="sg-caption">Every palette, checked at build (lowest ratio {lowest.toFixed(2)}:1):</p>
+          <div class="sg-table-wrap">
+            <table class="sg-table sg-matrix">
+              <thead><tr><th>Palette</th>{PAIRS.map((q) => <th>{q.label}</th>)}</tr></thead>
+              <tbody>
+                {MATRIX.map((m) => (
+                  <tr>
+                    <td class="sg-td-col">{m.name}</td>
+                    {m.cells.map((c) => <td><span class="sg-mono">{c.r}</span> <span class={`sg-grade sg-grade-${c.g.replace(' ', '-').toLowerCase()}`}>{c.g}</span></td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {misses.length > 0 && (
+            <p class="sg-flag">
+              Open item: {misses.map((c) => `${c.m} ${c.p.toLowerCase()} measures ${c.r}:1`).join(', ')}, a hair under AA for small text.
+              Darkening that palette's muted ink by about 2% clears it.
+            </p>
+          )}
+          <p class="sg-caption">Built in, on every site:</p>
+          <div class="sg-auto-row"><p class="sg-auto-what">Focus</p><p class="sg-auto-how">A 2px accent outline, offset 3px, on <code>:focus-visible</code> only, so mouse users never see it and keyboard users always do.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Skip link</p><p class="sg-auto-how">The first tab stop jumps past the navigation to the main content.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Reduced motion</p><p class="sg-auto-how">With <code>prefers-reduced-motion</code> set, smooth scrolling, reveals and page morphs are switched off and content is simply there.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Forms</p><p class="sg-auto-how">Every field has a visible label. Errors are written next to the field, announced politely and set <code>aria-invalid</code>, never shown by colour alone.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Images</p><p class="sg-auto-how">Alt text is generated from title, year and medium, so no artwork ships without a description.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Status</p><p class="sg-auto-how">Sold is a dot and a word. Navigation marks the current page with an underline as well as a colour change.</p></div>
+        </div>
+      </section>
+
+      <section class="sg-section" id={id('Motion')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Motion')}</p>
+          <h2 class="sg-h2">Motion</h2>
+          <p class="sg-note">Slow, settled and never in the way of the work. One curve and one duration cover almost everything.</p>
+        </div>
+        <div class="sg-body">
+          <div class="sg-motion">
+            <svg class="sg-curve" viewBox="-6 -6 112 112" aria-hidden="true">
+              <path class="sg-curve-axis" d="M0 100 H100 M0 100 V0" />
+              <path class="sg-curve-guide" d={`M0 100 L${bez[0]! * 100} ${100 - bez[1]! * 100} M100 0 L${bez[2]! * 100} ${100 - bez[3]! * 100}`} />
+              <path class="sg-curve-line" d={`M0 100 C${bez[0]! * 100} ${100 - bez[1]! * 100} ${bez[2]! * 100} ${100 - bez[3]! * 100} 100 0`} />
+            </svg>
+            <div>
+              <p class="sg-token">--ease</p>
+              <p class="sg-sub sg-mono">{ease}</p>
+              <p class="sg-token sg-gap">--speed</p>
+              <p class="sg-sub sg-mono">{speed}</p>
+              <button class="sg-motion-demo" type="button" aria-label="Play the motion sample"><span></span></button>
+              <p class="sg-sub">Press to run a move on the token curve.</p>
+            </div>
+          </div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Page morph</p><p class="sg-auto-how">A work grows from its card into its page with a view transition, 0.45s on <code>--ease</code>.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Reveals</p><p class="sg-auto-how">Content rises 28px and fades in over 0.9s as it enters, staggered 0.08s.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Hover</p><p class="sg-auto-how">Images lift 2% over 0.7s; text colour shifts over <code>--speed</code>.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Scroll</p><p class="sg-auto-how">Lenis smooth scrolling, light enough that the page still feels native.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Reduced motion</p><p class="sg-auto-how">All of the above are off. Nothing is hidden waiting for an animation that will not run.</p></div>
+        </div>
+      </section>
+
+      <section class="sg-section" id={id('Theming')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Theming')}</p>
+          <h2 class="sg-h2">Theming</h2>
+          <p class="sg-note">How an artist's choice becomes a styled site. Components never know which look they are in; they only read tokens.</p>
+        </div>
+        <div class="sg-body">
+          <ol class="sg-flow">
+            <li><p class="sg-flow-t">The artist picks a look</p><p class="sg-sub">In Saora Studio: one pairing, one palette.</p></li>
+            <li><p class="sg-flow-t">The build reads it</p><p class="sg-sub"><code>prepare-site.mjs</code> merges it with the site's settings file.</p></li>
+            <li><p class="sg-flow-t">Two hooks on &lt;html&gt;</p><p class="sg-sub">A pairing attribute and the palette's colour values. On this page right now:</p><p class="sg-flow-code" data-live-html>data-pairing</p></li>
+            <li><p class="sg-flow-t">Semantic tokens</p><p class="sg-sub"><code>--paper</code> <code>--ink</code> <code>--accent</code> <code>--font-display</code> and the rest take their values.</p></li>
+            <li><p class="sg-flow-t">Components</p><p class="sg-sub">WorkCard, Header, ContactForm and every layout render in the look.</p></li>
+          </ol>
+          <p class="sg-flow-note">On the demos, the Personalise panel rewrites the same two hooks in the browser. That is why this page restyles itself, and why a shared link reproduces a look exactly.</p>
+        </div>
+      </section>
+
+      <section class="sg-section" id={id('Usage and voice')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Usage and voice')}</p>
+          <h2 class="sg-h2">Usage and voice</h2>
+          <p class="sg-note">The rules that keep a site looking like a gallery, and sounding like the artist.</p>
+        </div>
+        <div class="sg-body">
+          <div class="sg-dos">
+            {USAGE.map((u) => (
+              <div class={`sg-do ${u.ok ? 'is-do' : 'is-dont'}`}>
+                <p class="sg-do-k">{u.ok ? 'Do' : 'Don’t'}</p>
+                <p class="sg-do-t">{u.t}</p>
+              </div>
+            ))}
+          </div>
+          <p class="sg-caption">Words, in the artist's world:</p>
+          <div class="sg-table-wrap">
+            <table class="sg-table">
+              <thead><tr><th>Say</th><th>Not</th></tr></thead>
+              <tbody>{VOICE.map((v) => <tr><td class="sg-td-col">{v.say}</td><td class="sg-td-surf">{v.not}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="sg-section" id={id('Content contract')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Content contract')}</p>
+          <h2 class="sg-h2">The content contract</h2>
+          <p class="sg-note">The artist owns a sheet. Each column maps onto one field of the typed <code>Artwork</code> contract in <code>artworks.ts</code>, the only module that knows where data comes from. Everything downstream is generated.</p>
         </div>
         <div class="sg-body">
           <div class="sg-table-wrap">
@@ -239,11 +559,11 @@ const AUTOMATED = [
         </div>
       </section>
 
-      <section class="sg-section">
+      <section class="sg-section" id={id('Automation')}>
         <div class="sg-section-head">
-          <p class="sg-num">06</p>
+          <p class="sg-num">{num('Automation')}</p>
           <h2 class="sg-h2">What the build automates</h2>
-          <p class="sg-note">Quality that nobody has to remember — it is enforced by the pipeline on every build.</p>
+          <p class="sg-note">Quality nobody has to remember. The pipeline enforces it on every build.</p>
         </div>
         <div class="sg-body">
           {AUTOMATED.map((a) => (
@@ -254,13 +574,29 @@ const AUTOMATED = [
           ))}
         </div>
       </section>
+
+      <section class="sg-section" id={id('Changelog')}>
+        <div class="sg-section-head">
+          <p class="sg-num">{num('Changelog')}</p>
+          <h2 class="sg-h2">Changelog</h2>
+          <p class="sg-note">The system is maintained, not finished.</p>
+        </div>
+        <div class="sg-body">
+          {CHANGELOG.map((c) => (
+            <div class="sg-auto-row">
+              <p class="sg-auto-what"><span class="sg-mono-strong">{c.v}</span> <span class="sg-sub sg-inline">{c.d}</span></p>
+              <p class="sg-auto-how">{c.t}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
     <footer class="sg-foot">
       <p class="sg-foot-line">
-        <a href="https://saora.co">Saora</a> — done-for-you websites for artists.
-        This page documents the Collection template; the system it describes is the one rendering it.
+        <a href="https://saora.co">Saora</a> designs and runs websites for artists.
+        This page documents the system that renders it.
       </p>
-      <p class="sg-foot-meta">Built with Astro · content from a spreadsheet · demo artist: {config.artist.name}</p>
+      <p class="sg-foot-meta">Version {VERSION} · {UPDATED} · Built with Astro · demo artist: {config.artist.name}</p>
     </footer>
 </Base>
 ) : (
@@ -269,6 +605,104 @@ const AUTOMATED = [
   <p style="padding: 4rem; font-family: system-ui">Redirecting…</p>
 </Base>
 )}
+
+<script>
+  /* Live readouts: colour values, current type faces and sizes, contrast for the look on screen.
+     Re-run whenever the Personalise panel changes the hooks on <html>. Also makes
+     site-relative links absolute when this page is served from saora.co. */
+  const hex = (v: string): string | null => {
+    v = v.trim();
+    if (/^#[0-9a-f]{3}$/i.test(v)) return '#' + v.slice(1).split('').map((c) => c + c).join('');
+    if (/^#[0-9a-f]{6}$/i.test(v)) return v;
+    const m = v.match(/rgba?\(([^)]+)\)/);
+    if (!m) return null;
+    const [r, g, b] = m[1]!.split(/[ ,/]+/).map(Number);
+    return '#' + [r, g, b].map((n) => Math.round(n!).toString(16).padStart(2, '0')).join('');
+  };
+  /* For display: hex when opaque, otherwise keep the alpha so --line reads as what it is. */
+  const show = (v: string) => {
+    v = v.trim();
+    const m = v.match(/rgba?\(([^)]+)\)/);
+    if (m) {
+      const p = m[1]!.split(/[ ,/]+/).map(Number);
+      if (p.length > 3 && p[3]! < 1) return `rgba(${p.slice(0, 3).join(', ')}, ${p[3]})`;
+    }
+    return (hex(v) ?? v).toUpperCase();
+  };
+  const lum = (h: string) => {
+    const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0]! + 0.7152 * c[1]! + 0.0722 * c[2]!;
+  };
+  const ratio = (a: string, b: string) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x! + 0.05) / (y! + 0.05);
+  };
+  const VAR: Record<string, string> = { paper: '--paper', raised: '--paper-raised', ink: '--ink', muted: '--ink-muted', accent: '--accent' };
+
+  function measure() {
+    const cs = getComputedStyle(document.documentElement);
+    const get = (n: string) => cs.getPropertyValue(n).trim();
+
+    document.querySelectorAll<HTMLElement>('[data-token-value]').forEach((el) => {
+      el.textContent = show(get(el.dataset.tokenValue!));
+    });
+
+    document.querySelectorAll<HTMLElement>('[data-type-live]').forEach((el) => {
+      const sample = el.closest('.sg-type-row')?.querySelector<HTMLElement>('.sg-type-sample');
+      if (!sample) return;
+      const s = getComputedStyle(sample);
+      const face = s.fontFamily.split(',')[0]!.replace(/["']/g, '').replace(' Variable', '');
+      el.textContent = `${face} · now ${Math.round(parseFloat(s.fontSize))}px`;
+    });
+
+    document.querySelectorAll<HTMLElement>('.sg-contrast-cell').forEach((cell) => {
+      const fg = hex(get(VAR[cell.dataset.fg!]!)), bg = hex(get(VAR[cell.dataset.bg!]!));
+      if (!fg || !bg) return;
+      const r = ratio(fg, bg);
+      const g = r >= 7 ? 'AAA' : r >= 4.5 ? 'AA' : r >= 3 ? 'AA large' : 'Fail';
+      const sample = cell.querySelector<HTMLElement>('.sg-contrast-sample')!;
+      sample.style.background = bg; sample.style.color = fg;
+      cell.querySelector('.sg-ratio')!.textContent = `${r.toFixed(2)}:1`;
+      const badge = cell.querySelector<HTMLElement>('.sg-badge')!;
+      badge.textContent = g;
+      badge.dataset.grade = g.replace(' ', '-').toLowerCase();
+    });
+
+    const live = document.querySelector('[data-live-html]');
+    if (live) live.textContent = `data-pairing="${document.documentElement.getAttribute('data-pairing')}" style="--paper: ${get('--paper')}; …"`;
+  }
+
+  function absolutise() {
+    const main = document.querySelector<HTMLElement>('main[data-demo-url]');
+    if (!main) return;
+    const demo = new URL(main.dataset.demoUrl!);
+    if (location.origin === demo.origin) return;
+    document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((a) => {
+      const h = a.getAttribute('href')!;
+      if (!h.startsWith('//')) a.href = demo.origin + h;
+    });
+  }
+
+  let observer: MutationObserver | null = null;
+  function init() {
+    if (!document.querySelector('.sg')) return;
+    absolutise();
+    measure();
+    document.fonts?.ready.then(measure);
+    observer?.disconnect();
+    observer = new MutationObserver(() => requestAnimationFrame(measure));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'data-pairing', 'data-scheme'] });
+
+    const demo = document.querySelector<HTMLButtonElement>('.sg-motion-demo');
+    demo?.addEventListener('click', () => {
+      demo.classList.remove('is-run');
+      void demo.offsetWidth;
+      demo.classList.add('is-run');
+    });
+  }
+  document.addEventListener('astro:page-load', init);
+</script>
 
 <style>
   .sg-top {
@@ -314,7 +748,7 @@ const AUTOMATED = [
     margin: 0 auto;
     padding: var(--space-6) var(--gutter) var(--space-7);
   }
-  .sg-hero { max-width: 44rem; margin-bottom: var(--space-7); }
+  .sg-hero { max-width: 48rem; margin-bottom: var(--space-7); }
   .sg-eyebrow {
     font-family: var(--font-text);
     font-size: var(--text--1);
@@ -339,16 +773,36 @@ const AUTOMATED = [
     color: var(--ink-muted);
     margin: 0;
   }
+  .sg-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .sg-toc a {
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    color: var(--ink);
+    text-decoration: none;
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px 0;
+  }
+  .sg-toc a span { color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+  .sg-toc a:hover { color: var(--accent); }
 
   .sg-section {
     display: grid;
-    grid-template-columns: minmax(200px, 260px) 1fr;
+    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
     gap: var(--space-5);
     border-top: 1px solid var(--line);
     padding: var(--space-6) 0;
+    scroll-margin-top: var(--space-4);
   }
   @media (max-width: 860px) {
-    .sg-section { grid-template-columns: 1fr; gap: var(--space-4); }
+    .sg-section { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   }
   .sg-num {
     font-family: var(--font-text);
@@ -372,13 +826,17 @@ const AUTOMATED = [
     color: var(--ink-muted);
     margin: 0;
   }
-  .sg-note code, .sg-table code {
+  .sg-note a { color: var(--ink); border-bottom: 1px solid var(--line); }
+  .sg-note a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  .sg code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.92em;
     background: var(--paper-raised);
     border-radius: 4px;
     padding: 0.05em 0.35em;
   }
+  .sg-mono, .sg-mono-strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; }
+  .sg-mono-strong { color: var(--ink); font-weight: 600; }
 
   .sg-caption {
     font-family: var(--font-text);
@@ -388,6 +846,7 @@ const AUTOMATED = [
     color: var(--ink-muted);
     margin: var(--space-6) 0 var(--space-4);
   }
+  .sg-caption code { text-transform: none; letter-spacing: 0; }
   .sg-body > .sg-caption:first-child { margin-top: 0; }
 
   .sg-token {
@@ -402,7 +861,32 @@ const AUTOMATED = [
     color: var(--ink-muted);
     margin: 0;
   }
+  .sg-inline { display: inline; margin-left: 6px; }
+  .sg-gap { margin-top: var(--space-3); }
+  .sg-value {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin: 4px 0 0;
+  }
 
+  /* Principles */
+  .sg-principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-5) var(--space-5); }
+  @media (max-width: 640px) { .sg-principles { grid-template-columns: 1fr; } }
+  .sg-principles li { border-top: 1px solid var(--ink); padding-top: var(--space-3); }
+  .sg-principle-n { font-family: var(--font-text); font-size: var(--text--1); color: var(--accent); }
+  .sg-principle-t {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--text-1);
+    line-height: 1.25;
+    color: var(--display-ink);
+    margin: var(--space-2) 0;
+  }
+  .sg-principle-d { font-family: var(--font-text); font-size: var(--text--1); line-height: 1.6; color: var(--ink-muted); margin: 0; }
+
+  /* Colour */
   .sg-swatches, .sg-palettes {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -421,24 +905,28 @@ const AUTOMATED = [
   }
   .sg-palette-strip span { flex: 1; }
 
+  /* Type */
   .sg-type-row {
     display: grid;
-    grid-template-columns: 170px 1fr;
+    grid-template-columns: 190px 1fr;
     gap: var(--space-4);
     align-items: baseline;
     padding: var(--space-3) 0;
     border-bottom: 1px solid var(--line);
   }
   @media (max-width: 860px) { .sg-type-row { grid-template-columns: 1fr; gap: var(--space-1); } }
+  .sg-spec .sg-sub + .sg-sub { margin-top: 2px; }
   .sg-type-sample {
-    font-family: var(--font-display);
-    font-weight: var(--display-weight);
-    letter-spacing: var(--display-tracking);
     color: var(--display-ink);
-    line-height: 1.05;
     margin: 0;
     overflow-wrap: anywhere;
   }
+  .sg-face-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+  }
+  .sg-face-text { font-family: var(--font-text); color: var(--ink); max-width: 46ch; }
   .sg-pairings {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -449,31 +937,54 @@ const AUTOMATED = [
     padding: var(--space-3);
   }
   .sg-pairing-name { font-size: var(--text-1); margin: 0 0 var(--space-1); color: var(--ink); }
+  .sg-pairing-mood { margin-top: var(--space-2); }
   .sg-pairing[data-sg-pairing='white-cube'] .sg-pairing-name { font-family: 'Schibsted Grotesk Variable', sans-serif; font-weight: 600; letter-spacing: -0.02em; }
   .sg-pairing[data-sg-pairing='print-room'] .sg-pairing-name { font-family: 'Fraunces Variable', serif; font-weight: 500; }
   .sg-pairing[data-sg-pairing='reading-room'] .sg-pairing-name { font-family: 'Newsreader Variable', serif; font-weight: 500; }
   .sg-pairing[data-sg-pairing='catalogue'] .sg-pairing-name { font-family: 'Bodoni Moda Variable', serif; font-weight: 600; }
 
+  /* Spacing + layout */
   .sg-space-row {
     display: grid;
-    grid-template-columns: 170px 1fr;
+    grid-template-columns: 190px 1fr;
     gap: var(--space-4);
     align-items: center;
     padding: var(--space-2) 0;
     border-bottom: 1px solid var(--line);
   }
-  .sg-space-bar {
-    height: 18px;
-    background: var(--accent);
-  }
+  .sg-space-bar { height: 18px; background: var(--accent); }
+  .sg-kv { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-4); }
+  .sg-kv > div { border-top: 1px solid var(--line); padding-top: var(--space-3); }
 
+  /* Components */
   .sg-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: var(--space-5);
     max-width: 40rem;
   }
+  .sg-states {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: end;
+  }
+  .sg-states-btn { grid-template-columns: repeat(2, max-content); gap: var(--space-4) var(--space-5); align-items: start; }
+  @media (max-width: 980px) { .sg-states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 480px) { .sg-states-btn { grid-template-columns: 1fr; } }
+  .sg-state .field { margin-bottom: 0; }
+  .sg-state-label {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.72rem;
+    color: var(--ink-muted);
+    margin: var(--space-2) 0 0;
+    padding-top: var(--space-2);
+    border-top: 1px dashed var(--line);
+  }
+  .sg-states-btn .sg-state-label { border-top: 0; }
+  .sg-focus-demo { outline: 2px solid var(--accent); outline-offset: 3px; }
 
+  /* Tables */
   .sg-table-wrap { overflow-x: auto; }
   .sg-table {
     width: 100%;
@@ -497,10 +1008,56 @@ const AUTOMATED = [
   }
   .sg-td-col { color: var(--ink); font-weight: 600; white-space: nowrap; }
   .sg-td-field { white-space: nowrap; }
+  .sg-matrix td { white-space: nowrap; }
+  .sg-grade {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 1px 5px;
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .sg-grade-fail, .sg-grade-aa-large { border-color: var(--accent); color: var(--accent); }
+  .sg-flag {
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    line-height: 1.55;
+    color: var(--ink);
+    border-left: 2px solid var(--accent);
+    padding: var(--space-1) 0 var(--space-1) var(--space-3);
+    margin: var(--space-4) 0 0;
+    max-width: 60ch;
+  }
 
+  /* Accessibility: live contrast */
+  .sg-contrast { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: var(--space-4); }
+  .sg-contrast-sample {
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+    margin-bottom: var(--space-2);
+    font-family: var(--font-display);
+    font-size: var(--text-2);
+  }
+  .sg-contrast-label { font-family: var(--font-text); font-size: var(--text--1); font-weight: 600; color: var(--ink); margin: 0; }
+  .sg-contrast-result { display: flex; gap: var(--space-2); align-items: center; margin: var(--space-2) 0 0; }
+  .sg-ratio { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--ink); }
+  .sg-badge {
+    font-family: var(--font-text);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 1px 6px;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+  }
+  .sg-badge[data-grade='fail'], .sg-badge[data-grade='aa-large'] { border-color: var(--accent); color: var(--accent); }
+
+  /* Rows */
   .sg-auto-row {
     display: grid;
-    grid-template-columns: 170px 1fr;
+    grid-template-columns: 190px 1fr;
     gap: var(--space-4);
     padding: var(--space-3) 0;
     border-bottom: 1px solid var(--line);
@@ -520,6 +1077,84 @@ const AUTOMATED = [
     color: var(--ink-muted);
     margin: 0;
   }
+
+  /* Motion */
+  .sg-motion { display: grid; grid-template-columns: 180px 1fr; gap: var(--space-5); align-items: start; margin-bottom: var(--space-4); }
+  @media (max-width: 640px) { .sg-motion { grid-template-columns: 1fr; } }
+  .sg-curve { width: 180px; height: 180px; overflow: visible; }
+  .sg-curve-axis { fill: none; stroke: var(--line); stroke-width: 1; }
+  .sg-curve-guide { fill: none; stroke: var(--ink-muted); stroke-width: 0.6; stroke-dasharray: 2 2; }
+  .sg-curve-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+  .sg-motion-demo {
+    position: relative;
+    display: block;
+    width: min(100%, 320px);
+    height: 36px;
+    margin: var(--space-4) 0 var(--space-2);
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    cursor: pointer;
+    padding: 0;
+  }
+  .sg-motion-demo span {
+    position: absolute;
+    top: 7px; left: 7px;
+    width: 20px; height: 20px;
+    background: var(--accent);
+  }
+  .sg-motion-demo.is-run span { animation: sg-move 1.2s var(--ease) forwards; }
+  @keyframes sg-move { from { left: 7px; } to { left: calc(100% - 27px); } }
+  @media (prefers-reduced-motion: reduce) { .sg-motion-demo.is-run span { animation: none; left: calc(100% - 27px); } }
+
+  /* Theming flow: rows joined by a rule */
+  .sg-flow { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  .sg-flow li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    column-gap: var(--space-3);
+    padding: 0 0 var(--space-4);
+    counter-increment: step;
+  }
+  .sg-flow li::before {
+    content: counter(step, decimal-leading-zero);
+    grid-row: 1 / span 3;
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: var(--font-text);
+    font-size: var(--text--1);
+    color: var(--accent);
+    position: relative;
+    z-index: 1;
+  }
+  .sg-flow li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 20px; top: 40px; bottom: 0;
+    border-left: 1px solid var(--line);
+  }
+  .sg-flow-t { font-family: var(--font-text); font-weight: 600; font-size: var(--text-0); color: var(--ink); margin: 8px 0 var(--space-1); }
+  .sg-flow-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.75rem;
+    color: var(--ink);
+    background: var(--paper-raised);
+    padding: var(--space-2) var(--space-3);
+    margin: var(--space-2) 0 0;
+    overflow-wrap: anywhere;
+  }
+  .sg-flow-note { font-family: var(--font-text); font-size: var(--text--1); line-height: 1.6; color: var(--ink-muted); margin: var(--space-4) 0 0; max-width: 56ch; }
+
+  /* Do / don't */
+  .sg-dos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-3) var(--space-5); }
+  @media (max-width: 640px) { .sg-dos { grid-template-columns: 1fr; } }
+  .sg-do { border-top: 2px solid var(--ink); padding-top: var(--space-2); }
+  .sg-do.is-dont { border-top-color: var(--accent); }
+  .sg-do-k { font-family: var(--font-text); font-size: var(--text--1); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); margin: 0 0 var(--space-1); }
+  .sg-do.is-dont .sg-do-k { color: var(--accent); }
+  .sg-do-t { font-family: var(--font-text); font-size: var(--text--1); line-height: 1.55; color: var(--ink-muted); margin: 0; }
 
   .sg-foot {
     max-width: 72rem;

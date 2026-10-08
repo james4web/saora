@@ -21,8 +21,10 @@ npm run build    # static output in dist/
 - **Site config + theme** — `src/data/site.config.json` holds artist name, bio,
   statement, socials, email, and the theme tokens:
   - `accent` — any CSS color (injected as `--accent`)
-  - `fontPairing` — `editorial` (Fraunces+Inter) | `modern` (Schibsted
-    Grotesk+Inter) | `classic` (Newsreader+Archivo)
+  - `fontPairing` — `white-cube` (Schibsted Grotesk+Inter) | `print-room`
+    (Fraunces+Hanken Grotesk) | `reading-room` (Newsreader+Archivo) |
+    `catalogue` (Bodoni Moda+Lora). The design system lives at `/styleguide`
+    on demo builds and at https://saora.co/design-system/
   - `layout` — `editorial` (asymmetric, varied scale) | `grid` (uniform) |
     `sidebar` (fixed left rail + image-first feed, scrollspy nav)
   - `scheme` — `light` (warm cream) | `white` (pure gallery white) | `dark`

@@ -292,7 +292,7 @@ const PALETTES = [
     const panel = document.getElementById('spPanel');
     if (panel) {
       let c = sessionStorage.getItem('sp-collapsed');
-      if (c === null) c = window.innerWidth < 720 ? '1' : '0';
+      if (c === null) c = window.innerWidth < 720 || document.querySelector('[data-sp-start="collapsed"]') ? '1' : '0';
       panel.dataset.collapsed = c;
       panel.querySelector('.sp-head')?.setAttribute('aria-expanded', c === '0' ? 'true' : 'false');
     }

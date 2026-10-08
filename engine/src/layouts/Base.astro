@@ -24,6 +24,10 @@ interface Props {
   image?: ImageMetadata;
   /** Extra JSON-LD blocks (already-plain objects) rendered into <head> */
   schema?: Record<string, unknown>[];
+  /** Overrides the derived canonical/og:url (the design system page is canonical on saora.co) */
+  canonicalUrl?: string;
+  /** Overrides the artist-initial favicon (data: URL) */
+  favicon?: string;
 }
 
 const { artist, theme } = config;
@@ -41,6 +45,8 @@ const {
   description = artist.statement,
   image,
   schema = [],
+  canonicalUrl,
+  favicon,
 } = Astro.props;
 
 // Favicon: the artist's initial in their palette (rounded tile), as an inline SVG.
@@ -58,7 +64,7 @@ const faviconSvg =
 const faviconHref = `data:image/svg+xml,${encodeURIComponent(faviconSvg)}`;
 
 // Canonical + share URLs derive from `site` in astro.config.mjs
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = canonicalUrl ?? (Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined);
 const ogImage = image
   ? await getImage({ src: image, width: 1200, format: 'jpeg', quality: 80 })
   : undefined;
@@ -81,7 +87,7 @@ const schemaBlocks = schema.map((b) =>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" href={faviconHref} type="image/svg+xml" />
+    <link rel="icon" href={favicon ?? faviconHref} type="image/svg+xml" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={artist.name} />

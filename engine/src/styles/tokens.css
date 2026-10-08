@@ -34,7 +34,7 @@
   --text-4: clamp(2.07rem, 1.6rem + 2.36vw, 3.37rem);
   --text-display: clamp(2.6rem, 1.2rem + 7vw, 6.5rem);
 
-  /* Fonts — pairing 'editorial' is the default */
+  /* Fonts — fallback only: Base always sets data-pairing to one of the four pairings below */
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-text: 'Inter Variable', system-ui, -apple-system, sans-serif;
   --display-weight: 460;
@@ -49,20 +49,6 @@
 }
 
 /* Font pairings — switched by data-pairing on <html> (from site.config) */
-[data-pairing='modern'] {
-  --font-display: 'Schibsted Grotesk Variable', system-ui, sans-serif;
-  --font-text: 'Inter Variable', system-ui, sans-serif;
-  --display-weight: 540;
-  --display-tracking: -0.025em;
-}
-
-[data-pairing='classic'] {
-  --font-display: 'Newsreader Variable', Georgia, serif;
-  --font-text: 'Archivo Variable', system-ui, sans-serif;
-  --display-weight: 420;
-  --display-tracking: -0.01em;
-}
-
 /* White scheme — pure gallery white, neutral inks (no warm cast) */
 [data-scheme='white'] {
   --paper: #ffffff;

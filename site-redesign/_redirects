@@ -1,0 +1,6 @@
+# The Saora design system lives in the engine and is built with the Collection demo.
+# Serve it here (proxied, same origin) so it reads as part of saora.co.
+/design-system           /design-system/                                          301
+/design-system/*         https://saora-collection.netlify.app/styleguide/:splat   200
+# Its scripts, styles, fonts and images; saora.co itself has no /_astro folder.
+/_astro/*                https://saora-collection.netlify.app/_astro/:splat       200

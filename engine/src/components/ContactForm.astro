@@ -1,4 +1,5 @@
 ---
+import '../styles/form.css';
 import config from '../data/site.config.json';
 import { t } from '../i18n';
 const { name } = config.artist;
@@ -90,80 +91,6 @@ const { name } = config.artist;
 
   .contact__form-wrap {
     grid-column: 7 / 13;
-  }
-
-  .field {
-    margin-bottom: var(--space-4);
-  }
-
-  .field label {
-    display: block;
-    font-size: var(--text--1);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-muted);
-    margin-bottom: var(--space-2);
-  }
-
-  .field input,
-  .field textarea {
-    width: 100%;
-    border: 0;
-    /* stronger than --line: the field edge is a control, not a divider (reads on dark schemes too) */
-    border-bottom: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
-    background: transparent;
-    color: var(--ink);
-    font: inherit;
-    padding: var(--space-2) 0;
-    border-radius: 0;
-    transition: border-color var(--speed) var(--ease);
-  }
-
-  .field textarea {
-    resize: vertical;
-  }
-
-  .field input:focus-visible,
-  .field textarea:focus-visible {
-    outline: none;
-    border-bottom-color: var(--accent);
-  }
-
-  .field input[aria-invalid='true'],
-  .field textarea[aria-invalid='true'] {
-    border-bottom-color: var(--accent);
-  }
-
-  .field__error {
-    display: block;
-    min-height: 1.2em;
-    margin-top: var(--space-1);
-    font-size: var(--text--1);
-    color: var(--accent);
-  }
-
-  .contact__submit {
-    border: 0;
-    background: var(--ink);
-    color: var(--paper);
-    font: inherit;
-    font-size: var(--text--1);
-    font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    padding: var(--space-3) var(--space-5);
-    cursor: pointer;
-    transition: background var(--speed) var(--ease);
-  }
-
-  .contact__submit:hover {
-    background: var(--accent);
-  }
-
-  .contact__submit:disabled {
-    opacity: 0.6;
-    cursor: wait;
   }
 
   .contact__success {
