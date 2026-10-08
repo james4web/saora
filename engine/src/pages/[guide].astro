@@ -969,8 +969,11 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-4);
-    align-items: end;
+    align-items: stretch;
   }
+  /* Fields line up along the top; the state labels share one line at the foot,
+     so the error message below a field never pushes it out of the row. */
+  .sg-state { display: flex; flex-direction: column; gap: var(--space-2); }
   .sg-states-btn { grid-template-columns: repeat(2, max-content); gap: var(--space-4) var(--space-5); align-items: start; }
   @media (max-width: 980px) { .sg-states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 480px) { .sg-states-btn { grid-template-columns: 1fr; } }
@@ -979,7 +982,7 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 0.72rem;
     color: var(--ink-muted);
-    margin: var(--space-2) 0 0;
+    margin: auto 0 0;
     padding-top: var(--space-2);
     border-top: 1px dashed var(--line);
   }
