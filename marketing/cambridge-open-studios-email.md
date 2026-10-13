@@ -1,6 +1,6 @@
 # Cambridge Open Studios: member perk email (Oct 2026)
 
-Send from info@saora.co.
+Send from info@saora.co. **SENT 13 Oct 2026** (final version below). Follow up once on **20 Oct** if no reply.
 
 **To:** partnerships@camopenstudios.org
 **Cc:** info@camopenstudios.org
@@ -10,17 +10,16 @@ Send from info@saora.co.
 
 Hi,
 
-I run Saora, a small service that builds and looks after portfolio websites for artists. I've been browsing the COS directory, and a lot of your members don't have a website of their own yet, just their COS profile or an Instagram.
+I run Saora, a small service that builds and looks after portfolio websites for artists. It's built around the things that usually get in the way: there's no site builder to learn and no developer to chase, the work looks sharp, loads fast and is easy to find on Google, and artists add new pieces themselves from their phone.
 
-I'd like to offer COS members something:
+I've been browsing the COS directory, and a lot of your members don't have a website of their own yet, just their COS profile or an Instagram. I'd like to offer COS members something:
 
 - Free setup (normally €120), then €200 a year, which covers hosting, updates and me looking after the site.
 - A free preview first, built with their own work, so they can see it before deciding anything.
-- They keep it up to date themselves from their phone: photograph a new piece, give it a title and price, press Publish.
 
 There's no cost or commitment for COS. If it seems useful, you could mention it to members, for example in a newsletter or in the welcome pack when membership reopens on 1 November. It also lines up with July Open Studios: plenty of visitors don't buy on the day but look the artist up afterwards, and a proper site is where that sale can happen.
 
-You can see a live artist's site at adele-mohsenin.com, and the templates at saora.co.
+You can see a live artist's site at adele-mohsenin.com, the templates at saora.co, and try the phone app artists use at saora-studio.netlify.app (it runs on sample work, so nothing you change goes anywhere).
 
 I'm happy to send a short paragraph you could drop straight into a newsletter, or to talk it through.
 
