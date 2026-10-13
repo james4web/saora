@@ -68,26 +68,27 @@ Rules for every message:
 
 Pick the template that matches their situation. Swap the `[brackets]`.
 
+The selling-points line (James, Oct 13 2026) is the same in every template. It names the friction
+Saora removes, in the artist's words: phone publishing, automatic image resizing (= compression,
+said as the job they'd otherwise do), Google (= SEO), and no builder or developer. Four points is the
+limit for a DM; drop one before adding another.
+
 ### Template A: no website at all (just Instagram)
 
 > Hi [name], your [specific piece or series] really caught my eye. I noticed you don't have a
-> website yet, just Instagram. I make portfolio sites for artists that you update from your phone,
-> with no site builder to learn (saora.co). Could I make you a free preview with a few of your own
+> website yet, just Instagram. I make portfolio sites for artists: you add work straight from your phone, photos are resized automatically so the site loads fast, it's set up to be found on Google, and there's no site builder to learn or developer to pay. Could I make you a free preview with a few of your own
 > pieces? No cost, no catch.
 
 ### Template B: Linktree or a link-in-bio page
 
 > Hi [name], I love [specific work]. Your bio points to a Linktree, and work like this deserves a
-> home of its own. I build portfolio sites for artists that you update from your phone. Here's one
-> for a painter: adele-mohsenin.com. Could I make you a free preview with your own pieces? No
-> obligation.
+> home of its own. I make portfolio sites for artists: you add work straight from your phone, photos are resized automatically so the site loads fast, it's set up to be found on Google, and there's no site builder to learn or developer to pay. Here's one for a painter: adele-mohsenin.com. Could I make you a free
+> preview with your own pieces? No obligation.
 
 ### Template C: an old or generic site
 
 > Hi [name], [specific compliment]. I had a look at your website, and I think the work deserves a
-> better frame. I build portfolio sites just for artists, updated from your phone with no site
-> builder needed (saora.co). Could I make you a free preview with your own pieces, to compare? No
-> cost.
+> better frame. I make portfolio sites for artists: you add work straight from your phone, photos are resized automatically so the site loads fast, it's set up to be found on Google, and there's no site builder to learn or developer to pay. Could I make you a free preview with your own pieces, to compare? No cost.
 
 ### Follow-up (once, 3–4 days later, only if no reply)
 
