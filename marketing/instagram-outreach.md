@@ -68,32 +68,31 @@ Rules for every message:
 
 Pick the template that matches their situation. Swap the `[brackets]`.
 
-### Template A — no website at all (just Instagram)
+### Template A: no website at all (just Instagram)
 
-> Hi [name] — your [the coastal oil paintings / charcoal series] stopped me scrolling.
-> I noticed there's no website in your bio yet, just Instagram. I build proper portfolio
-> sites made just for artists (saora.co) — and I'd like to make you a free preview with a
-> few of your actual pieces, no cost and no catch, just so you can see your work in a real
-> site. Want me to put one together?
+> Hi [name], your [specific piece or series] really caught my eye. I noticed you don't have a
+> website yet, just Instagram. I make portfolio sites for artists that you update from your phone,
+> with no site builder to learn (saora.co). Could I make you a free preview with a few of your own
+> pieces? No cost, no catch.
 
-### Template B — Linktree / link-in-bio patchwork
+### Template B: Linktree or a link-in-bio page
 
-> Hi [name] — really taken with [specific work]. I saw your bio points to a Linktree — for
-> work this strong, that's underselling it. I make simple portfolio sites for artists; here's
-> a live one I built for a painter: [Adele's URL]. I'd happily build you a free preview with
-> your own pieces so you can see the difference — no obligation. Interested?
+> Hi [name], I love [specific work]. Your bio points to a Linktree, and work like this deserves a
+> home of its own. I build portfolio sites for artists that you update from your phone. Here's one
+> for a painter: adele-mohsenin.com. Could I make you a free preview with your own pieces? No
+> obligation.
 
-### Template C — old / generic / broken site (Squarespace-ish)
+### Template C: an old or generic site
 
-> Hi [name] — [specific compliment about the work]. I had a look at your site — honestly the
-> work deserves a better frame than the current template gives it. I build portfolio sites made
-> only for artists (saora.co), and I can make you a free preview with your actual pieces so you
-> can compare side by side, no cost. Worth a look?
+> Hi [name], [specific compliment]. I had a look at your website, and I think the work deserves a
+> better frame. I build portfolio sites just for artists, updated from your phone with no site
+> builder needed (saora.co). Could I make you a free preview with your own pieces, to compare? No
+> cost.
 
 ### Follow-up (once, 3–4 days later, only if no reply)
 
-> Hi [name] — just circling back in case this got buried in requests. The free preview offer
-> stands, no pressure either way. Either way, genuinely love the work.
+> Hi [name], just checking this didn't get lost in your requests. The free preview offer stands,
+> no pressure either way.
 
 **One follow-up maximum.** After that, leave it. A second nudge reads as desperate and burns the
 lead for good.
