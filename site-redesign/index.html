@@ -393,7 +393,13 @@
      sits in the wide track and every row's media box stays the same size. */
   .tpl:nth-child(even){ grid-template-columns: 1.35fr 1fr; }
   .tpl:nth-child(even) .tpl-media{ order: -1; }
-  .tpl-info h3{
+  .tpl-group + .tpl-group{ margin-top: clamp(96px, 14vh, 168px); }
+  .tpl-group-head{ padding-top: 22px; border-top: 1px solid var(--line); margin-bottom: clamp(40px, 6vh, 72px);
+    display: grid; grid-template-columns: 1fr 1.35fr; gap: clamp(32px, 5vw, 88px); align-items: baseline; }
+  .tpl-group-title{ font: 600 11px/1.4 var(--disp); letter-spacing: 1.5px; text-transform: uppercase; color: var(--ink); }
+  .tpl-group-sub{ font: 400 clamp(15px, 1.2vw, 17px)/1.7 var(--body); color: var(--muted); max-width: 46ch; }
+  .tpl-switch{ font: 400 14.5px/1.75 var(--body); color: var(--muted); max-width: 52ch; margin: calc(-1 * clamp(28px, 4vh, 52px)) 0 clamp(44px, 6vh, 76px); }
+  .tpl-info h4{
     font: 600 clamp(30px, 3vw, 46px)/1.1 var(--head); letter-spacing: -0.015em;
     margin-bottom: 18px;
   }
@@ -415,6 +421,7 @@
     /* nth-child variants are repeated here because the desktop alternation rules
        carry higher specificity than a bare .tpl, and media queries add none */
     .tpl, .tpl:nth-child(even){ grid-template-columns: 1fr; gap: 22px; }
+    .tpl-group-head{ grid-template-columns: 1fr; gap: 6px; }
     .tpl .tpl-media, .tpl:nth-child(even) .tpl-media{ order: -1; aspect-ratio: 4 / 3; }
   }
 
@@ -878,38 +885,17 @@
     <p class="eyebrow rv">Templates</p>
     <h2 class="sec-title split" data-tkey="tpl_h2">Different looks. <span class="lt">The same effortless experience.</span></h2>
     <p class="sec-sub rv">Click on any of the templates to try different fonts and colour palettes inside the Personalise panel. Find the look that works for you. More combinations are on the way.</p>
+    <p class="tpl-switch rv">Not sure? You can switch template later, and your works and series come with you.</p>
 
-    <div class="tpl-rows">
-      <a class="tpl rv" href="https://saora-editorial.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-info">
-          <h3>Editorial</h3>
-          <p class="tpl-desc">Warm, serif, timeless. A quiet gallery feel for figurative and traditional work.</p>
-          <span class="open">Open</span>
-        </div>
-        <div class="tpl-media"><img src="img/tpl-tall-editorial.webp" alt="Editorial template" loading="lazy" width="900" height="1248"></div>
-      </a>
-
-      <a class="tpl rv" href="https://saora-sidebar.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-info">
-          <h3>Gallery</h3>
-          <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
-          <span class="open">Open</span>
-        </div>
-        <div class="tpl-media"><img src="img/tpl-tall-gallery.webp" alt="Gallery template" loading="lazy" width="900" height="1248"></div>
-      </a>
-
-      <a class="tpl rv" href="https://saora-folio.netlify.app/" target="_blank" rel="noopener">
-        <div class="tpl-info">
-          <h3>Folio</h3>
-          <p class="tpl-desc">Light, quiet, organised in series. Every body of work in the side menu, one click away.</p>
-          <span class="open">Open</span>
-        </div>
-        <div class="tpl-media"><img src="img/tpl-tall-folio.webp" alt="Folio template" loading="lazy" width="900" height="1248"></div>
-      </a>
-
+    <div class="tpl-group" aria-labelledby="tplSeries">
+      <div class="tpl-group-head rv">
+        <h3 class="tpl-group-title" id="tplSeries">Organised in series</h3>
+        <p class="tpl-group-sub">For artists with several bodies of work. Each series gets its own page.</p>
+      </div>
+      <div class="tpl-rows">
       <a class="tpl rv" href="https://saora-collection.netlify.app/" target="_blank" rel="noopener">
         <div class="tpl-info">
-          <h3>Collection</h3>
+          <h4>Collection</h4>
           <p class="tpl-desc">Dark, dramatic, organised in series. Made for a career’s worth of work.</p>
           <span class="open">Open</span>
         </div>
@@ -918,12 +904,48 @@
 
       <a class="tpl rv" href="https://saora-demo-book.netlify.app/" target="_blank" rel="noopener">
         <div class="tpl-info">
-          <h3>Classic</h3>
+          <h4>Classic</h4>
           <p class="tpl-desc">The art-world standard. Gallery captions, exhibitions and a CV, for graduates and emerging artists.</p>
           <span class="open">Open</span>
         </div>
         <div class="tpl-media"><img src="img/tpl-tall-book.webp" alt="Classic template" loading="lazy" width="900" height="1248"></div>
       </a>
+
+      <a class="tpl rv" href="https://saora-folio.netlify.app/" target="_blank" rel="noopener">
+        <div class="tpl-info">
+          <h4>Folio</h4>
+          <p class="tpl-desc">Light, quiet, organised in series. Every body of work in the side menu, one click away.</p>
+          <span class="open">Open</span>
+        </div>
+        <div class="tpl-media"><img src="img/tpl-tall-folio.webp" alt="Folio template" loading="lazy" width="900" height="1248"></div>
+      </a>
+      </div>
+    </div>
+
+    <div class="tpl-group" aria-labelledby="tplOne">
+      <div class="tpl-group-head rv">
+        <h3 class="tpl-group-title" id="tplOne">One page</h3>
+        <p class="tpl-group-sub">Everything on a single scroll. For a focused body of work, or when you’re starting out.</p>
+      </div>
+      <div class="tpl-rows">
+      <a class="tpl rv" href="https://saora-editorial.netlify.app/" target="_blank" rel="noopener">
+        <div class="tpl-info">
+          <h4>Editorial</h4>
+          <p class="tpl-desc">Warm, serif, timeless. A quiet gallery feel for figurative and traditional work.</p>
+          <span class="open">Open</span>
+        </div>
+        <div class="tpl-media"><img src="img/tpl-tall-editorial.webp" alt="Editorial template" loading="lazy" width="900" height="1248"></div>
+      </a>
+
+      <a class="tpl rv" href="https://saora-sidebar.netlify.app/" target="_blank" rel="noopener">
+        <div class="tpl-info">
+          <h4>Gallery</h4>
+          <p class="tpl-desc">Pure white, modern, side navigation. The room disappears, the art stays.</p>
+          <span class="open">Open</span>
+        </div>
+        <div class="tpl-media"><img src="img/tpl-tall-gallery.webp" alt="Gallery template" loading="lazy" width="900" height="1248"></div>
+      </a>
+      </div>
     </div>
 
     <p class="tpl-note rv">Every template runs on the same system with different settings.
@@ -1249,6 +1271,11 @@
     'Light, quiet, organised in series. Every body of work in the side menu, one click away.': 'Luminosa, serena, organizada en series. Cada serie en el menú lateral, a un clic.',
     'Pure white, modern, side navigation. The room disappears, the art stays.': 'Blanco puro, moderna, navegación lateral, la sala desaparece, el arte permanece.',
     'Collection': 'Colección',
+    'Organised in series': 'Por series',
+    'For artists with several bodies of work. Each series gets its own page.': 'Para artistas con varios cuerpos de obra. Cada serie tiene su propia página.',
+    'One page': 'Una sola página',
+    'Everything on a single scroll. For a focused body of work, or when you’re starting out.': 'Todo en una sola página. Para un cuerpo de obra concreto, o si estás empezando.',
+    'Not sure? You can switch template later, and your works and series come with you.': '¿No lo tienes claro? Puedes cambiar de plantilla más adelante y tus obras y series se vienen contigo.',
     'Classic': 'Clásica',
     'The art-world standard. Gallery captions, exhibitions and a CV, for graduates and emerging artists.': 'El estándar del mundo del arte. Cartelas de galería, exposiciones y CV, para recién graduados y artistas emergentes.',
     'Dark, dramatic, organised in series. Made for a career’s worth of work.': 'Oscura, dramática, organizada en series, hecha para toda una carrera de obra.',
