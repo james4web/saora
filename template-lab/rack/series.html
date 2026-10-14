@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Series · Lena Vogt (Rack prototype)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="data.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="./">Lena Vogt</a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="./" aria-current="page">Work</a></li>
+      <li><a href="./#studio">Studio</a></li>
+      <li><a href="./#studio">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+  <button class="menu-btn" aria-label="Open menu"><span></span><span></span></button>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="s-head">
+    <span class="mono" id="s-meta"></span>
+    <h1 class="s-title" id="s-title"></h1>
+    <p class="s-intro" id="s-intro"></p>
+  </section>
+
+  <section class="wall-wrap" aria-label="The series, hung to scale">
+    <div class="wall"><div class="wall-inner" id="wall"></div></div>
+    <div class="wall-note mono"><span id="wall-hint">Hung to scale, on one wall.</span><span id="scale-note"></span></div>
+    <ol class="list" id="list" aria-label="Works in this series"></ol>
+  </section>
+
+  <nav class="pager" aria-label="More series" id="pager"></nav>
+</main>
+
+<footer class="foot" id="contact">
+  <h2>Enquiries and commissions:<br><a href="mailto:studio@example.com">studio@example.com</a></h2>
+  <div class="foot-bar mono">
+    <span>&copy; Lena Vogt 2026</span>
+    <span>Prototype. Paintings by Egon Schiele, public domain</span>
+    <span>Site by Saora</span>
+  </div>
+</footer>
+
+<dialog id="lb" aria-label="Painting">
+  <div class="lb">
+    <img id="lb-img" alt="">
+    <div class="lb-foot">
+      <div><b id="lb-title"></b><span class="mono" id="lb-meta"></span></div>
+      <button class="lb-close" type="button" id="lb-close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  var slug = location.hash.slice(1) || new URLSearchParams(location.search).get('s');
+  var i = Math.max(0, SERIES.findIndex(function (s) { return s.slug === slug; }));
+  var s = SERIES[i];
+  document.title = s.t + ' · Lena Vogt (Rack prototype)';
+  document.getElementById('s-meta').textContent = 'Series ' + String(i + 1).padStart(2, '0') + ' of ' + String(SERIES.length).padStart(2, '0') + ' · ' + seriesMeta(s);
+  document.getElementById('s-title').textContent = s.t;
+  document.getElementById('s-intro').textContent = s.intro;
+
+  // ---------- the wall: every work at its real size relative to the others ----------
+  var wall = document.getElementById('wall');
+  var tallest = Math.max.apply(null, s.works.map(function (k) { return WORKS[k].s[0]; }));
+  s.works.forEach(function (k) {
+    var w = WORKS[k];
+    var fig = document.createElement('figure');
+    fig.className = 'hung';
+    fig.dataset.cm = w.s[0];
+    fig.innerHTML = '<button type="button" aria-label="' + w.t + ', ' + workMeta(k) + '"><img src="' + img(k, '1600') + '" alt="" loading="lazy" decoding="async"></button>';
+    fig.querySelector('button').addEventListener('click', function () { show(k); });
+    fig.querySelector('img').addEventListener('load', function () { hang(); }); // widths are only known once loaded
+    wall.appendChild(fig);
+  });
+  // One scale for the whole wall: as large as fits both half the screen height and the
+  // page width, so the series hangs together. Only very long series scroll sideways.
+  var totalWidthCm = s.works.reduce(function (sum, k) { return sum + WORKS[k].s[1]; }, 0);
+  function hang() {
+    var gap = parseFloat(getComputedStyle(wall).columnGap) || 0;
+    var room = wall.parentElement.clientWidth - gap * (s.works.length - 1);
+    var byHeight = (window.innerHeight * 0.52) / tallest;
+    var byWidth = room / totalWidthCm;
+    var pxPerCm = Math.max(1.2, Math.min(3.4, byHeight, byWidth));
+    [].forEach.call(wall.children, function (fig) { fig.style.setProperty('--h', Math.round(fig.dataset.cm * pxPerCm) + 'px'); });
+    document.getElementById('scale-note').textContent = 'Tallest work: ' + tallest + ' cm';
+    var scrolls = wall.parentElement.scrollWidth > wall.parentElement.clientWidth + 1;
+    document.getElementById('wall-hint').textContent = scrolls
+      ? 'Hung to scale. Swipe to see all ' + s.works.length + ' \u2192'
+      : 'Hung to scale, on one wall.';
+  }
+  hang();
+  addEventListener('resize', hang);
+  // Moving between series only changes the hash, so reload to redraw.
+  addEventListener('hashchange', function () { location.reload(); });
+
+  // ---------- the list: what a buyer needs ----------
+  var list = document.getElementById('list');
+  s.works.forEach(function (k, n) {
+    var w = WORKS[k];
+    var li = document.createElement('li');
+    li.innerHTML =
+      '<button type="button">' +
+        '<span class="mono">' + String(n + 1).padStart(2, '0') + '</span>' +
+        '<b>' + w.t + '</b>' +
+        '<span class="muted hide-sm">' + w.y + '</span>' +
+        '<span class="muted hide-sm">' + w.m + '</span>' +
+        '<span class="muted hide-sm">' + w.s[0] + ' × ' + w.s[1] + ' cm</span>' +
+        '<span class="status ' + w.st + '">' + STATUS[w.st] + '</span>' +
+      '</button>';
+    li.querySelector('button').addEventListener('click', function () { show(k); });
+    list.appendChild(li);
+  });
+
+  // ---------- previous and next series ----------
+  var prev = SERIES[(i - 1 + SERIES.length) % SERIES.length];
+  var next = SERIES[(i + 1) % SERIES.length];
+  document.getElementById('pager').innerHTML =
+    '<a href="series.html#' + prev.slug + '"><span class="mono">&larr; Previous series</span><b>' + prev.t + '</b></a>' +
+    '<a href="series.html#' + next.slug + '"><span class="mono">Next series &rarr;</span><b>' + next.t + '</b></a>';
+
+  // ---------- lightbox: the whole painting, uncropped ----------
+  var lb = document.getElementById('lb');
+  function show(k) {
+    var w = WORKS[k];
+    document.getElementById('lb-img').src = img(k, '1600');
+    document.getElementById('lb-img').alt = w.t + ', ' + w.m;
+    document.getElementById('lb-title').textContent = w.t;
+    document.getElementById('lb-meta').textContent = workMeta(k) + ' · ' + STATUS[w.st];
+    lb.showModal();
+  }
+  document.getElementById('lb-close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb')) lb.close(); });
+</script>
+</body>
+</html>
