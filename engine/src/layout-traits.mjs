@@ -27,7 +27,7 @@ export const LAYOUT_TRAITS = {
   grid: { nav: 'top', series: false, home: 'onepage', grid: 'grid' },
   sidebar: { nav: 'rail', series: false, home: 'onepage', grid: 'editorial' },
   folio: { nav: 'rail', series: true, home: 'feed', grid: 'editorial' },
-  book: { nav: 'top', series: true, home: 'index', grid: 'catalogue' }, // "By the book"
+  book: { nav: 'top', series: true, home: 'index', grid: 'catalogue' }, // shown to artists as "Classic"
 };
 
 export const LAYOUTS = Object.keys(LAYOUT_TRAITS);

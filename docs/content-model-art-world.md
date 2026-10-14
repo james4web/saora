@@ -1,14 +1,14 @@
 # Content model: art-world conventions
 
-Drafted and **built** 14 October 2026 (not deployed). Groundwork for the "By the book" template, and for
+Drafted and **built** 14 October 2026 (not deployed). Groundwork for the Classic template (originally "By the book"), and for
 making every Saora site read as a professional artist's site.
 
 **Status:** phases 1 to 4 are built locally. The Studio has every field; the engine shows them on all
 templates (each one off or empty by default, proved by pixel-identical snapshots of every existing site);
-the `book` layout is the By the book template, demoed by `sites/demo-book.json` (Lena Vogt, invented, public-
+the `book` layout is the Classic template, demoed by `sites/demo-book.json` (Lena Vogt, invented, public-
 domain Schiele paintings) built from a local fixture. Defaults chosen for the open questions below: inches as
 fractions to the nearest eighth; cm with inches in brackets unless a site says otherwise; the artist ticks
-"selected" exhibitions (else the four most recent per type); By the book demo uses "Enquire"; CV as a PDF.
+"selected" exhibitions (else the four most recent per type); Classic demo uses "Enquire"; CV as a PDF.
 Going live needs: deploy Studio, create the demo's real studio and Netlify site, rebuild the demos.
 
 ## The idea in one paragraph
@@ -16,7 +16,7 @@ Going live needs: deploy Studio, create the demo's real studio and Netlify site,
 What makes an artist's site look "by the book" to a gallerist or collector is mostly content, not
 layout: captions in the standard order with inches, an exhibition history with a current show,
 installation views, a CV, texts by others, and who represents the artist. If those live in the
-content model, every template gets them. The By the book template then becomes the plainest way to
+content model, every template gets them. The Classic template then becomes the plainest way to
 show them, not the only place they exist.
 
 Two rules apply to everything below:
@@ -117,7 +117,7 @@ Installation views are not works and must never be counted, priced or put in a s
 
 - **Caption is generated:** "Installation view, *Salt and Distance*, Galería X, Madrid, 2026. Photo:
   Ana Ruiz."
-- **Where it shows:** the By the book hero (falling back to a single work when there are none),
+- **Where it shows:** the Classic hero (falling back to a single work when there are none),
   and on the exhibition's entry.
 - **Studio:** a small "Installation views" section, phone-first, like adding a work but with
   fewer fields.
@@ -157,7 +157,7 @@ Gallery-represented artists often show no prices at all; enquiries go through th
 
 ## Where each convention shows
 
-| Convention | Existing templates | By the book |
+| Convention | Existing templates | Classic |
 | --- | --- | --- |
 | Caption order + inches | Work pages and captions | Everywhere |
 | Born / based line | About | Under the name |
@@ -194,7 +194,7 @@ Gallery-represented artists often show no prices at all; enquiries go through th
 | 1 | Caption standard + structured size + inches; born and based line; representation + courtesy; CV PDF upload; prices setting | 2 to 3 days | Every site looks more professional at once |
 | 2 | Exhibition dates and the "current" line; installation views | 3 to 4 days | Sites that update themselves around shows |
 | 3 | Texts (and moving press over) | 1 to 2 days | Completes the set |
-| 4 | The By the book template itself | Separate decision | Shows all of the above best |
+| 4 | The Classic template itself | Separate decision | Shows all of the above best |
 
 Phase 1 is the obvious first step if this goes ahead. It's small, visible on every client site, and
 doesn't need a new template.
@@ -207,5 +207,5 @@ doesn't need a new template.
    for US artists. Is that right?
 3. **Selected exhibitions:** does the artist tick which ones are "selected", or is it the most
    recent few?
-4. **Prices:** should By the book default to "Enquire", with prices as an opt-in?
+4. **Prices:** should Classic default to "Enquire", with prices as an opt-in?
 5. **Generated CV:** worth it later, or is a PDF always enough?

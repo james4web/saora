@@ -11,7 +11,7 @@ Saora Studio   ─────┘   the artist's works, words, exhibitions, phot
 ```
 
 - **One engine, many artists.** Every artist site is built from `engine/` (Astro). Nothing is copied per client.
-  Layouts are a setting: `collection` (series-first, multi-page), `folio` (side rail + series), `book` ("By the book":
+  Layouts are a setting: `collection` (series-first, multi-page), `folio` (side rail + series), `book` (shown as "Classic":
   art-world conventions, multi-page), and `editorial`, `grid`, `sidebar` (one page).
 - **Art-world conventions are per site, off by default** (`sites/<id>.json`): `"dimensions"` (`as-typed`, `cm`,
   `cm-in`, `in-cm`, `in`) writes sizes the gallery way with inches to the nearest eighth; `"prices": "enquire"` hides
