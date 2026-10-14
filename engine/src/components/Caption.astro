@@ -1,7 +1,7 @@
 ---
 /**
  * A work's caption in the order galleries and museums use:
- *   Title (italic), year
+ *   Title, year (the title a touch heavier, never italic)
  *   Medium
  *   Dimensions (in the site's convention, e.g. "160 × 130 cm (63 × 51 ⅛ in.)")
  *   Edition, for prints and casts
@@ -20,7 +20,7 @@ const title = `${work.title}`;
 
 <p class="cap">
   <span class="cap__title">
-    {link ? <a href={`/work/${work.slug}/`}><em>{title}</em></a> : <em>{title}</em>}{work.year ? `, ${work.year}` : ''}
+    {link ? <a href={`/work/${work.slug}/`}><span class="cap__name">{title}</span></a> : <span class="cap__name">{title}</span>}{work.year ? `, ${work.year}` : ''}
   </span>
   {work.medium && <span class="cap__line">{work.medium}</span>}
   {work.dimensions && <span class="cap__line">{work.dimensions}</span>}
@@ -43,15 +43,15 @@ const title = `${work.title}`;
     color: var(--ink);
   }
 
-  .cap__title em {
-    font-style: italic;
+  .cap__name {
+    font-weight: 500;
   }
 
   .cap__title a {
     text-decoration: none;
   }
 
-  .cap__title a:hover em {
+  .cap__title a:hover .cap__name {
     text-decoration: underline;
     text-underline-offset: 3px;
   }

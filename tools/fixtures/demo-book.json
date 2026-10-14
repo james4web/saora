@@ -1,5 +1,5 @@
 {
- "_about": "Local fixture for the By the book demo (Lena Vogt, invented; paintings by Egon Schiele, public domain). Served by tools/serve-fixture.mjs until a real studio exists.",
+ "_about": "Local fixture for the By the book demo (Lena Vogt, invented; paintings by Egon Schiele, public domain). Served by tools/serve-fixture.mjs until a real studio exists. The installation view is a drawn gallery room (no real show exists), credited as an illustration.",
  "_photos": "template-lab/rack/img",
  "site": "demo-book",
  "publishId": "fixture-1",
@@ -26,7 +26,14 @@
   ],
   "courtesy": true,
   "cv": "/api/photo/demo-book/cv.pdf",
-  "installs": [],
+  "installs": [
+   {
+    "id": "inst-krumau",
+    "img": "/api/photo/demo-book/install-krumau.webp",
+    "exhibition": "Small Towns",
+    "credit": "Illustration for the Saora demo"
+   }
+  ],
   "exhibitions": [
    {
     "year": 2027,

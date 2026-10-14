@@ -44,7 +44,7 @@ const install = INSTALLS.length
     })[0]
   : undefined;
 const heroWork = works.slice().sort((a, b) => (b.year ?? 0) - (a.year ?? 0))[0];
-// The show's title is italic in an installation caption, as in any exhibition credit.
+// The show's title is set apart in an installation caption, like any exhibition credit.
 const installCap = (() => {
   const i = install && install.exhibition ? install.caption.indexOf(install.exhibition) : -1;
   return install && i >= 0
@@ -87,7 +87,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
             <Image src={install.image} alt={install.caption} widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" quality={80} />
           </div>
           <figcaption class="bk-hero__cap">
-            {installCap.title ? <>{installCap.before}<em>{installCap.title}</em>{installCap.after}</> : install.caption}
+            {installCap.title ? <>{installCap.before}<span class="t">{installCap.title}</span>{installCap.after}</> : install.caption}
           </figcaption>
         </figure>
       ) : heroWork ? (
@@ -96,7 +96,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
             <Image transition:name={`work-${heroWork.slug}`} src={heroWork.image} alt={`${heroWork.title}${heroWork.year ? `, ${heroWork.year}` : ''}, ${heroWork.medium}`} widths={[800, 1200, 1600]} sizes="(max-width: 640px) 92vw, 60vw" loading="eager" fetchpriority="high" quality={80} />
           </a>
           <figcaption class="bk-hero__cap">
-            <em>{heroWork.title}</em>{heroWork.year ? `, ${heroWork.year}` : ''}{heroWork.medium && `. ${heroWork.medium}`}{heroWork.dimensions && `, ${heroWork.dimensions}`}.
+            <span class="t">{heroWork.title}</span>{heroWork.year ? `, ${heroWork.year}` : ''}{heroWork.medium && `. ${heroWork.medium}`}{heroWork.dimensions && `, ${heroWork.dimensions}`}.
           </figcaption>
         </figure>
       ) : null
@@ -107,7 +107,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
           {dated.map((e) => (
             <li hidden data-start={e.start} data-end={e.end || e.start}>
               <span class="bk-now__label" data-current={t.current} data-upcoming={t.upcoming} />{' '}
-              {e.link ? <a href={e.link} rel="noopener"><em>{e.title}</em></a> : <em>{e.title}</em>}, {[e.venue, e.city].filter(Boolean).join(', ')}, {datesOf(e)}
+              {e.link ? <a href={e.link} rel="noopener"><span class="t">{e.title}</span></a> : <span class="t">{e.title}</span>}, {[e.venue, e.city].filter(Boolean).join(', ')}, {datesOf(e)}
             </li>
           ))}
         </ul>
@@ -131,7 +131,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
           {series.map((s) => (
             <li class="bk-index__row reveal">
               <a class="bk-index__meta" href={`/series/${s.slug}/`}>
-                <span class="bk-index__title"><em>{s.title}</em>{s.yearsLabel && `, ${s.yearsLabel}`}</span>
+                <span class="bk-index__title"><span class="t">{s.title}</span>{s.yearsLabel && `, ${s.yearsLabel}`}</span>
                 <span class="bk-index__count">{worksCount(s.works.length)}</span>
               </a>
               <div class="bk-index__strip">
@@ -152,7 +152,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
     featured && (
       <section class="bk-sec" aria-labelledby="bk-featured">
         <header class="bk-featured__head">
-          <h2 class="bk-featured__title" id="bk-featured"><em>{featured.title}</em>{featured.yearsLabel && `, ${featured.yearsLabel}`}</h2>
+          <h2 class="bk-featured__title" id="bk-featured"><span class="t">{featured.title}</span>{featured.yearsLabel && `, ${featured.yearsLabel}`}</h2>
           {featured.intro && <p class="bk-featured__intro">{featured.intro}</p>}
         </header>
         <CatalogueGrid works={shown} />
@@ -179,7 +179,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
                   <li>
                     <span class="bk-exh__year">{e.year}</span>
                     <span>
-                      {e.link ? <a href={e.link} rel="noopener"><em>{e.title}</em></a> : <em>{e.title}</em>}, {[e.venue, e.city].filter(Boolean).join(', ')}
+                      {e.link ? <a href={e.link} rel="noopener"><span class="t">{e.title}</span></a> : <span class="t">{e.title}</span>}, {[e.venue, e.city].filter(Boolean).join(', ')}
                     </span>
                   </li>
                 ))}
@@ -200,7 +200,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
           {texts.map((x) => (
             <li>
               <span class="bk-exh__year">{x.year}</span>
-              <span>{x.link ? <a href={x.link} rel="noopener"><em>{x.title}</em></a> : <em>{x.title}</em>}{[x.author, x.publication].filter(Boolean).length > 0 && `, ${[x.author, x.publication].filter(Boolean).join(', ')}`}</span>
+              <span>{x.link ? <a href={x.link} rel="noopener"><span class="t">{x.title}</span></a> : <span class="t">{x.title}</span>}{[x.author, x.publication].filter(Boolean).length > 0 && `, ${[x.author, x.publication].filter(Boolean).join(', ')}`}</span>
             </li>
           ))}
         </ul>
@@ -237,7 +237,12 @@ const shown = featured ? featured.works.slice(0, 6) : [];
 
 <style>
   .bk {
-    padding-top: calc(var(--space-8) + var(--space-3));
+    padding-top: calc(var(--space-7) + var(--space-2)); /* clears the fixed header with a calm gap */
+  }
+
+  /* Titles of works, series, shows and texts: plain, a touch heavier than the line they sit in. */
+  .t {
+    font-weight: 500;
   }
 
   /* Every section keeps the page margin; the contact form brings its own. */
@@ -289,7 +294,8 @@ const shown = featured ? featured.works.slice(0, 6) : [];
     padding: 0;
   }
 
-  .bk-now__label {
+  .bk-now__label,
+  .bk-hero__cap .t {
     color: var(--ink);
   }
 
@@ -363,7 +369,7 @@ const shown = featured ? featured.works.slice(0, 6) : [];
     text-decoration: none;
   }
 
-  .bk-index__meta:hover .bk-index__title em {
+  .bk-index__meta:hover .bk-index__title .t {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -474,8 +480,8 @@ const shown = featured ? featured.works.slice(0, 6) : [];
     text-decoration: none;
   }
 
-  .bk-exh a:hover em,
-  .bk-texts a:hover em {
+  .bk-exh a:hover .t,
+  .bk-texts a:hover .t {
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -511,6 +517,14 @@ const shown = featured ? featured.works.slice(0, 6) : [];
 
     .bk-index__strip :global(img) {
       height: 64px;
+    }
+  }
+
+  /* On phones a wide room makes the work tiny: show a square of the wall, centred on what hangs there. */
+  @media (max-width: 640px) {
+    .bk-hero__media--install :global(img) {
+      aspect-ratio: 1 / 1;
+      object-position: 50% 38%;
     }
   }
 </style>
