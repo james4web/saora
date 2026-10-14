@@ -1,11 +1,10 @@
 {
-  "_about": "Demo of the By the book layout (art-world conventions). Invented artist Lena Vogt, public-domain Schiele paintings. Local only for now: content comes from tools/fixtures via tools/serve-fixture.mjs (studioUrl). Not on Netlify yet.",
+  "_about": "Public demo of the By the book layout (art-world conventions). Invented artist Lena Vogt, public-domain Schiele paintings; hero = AI-generated empty gallery wall with the real painting composited in, credited as an illustration. Seeded from tools/fixtures/demo-book.json with tools/seed-fixture.mjs.",
   "studio": "demo-book",
-  "studioUrl": "http://localhost:8899",
-  "url": "https://saora-book.netlify.app",
+  "url": "https://saora-demo-book.netlify.app",
   "layout": "book",
   "language": "en",
-  "robots": "noindex",
+  "robots": "index",
   "demoPanel": true,
   "defaultPairing": "white-cube",
   "defaultPalette": "porcelain",
@@ -20,5 +19,6 @@
     "show": true,
     "label": "Made with Saora",
     "url": "https://saora.co"
-  }
+  },
+  "netlify": "d856fd55-0158-43c3-90d6-75c41081bee3"
 }
