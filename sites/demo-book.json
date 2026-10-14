@@ -1,0 +1,24 @@
+{
+  "_about": "Demo of the By the book layout (art-world conventions). Invented artist Lena Vogt, public-domain Schiele paintings. Local only for now: content comes from tools/fixtures via tools/serve-fixture.mjs (studioUrl). Not on Netlify yet.",
+  "studio": "demo-book",
+  "studioUrl": "http://localhost:8899",
+  "url": "https://saora-book.netlify.app",
+  "layout": "book",
+  "language": "en",
+  "robots": "noindex",
+  "demoPanel": true,
+  "defaultPairing": "white-cube",
+  "defaultPalette": "porcelain",
+  "dimensions": "cm-in",
+  "prices": "enquire",
+  "artist": {
+    "name": "Lena Vogt",
+    "tagline": "Painter",
+    "location": "Vienna"
+  },
+  "credit": {
+    "show": true,
+    "label": "Made with Saora",
+    "url": "https://saora.co"
+  }
+}

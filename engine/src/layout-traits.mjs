@@ -11,10 +11,13 @@
  *           'onepage'  everything on one scroll
  *           'feed'     every work in hang order, contact below; each series page is the same
  *                      feed filtered to that series (the rail lists the series)
+ *           'index'    art-world conventions: installation view (or newest work), works index by
+ *                      series, the first series as a captioned catalogue, selected exhibitions, texts
  *   grid    'editorial'  varied rows (duos, solos, full-bleed wides)
  *           'grid'       uniform grid
+ *           'catalogue'  three across at true proportions, each with a full gallery caption
  *
- * @typedef {{ nav: 'top' | 'rail', series: boolean, home: 'tiles' | 'onepage' | 'feed', grid: 'editorial' | 'grid' }} LayoutTraits
+ * @typedef {{ nav: 'top' | 'rail', series: boolean, home: 'tiles' | 'onepage' | 'feed' | 'index', grid: 'editorial' | 'grid' | 'catalogue' }} LayoutTraits
  */
 
 /** @type {Record<string, LayoutTraits>} */
@@ -24,6 +27,7 @@ export const LAYOUT_TRAITS = {
   grid: { nav: 'top', series: false, home: 'onepage', grid: 'grid' },
   sidebar: { nav: 'rail', series: false, home: 'onepage', grid: 'editorial' },
   folio: { nav: 'rail', series: true, home: 'feed', grid: 'editorial' },
+  book: { nav: 'top', series: true, home: 'index', grid: 'catalogue' }, // "By the book"
 };
 
 export const LAYOUTS = Object.keys(LAYOUT_TRAITS);

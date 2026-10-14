@@ -1,0 +1,425 @@
+{
+ "_about": "Local fixture for the By the book demo (Lena Vogt, invented; paintings by Egon Schiele, public domain). Served by tools/serve-fixture.mjs until a real studio exists.",
+ "_photos": "template-lab/rack/img",
+ "site": "demo-book",
+ "publishId": "fixture-1",
+ "publishedAt": "2026-10-14T12:00:00Z",
+ "appearance": {
+  "pair": "white-cube",
+  "pal": "porcelain"
+ },
+ "custom": null,
+ "about": {
+  "statement": "I paint the same few towns over and over, until the houses stop being houses and become weather.",
+  "bio": "Lena Vogt paints towns, trees and rivers along the Danube and in southern Bohemia, returning to the same places across seasons and years.\n\nHer work is organised in series, each made over two or three summers and finished in the studio in Vienna. She studied painting in Linz and Vienna.\n\nShe is represented by Galerie Halde, Vienna.",
+  "availability": "Commissions open for 2027",
+  "email": "studio@example.com",
+  "instagram": "",
+  "born": "1984, Linz",
+  "based": "Vienna",
+  "representation": [
+   {
+    "gallery": "Galerie Halde",
+    "city": "Vienna",
+    "link": ""
+   }
+  ],
+  "courtesy": true,
+  "cv": "/api/photo/demo-book/cv.pdf",
+  "installs": [],
+  "exhibitions": [
+   {
+    "year": 2027,
+    "title": "The Danube Painters",
+    "venue": "Kunstverein Wachau",
+    "city": "Krems",
+    "type": "group",
+    "start": "2027-03-05",
+    "end": "2027-05-30",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2026,
+    "title": "Small Towns",
+    "venue": "Galerie Halde",
+    "city": "Vienna",
+    "type": "solo",
+    "start": "2026-09-24",
+    "end": "2026-11-14",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2025,
+    "title": "New Austrian Painting",
+    "venue": "Kunsthalle am Fluss",
+    "city": "Steyr",
+    "type": "group",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2024,
+    "title": "Trees",
+    "venue": "Galerie Halde",
+    "city": "Vienna",
+    "type": "solo",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2024,
+    "title": "Kunstmesse Nord",
+    "venue": "Galerie Halde, booth B12",
+    "city": "Hamburg",
+    "type": "fair",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2023,
+    "title": "Water Works",
+    "venue": "Haus der Malerei",
+    "city": "Graz",
+    "type": "group",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": true
+   },
+   {
+    "year": 2022,
+    "title": "Recent Acquisitions",
+    "venue": "Sammlung Ried",
+    "city": "Innsbruck",
+    "type": "group",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": false
+   },
+   {
+    "year": 2021,
+    "title": "Dead Cities",
+    "venue": "Projektraum 7",
+    "city": "Linz",
+    "type": "solo",
+    "start": "",
+    "end": "",
+    "link": "",
+    "selected": true
+   }
+  ],
+  "texts": [
+   {
+    "title": "Houses that become weather",
+    "author": "Mira Lenz",
+    "publication": "Kunstforum Quarterly",
+    "year": 2026,
+    "link": ""
+   },
+   {
+    "title": "Trees, watched for a year",
+    "author": "Anna Kogler",
+    "publication": "Exhibition catalogue, Galerie Halde",
+    "year": 2024,
+    "link": ""
+   },
+   {
+    "title": "Painting the same street twice",
+    "author": "Jonas Wirth",
+    "publication": "Atelier Notes",
+    "year": 2023,
+    "link": ""
+   }
+  ]
+ },
+ "series": [
+  {
+   "title": "Small Towns",
+   "intro": "Roofs, laundry and river walls, painted from the same few streets in all seasons.",
+   "cover": ""
+  },
+  {
+   "title": "Trees",
+   "intro": "Single trees on bare ground, watched through a year. The thinner the tree, the longer it takes.",
+   "cover": ""
+  },
+  {
+   "title": "Water",
+   "intro": "Mills, bridges and harbours: anywhere the river is made to work.",
+   "cover": ""
+  },
+  {
+   "title": "Dead Cities",
+   "intro": "The old town at night, with every window shut. Small panels, painted from memory.",
+   "cover": ""
+  },
+  {
+   "title": "Sunflowers",
+   "intro": "Two summers of the same garden, painted standing up.",
+   "cover": ""
+  }
+ ],
+ "works": [
+  {
+   "id": "krumau",
+   "title": "Krumau Landscape",
+   "img": "/api/photo/demo-book/krumau-1600.webp",
+   "year": 2025,
+   "medium": "Oil on canvas",
+   "size": "110 × 140 cm",
+   "edition": "",
+   "price": 6800,
+   "series": "Small Towns",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "suburb",
+   "title": "Suburb",
+   "img": "/api/photo/demo-book/suburb-1600.webp",
+   "year": 2023,
+   "medium": "Oil on canvas",
+   "size": "100 × 120 cm",
+   "edition": "",
+   "price": 0,
+   "series": "Small Towns",
+   "desc": "",
+   "sold": true,
+   "nfs": false
+  },
+  {
+   "id": "laundry",
+   "title": "Houses with Laundry",
+   "img": "/api/photo/demo-book/laundry-1600.webp",
+   "year": 2023,
+   "medium": "Oil on canvas",
+   "size": "100 × 120 cm",
+   "edition": "",
+   "price": 5400,
+   "series": "Small Towns",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "small-city",
+   "title": "The Small City III",
+   "img": "/api/photo/demo-book/small-city-1600.webp",
+   "year": 2022,
+   "medium": "Oil on canvas",
+   "size": "101 × 90 cm",
+   "edition": "",
+   "price": 0,
+   "series": "Small Towns",
+   "desc": "",
+   "sold": true,
+   "nfs": false
+  },
+  {
+   "id": "window-wall",
+   "title": "Window Wall",
+   "img": "/api/photo/demo-book/window-wall-1600.webp",
+   "year": 2021,
+   "medium": "Oil on canvas",
+   "size": "110 × 141 cm",
+   "edition": "",
+   "price": 6800,
+   "series": "Small Towns",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "four-trees",
+   "title": "Four Trees",
+   "img": "/api/photo/demo-book/four-trees-1600.webp",
+   "year": 2024,
+   "medium": "Oil on canvas",
+   "size": "110 × 141 cm",
+   "edition": "",
+   "price": 7200,
+   "series": "Trees",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "autumn-trees",
+   "title": "Autumn Trees I",
+   "img": "/api/photo/demo-book/autumn-trees-1600.webp",
+   "year": 2025,
+   "medium": "Oil on canvas",
+   "size": "80 × 80 cm",
+   "edition": "",
+   "price": 3900,
+   "series": "Trees",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "winter-trees",
+   "title": "Winter Trees",
+   "img": "/api/photo/demo-book/winter-trees-1600.webp",
+   "year": 2024,
+   "medium": "Oil on canvas",
+   "size": "80 × 80 cm",
+   "edition": "",
+   "price": 0,
+   "series": "Trees",
+   "desc": "",
+   "sold": true,
+   "nfs": false
+  },
+  {
+   "id": "river-trees",
+   "title": "River with Two Trees",
+   "img": "/api/photo/demo-book/river-trees-1600.webp",
+   "year": 2023,
+   "medium": "Oil on canvas",
+   "size": "90 × 90 cm",
+   "edition": "",
+   "price": 4300,
+   "series": "Trees",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "autumn-sun",
+   "title": "Autumn Sun",
+   "img": "/api/photo/demo-book/autumn-sun-1600.webp",
+   "year": 2022,
+   "medium": "Oil on canvas",
+   "size": "80 × 80 cm",
+   "edition": "",
+   "price": 3900,
+   "series": "Trees",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "chestnut",
+   "title": "Chestnut Tree at the Lake",
+   "img": "/api/photo/demo-book/chestnut-1600.webp",
+   "year": 2020,
+   "medium": "Gouache on paper",
+   "size": "40 × 26 cm",
+   "edition": "",
+   "price": 1200,
+   "series": "Trees",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "mill",
+   "title": "The Mill",
+   "img": "/api/photo/demo-book/mill-1600.webp",
+   "year": 2024,
+   "medium": "Oil on canvas",
+   "size": "110 × 140 cm",
+   "edition": "",
+   "price": 6800,
+   "series": "Water",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "bridge",
+   "title": "The Bridge",
+   "img": "/api/photo/demo-book/bridge-1600.webp",
+   "year": 2024,
+   "medium": "Oil on canvas",
+   "size": "90 × 90 cm",
+   "edition": "",
+   "price": 4300,
+   "series": "Water",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "trieste",
+   "title": "Boats at Trieste",
+   "img": "/api/photo/demo-book/trieste-1600.webp",
+   "year": 2019,
+   "medium": "Oil on board",
+   "size": "25 × 18 cm",
+   "edition": "",
+   "price": 0,
+   "series": "Water",
+   "desc": "",
+   "sold": true,
+   "nfs": false
+  },
+  {
+   "id": "dead-city",
+   "title": "Dead City",
+   "img": "/api/photo/demo-book/dead-city-1600.webp",
+   "year": 2022,
+   "medium": "Oil on panel",
+   "size": "80 × 80 cm",
+   "edition": "",
+   "price": 3600,
+   "series": "Dead Cities",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "dead-city-iv",
+   "title": "Dead City IV",
+   "img": "/api/photo/demo-book/dead-city-iv-1600.webp",
+   "year": 2021,
+   "medium": "Oil on panel",
+   "size": "73 × 59 cm",
+   "edition": "",
+   "price": 0,
+   "series": "Dead Cities",
+   "desc": "",
+   "sold": true,
+   "nfs": false
+  },
+  {
+   "id": "sunflowers",
+   "title": "Sunflowers",
+   "img": "/api/photo/demo-book/sunflowers-1600.webp",
+   "year": 2021,
+   "medium": "Oil on canvas",
+   "size": "90 × 80 cm",
+   "edition": "",
+   "price": 4100,
+   "series": "Sunflowers",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  },
+  {
+   "id": "sunflowers-ii",
+   "title": "Sunflowers II",
+   "img": "/api/photo/demo-book/sunflowers-ii-1600.webp",
+   "year": 2020,
+   "medium": "Oil on canvas",
+   "size": "150 × 30 cm",
+   "edition": "",
+   "price": 3800,
+   "series": "Sunflowers",
+   "desc": "",
+   "sold": false,
+   "nfs": false
+  }
+ ]
+}

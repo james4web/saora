@@ -11,6 +11,7 @@ import Shell from '../../components/Shell.astro';
 import Footer from '../../components/Footer.astro';
 import WorkCard from '../../components/WorkCard.astro';
 import WorkGrid from '../../components/WorkGrid.astro';
+import CatalogueGrid from '../../components/CatalogueGrid.astro';
 import config from '../../data/site.config.json';
 import { layout } from '../../layout';
 import { getArtworks, type Artwork } from '../../data/artworks';
@@ -35,6 +36,8 @@ interface Props {
 
 const { series, prevS, nextS } = Astro.props;
 const feed = layout.home === 'feed';
+const catalogue = layout.grid === 'catalogue';
+const courtesy = ((config as Record<string, unknown>).courtesy as string) || '';
 const metaLine = [series.yearsLabel, worksCount(series.works.length)].filter(Boolean).join(' · ');
 
 const collectionSchema = {
@@ -109,6 +112,28 @@ function sizeFor(kind: RowKind, index: number): string {
         {series.intro && <p class="series-feed__intro reveal">{series.intro}</p>}
       </header>
       <WorkGrid works={series.works} showHead={false} />
+    </main>
+    ) : catalogue ? (
+    <main id="main" tabindex="-1" class="series series--catalogue">
+      <header class="series__head series__head--catalogue">
+        <h1 class="series__title series__title--catalogue reveal">{series.title}</h1>
+        <div class="reveal">
+          <p class="series__meta">{metaLine}</p>
+          {series.intro && <p class="series__intro">{series.intro}</p>}
+        </div>
+      </header>
+      <CatalogueGrid works={series.works} eager={3} />
+      {courtesy && <p class="series__courtesy">{courtesy}</p>}
+      <nav class="series__pn" aria-label={t.moreWork}>
+        <a href={`/series/${prevS.slug}/`} rel="prev">
+          <span class="series__pn-label">← {t.previousSeries}</span>
+          <span class="series__pn-title">{prevS.title}</span>
+        </a>
+        <a href={`/series/${nextS.slug}/`} rel="next" class="series__pn-next">
+          <span class="series__pn-label">{t.nextSeries} →</span>
+          <span class="series__pn-title">{nextS.title}</span>
+        </a>
+      </nav>
     </main>
     ) : (
     <main id="main" tabindex="-1" class="series">
@@ -284,6 +309,49 @@ function sizeFor(kind: RowKind, index: number): string {
     .work-row--duo-b > :global(*:first-child) {
       width: 72%;
       margin-top: 0;
+    }
+  }
+
+  /* ---- catalogue layout (By the book) ---- */
+  .series__head--catalogue {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+    align-items: end;
+    padding-bottom: var(--space-5);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .series__head--catalogue > :first-child {
+    grid-column: 1 / 7;
+  }
+
+  .series__head--catalogue > :last-child {
+    grid-column: 7 / 13;
+  }
+
+  .series__title--catalogue {
+    font-size: var(--text-4);
+    max-width: none;
+    margin-bottom: 0;
+  }
+
+  .series__courtesy {
+    margin-top: var(--space-6);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 860px) {
+    .series__head--catalogue {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .series__head--catalogue > :first-child,
+    .series__head--catalogue > :last-child {
+      grid-column: 1 / -1;
     }
   }
 

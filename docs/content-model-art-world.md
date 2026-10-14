@@ -1,7 +1,15 @@
 # Content model: art-world conventions
 
-Draft, 14 October 2026. Groundwork for the "By the book" template direction, and for making every
-Saora site read as a professional artist's site. Nothing here is built yet.
+Drafted and **built** 14 October 2026 (not deployed). Groundwork for the "By the book" template, and for
+making every Saora site read as a professional artist's site.
+
+**Status:** phases 1 to 4 are built locally. The Studio has every field; the engine shows them on all
+templates (each one off or empty by default, proved by pixel-identical snapshots of every existing site);
+the `book` layout is the By the book template, demoed by `sites/demo-book.json` (Lena Vogt, invented, public-
+domain Schiele paintings) built from a local fixture. Defaults chosen for the open questions below: inches as
+fractions to the nearest eighth; cm with inches in brackets unless a site says otherwise; the artist ticks
+"selected" exhibitions (else the four most recent per type); By the book demo uses "Enquire"; CV as a PDF.
+Going live needs: deploy Studio, create the demo's real studio and Netlify site, rebuild the demos.
 
 ## The idea in one paragraph
 

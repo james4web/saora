@@ -5,12 +5,14 @@
  *   tiles     statement + series tiles, multi-page (series, about)
  *   onepage   hero (top nav only), work, about, exhibitions, contact
  *   feed      every work in hang order, then contact (series and about are their own pages)
+ *   index     By the book: installation view, works index, catalogue, exhibitions, texts
  */
 import Base from '../layouts/Base.astro';
 import Shell from '../components/Shell.astro';
 import CollectionHome from '../components/CollectionHome.astro';
 import OnePageHome from '../components/OnePageHome.astro';
 import FeedHome from '../components/FeedHome.astro';
+import BookHome from '../components/BookHome.astro';
 import Footer from '../components/Footer.astro';
 import config from '../data/site.config.json';
 import { layout } from '../layout';
@@ -31,7 +33,7 @@ const personSchema = {
 
 <Base image={works[0]?.image} schema={[personSchema]}>
   <Shell>
-    {layout.home === 'tiles' ? <CollectionHome /> : layout.home === 'feed' ? <FeedHome /> : <OnePageHome />}
+    {layout.home === 'tiles' ? <CollectionHome /> : layout.home === 'feed' ? <FeedHome /> : layout.home === 'index' ? <BookHome /> : <OnePageHome />}
     <Footer />
   </Shell>
 </Base>

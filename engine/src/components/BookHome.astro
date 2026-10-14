@@ -1,0 +1,516 @@
+---
+/**
+ * Home for the 'book' layout ("By the book"): an artist's site the way the art world expects one.
+ *
+ *   1. An installation view of a real show with its standard caption. Without one, the newest
+ *      work stands in, full size with its caption. A show that's on now (or about to open) is
+ *      named beside it, worked out in the visitor's browser from the show's dates.
+ *   2. Who the artist is: name, one line on where they're from and where they work, statement.
+ *   3. Works: every series as a row, with a strip of its works at their own proportions.
+ *   4. The first series as a catalogue: each work with a full caption.
+ *   5. Selected exhibitions (solo, group, fairs), the CV, and texts.
+ *   6. Contact.
+ * Every section leaves itself out when there's nothing to put in it.
+ */
+import { Image } from 'astro:assets';
+import CatalogueGrid from './CatalogueGrid.astro';
+import ContactForm from './ContactForm.astro';
+import config from '../data/site.config.json';
+import { getArtworks } from '../data/artworks';
+import { seriesWithWorks } from '../data/series';
+import { INSTALLS } from '../data/installs';
+import { t, worksCount } from '../i18n';
+
+const { artist } = config;
+const cfg = config as Record<string, unknown>;
+const lang = cfg.language === 'es' ? 'es' : 'en';
+const works = await getArtworks();
+const series = seriesWithWorks(works);
+
+type Exhibition = { year: number; title: string; venue: string; city: string; type: 'solo' | 'group' | 'fair'; start: string; end: string; link: string; selected: boolean };
+type Text = { title: string; author: string; publication: string; year: number | null; link: string };
+const exhibitions = (cfg.exhibitions ?? []) as Exhibition[];
+const texts = (cfg.texts ?? []) as Text[];
+const identity = (cfg.identity as string) || '';
+const courtesy = (cfg.courtesy as string) || '';
+const cv = (cfg.cv as string) || '';
+
+// Hero: the installation view of the most recent show that has one, else any, else the newest work.
+const byShow = (title: string) => exhibitions.findIndex((e) => e.title === title);
+const install = INSTALLS.length
+  ? INSTALLS.slice().sort((a, b) => {
+      const ia = byShow(a.exhibition), ib = byShow(b.exhibition);
+      return (ia < 0 ? 1e9 : ia) - (ib < 0 ? 1e9 : ib);
+    })[0]
+  : undefined;
+const heroWork = works.slice().sort((a, b) => (b.year ?? 0) - (a.year ?? 0))[0];
+// The show's title is italic in an installation caption, as in any exhibition credit.
+const installCap = (() => {
+  const i = install && install.exhibition ? install.caption.indexOf(install.exhibition) : -1;
+  return install && i >= 0
+    ? { before: install.caption.slice(0, i), title: install.exhibition, after: install.caption.slice(i + install.exhibition.length) }
+    : { before: '', title: '', after: '' };
+})();
+
+// Dated shows, for the "Current" / "Upcoming" line next to the hero.
+const day = (iso: string, withYear: boolean) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', {
+    day: 'numeric', month: 'long', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC',
+  });
+const datesOf = (e: Exhibition) =>
+  e.end ? `${day(e.start, e.start.slice(0, 4) !== e.end.slice(0, 4))} ${lang === 'es' ? 'al' : 'to'} ${day(e.end, true)}` : day(e.start, true);
+const dated = exhibitions.filter((e) => e.start);
+
+// Selected exhibitions by type: the ones the artist ticked, else the four most recent.
+const pick = (type: Exhibition['type']) => {
+  const all = exhibitions.filter((e) => (e.type || 'group') === type);
+  const chosen = all.filter((e) => e.selected);
+  return (chosen.length ? chosen : all).slice(0, chosen.length ? 12 : 4);
+};
+const columns = [
+  { label: t.soloShows, list: pick('solo') },
+  { label: t.groupShows, list: pick('group') },
+  { label: t.fairs, list: pick('fair') },
+].filter((c) => c.list.length);
+const anySelected = exhibitions.some((e) => e.selected);
+
+const featured = series[0];
+const shown = featured ? featured.works.slice(0, 6) : [];
+---
+
+<main id="main" tabindex="-1" class="bk">
+  <section class="bk-hero" aria-label={install ? t.installationView : t.worksHeading}>
+    {
+      install ? (
+        <figure class="bk-hero__fig">
+          <div class="bk-hero__media bk-hero__media--install">
+            <Image src={install.image} alt={install.caption} widths={[800, 1200, 1600, 2000]} sizes="100vw" loading="eager" fetchpriority="high" quality={80} />
+          </div>
+          <figcaption class="bk-hero__cap">
+            {installCap.title ? <>{installCap.before}<em>{installCap.title}</em>{installCap.after}</> : install.caption}
+          </figcaption>
+        </figure>
+      ) : heroWork ? (
+        <figure class="bk-hero__fig">
+          <a class="bk-hero__media bk-hero__media--work" href={`/work/${heroWork.slug}/`} aria-label={heroWork.title}>
+            <Image transition:name={`work-${heroWork.slug}`} src={heroWork.image} alt={`${heroWork.title}${heroWork.year ? `, ${heroWork.year}` : ''}, ${heroWork.medium}`} widths={[800, 1200, 1600]} sizes="(max-width: 640px) 92vw, 60vw" loading="eager" fetchpriority="high" quality={80} />
+          </a>
+          <figcaption class="bk-hero__cap">
+            <em>{heroWork.title}</em>{heroWork.year ? `, ${heroWork.year}` : ''}{heroWork.medium && `. ${heroWork.medium}`}{heroWork.dimensions && `, ${heroWork.dimensions}`}.
+          </figcaption>
+        </figure>
+      ) : null
+    }
+    {
+      dated.length > 0 && (
+        <ul class="bk-now" aria-live="off">
+          {dated.map((e) => (
+            <li hidden data-start={e.start} data-end={e.end || e.start}>
+              <span class="bk-now__label" data-current={t.current} data-upcoming={t.upcoming} />{' '}
+              {e.link ? <a href={e.link} rel="noopener"><em>{e.title}</em></a> : <em>{e.title}</em>}, {[e.venue, e.city].filter(Boolean).join(', ')}, {datesOf(e)}
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  <section class="bk-intro">
+    <h1 class="bk-intro__name reveal">{artist.name}</h1>
+    <div class="bk-intro__text reveal">
+      {identity && <p class="bk-intro__identity">{identity}</p>}
+      {artist.statement && <p class="bk-intro__statement">{artist.statement}</p>}
+    </div>
+  </section>
+
+  {
+    series.length > 0 && (
+      <section class="bk-sec" id="works" aria-labelledby="bk-works">
+        <h2 class="bk-sec__head" id="bk-works">{t.worksHeading}</h2>
+        <ul class="bk-index">
+          {series.map((s) => (
+            <li class="bk-index__row reveal">
+              <a class="bk-index__meta" href={`/series/${s.slug}/`}>
+                <span class="bk-index__title"><em>{s.title}</em>{s.yearsLabel && `, ${s.yearsLabel}`}</span>
+                <span class="bk-index__count">{worksCount(s.works.length)}</span>
+              </a>
+              <div class="bk-index__strip">
+                {s.works.slice(0, 7).map((w) => (
+                  <a href={`/work/${w.slug}/`} aria-label={w.title}>
+                    <Image src={w.image} alt="" widths={[160, 320]} sizes="160px" loading="lazy" quality={70} />
+                  </a>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    featured && (
+      <section class="bk-sec" aria-labelledby="bk-featured">
+        <header class="bk-featured__head">
+          <h2 class="bk-featured__title" id="bk-featured"><em>{featured.title}</em>{featured.yearsLabel && `, ${featured.yearsLabel}`}</h2>
+          {featured.intro && <p class="bk-featured__intro">{featured.intro}</p>}
+        </header>
+        <CatalogueGrid works={shown} />
+        <p class="bk-featured__foot">
+          {courtesy && <span>{courtesy}</span>}
+          {featured.works.length > shown.length && (
+            <a href={`/series/${featured.slug}/`}>{t.viewSeries} ({worksCount(featured.works.length)}) →</a>
+          )}
+        </p>
+      </section>
+    )
+  }
+
+  {
+    (columns.length > 0 || cv) && (
+      <section class="bk-sec" id="exhibitions" aria-labelledby="bk-exh">
+        <h2 class="bk-sec__head" id="bk-exh">{t.exhibitions}</h2>
+        <div class="bk-exh">
+          {columns.map((c) => (
+            <div class="bk-exh__col">
+              <h3 class="bk-exh__label">{c.label}{anySelected && ` ${t.selectedSuffix}`}</h3>
+              <ul>
+                {c.list.map((e) => (
+                  <li>
+                    <span class="bk-exh__year">{e.year}</span>
+                    <span>
+                      {e.link ? <a href={e.link} rel="noopener"><em>{e.title}</em></a> : <em>{e.title}</em>}, {[e.venue, e.city].filter(Boolean).join(', ')}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {cv && <p class="bk-exh__cv"><a href={cv}>{t.fullCv}</a></p>}
+      </section>
+    )
+  }
+
+  {
+    texts.length > 0 && (
+      <section class="bk-sec" aria-labelledby="bk-texts">
+        <h2 class="bk-sec__head" id="bk-texts">{t.texts}</h2>
+        <ul class="bk-texts">
+          {texts.map((x) => (
+            <li>
+              <span class="bk-exh__year">{x.year}</span>
+              <span>{x.link ? <a href={x.link} rel="noopener"><em>{x.title}</em></a> : <em>{x.title}</em>}{[x.author, x.publication].filter(Boolean).length > 0 && `, ${[x.author, x.publication].filter(Boolean).join(', ')}`}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <ContactForm />
+</main>
+
+{
+  dated.length > 0 && (
+    <script is:inline>
+      (function () {
+        var today = new Date().toISOString().slice(0, 10), shown = false;
+        // A show on now wins; otherwise the next one to open.
+        ['current', 'upcoming'].forEach(function (kind) {
+          if (shown) return;
+          var rows = Array.prototype.slice.call(document.querySelectorAll('.bk-now li'));
+          if (kind === 'upcoming') rows.sort(function (a, b) { return a.dataset.start < b.dataset.start ? -1 : 1; });
+          rows.some(function (li) {
+            var s = li.dataset.start, e = li.dataset.end, hit = kind === 'current' ? today >= s && today <= e : today < s;
+            if (!hit) return false;
+            var label = li.querySelector('.bk-now__label');
+            label.textContent = label.dataset[kind] + ':';
+            li.hidden = false; shown = true;
+            return true;
+          });
+        });
+      })();
+    </script>
+  )
+}
+
+<style>
+  .bk {
+    padding-top: calc(var(--space-8) + var(--space-3));
+  }
+
+  /* Every section keeps the page margin; the contact form brings its own. */
+  .bk > section:not(.contact) {
+    padding-inline: var(--gutter);
+  }
+
+  /* ---- hero ---- */
+  .bk-hero__media {
+    display: block;
+  }
+
+  .bk-hero__media--install :global(img) {
+    width: 100%;
+    height: auto;
+    max-height: 78svh;
+    object-fit: cover;
+  }
+
+  .bk-hero__media--work {
+    display: flex;
+    justify-content: center;
+    background: var(--paper-raised);
+    padding: clamp(var(--space-5), 6vw, var(--space-8));
+  }
+
+  .bk-hero__media--work :global(img) {
+    width: auto;
+    max-width: 100%;
+    max-height: 68svh;
+    height: auto;
+    box-shadow: 0 18px 30px -22px rgba(0, 0, 0, 0.45);
+  }
+
+  .bk-hero__cap,
+  .bk-now {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .bk-hero__cap {
+    margin-top: var(--space-2);
+    max-width: 70ch;
+  }
+
+  .bk-now {
+    list-style: none;
+    margin: var(--space-1) 0 0;
+    padding: 0;
+  }
+
+  .bk-now__label {
+    color: var(--ink);
+  }
+
+  .bk-now a {
+    color: var(--ink);
+  }
+
+  /* ---- intro ---- */
+  .bk-intro {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding: var(--space-7) 0 0;
+  }
+
+  .bk-intro__name {
+    grid-column: 1 / 6;
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--text-3);
+    line-height: 1.1;
+  }
+
+  .bk-intro__text {
+    grid-column: 6 / 13;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 58ch;
+  }
+
+  .bk-intro__identity {
+    color: var(--ink-muted);
+  }
+
+  /* ---- sections ---- */
+  .bk-sec {
+    padding-top: var(--space-section);
+  }
+
+  .bk-sec__head {
+    font-size: var(--text--1);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  /* ---- works index ---- */
+  .bk-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bk-index__row {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--space-5);
+    align-items: center;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bk-index__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    text-decoration: none;
+  }
+
+  .bk-index__meta:hover .bk-index__title em {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bk-index__count {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .bk-index__strip {
+    display: flex;
+    gap: var(--space-2);
+    align-items: flex-end;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .bk-index__strip a {
+    flex: none;
+  }
+
+  .bk-index__strip :global(img) {
+    height: 76px;
+    width: auto;
+    display: block;
+  }
+
+  /* ---- featured series ---- */
+  .bk-featured__head {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--ink);
+    margin-bottom: var(--space-6);
+  }
+
+  .bk-featured__title {
+    grid-column: 1 / 6;
+    font-size: var(--text-1);
+    font-weight: 500;
+  }
+
+  .bk-featured__intro {
+    grid-column: 6 / 13;
+    max-width: 58ch;
+    color: var(--ink-muted);
+  }
+
+  .bk-featured__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-top: var(--space-6);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .bk-featured__foot a {
+    color: var(--ink);
+  }
+
+  /* ---- exhibitions + texts ---- */
+  .bk-exh {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: var(--space-6);
+    padding-top: var(--space-4);
+  }
+
+  .bk-exh__label {
+    font-size: var(--text--1);
+    font-weight: 500;
+    color: var(--ink-muted);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: var(--space-2);
+  }
+
+  .bk-exh ul,
+  .bk-texts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bk-exh li,
+  .bk-texts li {
+    display: grid;
+    grid-template-columns: 3.4em minmax(0, 1fr);
+    gap: var(--space-2);
+    padding: 6px 0;
+    font-size: var(--text-0);
+  }
+
+  .bk-texts {
+    padding-top: var(--space-3);
+  }
+
+  .bk-exh__year {
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bk-exh a,
+  .bk-texts a {
+    text-decoration: none;
+  }
+
+  .bk-exh a:hover em,
+  .bk-texts a:hover em {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .bk-exh__cv {
+    margin-top: var(--space-4);
+    font-size: var(--text--1);
+  }
+
+  .bk-exh__cv a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  @media (max-width: 860px) {
+    .bk-intro,
+    .bk-featured__head {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .bk-intro__name,
+    .bk-intro__text,
+    .bk-featured__title,
+    .bk-featured__intro {
+      grid-column: 1 / -1;
+    }
+
+    .bk-index__row {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .bk-index__strip :global(img) {
+      height: 64px;
+    }
+  }
+</style>

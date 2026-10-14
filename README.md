@@ -11,7 +11,12 @@ Saora Studio   ─────┘   the artist's works, words, exhibitions, phot
 ```
 
 - **One engine, many artists.** Every artist site is built from `engine/` (Astro). Nothing is copied per client.
-  Layouts are a setting: `collection` (series-first, multi-page), `editorial`, `grid`, `sidebar` (one page).
+  Layouts are a setting: `collection` (series-first, multi-page), `folio` (side rail + series), `book` ("By the book":
+  art-world conventions, multi-page), and `editorial`, `grid`, `sidebar` (one page).
+- **Art-world conventions are per site, off by default** (`sites/<id>.json`): `"dimensions"` (`as-typed`, `cm`,
+  `cm-in`, `in-cm`, `in`) writes sizes the gallery way with inches to the nearest eighth; `"prices": "enquire"` hides
+  prices. The artist adds born and based, galleries, CV, installation views and texts in the Studio's About tab;
+  every template shows what's filled in and leaves out the rest.
 - **Content comes from Saora Studio** (`studio/`), the artist's app. What they publish there is what the site shows.
 - **A fix lands once.** Change the engine, run `tools/check-all.mjs`, then `tools/rebuild-all.mjs`.
 
@@ -38,6 +43,14 @@ node tools/import-site.mjs --site adele --from clients/adele --email adele@examp
 
 # Build every site locally and check its pages (nothing is published)
 node tools/check-all.mjs
+
+# Prove an engine change doesn't touch other sites: snapshot before, change, snapshot after, compare
+node tools/snap.mjs --label before
+node tools/snap.mjs --label after
+node tools/snap.mjs --diff before after
+
+# Build a site whose studio doesn't exist yet (sites/<id>.json has "studioUrl": "http://localhost:8899")
+node tools/serve-fixture.mjs     # serves tools/fixtures/<id>.json + photos, e.g. the demo-book demo
 
 # After an engine change: rebuild every live site from what each artist last published
 node tools/rebuild-all.mjs

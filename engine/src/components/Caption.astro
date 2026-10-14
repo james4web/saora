@@ -1,0 +1,69 @@
+---
+/**
+ * A work's caption in the order galleries and museums use:
+ *   Title (italic), year
+ *   Medium
+ *   Dimensions (in the site's convention, e.g. "160 × 130 cm (63 × 51 ⅛ in.)")
+ *   Edition, for prints and casts
+ * Status only appears when the work is sold, as a dot and a word.
+ */
+import type { Artwork } from '../data/artworks';
+import { t } from '../i18n';
+
+interface Props {
+  work: Artwork;
+  link?: boolean;
+}
+const { work, link = true } = Astro.props;
+const title = `${work.title}`;
+---
+
+<p class="cap">
+  <span class="cap__title">
+    {link ? <a href={`/work/${work.slug}/`}><em>{title}</em></a> : <em>{title}</em>}{work.year ? `, ${work.year}` : ''}
+  </span>
+  {work.medium && <span class="cap__line">{work.medium}</span>}
+  {work.dimensions && <span class="cap__line">{work.dimensions}</span>}
+  {work.edition && <span class="cap__line">{work.edition}</span>}
+  {work.status === 'sold' && <span class="cap__sold">{t.sold}</span>}
+</p>
+
+<style>
+  .cap {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    margin-top: var(--space-2);
+    font-size: var(--text--1);
+    line-height: 1.45;
+    color: var(--ink-muted);
+  }
+
+  .cap__title {
+    color: var(--ink);
+  }
+
+  .cap__title em {
+    font-style: italic;
+  }
+
+  .cap__title a {
+    text-decoration: none;
+  }
+
+  .cap__title a:hover em {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .cap__sold::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    vertical-align: 1px;
+  }
+</style>

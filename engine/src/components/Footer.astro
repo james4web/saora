@@ -3,11 +3,13 @@ import config from '../data/site.config.json';
 const { name, email, social } = config.artist;
 const { credit } = config;
 import { t } from '../i18n';
+import { layout } from '../layout';
 const year = new Date().getFullYear();
 // Optional: who represents the artist, and the courtesy line galleries ask for.
 const cfg = config as Record<string, unknown>;
 const representation = (cfg.representation ?? []) as { gallery: string; city: string; link: string }[];
-const courtesy = (cfg.courtesy as string) || '';
+// The catalogue layout prints the courtesy line under the works themselves, so the footer leaves it out.
+const courtesy = layout.grid === 'catalogue' ? '' : (cfg.courtesy as string) || '';
 ---
 
 <footer class="site-footer">
