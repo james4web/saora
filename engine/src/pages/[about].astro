@@ -29,9 +29,19 @@ const personSchema = {
   sameAs: artist.social.map((s) => s.url).filter((u) => !u.startsWith('mailto:')),
 };
 const paragraphs: string[] = artist.aboutLong ?? [artist.bio];
-const press = (config as Record<string, unknown>).press as
-  | { year: number; outlet: string; title: string; url?: string }[]
-  | undefined;
+// Texts about the work: the artist's own list from the Studio, or press set up by Saora before that.
+const cfg = config as Record<string, unknown>;
+const texts = (cfg.texts ?? []) as { title: string; author: string; publication: string; year: number | null; link: string }[];
+const press = texts.map((x) => ({
+  year: x.year ?? 0,
+  outlet: [x.author, x.publication].filter(Boolean).join(', '),
+  title: x.title,
+  url: x.link || undefined,
+}));
+const pressHeading = cfg.textsByArtist ? t.texts : t.press;
+const identity = (cfg.identity as string) || '';
+const representation = (cfg.representation ?? []) as { gallery: string; city: string; link: string }[];
+const cv = (cfg.cv as string) || '';
 ---
 
 <Base title={`${t.about} — ${artist.name}`} description={artist.bio} image={firstWork?.image} schema={[personSchema]}>
@@ -40,6 +50,7 @@ const press = (config as Record<string, unknown>).press as
       <header class="about-page__head">
         <h1 class="eyebrow reveal">{t.aboutEyebrow}</h1>
         <p class="about-page__statement reveal">{artist.statement}</p>
+        {identity && <p class="about-page__identity reveal">{identity}</p>}
       </header>
 
       <section class="about-page__body">
@@ -48,6 +59,24 @@ const press = (config as Record<string, unknown>).press as
         </div>
         <aside class="about-page__side reveal">
           <dl class="about-page__facts">
+            {
+              representation.length > 0 && (
+                <div>
+                  <dt>{t.representedBy}</dt>
+                  {representation.map((g) => (
+                    <dd>{g.link ? <a href={g.link} rel="noopener">{g.gallery}</a> : g.gallery}{g.city && `, ${g.city}`}</dd>
+                  ))}
+                </div>
+              )
+            }
+            {
+              cv && (
+                <div>
+                  <dt>{t.cv}</dt>
+                  <dd><a href={cv}>{t.fullCv}</a></dd>
+                </div>
+              )
+            }
             <div>
               <dt>{t.contact}</dt>
               <dd><a href={`mailto:${artist.email}`}>{artist.email}</a></dd>
@@ -78,7 +107,7 @@ const press = (config as Record<string, unknown>).press as
         press && press.length > 0 && (
           <section class="press">
             <header class="press__head reveal">
-              <h2 class="eyebrow">{t.press}</h2>
+              <h2 class="eyebrow">{pressHeading}</h2>
             </header>
             <ul class="press__list">
               {press
@@ -109,6 +138,12 @@ const press = (config as Record<string, unknown>).press as
 </Base>
 
 <style>
+  .about-page__identity {
+    margin-top: var(--space-3);
+    font-size: var(--text-0);
+    color: var(--ink-muted);
+  }
+
   .about-page {
     padding: var(--space-8) var(--gutter) 0;
   }

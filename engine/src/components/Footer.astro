@@ -4,6 +4,10 @@ const { name, email, social } = config.artist;
 const { credit } = config;
 import { t } from '../i18n';
 const year = new Date().getFullYear();
+// Optional: who represents the artist, and the courtesy line galleries ask for.
+const cfg = config as Record<string, unknown>;
+const representation = (cfg.representation ?? []) as { gallery: string; city: string; link: string }[];
+const courtesy = (cfg.courtesy as string) || '';
 ---
 
 <footer class="site-footer">
@@ -13,6 +17,25 @@ const year = new Date().getFullYear();
       {social.map((s) => <a href={s.url} rel="noopener">{s.label}</a>)}
     </nav>
   </div>
+  {
+    (representation.length > 0 || courtesy) && (
+      <div class="site-footer__rep">
+        {representation.length > 0 && (
+          <p>
+            {t.representedBy}{' '}
+            {representation.map((g, i) => (
+              <>
+                {i > 0 && ', '}
+                {g.link ? <a href={g.link} rel="noopener">{g.gallery}</a> : g.gallery}
+                {g.city && `, ${g.city}`}
+              </>
+            ))}
+          </p>
+        )}
+        {courtesy && <p>{courtesy}</p>}
+      </div>
+    )
+  }
   <div class="site-footer__bottom">
     <span>© {year} {name}. {t.reserved}</span>
     <a href={`mailto:${email}`}>{email}</a>
@@ -21,6 +44,20 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  .site-footer__rep {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-4);
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .site-footer__rep a {
+    color: var(--ink);
+  }
+
   .site-footer {
     margin-top: var(--space-section);
     padding: var(--space-6) var(--gutter) var(--space-5);

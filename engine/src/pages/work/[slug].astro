@@ -112,6 +112,14 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
             )
           }
           {
+            work.edition && (
+              <div>
+                <dt>{t.edition}</dt>
+                <dd>{work.edition}</dd>
+              </div>
+            )
+          }
+          {
             work.series && (
               <div>
                 <dt>{t.seriesLabel}</dt>

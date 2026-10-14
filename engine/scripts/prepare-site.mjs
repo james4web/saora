@@ -21,10 +21,12 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAYOUTS } from '../src/layout-traits.mjs';
+import { formatSize, SIZE_MODES } from './dims.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(ROOT, '..');
 const ART = path.join(ROOT, 'src/assets/artwork');
+const INSTALLS = path.join(ROOT, 'src/assets/installs');
 const DATA = path.join(ROOT, 'src/data');
 const PUB = path.join(ROOT, 'public');
 const argSite = (() => { const i = process.argv.indexOf('--site'); return i > -1 ? process.argv[i + 1] : undefined; })();
@@ -52,6 +54,11 @@ catch (e) { die(`no settings file sites/${SITE}.json (${e.message})`); }
 const studioUrl = (process.env.STUDIO_URL || conf.studioUrl || 'https://saora-studio.netlify.app').replace(/\/$/, '');
 const studioId = conf.studio || SITE;
 if (!LAYOUTS.includes(conf.layout)) die(`layout must be one of ${LAYOUTS.join(', ')}`);
+// Saora-owned conventions per site. Defaults change nothing, so a site only looks different when asked to.
+const sizeMode = conf.dimensions || 'as-typed';
+if (!SIZE_MODES.includes(sizeMode)) die(`dimensions must be one of ${SIZE_MODES.join(', ')}`);
+const enquireOnly = conf.prices === 'enquire'; // gallery-represented artists often show no prices
+const lang = conf.language === 'es' ? 'es' : 'en';
 
 /* 2. What the artist published */
 let data;
@@ -89,9 +96,10 @@ const works = data.works.filter((w) => fileFor[w.id]).map((w) => ({
   title: w.title,
   year: w.year ?? null,
   medium: w.medium || '',
-  dimensions: w.size || '',
-  price: w.sold || w.nfs ? '' : euro(w.price),
-  status: w.sold ? 'sold' : w.nfs ? 'nfs' : w.price > 0 ? 'available' : 'poa',
+  dimensions: formatSize(w.size || '', sizeMode, lang),
+  edition: w.edition || '',
+  price: w.sold || w.nfs || enquireOnly ? '' : euro(w.price),
+  status: w.sold ? 'sold' : w.nfs ? 'nfs' : w.price > 0 && !enquireOnly ? 'available' : 'poa',
   filename: fileFor[w.id],
   description: w.desc || '',
   series: w.series || '',
@@ -106,6 +114,55 @@ const series = (data.series || []).map((s) => ({
 
 /* 3c. The site config: Saora's settings + the artist's words + their chosen look */
 const about = data.about || {};
+
+/* The art-world extras. All optional; whatever is empty, the site leaves out. */
+const exhibitionsList = (about.exhibitions || [])
+  .filter((e) => e.title)
+  .sort((x, y) => (y.year || 0) - (x.year || 0))
+  .map(({ year, title, venue, city, type, start, end, link, selected }) => ({
+    year, title, venue, city, type: type || 'group', start: start || '', end: end || '', link: link || '', selected: !!selected,
+  }));
+// Installation views: real photos of a real show, never counted as works.
+await fs.rm(INSTALLS, { recursive: true, force: true });
+await fs.mkdir(INSTALLS, { recursive: true });
+await fs.writeFile(path.join(INSTALLS, '.gitkeep'), '');
+const installs = [];
+for (const v of about.installs || []) {
+  const r = await fetch(new URL(v.img, studioUrl + '/').href);
+  if (!r.ok) die(`couldn't download an installation view (${r.status})`);
+  const ext = { 'image/png': 'png', 'image/webp': 'webp' }[r.headers.get('content-type')] || 'jpg';
+  const filename = `${v.id}.${ext}`;
+  await fs.writeFile(path.join(INSTALLS, filename), Buffer.from(await r.arrayBuffer()));
+  const show = exhibitionsList.find((e) => e.title === v.exhibition);
+  const where = show ? [show.venue, show.city, show.year].filter(Boolean).join(', ') : '';
+  const caption = lang === 'es'
+    ? `Vista de la exposición${show ? ` ${show.title}, ${where}` : ''}.${v.credit ? ` ${v.credit}.` : ''}`
+    : `Installation view${show ? `, ${show.title}, ${where}` : ''}.${v.credit ? ` ${v.credit}.` : ''}`;
+  installs.push({ filename, exhibition: v.exhibition || '', credit: v.credit || '', caption: caption.replace(/\.\./g, '.') });
+}
+// The CV: the artist's own PDF, served from the site so the link never depends on the Studio.
+const CV = path.join(PUB, 'cv.pdf');
+await fs.rm(CV, { force: true });
+let cv = '';
+if (about.cv) {
+  const r = await fetch(new URL(about.cv, studioUrl + '/').href);
+  if (!r.ok) die(`couldn't download the CV (${r.status})`);
+  await fs.mkdir(PUB, { recursive: true });
+  await fs.writeFile(CV, Buffer.from(await r.arrayBuffer()));
+  cv = '/cv.pdf';
+}
+// Texts: the artist's own list, or Saora-owned press from the settings file for sites set up before.
+const texts = (about.texts && about.texts.length ? about.texts : (conf.press || []).map((p) => ({ title: p.title, publication: p.outlet, year: p.year, link: p.url || '' })))
+  .map(({ title, author, publication, year, link }) => ({ title, author: author || '', publication: publication || '', year: year ?? null, link: link || '' }))
+  .sort((x, y) => (y.year || 0) - (x.year || 0));
+const representation = (about.representation || []).filter((g) => g.gallery);
+const born = about.born || '', based = about.based || '';
+const identity = lang === 'es'
+  ? [born && `n. ${born}.`, based && `Vive y trabaja en ${based}.`].filter(Boolean).join(' ')
+  : [born && `Born ${born}.`, based && `Lives and works in ${based}.`].filter(Boolean).join(' ');
+const courtesy = about.courtesy && representation.length
+  ? (lang === 'es' ? `Cortesía de ${representation[0].gallery}.` : `Courtesy the artist and ${representation[0].gallery}.`)
+  : '';
 const pair = PAIRS.includes(data.appearance?.pair) ? data.appearance.pair : conf.defaultPairing || 'reading-room';
 // A bespoke palette is designed by Saora, so it lives in the settings file, not the Studio.
 const bespoke = data.appearance?.pal === 'custom' && conf.customPalette ? conf.customPalette : null;
@@ -133,15 +190,19 @@ const site = {
   },
   theme: { accent, fontPairing: pair, layout: conf.layout, scheme, colors, ...(conf.demoPanel ? { demoPanel: true } : {}) },
   credit: conf.credit || { show: true, label: 'Made with Saora', url: 'https://saora.co' },
-  exhibitions: (about.exhibitions || [])
-    .filter((e) => e.title)
-    .sort((x, y) => (y.year || 0) - (x.year || 0))
-    .map(({ year, title, venue, city, type }) => ({ year, title, venue, city, type })),
+  exhibitions: exhibitionsList,
   ...(conf.press ? { press: conf.press } : {}),
+  identity,
+  representation,
+  courtesy,
+  cv,
+  texts,
+  textsByArtist: !!(about.texts && about.texts.length),
 };
 
 await fs.writeFile(path.join(DATA, 'works.json'), json(works));
 await fs.writeFile(path.join(DATA, 'series.json'), json(series));
+await fs.writeFile(path.join(DATA, 'installs.json'), json(installs));
 await fs.writeFile(path.join(DATA, 'site.config.json'), json(site));
 await fs.mkdir(PUB, { recursive: true });
 await fs.writeFile(path.join(PUB, 'studio-version.json'), json({ publishId: data.publishId, publishedAt: data.publishedAt }));

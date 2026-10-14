@@ -18,6 +18,8 @@ export interface Artwork {
   year: number | null;
   medium: string;
   dimensions: string;
+  /** Prints and casts: "Edition of 25". Empty for unique works. */
+  edition: string;
   /** Display price, verbatim from the sheet. Blank + status 'available' renders as "Price on application". */
   price: string;
   status: ArtworkStatus;
@@ -33,6 +35,7 @@ interface RawWork {
   year: number | null;
   medium: string;
   dimensions: string;
+  edition?: string;
   price: string;
   status: string;
   filename: string;
@@ -79,6 +82,7 @@ export async function getArtworks(): Promise<Artwork[]> {
     cache.push({
       ...w,
       status: w.status as ArtworkStatus,
+      edition: w.edition || '',
       year: w.year,
       slug,
       order: cache.length,

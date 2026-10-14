@@ -12,3 +12,7 @@ src/assets/artwork/*
 src/assets/artwork.incoming/
 public/_headers
 public/studio-version.json
+src/data/installs.json
+src/assets/installs/*
+!src/assets/installs/.gitkeep
+public/cv.pdf

@@ -3,6 +3,11 @@ import config from '../data/site.config.json';
 import { t } from '../i18n';
 const { statement, bio, social } = config.artist;
 const paragraphs: string[] = (config.artist as { aboutLong?: string[] }).aboutLong ?? [bio];
+// Optional art-world extras: shown only when the artist has filled them in.
+const cfg = config as Record<string, unknown>;
+const identity = (cfg.identity as string) || '';
+const representation = (cfg.representation ?? []) as { gallery: string; city: string; link: string }[];
+const cv = (cfg.cv as string) || '';
 ---
 
 <section class="about" id="about">
@@ -12,15 +17,37 @@ const paragraphs: string[] = (config.artist as { aboutLong?: string[] }).aboutLo
   <div class="about__layout">
     <p class="about__statement reveal">{statement}</p>
     <div class="about__side reveal">
+      {identity && <p class="about__identity">{identity}</p>}
       {paragraphs.map((p) => <p class="about__bio">{p}</p>)}
+      {
+        representation.length > 0 && (
+          <p class="about__rep">
+            {t.representedBy}{' '}
+            {representation.map((g, i) => (
+              <>
+                {i > 0 && ', '}
+                {g.link ? <a href={g.link} rel="noopener">{g.gallery}</a> : g.gallery}
+                {g.city && ` (${g.city})`}
+              </>
+            ))}
+          </p>
+        )
+      }
       <nav class="about__social" aria-label={t.ariaSocial}>
         {social.map((s) => <a href={s.url} rel="noopener">{s.label} ↗</a>)}
+        {cv && <a href={cv}>{t.fullCv} ↗</a>}
       </nav>
     </div>
   </div>
 </section>
 
 <style>
+  .about__identity,
+  .about__rep {
+    color: var(--ink-muted);
+    margin-bottom: var(--space-3);
+  }
+
   .about {
     padding: var(--space-section) var(--gutter) 0;
   }

@@ -12,39 +12,100 @@ interface Exhibition {
   title: string;
   venue: string;
   city: string;
-  type: 'solo' | 'group';
+  type: 'solo' | 'group' | 'fair';
+  start?: string;
+  end?: string;
+  link?: string;
 }
 
 const exhibitions = (((config as Record<string, unknown>).exhibitions ?? []) as Exhibition[])
   .slice()
   .sort((a, b) => b.year - a.year);
+const cv = ((config as Record<string, unknown>).cv as string) || '';
+const lang = (config as Record<string, unknown>).language === 'es' ? 'es' : 'en';
+
+// "12 Sep to 1 Nov 2026": written out at build, while Current/Upcoming is worked out in the visitor's
+// browser from the same dates, so a static site still labels a show correctly the day it opens.
+const day = (iso: string, withYear: boolean) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', {
+    day: 'numeric', month: 'short', ...(withYear ? { year: 'numeric' } : {}), timeZone: 'UTC',
+  });
+const dates = (e: Exhibition) =>
+  e.start ? (e.end ? `${day(e.start, e.start.slice(0, 4) !== e.end.slice(0, 4))} ${lang === 'es' ? 'al' : 'to'} ${day(e.end, true)}` : day(e.start, true)) : '';
+const anyDates = exhibitions.some((e) => e.start);
+const typeLabel = (e: Exhibition) => (e.type === 'solo' ? t.solo : e.type === 'fair' ? t.fair : t.group);
 ---
 
 {
-  exhibitions.length > 0 && (
+  (exhibitions.length > 0 || cv) && (
     <section class="exh" id="exhibitions">
       <header class="exh__head reveal">
         <h2 class="eyebrow">{t.exhibitions}</h2>
       </header>
       <ul class="exh__list">
         {exhibitions.map((e) => (
-          <li class="exh__row reveal">
+          <li class="exh__row reveal" data-start={e.start || undefined} data-end={e.end || undefined}>
             <span class="exh__year">{e.year}</span>
             <span class="exh__main">
-              <span class="exh__title">{e.title}</span>
+              <span class="exh__title">{e.link ? <a href={e.link} rel="noopener">{e.title}</a> : e.title}</span>
               <span class="exh__venue">
                 {e.venue}, {e.city}
               </span>
+              {e.start && <span class="exh__dates">{dates(e)}</span>}
+              {e.start && <span class="exh__now" hidden data-current={t.current} data-upcoming={t.upcoming} />}
             </span>
-            <span class="exh__type">{e.type === 'solo' ? t.solo : t.group}</span>
+            <span class="exh__type">{typeLabel(e)}</span>
           </li>
         ))}
       </ul>
+      {cv && <p class="exh__cv reveal"><a href={cv}>{t.fullCv}</a></p>}
     </section>
   )
 }
 
+{
+  anyDates && (
+    <script is:inline>
+      (function () {
+        var today = new Date().toISOString().slice(0, 10);
+        document.querySelectorAll('.exh__row[data-start]').forEach(function (row) {
+          var s = row.dataset.start, e = row.dataset.end || s, badge = row.querySelector('.exh__now');
+          if (!badge) return;
+          var label = today >= s && today <= e ? badge.dataset.current : today < s ? badge.dataset.upcoming : '';
+          if (label) { badge.textContent = label; badge.hidden = false; }
+        });
+      })();
+    </script>
+  )
+}
+
 <style>
+  .exh__dates {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+
+  .exh__now {
+    font-size: var(--text--1);
+    color: var(--accent);
+  }
+
+  .exh__title a {
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+
+  .exh__cv {
+    padding-top: var(--space-3);
+    font-size: var(--text--1);
+  }
+
+  .exh__cv a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .exh {
     padding: var(--space-section) var(--gutter) 0;
   }
