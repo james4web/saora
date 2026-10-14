@@ -91,6 +91,7 @@ export function cleanWorks(list, site) {
       price: Math.max(0, Math.round(Number(w.price) || 0)),
       series: str(w.series, 100).trim(),
       desc: str(w.desc, 4000),
+      edition: str(w.edition, 120).trim(), // prints and casts: "Edition of 25"
       sold: !!w.sold,
       nfs: !!w.nfs && !w.sold, // not for sale (e.g. a commission or a family portrait)
       hidden: !!w.hidden,
@@ -110,14 +111,21 @@ function cleanCrop(c) {
   return ok ? { mode: 'crop', pts } : null;
 }
 
-/** The About tab: the artist's own words. Name, design and anything structural stay Saora-owned. */
-export const ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'];
+/** The About tab: the artist's own words. Name, design and anything structural stay Saora-owned.
+    The art-world conventions (born and based, representation, CV, installation views, texts) are all
+    optional; the site leaves out whatever is empty. */
+export const ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions',
+  'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts'];
+const LISTS = ['exhibitions', 'representation', 'installs', 'texts'];
 export function aboutOf(doc) {
   const o = {};
-  for (const k of ABOUT) o[k] = k === 'exhibitions' ? (Array.isArray(doc[k]) ? doc[k] : []) : (doc[k] || '');
+  for (const k of ABOUT) o[k] = LISTS.includes(k) ? (Array.isArray(doc[k]) ? doc[k] : []) : k === 'courtesy' ? !!doc[k] : (doc[k] || '');
   return o;
 }
-export function cleanAbout(a, prev = {}) {
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const url = (v) => { const u = str(v, 400).trim(); return /^https?:\/\//i.test(u) ? u : u ? `https://${u}` : ''; };
+const ownFile = (v, site, exts) => { const u = str(v, 300); return u && site && new RegExp(`^/api/photo/${site}/[a-z0-9]+\\.(${exts})$`).test(u) ? u : ''; };
+export function cleanAbout(a, prev = {}, site = '') {
   if (!a || typeof a !== 'object') throw new Error('about must be an object');
   let email = str(a.email, 200).trim();
   // A half-typed address never replaces a working one (enquiries go to it).
@@ -136,9 +144,38 @@ export function cleanAbout(a, prev = {}) {
         title: str(e?.title, 200).trim(),
         venue: str(e?.venue, 200).trim(),
         city: str(e?.city, 120).trim(),
-        type: e?.type === 'solo' ? 'solo' : 'group',
+        type: ['solo', 'group', 'fair'].includes(e?.type) ? e.type : 'group',
+        start: DATE.test(e?.start) ? e.start : '',
+        end: DATE.test(e?.end) ? e.end : '',
+        link: url(e?.link),
+        selected: !!e?.selected,
       };
     }).filter((e) => e.title || e.venue),
+    born: str(a.born, 120).trim(),
+    based: str(a.based, 120).trim(),
+    representation: (Array.isArray(a.representation) ? a.representation.slice(0, 10) : []).map((r) => ({
+      gallery: str(r?.gallery, 160).trim(),
+      city: str(r?.city, 120).trim(),
+      link: url(r?.link),
+    })).filter((r) => r.gallery),
+    courtesy: !!a.courtesy,
+    cv: ownFile(a.cv, site, 'pdf'),
+    installs: (Array.isArray(a.installs) ? a.installs.slice(0, 60) : []).map((v) => ({
+      id: str(v?.id, 40).toLowerCase().replace(/[^a-z0-9-]/g, ''),
+      img: ownFile(v?.img, site, 'jpg|png|webp'),
+      exhibition: str(v?.exhibition, 200).trim(), // the exhibition's title, as on the list above
+      credit: str(v?.credit, 160).trim(),
+    })).filter((v) => v.id && v.img),
+    texts: (Array.isArray(a.texts) ? a.texts.slice(0, 100) : []).map((t) => {
+      const y = parseInt(t?.year, 10);
+      return {
+        title: str(t?.title, 200).trim(),
+        author: str(t?.author, 160).trim(),
+        publication: str(t?.publication, 160).trim(),
+        year: Number.isFinite(y) && y > 1800 && y < 2200 ? y : null,
+        link: url(t?.link),
+      };
+    }).filter((t) => t.title),
   };
 }
 
@@ -175,8 +212,8 @@ export function publicShape(doc) {
     custom: doc.custom || null,
     about: aboutOf(doc),
     series,
-    works: works.map(({ id, title, img, year, medium, size, price, series, desc, sold, nfs }) => ({
-      id, title, img, year, medium, size, price, series, desc, sold, nfs: !!nfs,
+    works: works.map(({ id, title, img, year, medium, size, edition, price, series, desc, sold, nfs }) => ({
+      id, title, img, year, medium, size, edition: edition || '', price, series, desc, sold, nfs: !!nfs,
     })),
   };
 }

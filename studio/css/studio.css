@@ -453,6 +453,11 @@ textarea.ab-field { min-height: 3.2em; overflow: hidden; }
 .ex-sum .t .ph { color: var(--faint); }
 .ex-sum .m { font-size: 13px; color: var(--muted); }
 .ex-sum .chev { width: 18px; height: 18px; color: var(--faint); flex: none; transition: transform 0.2s; }
+.ex-sum .thumb { width: 56px; height: 44px; flex: none; background: var(--line); overflow: hidden; }
+.ex-sum .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ex-ed select { width: 100%; min-height: 44px; font: inherit; color: inherit; background: transparent; border: 0; }
+.ab-cv { margin: 8px 0 0; font-size: 15px; }
+.ab-cv a { color: inherit; }
 .ex.open .ex-sum .chev { transform: rotate(180deg); }
 .ex.open { background: var(--raised); margin: 0 -14px; padding: 0 14px; border-bottom-color: transparent; }
 .ex-ed { padding-bottom: 16px; }

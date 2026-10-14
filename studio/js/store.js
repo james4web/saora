@@ -69,9 +69,16 @@
     { id: 'porcelain', name: 'Porcelain', desc: 'Pure white walls', bg: '#FFFFFF', raised: '#F4F4F3', ink: '#101010', muted: '#6E6E6E', line: 'rgba(16,16,16,.10)', accent: '#2F4A8C', scheme: 'light' }
   ];
 
-  /* The site's words the artist edits on the About tab. Name and design stay with Saora. */
-  var ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'];
-  function aboutOf(s) { var o = {}; ABOUT.forEach(function (k) { o[k] = k === 'exhibitions' ? (s[k] || []) : (s[k] || ''); }); return o; }
+  /* The site's words the artist edits on the About tab. Name and design stay with Saora.
+     The art-world extras (born and based, galleries, CV, installation views, texts) are optional. */
+  var ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions',
+    'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts'];
+  var LISTS = ['exhibitions', 'representation', 'installs', 'texts'];
+  function aboutOf(s) {
+    var o = {};
+    ABOUT.forEach(function (k) { o[k] = LISTS.indexOf(k) >= 0 ? (s[k] || []) : k === 'courtesy' ? !!s[k] : (s[k] || ''); });
+    return o;
+  }
 
   function slug(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'work'; }
   function w(title, img, year, price, medium, size, series, desc, extra) {
@@ -99,13 +106,20 @@
       artist: 'Maren',
       artistFull: 'Maren Holt',
       location: 'Watercolourist · Copenhagen',
-      statement: "Paintings made from direct observation — light on water, the geometry of southern towns, the particular silence of a harbour at midday.",
-      bio: "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation — the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town seen from the road below.\n\nHer practice is organised in series: sustained bodies of work made by returning to the same places across seasons and years. A series may take three summers to finish; some are never finished, only paused. The paintings are made on location and rarely touched afterwards — what the day gave is what remains.\n\nHer work has been exhibited in Copenhagen, Edinburgh and Marseille, and is held in private collections across Europe. She works from Copenhagen and is usually somewhere else.",
+      statement: "Paintings made from direct observation: light on water, the geometry of southern towns, the particular silence of a harbour at midday.",
+      bio: "Maren Holt is a Danish watercolourist whose work is shaped by long periods of travel through southern Europe. Working outdoors and in small formats, she builds images from close observation: the colour of rendered walls in afternoon light, reflections in harbour water, the compressed perspective of a hill town seen from the road below.\n\nHer practice is organised in series: sustained bodies of work made by returning to the same places across seasons and years. A series may take three summers to finish; some are never finished, only paused. The paintings are made on location and rarely touched afterwards. What the day gave is what remains.\n\nHer work has been exhibited in Copenhagen, Edinburgh and Marseille, and is held in private collections across Europe. She works from Copenhagen and is usually somewhere else.",
       siteUrl: 'https://saora-studio-test.netlify.app',
       siteLang: 'en',
       availability: 'Prints available · commissions open',
       email: 'studio@example.com',
       instagram: '',
+      born: '1979, Aarhus',
+      based: 'Copenhagen',
+      representation: [{ gallery: 'Galleri Nord', city: 'Copenhagen', link: '' }],
+      courtesy: false,
+      cv: '',
+      installs: [],
+      texts: [{ title: 'The slow eye: Maren Holt\u2019s harbours', author: 'Ida Brandt', publication: 'Kunst Quarterly', year: 2026, link: '' }],
       exhibitions: [{"year":2026,"title":"Slow Looking","venue":"Galleri Nord","city":"Copenhagen","type":"solo"},{"year":2025,"title":"Southern Light","venue":"Open Eye Gallery","city":"Edinburgh","type":"group"},{"year":2024,"title":"Ports & Harbours","venue":"Galerie du Midi","city":"Marseille","type":"solo"},{"year":2023,"title":"Painted from Life","venue":"Albany Street Projects","city":"London","type":"group"}],
       works: works,
       appearance: appearance,
@@ -135,7 +149,7 @@
     if (!state) {
       state = read() || seed();
       var d = seed(); // fill fields added after a studio was first saved on this device
-      ['artistFull', 'location', 'statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions'].forEach(function (k) { if (state[k] === undefined) state[k] = d[k]; });
+      ['artistFull', 'location'].concat(ABOUT).forEach(function (k) { if (state[k] === undefined) state[k] = d[k]; });
       if (state.live && !state.live.about) state.live.about = clone(aboutOf(state));
     }
     return state;
@@ -190,7 +204,7 @@
     s = s || ensure();
     var find = function (id) { for (var i = 0; i < s.works.length; i++) if (s.works[i].id === id) return s.works[i]; return null; };
     var add = 0, price = 0, sold = 0, hid = 0, shown = 0, edits = 0;
-    var FIELDS = ['title', 'year', 'medium', 'size', 'series', 'desc', 'img', 'nfs'];
+    var FIELDS = ['title', 'year', 'medium', 'size', 'edition', 'series', 'desc', 'img', 'nfs'];
     s.works.forEach(function (x) {
       var l = s.live.works[x.id];
       if (x.draft || !l) { if (!x.hidden) add++; return; }
@@ -216,7 +230,10 @@
     if (s.live.appearance.pair !== s.appearance.pair || s.live.appearance.pal !== s.appearance.pal) out.push('new appearance');
     var la = s.live.about || {}, na = aboutOf(s);
     if (JSON.stringify(la.exhibitions || []) !== JSON.stringify(na.exhibitions)) out.push('exhibitions updated');
-    if (['statement', 'bio', 'availability', 'email', 'instagram'].some(function (k) { return (la[k] || '') !== na[k]; })) out.push('About edited');
+    if (['statement', 'bio', 'availability', 'email', 'instagram', 'born', 'based', 'courtesy', 'cv'].some(function (k) { return String(la[k] || '') !== String(na[k] || ''); })) out.push('About edited');
+    if (JSON.stringify(la.representation || []) !== JSON.stringify(na.representation)) out.push('galleries updated');
+    if (JSON.stringify(la.installs || []) !== JSON.stringify(na.installs)) out.push('installation views updated');
+    if (JSON.stringify(la.texts || []) !== JSON.stringify(na.texts)) out.push('texts updated');
     return out;
   }
 
@@ -288,6 +305,12 @@
       }
       if (/[?&]fail=upload/.test(location.search)) return new Promise(function (_, rej) { setTimeout(function () { rej(new Error('network')); }, 700); });
       return new Promise(function (res) { setTimeout(function () { res({ url: dataUrl }); }, 450); });
+    },
+
+    /* The CV: a PDF, uploaded as it is (no resizing). Locally it lives only for this visit. */
+    uploadFile: function (file) {
+      if (LIVE) return api('POST', '/api/photo', file, 'application/pdf');
+      return new Promise(function (res) { setTimeout(function () { res({ url: URL.createObjectURL(file), demo: true }); }, 450); });
     },
 
     /* Publish: live = /api/publish (snapshot + the site's build hook), then wait for the site to show it. */

@@ -38,7 +38,7 @@ export default async (req) => {
         custom: init.custom || null,
         seriesMeta: Array.isArray(init.seriesMeta) ? init.seriesMeta.slice(0, 50) : [],
       };
-      Object.assign(fresh, cleanAbout(init, {}));
+      Object.assign(fresh, cleanAbout(init, {}, site));
       fresh.works = cleanWorks(init.works, site);
       fresh.appearance = cleanAppearance(init.appearance, fresh);
       fresh.live = { works: {}, order: [], appearance: { ...fresh.appearance } };
@@ -57,7 +57,7 @@ export default async (req) => {
     }
     doc.works = cleanWorks(body.works, site);
     doc.appearance = cleanAppearance(body.appearance, doc);
-    if (body.about) Object.assign(doc, cleanAbout(body.about, doc));
+    if (body.about) Object.assign(doc, cleanAbout(body.about, doc, site));
     if (body.uiLang === 'en' || body.uiLang === 'es') doc.uiLang = body.uiLang; // the artist's Studio language
     else if (body.uiLang === null) delete doc.uiLang; // back to "follow the phone"
     doc.rev = rev + 1;

@@ -294,6 +294,7 @@
       row('Year', '<input id="f-year" data-f="year" inputmode="numeric" value="' + esc(x.year) + '">', 'f-year') +
       row('Medium', '<input id="f-medium" data-f="medium" value="' + esc(x.medium) + '" placeholder="Oil on canvas">', 'f-medium') +
       row('Size', '<input id="f-size" data-f="size" value="' + esc(x.size) + '" placeholder="80 × 100 cm">', 'f-size') +
+      row('Edition', '<input id="f-edition" data-f="edition" value="' + esc(x.edition || '') + '" placeholder="Only for prints and casts">', 'f-edition') +
       '<div class="frow price"><label class="micro" for="f-price">Price</label><div class="money' + (live && live.price !== x.price ? ' changed' : '') + '" id="moneyWrap">' +
       '<div class="box"><span class="cur" aria-hidden="true">€</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
       '<span class="was" id="f-was">' + wasLine(x) + '</span></div></div>' +
@@ -639,7 +640,7 @@
   function exLine(e) {
     var where = [e.venue, e.city].filter(Boolean).join(', ');
     return '<span class="y">' + esc(e.year || '') + '</span><span class="tx"><span class="t"' + (e.title ? ' translate="no">' + esc(e.title) : '><span class="ph">Untitled show</span>') + '</span>' +
-      '<span class="m">' + (where ? '<span translate="no">' + esc(where) + '</span> · ' : '') + (e.type === 'solo' ? 'Solo' : 'Group') + '</span></span>';
+      '<span class="m">' + (where ? '<span translate="no">' + esc(where) + '</span> · ' : '') + (e.type === 'solo' ? 'Solo' : e.type === 'fair' ? 'Art fair' : 'Group') + (e.selected ? ' · Selected' : '') + '</span></span>';
   }
   function exHtml() {
     var list = exList();
@@ -653,12 +654,138 @@
           row('Title', '<input id="ex-title" data-exf="title" autocomplete="off" value="' + esc(e.title) + '" placeholder="Name of the show">', 'ex-title') +
           row('Venue', '<input id="ex-venue" data-exf="venue" autocomplete="off" value="' + esc(e.venue) + '" placeholder="Gallery or space">', 'ex-venue') +
           row('City', '<input id="ex-city" data-exf="city" autocomplete="off" value="' + esc(e.city) + '">', 'ex-city') +
+          row('Opens', '<input id="ex-start" data-exf="start" type="date" value="' + esc(e.start || '') + '">', 'ex-start') +
+          row('Closes', '<input id="ex-end" data-exf="end" type="date" value="' + esc(e.end || '') + '">', 'ex-end') +
+          row('Link', '<input id="ex-link" data-exf="link" type="url" inputmode="url" autocapitalize="none" spellcheck="false" autocomplete="off" value="' + esc(e.link || '') + '" placeholder="The gallery’s page for the show">', 'ex-link') +
           '<div class="frow"><span class="micro flab" id="exTypeL" data-es="Tipo">Type</span><div class="crop-seg ex-type" role="group" aria-labelledby="exTypeL">' +
-          '<button type="button" data-type="solo" aria-pressed="' + (e.type === 'solo') + '">Solo show</button><button type="button" data-type="group" aria-pressed="' + (e.type !== 'solo') + '">Group show</button></div></div>' +
-          '</div><div class="ex-acts" id="exActs"><button type="button" class="textbtn" id="exDone">Done</button><button type="button" class="textbtn danger" id="exRemove">Remove</button></div></div>' : '') +
+          '<button type="button" data-type="solo" aria-pressed="' + (e.type === 'solo') + '">Solo show</button><button type="button" data-type="group" aria-pressed="' + (e.type === 'group' || !e.type) + '">Group show</button><button type="button" data-type="fair" aria-pressed="' + (e.type === 'fair') + '">Art fair</button></div></div>' +
+          '</div>' +
+          '<div class="soldrow"><div><div class="h">Selected</div><div class="n">Selected shows lead your exhibition list.</div></div>' +
+          '<button type="button" class="switch" role="switch" id="exSel" aria-checked="' + !!e.selected + '" aria-label="Selected"><span class="track"><span class="knob"></span></span></button></div>' +
+          '<p class="ab-hint">With dates, your site shows the show as current while it’s on, by itself.</p><div class="ex-acts" id="exActs"><button type="button" class="textbtn" id="exDone">Done</button><button type="button" class="textbtn danger" id="exRemove">Remove</button></div></div>' : '') +
         '</div>';
     }).join('');
   }
+  /* Short lists on the About tab (galleries, texts, installation views) share one editor: a summary
+     line per item that opens into its fields, with Done and Remove, like exhibitions. */
+  var openItem = {};
+  var LISTCFG = {
+    representation: {
+      empty: 'No galleries. If a gallery represents you, add it and your site says “Represented by” it.',
+      what: 'this gallery',
+      blank: function () { return { gallery: '', city: '', link: '' }; },
+      line: function (r) { return '<span class="tx"><span class="t"' + (r.gallery ? ' translate="no">' + esc(r.gallery) : '><span class="ph">Gallery name</span>') + '</span><span class="m" translate="no">' + esc(r.city || '') + '</span></span>'; },
+      fields: [['gallery', 'Gallery', 'Gallery name'], ['city', 'City', ''], ['link', 'Website', 'The gallery’s page about you']]
+    },
+    texts: {
+      empty: 'No texts yet. Add essays, reviews or press about your work.',
+      what: 'this text',
+      blank: function () { return { title: '', author: '', publication: '', year: new Date().getFullYear(), link: '' }; },
+      line: function (t) {
+        var by = [t.author, t.publication].filter(Boolean).join(', ');
+        return '<span class="y">' + esc(t.year || '') + '</span><span class="tx"><span class="t"' + (t.title ? ' translate="no">' + esc(t.title) : '><span class="ph">Untitled text</span>') + '</span><span class="m" translate="no">' + esc(by) + '</span></span>';
+      },
+      fields: [['title', 'Title', 'Title of the essay or article'], ['author', 'Author', ''], ['publication', 'Published in', 'Magazine, catalogue or website'], ['year', 'Year', ''], ['link', 'Link', 'Where to read it']]
+    },
+    installs: {
+      empty: 'No installation views. Add real photos of your work hanging in a show.',
+      what: 'this photo',
+      line: function (v) {
+        return '<span class="thumb"><img src="' + esc(v.img) + '" alt=""></span><span class="tx"><span class="t" translate="no">' + (v.exhibition ? esc(v.exhibition) : '<span class="ph">Not linked to a show</span>') + '</span><span class="m" translate="no">' + esc(v.credit || '') + '</span></span>';
+      },
+      fields: [['exhibition', 'Show', 'select'], ['credit', 'Photo credit', 'Photo: name of the photographer']]
+    }
+  };
+  function itemsOf(key) { return S[key] || (S[key] = []); }
+  function itemsHtml(key) {
+    var cfg = LISTCFG[key], list = itemsOf(key);
+    if (!list.length) return '<p class="ab-empty">' + cfg.empty + '</p>';
+    return list.map(function (it, n) {
+      var open = openItem[key] === n, idp = key + n;
+      return '<div class="ex' + (open ? ' open' : '') + '" data-item="' + n + '">' +
+        '<button type="button" class="ex-sum" aria-expanded="' + open + '" aria-controls="' + idp + 'Ed">' + cfg.line(it) + I.chev + '</button>' +
+        (open ? '<div class="ex-ed" id="' + idp + 'Ed"><div class="fields">' + cfg.fields.map(function (f) {
+          var id = idp + '-' + f[0];
+          if (f[2] === 'select') {
+            var shows = exList().map(function (e) { return e.title; }).filter(Boolean);
+            return row(f[1], '<select id="' + id + '" data-itf="' + f[0] + '"><option value="">Not linked to a show</option>' + shows.map(function (t) {
+              return '<option translate="no"' + (t === it[f[0]] ? ' selected' : '') + '>' + esc(t) + '</option>';
+            }).join('') + '</select>', id);
+          }
+          var extra = f[0] === 'year' ? ' inputmode="numeric"' : f[0] === 'link' ? ' type="url" inputmode="url" autocapitalize="none" spellcheck="false"' : '';
+          return row(f[1], '<input id="' + id + '" data-itf="' + f[0] + '" autocomplete="off"' + extra + ' value="' + esc(it[f[0]] == null ? '' : it[f[0]]) + '"' + (f[2] ? ' placeholder="' + esc(f[2]) + '"' : '') + '>', id);
+        }).join('') + '</div><div class="ex-acts" data-acts><button type="button" class="textbtn" data-done>Done</button><button type="button" class="textbtn danger" data-remove>Remove</button></div></div>' : '') +
+        '</div>';
+    }).join('');
+  }
+  function drawItems(key) {
+    var box = $('#' + key + 'List'); if (!box) return;
+    box.innerHTML = itemsHtml(key);
+    if (key === 'representation') { var c = $('#abCourtesyRow'); if (c) c.hidden = !itemsOf(key).length; }
+    $$('.ex-sum', box).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var n = +b.closest('[data-item]').dataset.item;
+        openItem[key] = openItem[key] === n ? -1 : n;
+        drawItems(key);
+        var first = $('[data-item="' + n + '"] [data-itf]', box);
+        if (openItem[key] === n && first) first.focus(); else { var s = $('[data-item="' + n + '"] .ex-sum', box); if (s) s.focus(); }
+      });
+    });
+    var n = openItem[key]; if (n == null || n < 0 || !itemsOf(key)[n]) return;
+    var ed = $('[data-item="' + n + '"]', box), cfg = LISTCFG[key];
+    var put = function (k, v) {
+      var list = itemsOf(key).slice(); list[n] = Object.assign({}, list[n]); list[n][k] = v;
+      var p = {}; p[key] = list; saveAbout(p);
+      $('.ex-sum', ed).innerHTML = cfg.line(list[n]) + I.chev;
+    };
+    $$('[data-itf]', ed).forEach(function (inp) {
+      inp.addEventListener(inp.tagName === 'SELECT' ? 'change' : 'input', function () {
+        var v = inp.value;
+        if (inp.dataset.itf === 'year') { v = v.replace(/[^\d]/g, '').slice(0, 4); inp.value = v; v = v ? +v : null; }
+        put(inp.dataset.itf, v);
+      });
+    });
+    $('[data-done]', ed).addEventListener('click', function () { openItem[key] = -1; drawItems(key); var s = $('[data-item="' + n + '"] .ex-sum', box); if (s) s.focus(); });
+    $('[data-remove]', ed).addEventListener('click', function () {
+      var acts = $('[data-acts]', ed), it = itemsOf(key)[n];
+      acts.innerHTML = '<span class="ex-q">Remove ' + esc(it.title || it.gallery || cfg.what) + '?</span><button type="button" class="btn" data-keep>Keep it</button><button type="button" class="btn danger" data-del>Remove</button>';
+      $('[data-keep]', acts).focus();
+      $('[data-keep]', acts).addEventListener('click', function () { drawItems(key); });
+      $('[data-del]', acts).addEventListener('click', function () {
+        var list = itemsOf(key).slice(); list.splice(n, 1); openItem[key] = -1;
+        var p = {}; p[key] = list; saveAbout(p); drawItems(key);
+        toast('Removed. It comes off your site when you publish.');
+      });
+    });
+  }
+  function addItem(key, item) {
+    var list = itemsOf(key).slice(); list.unshift(item); openItem[key] = 0;
+    var p = {}; p[key] = list; saveAbout(p); drawItems(key);
+    var first = $('#' + key + 'List [data-item="0"] [data-itf]'); if (first) first.focus();
+  }
+  function cvHtml() {
+    if (!S.cv) return '<p class="ab-empty">No CV yet. Upload it as a PDF and your site links to it next to your exhibitions.</p>' +
+      '<button type="button" class="btn outline" id="abCvUp"><span class="plus" aria-hidden="true">' + I.plus + '</span>Upload your CV (PDF)</button>';
+    return '<p class="ab-cv">Your CV is uploaded. <a href="' + esc(S.cv) + '" target="_blank" rel="noopener">Open it</a></p>' +
+      '<div class="ex-acts"><button type="button" class="textbtn" id="abCvUp">Replace</button><button type="button" class="textbtn danger" id="abCvDel">Remove</button></div>';
+  }
+  function drawCv() {
+    var box = $('#abCv'); if (!box) return;
+    box.innerHTML = cvHtml();
+    $('#abCvUp').addEventListener('click', function () {
+      var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'application/pdf';
+      inp.addEventListener('change', function () {
+        var f = inp.files[0]; if (!f) return;
+        if (f.type !== 'application/pdf') { toast('That isn’t a PDF. Save your CV as a PDF and try again.'); return; }
+        if (f.size > 10 * 1024 * 1024) { toast('That PDF is over 10 MB. Try a smaller version.'); return; }
+        toast('Uploading your CV…');
+        store.uploadFile(f).then(function (r) { saveAbout({ cv: r.url }); drawCv(); toast('CV uploaded. It goes on your site when you publish.'); }, function () { toast('The upload didn’t go through. Check your connection and try again.'); });
+      });
+      inp.click();
+    });
+    var del = $('#abCvDel'); if (del) del.addEventListener('click', function () { saveAbout({ cv: '' }); drawCv(); $('#abCvUp').focus(); toast('Removed. It comes off your site when you publish.'); });
+  }
+
   function renderAbout() {
     var main = $('#main');
     main.innerHTML =
@@ -668,6 +795,10 @@
       '<textarea class="ab-field ab-lead" id="abStatement" data-ab="statement" rows="2" maxlength="400" aria-describedby="abStatementH">' + esc(S.statement || '') + '</textarea></section>' +
       '<section class="ab-sec"><label class="micro" for="abBio">Bio</label><p class="ab-hint" id="abBioH">Your About page. Leave an empty line between paragraphs.</p>' +
       '<textarea class="ab-field" id="abBio" data-ab="bio" rows="6" maxlength="6000" aria-describedby="abBioH">' + esc(S.bio || '') + '</textarea></section>' +
+      '<section class="ab-sec" aria-labelledby="abBornH"><h2 class="micro" id="abBornH">Born and based</h2><div class="fields">' +
+      row('Born', '<input id="abBorn" data-ab="born" maxlength="120" autocomplete="off" placeholder="1988, Kalmar" value="' + esc(S.born || '') + '">', 'abBorn') +
+      row('Lives and works in', '<input id="abBased" data-ab="based" maxlength="120" autocomplete="off" placeholder="Stockholm" value="' + esc(S.based || '') + '">', 'abBased') +
+      '</div><p class="ab-hint">One line under your name: “Born 1988, Kalmar. Lives and works in Stockholm.” Leave both empty to hide it.</p></section>' +
       '<section class="ab-sec"><label class="micro" for="abAvail">Availability</label><p class="ab-hint" id="abAvailH">A short line beside your location, like “Commissions open”. Leave it empty to hide it.</p>' +
       '<input class="ab-field" id="abAvail" data-ab="availability" maxlength="120" autocomplete="off" aria-describedby="abAvailH" value="' + esc(S.availability || '') + '"></section>' +
       '<section class="ab-sec" aria-labelledby="abContactH"><h2 class="micro" id="abContactH">Contact</h2><div class="fields">' +
@@ -677,6 +808,18 @@
       '<section class="ab-sec" aria-labelledby="abExH"><div class="ab-exh-head"><h2 class="micro" id="abExH">Exhibitions</h2>' +
       '<button type="button" class="btn outline" id="abAddEx"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add an exhibition</button></div>' +
       '<p class="ab-hint">Newest first on your site.</p><div class="ex-list" id="exList">' + exHtml() + '</div></section>' +
+      '<section class="ab-sec" aria-labelledby="abRepH"><div class="ab-exh-head"><h2 class="micro" id="abRepH">Representation</h2>' +
+      '<button type="button" class="btn outline" id="abAddRep"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add a gallery</button></div>' +
+      '<p class="ab-hint">Galleries that represent you.</p><div class="ex-list" id="representationList"></div>' +
+      '<div class="soldrow" id="abCourtesyRow"><div><div class="h">Courtesy line</div><div class="n">Adds “All works courtesy the artist and your gallery” under your works.</div></div>' +
+      '<button type="button" class="switch" role="switch" id="abCourtesy" aria-checked="' + !!S.courtesy + '" aria-label="Courtesy line"><span class="track"><span class="knob"></span></span></button></div></section>' +
+      '<section class="ab-sec" aria-labelledby="abInstH"><div class="ab-exh-head"><h2 class="micro" id="abInstH">Installation views</h2>' +
+      '<button type="button" class="btn outline" id="abAddInst"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add a photo</button></div>' +
+      '<p class="ab-hint">Photos of your work hanging in a show. Real shows only.</p><div class="ex-list" id="installsList"></div></section>' +
+      '<section class="ab-sec" aria-labelledby="abTextsH"><div class="ab-exh-head"><h2 class="micro" id="abTextsH">Texts</h2>' +
+      '<button type="button" class="btn outline" id="abAddText"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add a text</button></div>' +
+      '<p class="ab-hint">Essays, reviews and press about your work.</p><div class="ex-list" id="textsList"></div></section>' +
+      '<section class="ab-sec" aria-labelledby="abCvH"><h2 class="micro" id="abCvH">CV</h2><div id="abCv"></div></section>' +
       (store.live ? '<p class="ab-signout">Signed in on this device. <button type="button" class="textbtn" id="abSignOut">Sign out</button></p>' : '') + '</div>';
 
     var grow = function (ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; };
@@ -705,6 +848,20 @@
     });
     var so = $('#abSignOut'); if (so) so.addEventListener('click', function () { window.SaoraStudio.signOut(); });
     drawEx();
+    ['representation', 'installs', 'texts'].forEach(drawItems);
+    drawCv();
+    $('#abAddRep').addEventListener('click', function () { addItem('representation', LISTCFG.representation.blank()); });
+    $('#abAddText').addEventListener('click', function () { addItem('texts', LISTCFG.texts.blank()); });
+    $('#abAddInst').addEventListener('click', function () {
+      pickPhoto(false, function (dataUrl) {
+        toast('Uploading the photo…');
+        store.uploadPhoto(dataUrl).then(function (r) {
+          addItem('installs', { id: 'i' + Date.now().toString(36), img: r.url, exhibition: '', credit: '' });
+        }, function () { toast('The upload didn’t go through. Check your connection and try again.'); });
+      });
+    });
+    var ct = $('#abCourtesy');
+    ct.addEventListener('click', function () { var on = ct.getAttribute('aria-checked') !== 'true'; ct.setAttribute('aria-checked', String(on)); saveAbout({ courtesy: on }); });
   }
   function drawEx() {
     var box = $('#exList'); if (!box) return;
@@ -733,6 +890,11 @@
         put('type', b.dataset.type);
         $$('[data-type]', ed).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); });
       });
+    });
+    var sel = $('#exSel', ed);
+    sel.addEventListener('click', function () {
+      var on = sel.getAttribute('aria-checked') !== 'true';
+      sel.setAttribute('aria-checked', String(on)); put('selected', on);
     });
     $('#exDone').addEventListener('click', function () { var n = openEx; openEx = -1; sortEx(); drawEx(); var s = $('.ex-sum', $('#exList')); if (s) s.focus(); });
     $('#exRemove').addEventListener('click', function () {

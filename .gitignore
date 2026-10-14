@@ -9,3 +9,4 @@ clients/*/reference/webflow/images-original/
 
 # Client walkthrough videos (contain client artwork): keep out of git, store in Drive/Dropbox
 Tutorial videos/
+.snaps/
