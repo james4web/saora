@@ -1,5 +1,5 @@
 {
- "_about": "Local fixture for the By the book demo (Lena Vogt, invented; paintings by Egon Schiele, public domain). Served by tools/serve-fixture.mjs until a real studio exists. The installation view is a drawn gallery room (no real show exists), credited as an illustration.",
+ "_about": "Local fixture for the By the book demo (Lena Vogt, invented; paintings by Egon Schiele, public domain). Served by tools/serve-fixture.mjs until a real studio exists. The installation view is an AI-generated empty gallery wall (ChatGPT) with the real painting composited in at true scale by composite-install.mjs (no real show exists), credited on the site as an illustration.",
  "_photos": "template-lab/rack/img",
  "site": "demo-book",
  "publishId": "fixture-1",
