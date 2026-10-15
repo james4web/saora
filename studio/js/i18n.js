@@ -121,6 +121,12 @@
     'Gallery or venue': 'Galería o espacio', 'Kind of show': 'Tipo de exposición',
     'No galleries yet.': 'Aún no hay galerías.', 'No texts yet.': 'Aún no hay textos.', 'No installation views yet.': 'Aún no hay vistas de instalación.',
     'No CV uploaded.': 'No hay CV subido.', 'Upload PDF': 'Subir PDF',
+    // works: filters, numbers, editor sections (Oct 2026)
+    'All series': 'Todas las series', 'Show': 'Mostrar', 'Show all works': 'Ver todas las obras', 'No works here.': 'No hay obras aquí.',
+    'Drag a work by its handle to rehang it. Numbers show its place on your site.': 'Arrastra cada obra por su asa para cambiar el orden. El número es su lugar en tu web.',
+    'Previous work': 'Obra anterior', 'Next work': 'Obra siguiente', 'Sale': 'Venta', 'Status': 'Estado', 'For sale': 'En venta',
+    'Shown on your site with its price': 'Aparece en tu web con su precio', 'prints only': 'solo obra gráfica', 'About this work': 'Sobre esta obra',
+    'Changes are kept as you go.': 'Los cambios se guardan sobre la marcha.',
     // appearance
     'How your site is dressed': 'Cómo se viste tu web', 'Every combination is designed by Saora.': 'Cada combinación está diseñada por Saora.',
     'Type': 'Tipografía', 'Palette': 'Paleta', 'Selected': 'Elegida', 'On your site': 'En tu web',
@@ -169,7 +175,8 @@
     [/^(\d+) hidden$/, function (m) { return +m[1] === 1 ? '1 oculta' : m[1] + ' ocultas'; }],
     [/^(\d+) back on show$/, function (m) { return m[1] + ' de vuelta en la web'; }],
     [/^(\d+) removed$/, function (m) { return +m[1] === 1 ? '1 quitada' : m[1] + ' quitadas'; }],
-    [/^Work (\d+) of (\d+)$/, function (m) { return 'Obra ' + m[1] + ' de ' + m[2]; }],
+    [/^Work (\d+) of (\d+)(?: · (Draft|Hidden))?$/, function (m) { return 'Obra ' + m[1] + ' de ' + m[2] + (m[3] ? ' · ' + (m[3] === 'Draft' ? 'Borrador' : 'Oculta') : ''); }],
+    [/^(\d+) of (\d+) shown\.$/, function (m) { return m[1] + ' de ' + m[2] + ' a la vista.'; }],
     [/^Add a work · (\d) of (\d)$/, function (m) { return 'Añadir obra · ' + m[1] + ' de ' + m[2]; }],
     [/^Welcome, (.+)$/, function (m) { return 'Hola, ' + m[1]; }],
     [/^Move (.+)\. Drag, or use the arrow keys\.$/, function (m) { return 'Mover ' + m[1] + '. Arrástrala o usa las flechas del teclado.'; }],
