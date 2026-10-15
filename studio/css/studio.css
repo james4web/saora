@@ -196,6 +196,10 @@ body.add-mode .top, body.add-mode .pubbar { display: none !important; }
 .wsel { flex: 1; max-width: 260px; border: 1px solid var(--line-strong); border-radius: 2px; background: var(--bg); padding: 0 10px 0 12px; }
 .wsel select { height: 40px; font-size: 14px; background: none; border: 0; color: var(--ink); }
 .wsel .chev { right: 8px; }
+/* Boxed selects: the focus ring sits on the box's own border, not around the select inside it */
+.wsel select:focus-visible, .dsec .selwrap select:focus-visible { outline: none; box-shadow: none; }
+.wsel:focus-within, .dsec .selwrap:focus-within { border-color: var(--brass); }
+.wsel:has(select:focus-visible), .dsec .selwrap:has(select:focus-visible) { outline: 2px solid var(--brass); outline-offset: -1px; }
 .wbar-end .viewtoggle { margin-left: auto; }
 .whint { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .whint .ico { color: var(--faint); width: 16px; height: 16px; }
