@@ -1039,7 +1039,8 @@
     var desk = isDesktop();
     $('#main').innerHTML =
       '<div class="ap-wrap"><div>' +
-      '<div class="head ap-intro"><span class="micro">How your site is dressed</span><h1>Appearance</h1><p class="lede">Every combination is designed by Saora.</p></div>' +
+      '<div class="head ap-intro"><span class="micro">How your site is dressed</span><h1>Appearance</h1><p class="lede">Every combination is designed by Saora.</p>' +
+      '<div class="ap-live" id="apLive" role="status"' + (S.appearance.pair === L.pair && S.appearance.pal === L.pal ? ' hidden' : '') + '>' + liveLine() + '</div></div>' +
       (desk ? '' : '<div class="pv-mob">' + preview + '</div>') +
       '<section class="ap-sec" aria-labelledby="tyH"><h2 class="micro" id="tyH">Type</h2><div class="cards2">' + typeCards + '</div></section>' +
       '<section class="ap-sec" aria-labelledby="paH"><h2 class="micro" id="paH">Palette</h2><div class="cards2">' + palCards + '</div></section>' +
@@ -1057,6 +1058,8 @@
     });
     var refresh = function () {
       var P2 = pairOf(S.appearance.pair), C2 = palOf(S.appearance.pal), L2 = S.live.appearance;
+      var bar = $('#apLive'), same = S.appearance.pair === L2.pair && S.appearance.pal === L2.pal;
+      if (bar) { bar.hidden = same; if (!same) { bar.innerHTML = liveLine(); wireKeep(); } }
       $$('[data-pair]').forEach(function (b) { var on = b.dataset.pair === S.appearance.pair; b.setAttribute('aria-pressed', String(on)); $('.tag', b).textContent = tagFor(on, b.dataset.pair === L2.pair); });
       $$('[data-pal]').forEach(function (b) { var on = b.dataset.pal === S.appearance.pal; b.setAttribute('aria-pressed', String(on)); $('.tag', b).textContent = tagFor(on, b.dataset.pal === L2.pal); });
       var sum = $('#pvSum'); if (sum) sum.textContent = P2.name + ' type on ' + C2.name;
@@ -1070,6 +1073,26 @@
     };
     $$('[data-pair]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pair: b.dataset.pair }); }); });
     $$('[data-pal]').forEach(function (b) { b.addEventListener('click', function () { setAp({ pal: b.dataset.pal }); }); });
+    // Back to what visitors see now, in one tap.
+    function wireKeep() {
+      var k = $('#apKeep'); if (!k) return;
+      k.addEventListener('click', function () {
+        var L3 = S.live.appearance; setAp({ pair: L3.pair, pal: L3.pal });
+        toast('Back to the look on your site.');
+        var first = $('[data-pair][aria-pressed="true"]'); if (first) first.focus();
+      });
+    }
+    wireKeep();
+  }
+  /* "New look: X · On your site now: Y · Keep live look", shown only while they differ. */
+  function liveLine() {
+    var L = S.live.appearance;
+    // Names stay untranslated, so join them with a dot rather than an English "on".
+    var now = pairOf(S.appearance.pair).name + ' · ' + palOf(S.appearance.pal).name;
+    var live = pairOf(L.pair).name + ' · ' + palOf(L.pal).name;
+    return '<span class="ap-live-new"><span class="micro">New look</span><b translate="no">' + esc(now) + '</b></span>' +
+      '<span class="ap-live-now"><span class="micro">On your site now</span><span translate="no">' + esc(live) + '</span></span>' +
+      '<button type="button" class="btn" id="apKeep">Keep live look</button>';
   }
 
   /* ---------- Publish ---------- */

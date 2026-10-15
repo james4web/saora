@@ -508,6 +508,14 @@ textarea.ab-field { min-height: 3.2em; overflow: hidden; }
 .opt.custom { grid-column: 1 / -1; }
 .custom-note { margin: 0; font-size: 14px; line-height: 1.55; color: var(--faint); grid-column: 1 / -1; }
 .ap-foot { margin: 30px 0 0; font-size: 14px; color: var(--faint); }
+.ap-live { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 22px; padding: 14px 16px; border: 1px solid var(--line-strong); background: var(--raised); }
+.ap-live[hidden] { display: none; }
+.ap-live .micro { display: block; margin-bottom: 3px; }
+.ap-live-new .micro { color: var(--brass-text); }
+.ap-live-new b { font-weight: 600; }
+.ap-live-now span:last-child { color: var(--muted); }
+.ap-live .btn { margin-left: auto; }
+@media (max-width: 560px) { .ap-live .btn { margin-left: 0; width: 100%; } }
 
 
 /* ---------- site preview (miniature home page; scales with its box) ---------- */

@@ -118,6 +118,7 @@
     'Preview · how your site will look': 'Vista previa · así se verá tu web', 'Close preview': 'Cerrar vista previa',
     'a minute or two': 'uno o dos minutos', 'about a minute': 'un minuto', 'new hanging order': 'nuevo orden', 'new appearance': 'aspecto nuevo',
     'exhibitions updated': 'exposiciones actualizadas', 'About edited': 'textos editados',
+    'New look': 'Aspecto nuevo', 'On your site now': 'En tu web ahora', 'Keep live look': 'Mantener el aspecto actual', 'Back to the look on your site.': 'De vuelta al aspecto de tu web.',
     'galleries updated': 'galerías actualizadas', 'installation views updated': 'vistas de instalación actualizadas', 'texts updated': 'textos actualizados',
     'Couldn’t save that change. Check your connection and try again.': 'No se ha podido guardar el cambio. Revisa la conexión y vuelve a intentarlo.',
     'Your studio was changed on another device. It now shows the latest version.': 'Tu estudio se cambió en otro dispositivo. Ahora ves la versión más reciente.',
