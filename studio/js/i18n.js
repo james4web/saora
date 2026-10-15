@@ -100,6 +100,27 @@
     'Signed in on this device.': 'Sesión iniciada en este dispositivo.', 'Sign out': 'Cerrar sesión',
     'Your site is in English, so write these words in English.': 'Tu web está en inglés: escribe estos textos en inglés.',
     'Your site is in Spanish, so write these words in Spanish.': 'Tu web está en español: escribe estos textos en español.',
+    // about tab, grouped (Oct 2026)
+    'Everything visitors learn about you, outside the work itself. Changes are kept as you go. Nothing goes live until you publish.': 'Todo lo que las visitas saben de ti, aparte de la obra. Los cambios se guardan sobre la marcha. Nada se publica hasta que pulses Publicar.',
+    'About sections': 'Secciones', 'Introduction': 'Presentación', 'Details': 'Datos', 'Record': 'Trayectoria', 'Press and photos': 'Prensa y fotos',
+    'The first words visitors read, in your own voice.': 'Las primeras palabras que leen las visitas, con tu propia voz.',
+    'Short facts that sit around your name, and where enquiries go.': 'Datos breves junto a tu nombre, y adónde llegan las consultas.',
+    'Where your work has been shown and who looks after it.': 'Dónde se ha expuesto tu obra y quién la representa.',
+    'What others have written, and your work seen on real walls.': 'Lo que otros han escrito, y tu obra en paredes reales.',
+    'One sentence about what you make. It sits under your name.': 'Una frase sobre lo que haces. Va bajo tu nombre.',
+    'A few paragraphs in the third person. Leave an empty line between paragraphs.': 'Unos párrafos en tercera persona. Deja una línea en blanco entre párrafos.',
+    'One line under your name. Leave both empty to hide it.': 'Una línea bajo tu nombre. Déjalos vacíos para ocultarla.',
+    'A short status beside your location. Leave it empty to hide it.': 'Un estado breve junto a tu ciudad. Déjalo vacío para ocultarlo.',
+    'Enquiries about your works go to this email. It also shows on your site, so people can write to you.': 'Las consultas sobre tus obras llegan a este correo. También aparece en tu web, para que puedan escribirte.',
+    'Listed newest first on your site.': 'En tu web, las más recientes primero.',
+    'Galleries that represent you. Your site then says “Represented by”.': 'Las galerías que te representan. Tu web las mostrará como tu representación.',
+    'Your full CV as a PDF, linked next to your exhibitions.': 'Tu CV completo en PDF, enlazado junto a tus exposiciones.',
+    'Homepage': 'Portada', 'About page': 'Página Sobre ti', 'Under your name': 'Bajo tu nombre', 'Contact form': 'Formulario de contacto',
+    'Footer': 'Pie de página', 'Next to exhibitions': 'Junto a las exposiciones', 'Classic homepage': 'Portada Clásica',
+    'Empty': 'Vacío', 'Reads as': 'Se lee así', 'Quick add': 'Añadir rápido', 'Instagram': 'Instagram', 'optional': 'opcional',
+    'Gallery or venue': 'Galería o espacio', 'Kind of show': 'Tipo de exposición',
+    'No galleries yet.': 'Aún no hay galerías.', 'No texts yet.': 'Aún no hay textos.', 'No installation views yet.': 'Aún no hay vistas de instalación.',
+    'No CV uploaded.': 'No hay CV subido.', 'Upload PDF': 'Subir PDF',
     // appearance
     'How your site is dressed': 'Cómo se viste tu web', 'Every combination is designed by Saora.': 'Cada combinación está diseñada por Saora.',
     'Type': 'Tipografía', 'Palette': 'Paleta', 'Selected': 'Elegida', 'On your site': 'En tu web',
@@ -139,6 +160,7 @@
   /* ---------- phrases with a number or a name in them ---------- */
   var n = function (k, one, many) { return k + ' ' + (+k === 1 ? one : many); };
   var RX = [
+    [/^(\d+) paragraphs?$/, function (m) { return n(m[1], 'párrafo', 'párrafos'); }],
     [/^(\d+) works?$/, function (m) { return n(m[1], 'obra', 'obras'); }],
     [/^(\d+) new works?$/, function (m) { return +m[1] === 1 ? '1 obra nueva' : m[1] + ' obras nuevas'; }],
     [/^(\d+) price changes?$/, function (m) { return n(m[1], 'cambio de precio', 'cambios de precio'); }],
