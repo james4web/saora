@@ -1,6 +1,6 @@
 # Cambridge Open Studios: member perk email (Oct 2026)
 
-Send from info@saora.co. **SENT 13 Oct 2026** (final version below). Follow up once on **20 Oct** if no reply.
+Send from info@saora.co. **SENT 13 Oct 2026** (final version below). **Follow-up SENT 20 Oct 2026** (as a reply, with the 1 November welcome-pack angle). No further contact unless they reply.
 
 **To:** partnerships@camopenstudios.org
 **Cc:** info@camopenstudios.org
