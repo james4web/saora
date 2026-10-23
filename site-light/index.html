@@ -255,11 +255,18 @@
   /* ---------- how it works ---------- */
   .how-in { display: flex; flex-direction: column; gap: 56px; }
   .how-video { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; background: var(--well); }
-  .steps-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; border-top: 1px solid var(--ink); padding-top: 20px; }
-  .steps-head h3 { font-family: var(--serif); font-weight: 400; font-size: 28px; letter-spacing: -.01em; }
-  .steps { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 48px 72px; align-items: center; }
-  .steps ol { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-  .step { padding: 22px 24px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+  .how-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)); gap: 48px 72px; }
+  .how-col h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; letter-spacing: -.01em; padding-bottom: 20px; }
+  .how-row { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 6px 12px; padding: 22px 0; border-top: 1px solid var(--rule); }
+  .how-row:last-child { border-bottom: 1px solid var(--rule); }
+  .how-row .n { font-family: var(--serif); font-size: 20px; color: var(--accent); line-height: 1.3; }
+  .how-row h4 { font-size: 17px; font-weight: 500; line-height: 1.4; }
+  .how-row p { font-size: 15px; color: var(--muted); margin-top: 4px; }
+  .proc-in { display: flex; flex-direction: column; gap: 72px; }
+  .proc-grid { display: flex; flex-wrap: wrap; gap: 48px 32px; align-items: center; justify-content: center; }
+  .proc-col { flex: 1 1 300px; min-width: 0; max-width: 380px; display: flex; flex-direction: column; gap: 24px; }
+  .proc-phone { flex: 0 1 420px; min-width: 0; }
+  .step { padding: 22px 24px; border: 1px solid var(--rule); background: #fff; display: flex; flex-direction: column; gap: 8px; }
   .step.dark { background: var(--ink); color: #f6f4ef; border-color: var(--ink); }
   .step.opt { border-style: dashed; border-color: #c9c1b3; }
   .step .k { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
@@ -288,8 +295,8 @@
   .red-dot::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--sold); }
   .red-dot .tip { position: absolute; right: -4px; bottom: calc(100% + 6px); white-space: nowrap; background: var(--ink); color: #fff; font-size: 11.5px; line-height: 1; padding: 7px 9px; border-radius: 6px; opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity .15s, transform .15s; }
   .red-dot:hover .tip, .red-dot:focus-visible .tip { opacity: 1; transform: none; }
-  @media (max-width: 1080px) { .steps { grid-template-columns: 1fr; } }
-  @media (max-width: 640px) { .steps ol { grid-template-columns: 1fr; } .ws-toast { right: 0; } }
+  @media (max-width: 1080px) { .proc-phone { order: -1; flex-basis: 100%; } .proc-col { max-width: 520px; flex-basis: 100%; } }
+  @media (max-width: 640px) { .ws-toast { right: 0; } .proc-in { gap: 48px; } }
 
   /* ---------- templates ---------- */
   .tpl-in { display: flex; flex-direction: column; gap: 44px; }
@@ -351,7 +358,9 @@
   html.js .lanes:not(.run) .track i { width: 0; }
   html.js .lane.slow .track i { transition: width 2.6s linear; }
   html.js .lane.fast .track i { transition: width .4s var(--ease); }
-  .lane-t { font-family: var(--serif); font-size: 24px; font-variant-numeric: tabular-nums; }
+  .lane figcaption { display: flex; flex-direction: column; gap: 14px; }
+  .lane-t { font-family: var(--sans); font-size: 17px; font-weight: 500; font-variant-numeric: tabular-nums; margin-top: 2px; }
+  .lane-t span { font-weight: 400; }
   .lane-t span { color: var(--muted); }
   @media (prefers-reduced-motion: reduce) { html.js .lane .lane-img img, html.js .track i { transition: none; } }
   .inv-note { font-size: 13px; color: var(--muted); text-align: center; }
@@ -381,8 +390,8 @@
   .cmp-table th[scope=row] { text-align: left; font-weight: 400; padding: 18px 16px 18px 0; }
   .cmp-table td { padding: 18px 16px; color: var(--muted); }
   .cmp-table tr.us { background: var(--band); border-top: 0; }
-  .cmp-table tr.us th { font-family: var(--serif); font-size: 24px; padding: 22px 16px; }
-  .cmp-table tr.us td { color: var(--ink); font-weight: 500; padding: 22px 16px; }
+  .cmp-table tr.us th { font-weight: 600; padding: 18px 16px; }
+  .cmp-table tr.us td { color: var(--ink); font-weight: 500; }
   .cmp-cards { display: none; flex-direction: column; }
   .cmp-us { border: 1px solid var(--ink); padding: 20px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 8px; }
   .cmp-us h3 { font-family: var(--serif); font-weight: 400; font-size: 26px; }
@@ -405,8 +414,9 @@
   .price-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap: 56px 80px; align-items: center; }
   .price-copy { display: flex; flex-direction: column; gap: 22px; }
   .price-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 8px 0; }
-  .price-big b { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 5.6vw, 78px); line-height: 1; letter-spacing: -.02em; }
-  .price-big span { font-size: 15px; color: var(--muted); }
+  .price-big b { font-family: var(--sans); font-weight: 300; font-size: clamp(44px, 4.6vw, 64px); line-height: 1; letter-spacing: -.035em; }
+  .price-big .pg { display: inline-flex; align-items: baseline; gap: 10px; white-space: nowrap; }
+  .price-big .pg > span { font-size: 15px; color: var(--muted); }
   .price-copy .m { font-size: 17px; }
   .price-copy .n { font-size: 15px; color: var(--muted); }
   .price-copy .btn { align-self: flex-start; }
@@ -594,25 +604,18 @@
       <video class="how-video rv" poster="img/how-worktable.jpg" width="1280" height="548" muted loop playsinline preload="none" aria-label="A laptop on a studio worktable showing Saora Studio, while behind it a painter works at her easel">
         <source src="video/artist-video.mp4" type="video/mp4">
       </video>
-      <div class="steps-head rv"><h3>Four simple steps, a few days.</h3><p class="muted">From your first message to a live site.</p></div>
-      <div class="steps">
-        <ol>
-          <li class="step rv"><span class="k">No. 1</span><h4 class="h3">Choose your template</h4><p>Pick a look. Five are available, and you can switch once a year for free.</p></li>
-          <li class="step dark rv"><span class="k">No. 2</span><h4 class="h3">Add your works</h4><p>We set up Saora Studio for you. Photograph each painting and add its title, year, medium, size and price. Nothing to install.</p></li>
-          <li class="step rv"><span class="k">No. 3</span><h4 class="h3">We build and launch it</h4><p>Your works become a live site, composed like an exhibition. New work later? Publish it from Studio in about a minute.</p></li>
-          <li class="step opt rv"><span class="k">No. 4 · Optional</span><h4 class="h3">Your own domain and email</h4><p>Register your-name.com in your name, or keep the domain and email you already have.</p></li>
-        </ol>
-        <div class="works-stage rv">
-          <div class="works-phone">
-            <div class="works-screen">
-              <div class="ws-top"><span>Saora Studio</span><i aria-hidden="true">+</i></div>
-              <div class="ws-row"><img src="img/cta-spring.webp" width="680" height="862" alt="" loading="lazy"><span>Coming of Spring</span><small>€1,200</small></div>
-              <div class="ws-row"><img src="img/hero-dunes-sm.webp" width="320" height="398" alt="" loading="lazy"><span>Dunes</span><span class="red-dot" tabindex="0" role="img" aria-label="This work is sold"><span class="tip" aria-hidden="true">This work is sold</span></span></div>
-              <div class="ws-row"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"><span>Evening, Tangier</span><small>€2,000</small></div>
-              <div class="ws-art"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"></div>
-            </div>
-          </div>
-          <div class="ws-toast" aria-hidden="true"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"><div><b>Evening, Tangier</b><small>€2,000 · Added to Studio</small></div></div>
+      <div class="how-cols">
+        <div class="how-col rv">
+          <h3>What you do</h3>
+          <div class="how-row"><span class="n">01</span><div><h4>Add work from your phone</h4><p>Photograph a painting, add a title and price, and mark sales in Saora Studio, your private app.</p></div></div>
+          <div class="how-row"><span class="n">02</span><div><h4>Press Publish, it’s live in minutes</h4><p>No builder, code or developer needed.</p></div></div>
+        </div>
+        <div class="how-col rv">
+          <h3>What happens automatically</h3>
+          <div class="how-row"><span class="n">01</span><div><h4>Your photos, optimised</h4><p>Upload any size. Visitors get fast, crisp versions.</p></div></div>
+          <div class="how-row"><span class="n">02</span><div><h4>Found on Google</h4><p>Each painting gets its own search-ready page.</p></div></div>
+          <div class="how-row"><span class="n">03</span><div><h4>Share cards that show the work</h4><p>Links preview with the artwork, title and details.</p></div></div>
+          <div class="how-row"><span class="n">04</span><div><h4>Design, hosting and publishing</h4><p>Exhibition-style design on fast global servers, maintained for you.</p></div></div>
         </div>
       </div>
     </div>
@@ -660,7 +663,7 @@
         <div class="browser">
           <div class="browser-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url" data-bind="url">saora-demo-book.netlify.app</span><span class="sp"></span></div>
           <div class="browser-view" tabindex="0" aria-label="Template preview, scrollable">
-            <img data-bind-src src="img/tpl-tall-book.webp" width="900" height="1248" loading="lazy" alt="A long screenshot of the Classic template">
+            <img data-bind-src src="img/tpl-book-hd.webp" width="1600" height="3600" loading="lazy" alt="A long screenshot of the Classic template">
           </div>
         </div>
       </div>
@@ -749,8 +752,40 @@
     </div>
   </section>
 
-  <!-- 8 · TESTIMONIAL -->
-  <section class="sec band">
+  <!-- 8 · THE PROCESS -->
+  <section class="sec band" id="process">
+    <div class="wrap proc-in">
+      <div class="head center rv">
+        <p class="eyebrow">The process</p>
+        <h2 class="h2">Four simple steps, a few days.</h2>
+      </div>
+      <div class="proc-grid">
+        <ol class="proc-col">
+          <li class="step rv"><span class="k">No. 1</span><h3 class="h3">Choose your template</h3><p>Pick a look. Five are available, and you can switch once a year for free.</p></li>
+          <li class="step dark rv"><span class="k">No. 2</span><h3 class="h3">Add your works</h3><p>We set up Saora Studio for you. Photograph each painting and add its title, year, medium, size and price. Nothing to install.</p></li>
+        </ol>
+        <div class="works-stage proc-phone rv">
+          <div class="works-phone">
+            <div class="works-screen">
+              <div class="ws-top"><span>Saora Studio</span><i aria-hidden="true">+</i></div>
+              <div class="ws-row"><img src="img/cta-spring.webp" width="680" height="862" alt="" loading="lazy"><span>Coming of Spring</span><small>€1,200</small></div>
+              <div class="ws-row"><img src="img/hero-dunes-sm.webp" width="320" height="398" alt="" loading="lazy"><span>Dunes</span><span class="red-dot" tabindex="0" role="img" aria-label="This work is sold"><span class="tip" aria-hidden="true">This work is sold</span></span></div>
+              <div class="ws-row"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"><span>Evening, Tangier</span><small>€2,000</small></div>
+              <div class="ws-art"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"></div>
+            </div>
+          </div>
+          <div class="ws-toast" aria-hidden="true"><img src="img/pd-lavery-tangier.webp" width="1200" height="750" alt="" loading="lazy"><div><b>Evening, Tangier</b><small>€2,000 · Added to Studio</small></div></div>
+        </div>
+        <ol class="proc-col" start="3">
+          <li class="step rv"><span class="k">No. 3</span><h3 class="h3">We build and launch it</h3><p>Your works become a live site, composed like an exhibition. New work later? Publish it from Studio in about a minute.</p></li>
+          <li class="step opt rv"><span class="k">No. 4 · Optional</span><h3 class="h3">Your own domain and email</h3><p>Register your-name.com in your name, or keep the domain and email you already have.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · TESTIMONIAL -->
+  <section class="sec">
     <figure class="quote rv">
       <span class="face"><img src="img/adele-avatar.webp" width="202" height="300" loading="lazy" alt="Adele Mohsenin"></span>
       <blockquote>“Superb work. I love the design and all my friends love it.”</blockquote>
@@ -759,12 +794,12 @@
   </section>
 
   <!-- 9 · PRICING -->
-  <section class="sec" id="pricing">
+  <section class="sec band" id="pricing">
     <div class="wrap price-in">
       <div class="price-copy rv">
         <p class="eyebrow">Pricing</p>
         <h2 class="h2">A site you’re proud to share. No developer, no weekends.</h2>
-        <p class="price-big" data-tkey="price_big"><b>€120</b><span>setup</span><b>+ €200</b><span>/ year</span></p>
+        <p class="price-big" data-tkey="price_big"><span class="pg"><b>€120</b><span>setup</span></span><span class="pg"><b>+ €200</b><span>/ year</span></span></p>
         <p class="m">Under €17 a month, less than a framer charges for a single canvas.</p>
         <p class="n">No per-change invoices and no sales commission, ever. Students get free setup, then €200 / year.</p>
         <a class="btn btn-dark" href="#contact">See it with your work first →</a>
@@ -785,7 +820,7 @@
   </section>
 
   <!-- 10 · FAQ -->
-  <section class="sec band">
+  <section class="sec">
     <div class="wrap faq-in">
       <div class="head rv">
         <p class="eyebrow">FAQ</p>
@@ -821,7 +856,7 @@
   </section>
 
   <!-- 11 · FREE PREVIEW -->
-  <section class="sec" id="contact">
+  <section class="sec band" id="contact">
     <div class="wrap cta-in">
       <div class="cta-copy">
         <p class="eyebrow rv">Free preview</p>
@@ -998,13 +1033,24 @@
     'We’ll reply within a couple of days with where to send your images.': 'Te responderemos en un par de días con dónde enviar tus imágenes.',
     'Your work, in your new site.': 'Tu obra, en tu nueva web.',
     'Contact': 'Contacto', 'Design system': 'Sistema de diseño', 'Privacy': 'Privacidad', 'Instagram': 'Instagram',
+    'What you do': 'Lo que haces tú', 'What happens automatically': 'Lo que ocurre automáticamente',
+    'Add work from your phone': 'Añade obra desde tu móvil',
+    'Photograph a painting, add a title and price, and mark sales in Saora Studio, your private app.': 'Fotografía un cuadro, ponle título y precio, y marca las ventas en Saora Studio, tu app privada.',
+    'Press Publish, it’s live in minutes': 'Pulsa Publicar, estará en línea en minutos',
+    'No builder, code or developer needed.': 'Sin editor, sin código, sin desarrollador.',
+    'Your photos, optimised': 'Tus fotos, optimizadas',
+    'Share cards that show the work': 'Vistas previas que muestran la obra',
+    'Links preview with the artwork, title and details.': 'Los enlaces se comparten con la obra, el título y los detalles.',
+    'Design, hosting and publishing': 'Diseño, alojamiento y publicación',
+    'Exhibition-style design on fast global servers, maintained for you.': 'Diseño de exposición en servidores rápidos de todo el mundo, mantenido por nosotros.',
+    'The process': 'El proceso',
     'Mark sold': 'Marcar vendida', 'Title': 'Título', 'Price': 'Precio', 'Publish': 'Publicar', 'Cancel': 'Cancelar', 'New work': 'Obra nueva',
     'Your upload': 'Lo que subes', 'What visitors get': 'Lo que reciben tus visitas', 'Builder': 'Editor', 'Code': 'Código', 'Developer': 'Desarrollador'
   };
   var H = {
     h1: 'El porfolio del artista. <span class="script">Reinventado</span>',
     tpl_open: 'Abrir la plantilla <span data-bind="name">{name}</span>',
-    price_big: '<b>120 €</b><span>configuración</span><b>+ 200 €</b><span>/ año</span>',
+    price_big: '<span class="pg"><b>120 €</b><span>configuración</span></span><span class="pg"><b>+ 200 €</b><span>/ año</span></span>',
     form_alt: '¿Prefieres el correo? <a href="mailto:info@saora.co?subject=Vista%20previa%20gratis">info@saora.co</a>, o escríbenos en Instagram <a href="https://www.instagram.com/hello.saora/" target="_blank" rel="noopener">@hello.saora</a>',
     fine: '© 2026 Saora, webs de porfolio para artistas · <a href="mailto:info@saora.co">info@saora.co</a>'
   };
@@ -1014,15 +1060,15 @@
     ES: { required: 'Obligatorio', email: 'Introduce un correo válido' }
   };
   var TPL = {
-    collection: { url: 'https://saora-collection.netlify.app/', img: 'img/tpl-tall-collection.webp', name: { EN: 'Collection', ES: 'Colección' }, group: 'series',
+    collection: { url: 'https://saora-collection.netlify.app/', img: 'img/tpl-collection-hd.webp', name: { EN: 'Collection', ES: 'Colección' }, group: 'series',
       desc: { EN: 'Dark and dramatic, built for a career’s worth of work.', ES: 'Oscura y dramática, pensada para toda una trayectoria.' } },
-    classic: { url: 'https://saora-demo-book.netlify.app/', img: 'img/tpl-tall-book.webp', name: { EN: 'Classic', ES: 'Clásica' }, group: 'series',
+    classic: { url: 'https://saora-demo-book.netlify.app/', img: 'img/tpl-book-hd.webp', name: { EN: 'Classic', ES: 'Clásica' }, group: 'series',
       desc: { EN: 'The art-world standard: gallery captions, exhibitions and a CV.', ES: 'El estándar del mundo del arte: cartelas de galería, exposiciones y un CV.' } },
-    folio: { url: 'https://saora-folio.netlify.app/', img: 'img/tpl-tall-folio.webp', name: 'Folio', group: 'series',
+    folio: { url: 'https://saora-folio.netlify.app/', img: 'img/tpl-folio-hd.webp', name: 'Folio', group: 'series',
       desc: { EN: 'Light and quiet, with every series in the side menu.', ES: 'Luminosa y tranquila, con cada serie en el menú lateral.' } },
-    editorial: { url: 'https://saora-editorial.netlify.app/', img: 'img/tpl-tall-editorial.webp', name: 'Editorial', group: 'one',
+    editorial: { url: 'https://saora-editorial.netlify.app/', img: 'img/tpl-editorial-hd.webp', name: 'Editorial', group: 'one',
       desc: { EN: 'Warm, serif and timeless. A quiet gallery feel for figurative work.', ES: 'Cálida, con serifa y atemporal. Un aire de galería tranquila para obra figurativa.' } },
-    gallery: { url: 'https://saora-sidebar.netlify.app/', img: 'img/tpl-tall-gallery.webp', name: { EN: 'Gallery', ES: 'Galería' }, group: 'one',
+    gallery: { url: 'https://saora-sidebar.netlify.app/', img: 'img/tpl-gallery-hd.webp', name: { EN: 'Gallery', ES: 'Galería' }, group: 'one',
       desc: { EN: 'Pure white and modern, with side navigation.', ES: 'Blanco puro y moderna, con navegación lateral.' } }
   };
   var GROUP = { series: { EN: 'Organised in series', ES: 'Por series' }, one: { EN: 'One page', ES: 'Una sola página' } };
@@ -1080,13 +1126,12 @@
   document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
     b.addEventListener('click', function () { showTpl(b.dataset.tpl); });
   });
-  // warm the other previews once the section is near, so switching is instant
-  var tplSec = document.getElementById('templates');
-  if ('IntersectionObserver' in window && tplSec) {
-    new IntersectionObserver(function (es, o) {
-      if (es[0].isIntersecting) { Object.keys(TPL).forEach(function (k) { var i = new Image(); i.src = TPL[k].img; }); o.disconnect(); }
-    }, { rootMargin: '600px' }).observe(tplSec);
-  }
+  // fetch a preview the moment someone shows intent, so the switch feels instant
+  document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
+    var warm = function () { var i = new Image(); i.src = TPL[b.dataset.tpl].img; };
+    b.addEventListener('pointerenter', warm, { once: true });
+    b.addEventListener('focus', warm, { once: true });
+  });
 
   var initial = 'EN';
   try { if (localStorage.getItem('saora_lang') === 'ES') initial = 'ES'; } catch (e) {}
