@@ -108,25 +108,27 @@
 
   /* ---------- nav ---------- */
   .site-head { padding: 0 var(--pad); border-bottom: 1px solid #ece8e0; position: relative; z-index: 20; background: var(--bg); }
-  .nav { max-width: var(--wrap); margin: 0 auto; min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; }
+  .nav { max-width: var(--wrap); margin: 0 auto; min-height: 57px; display: flex; align-items: center; justify-content: space-between; gap: 12px 32px; }
   .wordmark { font-family: var(--mark); font-size: 30px; font-weight: 500; letter-spacing: .01em; text-decoration: none; line-height: 1; color: var(--ink); }
   .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; }
   .nav-links > a:not(.btn) { text-decoration: none; color: var(--muted); padding: 12px 0; }
   .nav-links > a:not(.btn):hover { color: var(--ink); }
-  .lang { display: flex; align-items: center; gap: 2px; font-size: 13px; color: var(--muted); }
-  .lang button { font: inherit; color: var(--muted); background: none; border: 0; padding: 10px 6px; cursor: pointer; min-width: 32px; min-height: 44px; }
-  .lang button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
-  .lang span { color: var(--rule); }
+  /* the production toggle: one bordered pill, the chosen language filled */
+  .lang { display: flex; align-items: center; flex: none; border: 1px solid var(--rule); border-radius: 5px; background: var(--bg); }
+  .lang button { position: relative; font: 600 11px/1 var(--sans); letter-spacing: .06em; padding: 7px 13px; color: var(--ink); background: transparent; border: 0; cursor: pointer; transition: color .2s ease, background .2s ease; }
+  .lang button:first-child { border-radius: 4px 0 0 4px; } .lang button:last-child { border-radius: 0 4px 4px 0; }
+  .lang button[aria-pressed="true"] { color: #fff; background: var(--ink); }
+  .lang button:not([aria-pressed="true"]):hover { background: var(--band); }
+  .lang button::after { content: ''; position: absolute; inset: -10px 0; }   /* 44px tap target without changing the look */
   .menu-btn { display: none; width: 44px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; color: var(--ink); }
   .menu-btn svg { margin: 0 auto; }
   @media (max-width: 900px) {
-    .nav { min-height: 64px; }
     .wordmark { font-size: 26px; }
     .menu-btn { display: block; }
     .nav-links { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid #ece8e0; flex-direction: column; align-items: stretch; gap: 0; padding: 8px var(--pad) 24px; box-shadow: 0 24px 40px rgba(26,25,23,.08); }
     .nav-links.open { display: flex; }
     .nav-links > a:not(.btn) { padding: 14px 0; border-bottom: 1px solid var(--rule); font-size: 16px; color: var(--ink); }
-    .lang { padding: 8px 0; }
+    .lang { align-self: flex-start; margin: 14px 0 4px; }
     .nav-links .btn { margin-top: 12px; }
   }
 
@@ -536,7 +538,7 @@
       <a href="#speed">Speed</a>
       <a href="#pricing">Pricing</a>
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="EN" aria-pressed="true">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="ES" aria-pressed="false">ES</button>
+        <button type="button" data-lang="EN" aria-pressed="true">EN</button><button type="button" data-lang="ES" aria-pressed="false">ES</button>
       </div>
       <a class="btn btn-dark btn-sm" href="#contact">Get a free preview</a>
     </div>
