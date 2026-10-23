@@ -308,6 +308,7 @@
   .tpl-pick { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; }
   .tpl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .tpl-group > span { font-size: 12px; color: var(--muted); margin-right: 6px; }
+  .pills { display: flex; gap: 8px; }
   .pill { font: 500 14px var(--sans); min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; border: 1px solid var(--input); background: #fff; color: var(--ink); transition: border-color .2s, background .2s, color .2s; }
   .pill:hover { border-color: var(--ink); }
   .pill[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -327,8 +328,13 @@
   .browser-view img { width: 100%; height: auto; }
   .tpl-note { text-align: center; font-family: var(--serif); font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; }
   @media (max-width: 900px) {
-    .tpl-pick { gap: 12px; flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad) 4px; scrollbar-width: none; }
-    .tpl-group { flex-wrap: nowrap; flex: none; }
+    .tpl-pick { flex-direction: column; align-items: stretch; gap: 18px; }
+    .tpl-group { flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
+    .tpl-group > span { margin: 0; }
+    /* each row may scroll sideways if the pills outgrow a narrow phone */
+    .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px 0 4px; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill { flex: none; }
     .tpl-view { flex-direction: column-reverse; gap: 24px; }
     .tpl-info { max-width: none; flex: none; }
     .tpl-info .act .btn { width: 100%; }
@@ -677,14 +683,18 @@
       <div class="tpl-pick rv">
         <div class="tpl-group" role="group" aria-label="Organised in series">
           <span>Organised in series</span>
-          <button type="button" class="pill" data-tpl="collection" aria-pressed="false">Collection</button>
-          <button type="button" class="pill" data-tpl="classic" aria-pressed="true">Classic</button>
-          <button type="button" class="pill" data-tpl="folio" aria-pressed="false">Folio</button>
+          <div class="pills">
+            <button type="button" class="pill" data-tpl="collection" aria-pressed="false">Collection</button>
+            <button type="button" class="pill" data-tpl="classic" aria-pressed="true">Classic</button>
+            <button type="button" class="pill" data-tpl="folio" aria-pressed="false">Folio</button>
+          </div>
         </div>
         <div class="tpl-group" role="group" aria-label="One page">
           <span>One page</span>
-          <button type="button" class="pill" data-tpl="editorial" aria-pressed="false">Editorial</button>
-          <button type="button" class="pill" data-tpl="gallery" aria-pressed="false">Gallery</button>
+          <div class="pills">
+            <button type="button" class="pill" data-tpl="editorial" aria-pressed="false">Editorial</button>
+            <button type="button" class="pill" data-tpl="gallery" aria-pressed="false">Gallery</button>
+          </div>
         </div>
       </div>
       <div class="tpl-view rv">
@@ -1099,17 +1109,19 @@
     ES: { required: 'Obligatorio', email: 'Introduce un correo válido' }
   };
   var TPL = {
-    collection: { url: 'https://saora-collection.netlify.app/', img: 'img/tpl-collection-hd.webp', name: { EN: 'Collection', ES: 'Colección' }, group: 'series',
+    collection: { url: 'https://saora-collection.netlify.app/', img: 'img/tpl-collection-hd.webp', mimg: 'img/tpl-collection-m.webp', name: { EN: 'Collection', ES: 'Colección' }, group: 'series',
       desc: { EN: 'Dark and dramatic, built for a career’s worth of work.', ES: 'Oscura y dramática, pensada para toda una trayectoria.' } },
-    classic: { url: 'https://saora-demo-book.netlify.app/', img: 'img/tpl-book-hd.webp', name: { EN: 'Classic', ES: 'Clásica' }, group: 'series',
+    classic: { url: 'https://saora-demo-book.netlify.app/', img: 'img/tpl-book-hd.webp', mimg: 'img/tpl-book-m.webp', name: { EN: 'Classic', ES: 'Clásica' }, group: 'series',
       desc: { EN: 'The art-world standard: gallery captions, exhibitions and a CV.', ES: 'El estándar del mundo del arte: cartelas de galería, exposiciones y un CV.' } },
-    folio: { url: 'https://saora-folio.netlify.app/', img: 'img/tpl-folio-hd.webp', name: 'Folio', group: 'series',
+    folio: { url: 'https://saora-folio.netlify.app/', img: 'img/tpl-folio-hd.webp', mimg: 'img/tpl-folio-m.webp', name: 'Folio', group: 'series',
       desc: { EN: 'Light and quiet, with every series in the side menu.', ES: 'Luminosa y tranquila, con cada serie en el menú lateral.' } },
-    editorial: { url: 'https://saora-editorial.netlify.app/', img: 'img/tpl-editorial-hd.webp', name: 'Editorial', group: 'one',
+    editorial: { url: 'https://saora-editorial.netlify.app/', img: 'img/tpl-editorial-hd.webp', mimg: 'img/tpl-editorial-m.webp', name: 'Editorial', group: 'one',
       desc: { EN: 'Warm, serif and timeless. A quiet gallery feel for figurative work.', ES: 'Cálida, con serifa y atemporal. Un aire de galería tranquila para obra figurativa.' } },
-    gallery: { url: 'https://saora-sidebar.netlify.app/', img: 'img/tpl-gallery-hd.webp', name: { EN: 'Gallery', ES: 'Galería' }, group: 'one',
+    gallery: { url: 'https://saora-sidebar.netlify.app/', img: 'img/tpl-gallery-hd.webp', mimg: 'img/tpl-gallery-m.webp', name: { EN: 'Gallery', ES: 'Galería' }, group: 'one',
       desc: { EN: 'Pure white and modern, with side navigation.', ES: 'Blanco puro y moderna, con navegación lateral.' } }
   };
+  var narrow = matchMedia('(max-width: 900px)');
+  function shotFor(t) { return narrow.matches ? t.mimg : t.img; }
   var GROUP = { series: { EN: 'Organised in series', ES: 'Por series' }, one: { EN: 'One page', ES: 'Una sola página' } };
 
   var norm = function (s) { return (s || '').replace(/ /g, ' ').replace(/\s+/g, ' ').trim(); };
@@ -1157,13 +1169,15 @@
     document.querySelectorAll('[data-bind="url"]').forEach(function (el) { el.textContent = t.url.replace('https://', '').replace(/\/$/, ''); });
     document.querySelectorAll('[data-bind-href]').forEach(function (el) { el.href = t.url; });
     var img = document.querySelector('[data-bind-src]');
-    if (img && img.getAttribute('src') !== t.img) {
-      if (reduced) img.src = t.img;
+    var want = shotFor(t);
+    if (img) { img.width = narrow.matches ? 780 : 1600; img.height = narrow.matches ? 5064 : 3600; }
+    if (img && img.getAttribute('src') !== want) {
+      if (reduced) img.src = want;
       else {
         img.classList.add('swap');
         setTimeout(function () {
           img.onload = function () { img.classList.remove('swap'); };
-          img.src = t.img;
+          img.src = want;
           if (img.complete) img.classList.remove('swap');
         }, 160);
       }
@@ -1177,10 +1191,12 @@
   });
   // fetch a preview the moment someone shows intent, so the switch feels instant
   document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
-    var warm = function () { var i = new Image(); i.src = TPL[b.dataset.tpl].img; };
+    var warm = function () { var i = new Image(); i.src = shotFor(TPL[b.dataset.tpl]); };
     b.addEventListener('pointerenter', warm, { once: true });
     b.addEventListener('focus', warm, { once: true });
   });
+
+  narrow.addEventListener('change', function () { showTpl(current); });
 
   var initial = 'EN';
   try { if (localStorage.getItem('saora_lang') === 'ES') initial = 'ES'; } catch (e) {}
