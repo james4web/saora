@@ -10,8 +10,10 @@ import { t } from '../i18n';
 
 interface Props {
   gutter?: boolean;
+  /** Show only the most recent N, galleries' "Selected press" (the full list lives in the CV). */
+  limit?: number;
 }
-const { gutter = false } = Astro.props;
+const { gutter = false, limit } = Astro.props;
 
 const cfg = config as Record<string, unknown>;
 const texts = (cfg.texts ?? []) as { title: string; author: string; publication: string; year: number | null; link: string }[];
@@ -21,7 +23,11 @@ const press = texts.map((x) => ({
   title: x.title,
   url: x.link || undefined,
 }));
-const pressHeading = cfg.textsByArtist ? t.texts : t.press;
+const sorted = press.slice().sort((a, b) => b.year - a.year);
+const cut = limit !== undefined && sorted.length > limit;
+const shown = cut ? sorted.slice(0, limit) : sorted;
+const cv = (cfg.cv as string) || '';
+const pressHeading = cfg.textsByArtist ? t.texts : cut ? t.selectedPress : t.press;
 ---
 
 {
@@ -31,10 +37,7 @@ const pressHeading = cfg.textsByArtist ? t.texts : t.press;
         <h2 class="eyebrow">{pressHeading}</h2>
       </header>
       <ul class="press__list">
-        {press
-          .slice()
-          .sort((a, b) => b.year - a.year)
-          .map((p) => (
+        {shown.map((p) => (
             <li class="press__row reveal">
               <span class="press__year">{p.year}</span>
               <span class="press__main">
@@ -46,6 +49,7 @@ const pressHeading = cfg.textsByArtist ? t.texts : t.press;
             </li>
           ))}
       </ul>
+      {cut && cv && <p class="press__more reveal"><a href={cv}>{t.fullListInCv}</a></p>}
     </section>
   )
 }
@@ -99,6 +103,21 @@ const pressHeading = cfg.textsByArtist ? t.texts : t.press;
 
   .press__title a:hover {
     color: var(--accent);
+  }
+
+  .press__more {
+    padding-top: var(--space-3);
+    font-size: var(--text--1);
+  }
+
+  .press__more a {
+    border-bottom: 1px solid var(--line);
+    transition: color var(--speed) var(--ease), border-color var(--speed) var(--ease);
+  }
+
+  .press__more a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
 
   .press__outlet {
