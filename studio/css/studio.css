@@ -318,6 +318,12 @@ body.reordering { user-select: none; -webkit-user-select: none; cursor: grabbing
 .dimg { margin: 0 20px; height: 272px; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 11px; }
 .dimg img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .dimg-acts { padding: 4px 20px 0; }
+.dviews .vlist { list-style: none; margin: 10px 0 12px; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.vitem { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto; gap: 4px 12px; align-items: center; }
+.vitem img { grid-row: span 2; width: 64px; height: 64px; object-fit: cover; background: var(--raised); }
+.vitem select { font: inherit; font-size: 14px; padding: 8px 10px; min-height: 40px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); border-radius: 2px; }
+.vitem .vacts { display: flex; gap: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .dimg-acts .ico { width: 18px; height: 18px; color: var(--muted); }
 .fields { padding: 6px 20px 0; }
 .frow { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }

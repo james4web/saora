@@ -212,7 +212,7 @@
       if (l.sold !== x.sold) sold++;
       if (!l.hidden && x.hidden) hid++;
       if (l.hidden && !x.hidden) shown++;
-      if (FIELDS.some(function (k) { return String(l[k] || '') !== String(x[k] || ''); })) edits++;
+      if (FIELDS.some(function (k) { return String(l[k] || '') !== String(x[k] || ''); }) || JSON.stringify(l.views || []) !== JSON.stringify(x.views || [])) edits++;
     });
     var removed = s.live.order.filter(function (id) { return !find(id); }).length;
     var liveOrder = s.live.order.filter(function (id) { return find(id); }).join(',');

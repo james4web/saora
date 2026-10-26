@@ -59,6 +59,7 @@ const workSchema = {
   description: work.description,
   ...(Astro.site ? { url: new URL(Astro.url.pathname, Astro.site).href } : {}),
 };
+const viewAlt = (label: string) => `${t.viewLabel[label] ?? t.viewLabel['']}: ${alt}`;
 const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
   `${t.enquirySubject}: ${work.title}${work.year ? ` (${work.year})` : ''}`
 )}`;
@@ -72,6 +73,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
         <button
           class="detail__zoom"
           data-lightbox-open
+          data-view="0"
           aria-label={t.viewLarger}
         >
           <Image
@@ -85,6 +87,22 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
             quality={75}
           />
         </button>
+        {work.views.map((v, i) => (
+          <button class="detail__zoom" data-lightbox-open data-view={i + 1} aria-label={t.viewLarger} hidden>
+            <Image src={v.image} alt={viewAlt(v.label)} widths={[480, 800, 1200, 1600]} sizes="(max-width: 980px) 92vw, 62vw" loading="lazy" quality={75} />
+          </button>
+        ))}
+        {
+          work.views.length > 0 && (
+            <div class="detail__thumbs" role="group" aria-label={t.views}>
+              {[{ image: work.image, label: 'main' }, ...work.views].map((v, i) => (
+                <button type="button" class="detail__thumb" data-view-thumb={i} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={i === 0 ? t.viewMain : t.viewLabel[v.label] ?? t.viewLabel['']}>
+                  <Image src={v.image} alt="" widths={[160]} sizes="80px" loading="lazy" quality={70} />
+                </button>
+              ))}
+            </div>
+          )
+        }
         <figcaption class="detail__hint" aria-hidden="true">{t.clickToEnlarge}</figcaption>
       </figure>
 
@@ -166,6 +184,7 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
     <button class="lightbox__close" data-lightbox-close aria-label={t.close}>×</button>
     <Image
       data-lightbox-close
+      data-lb-view="0"
       src={work.image}
       alt={alt}
       widths={[1200, 1600]}
@@ -173,6 +192,17 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
       loading="lazy"
       quality={80}
     />
+    {work.views.map((v, i) => (
+      <Image data-lightbox-close data-lb-view={i + 1} hidden src={v.image} alt={viewAlt(v.label)} widths={[1200, 1600]} sizes="100vw" loading="lazy" quality={80} />
+    ))}
+    {
+      work.views.length > 0 && (
+        <>
+          <button class="lightbox__step lightbox__step--prev" data-lb-step="-1" aria-label={t.prevView}>‹</button>
+          <button class="lightbox__step lightbox__step--next" data-lb-step="1" aria-label={t.nextView}>›</button>
+        </>
+      )
+    }
   </dialog>
 </Base>
 
@@ -205,6 +235,44 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
     max-height: 82svh;
     width: auto;
     max-width: 100%;
+  }
+
+  .detail__zoom[hidden] {
+    display: none;
+  }
+
+  .detail__thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    justify-content: center;
+  }
+
+  .detail__thumb {
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border: 1px solid var(--line);
+    background: var(--paper-raised);
+    cursor: pointer;
+    opacity: 0.7;
+    transition: opacity var(--speed) var(--ease), border-color var(--speed) var(--ease);
+  }
+
+  .detail__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .detail__thumb:hover,
+  .detail__thumb[aria-pressed='true'] {
+    opacity: 1;
+  }
+
+  .detail__thumb[aria-pressed='true'] {
+    border-color: var(--ink);
   }
 
   .detail__hint {
@@ -387,6 +455,38 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
     cursor: zoom-out;
   }
 
+  .lightbox img[hidden] {
+    display: none;
+  }
+
+  .lightbox__step {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background var(--speed) var(--ease);
+  }
+
+  .lightbox__step:hover {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  .lightbox__step--prev {
+    left: var(--space-3);
+  }
+
+  .lightbox__step--next {
+    right: var(--space-3);
+  }
+
   .lightbox__close {
     position: fixed;
     top: var(--space-3);
@@ -424,6 +524,12 @@ const enquiry = `mailto:${config.artist.email}?subject=${encodeURIComponent(
   }
 
   /* ---- responsive ---- */
+  @media (max-width: 980px) {
+    .detail__thumbs {
+      justify-content: flex-start;
+    }
+  }
+
   @media (max-width: 980px) {
     .detail__layout {
       grid-template-columns: 1fr;

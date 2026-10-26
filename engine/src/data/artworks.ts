@@ -28,6 +28,8 @@ export interface Artwork {
   description: string;
   order: number;
   image: ImageMetadata;
+  /** Other views of the same work (detail, side, back, installed). Empty for most works. */
+  views: { image: ImageMetadata; label: string }[];
 }
 
 interface RawWork {
@@ -42,12 +44,20 @@ interface RawWork {
   description: string;
   series: string;
   seriesSlug: string;
+  views?: { filename: string; label: string }[];
 }
 
 const modules = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/artwork/*.{webp,jpg,jpeg,png,avif,JPG,JPEG,PNG,AVIF,WEBP}',
   { eager: true }
 );
+
+const viewModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/views/*.{webp,jpg,jpeg,png,avif,JPG,JPEG,PNG,AVIF,WEBP}',
+  { eager: true }
+);
+const viewByName: Record<string, ImageMetadata> = {};
+for (const [path, mod] of Object.entries(viewModules)) viewByName[path.split('/').pop()!] = mod.default;
 
 const imageByName: Record<string, ImageMetadata> = {};
 for (const [path, mod] of Object.entries(modules)) {
@@ -87,6 +97,7 @@ export async function getArtworks(): Promise<Artwork[]> {
       slug,
       order: cache.length,
       image,
+      views: (w.views ?? []).flatMap((v) => (viewByName[v.filename] ? [{ image: viewByName[v.filename]!, label: v.label }] : [])),
     });
   }
   return cache;

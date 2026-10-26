@@ -327,6 +327,7 @@
       langNudge() +
       '<div class="dimg"><img id="dImg" src="' + esc(x.img) + '" alt="' + alt(x) + '"></div>' +
       '<div class="dimg-acts"><button type="button" class="btn" id="dCrop">' + I.crop + 'Adjust crop</button><button type="button" class="btn" id="dReplace">' + I.camera + 'Replace photo</button></div>' +
+      viewsHtml(x) +
       '<section class="dsec" aria-labelledby="dsDetails"><h3 class="micro" id="dsDetails">Details</h3><div class="ab2-grid">' +
       fld('Title', '<input class="ab-field dtitle" id="f-title" data-f="title" value="' + esc(x.title) + '" autocomplete="off">', 'f-title', 'wide') +
       fld('Year', '<input class="ab-field" id="f-year" data-f="year" inputmode="numeric" value="' + esc(x.year) + '">', 'f-year') +
@@ -413,9 +414,56 @@
         openCropModal({ title: 'New photo', src: dataUrl, crop: { mode: 'crop', pts: SaoraCrop.DEFAULT }, isNew: true, onSaved: photoSaved('Photo replaced') });
       });
     });
+    wireViews(x, patch);
     $('#dClose').addEventListener('click', closeToWorks);
     v.onclick = closeToWorks;
     setTimeout(function () { var c = $('#dClose'); if (c && !d.contains(document.activeElement)) c.focus(); }, 30);
+  }
+  /* Other views of the same work: a detail, the side, the back, the work on a wall. Up to four. */
+  var VIEW_LABELS = [['', 'No label', 'Sin etiqueta'], ['detail', 'Detail', 'Detalle'], ['side', 'Side', 'Lateral'], ['back', 'Back', 'Reverso'], ['installed', 'Installed', 'Instalada']];
+  function viewsHtml(x) {
+    var vs = x.views || [];
+    var es = window.SaoraI18n && SaoraI18n.lang === 'es';
+    return '<section class="dsec dviews" aria-labelledby="dsViews"><h3 class="micro" id="dsViews">Other views</h3>' +
+      '<p class="ab-hint">A detail, the side, the back or the work on a wall. Up to four.</p><ul class="vlist">' +
+      vs.map(function (v, i) {
+        return '<li class="vitem"><img src="' + esc(v.img) + '" alt="">' +
+          '<label class="sr-only" for="vl' + i + '">Label for view ' + (i + 1) + '</label>' +
+          '<select id="vl' + i + '" data-vlabel="' + i + '">' + VIEW_LABELS.map(function (l) { return '<option value="' + l[0] + '"' + (v.label === l[0] ? ' selected' : '') + '>' + (es ? l[2] : l[1]) + '</option>'; }).join('') + '</select>' +
+          '<span class="vacts">' + (i > 0 ? '<button type="button" class="textbtn" data-vup="' + i + '" aria-label="Move view ' + (i + 1) + ' earlier">Earlier</button>' : '') +
+          '<button type="button" class="textbtn danger" data-vdel="' + i + '" aria-label="Remove view ' + (i + 1) + '">Remove</button></span></li>';
+      }).join('') + '</ul>' +
+      (vs.length < 4 ? '<button type="button" class="btn outline" id="dAddView"><span class="plus" aria-hidden="true">' + I.plus + '</span>Add a view</button>' : '') +
+      '</section>';
+  }
+  function wireViews(x, patch) {
+    var set = function (vs, msg) { patch({ views: vs }); openDrawer(x.id); if (msg) toast(msg); };
+    var add = $('#dAddView');
+    if (add) add.addEventListener('click', function () {
+      pickPhoto(false, function (dataUrl) {
+        toast('Uploading the view…');
+        store.uploadPhoto(dataUrl).then(function (r) {
+          set((x.views || []).concat([{ img: r.url, label: '' }]), 'View added. It goes on your site when you publish.');
+          var b = $('#dAddView') || $('#dsViews'); if (b) b.focus && b.focus();
+        }, function () { toast('The upload didn’t go through. Check your connection and try again.'); });
+      });
+    });
+    $$('[data-vlabel]').forEach(function (sel) {
+      sel.addEventListener('change', function () {
+        var vs = (x.views || []).map(function (v) { return { img: v.img, label: v.label }; });
+        vs[+sel.dataset.vlabel].label = sel.value; patch({ views: vs });
+      });
+    });
+    $$('[data-vup]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.dataset.vup, vs = (x.views || []).slice(); var t = vs[i - 1]; vs[i - 1] = vs[i]; vs[i] = t; set(vs);
+      });
+    });
+    $$('[data-vdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var vs = (x.views || []).slice(); vs.splice(+b.dataset.vdel, 1); set(vs, 'View removed. It comes off your site when you publish.');
+      });
+    });
   }
   function saleOf(x) { return x.nfs ? 'nfs' : x.sold ? 'sold' : 'sale'; }
   function saleNote(x) { return x.nfs ? 'Shown on your site as not for sale, with no price' : x.sold ? 'A red dot now sits beside it on your site' : 'Shown on your site with its price'; }

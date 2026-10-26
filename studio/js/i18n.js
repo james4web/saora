@@ -30,6 +30,11 @@
     // drawer
     'Changes are kept as you go. Nothing goes live until you publish.': 'Los cambios se guardan sobre la marcha. Nada se publica hasta que pulses Publicar.',
     'Close': 'Cerrar', 'Adjust crop': 'Ajustar recorte', 'Replace photo': 'Cambiar foto',
+    // other views of a work
+    'Other views': 'Otras vistas', 'A detail, the side, the back or the work on a wall. Up to four.': 'Un detalle, el lateral, el reverso o la obra colgada. Hasta cuatro.',
+    'Add a view': 'Añadir una vista', 'Earlier': 'Antes', 'Uploading the view…': 'Subiendo la vista…',
+    'View added. It goes on your site when you publish.': 'Vista añadida. Aparecerá en tu web cuando publiques.',
+    'View removed. It comes off your site when you publish.': 'Vista quitada. Desaparecerá de tu web cuando publiques.',
     'Title': 'Título', 'Year': 'Año', 'Medium': 'Técnica', 'Size': 'Medidas', 'Series': 'Serie',
     'Oil on canvas': 'Óleo sobre lienzo', 'A line or two about this work': 'Una o dos frases sobre esta obra',
     'As on your site': 'Igual que en tu web', 'Shows when you publish': 'Aparece al publicar',
@@ -166,6 +171,9 @@
   /* ---------- phrases with a number or a name in them ---------- */
   var n = function (k, one, many) { return k + ' ' + (+k === 1 ? one : many); };
   var RX = [
+    [/^Label for view (\d+)$/, function (m) { return 'Etiqueta de la vista ' + m[1]; }],
+    [/^Move view (\d+) earlier$/, function (m) { return 'Mover la vista ' + m[1] + ' antes'; }],
+    [/^Remove view (\d+)$/, function (m) { return 'Quitar la vista ' + m[1]; }],
     [/^(\d+) paragraphs?$/, function (m) { return n(m[1], 'párrafo', 'párrafos'); }],
     [/^(\d+) works?$/, function (m) { return n(m[1], 'obra', 'obras'); }],
     [/^(\d+) new works?$/, function (m) { return +m[1] === 1 ? '1 obra nueva' : m[1] + ' obras nuevas'; }],

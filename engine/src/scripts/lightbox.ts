@@ -4,9 +4,41 @@
  */
 import { startScroll, stopScroll } from './motion';
 
+/* Works with other views (detail, side, back, installed): the page shows one at a time, the
+   thumbnails switch it, and the lightbox opens on the same view and can step through them. */
+function viewCount(): number {
+  return document.querySelectorAll('[data-lb-view]').length;
+}
+
+function showView(i: number): void {
+  const n = viewCount();
+  if (n < 2) return;
+  const k = ((i % n) + n) % n;
+  document.querySelectorAll<HTMLElement>('.detail__zoom[data-view]').forEach((b) => { b.hidden = b.dataset.view !== String(k); });
+  document.querySelectorAll<HTMLElement>('[data-view-thumb]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.viewThumb === String(k) ? 'true' : 'false'));
+  document.querySelectorAll<HTMLElement>('[data-lb-view]').forEach((im) => { im.hidden = im.dataset.lbView !== String(k); });
+}
+
+function currentView(): number {
+  const on = document.querySelector<HTMLElement>('[data-view-thumb][aria-pressed="true"]');
+  return on ? Number(on.dataset.viewThumb) : 0;
+}
+
 export function initLightbox(): void {
   document.addEventListener('click', (e) => {
     const el = e.target as Element;
+
+    const thumb = el.closest?.<HTMLElement>('[data-view-thumb]');
+    if (thumb) {
+      showView(Number(thumb.dataset.viewThumb));
+      return;
+    }
+
+    const step = el.closest?.<HTMLElement>('[data-lb-step]');
+    if (step) {
+      showView(currentView() + Number(step.dataset.lbStep));
+      return;
+    }
 
     if (el.closest?.('[data-lightbox-open]')) {
       const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
@@ -23,6 +55,14 @@ export function initLightbox(): void {
     if (el === dlg || el.closest?.('[data-lightbox-close]')) {
       dlg.close();
     }
+  });
+
+  // Arrow keys step through the views while the lightbox is open
+  document.addEventListener('keydown', (e) => {
+    const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+    if (!dlg?.open || viewCount() < 2) return;
+    if (e.key === 'ArrowRight') showView(currentView() + 1);
+    else if (e.key === 'ArrowLeft') showView(currentView() - 1);
   });
 
   // 'close' fires on Esc too; it doesn't bubble, so listen in capture

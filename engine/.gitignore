@@ -16,3 +16,5 @@ src/data/installs.json
 src/assets/installs/*
 !src/assets/installs/.gitkeep
 public/cv.pdf
+src/assets/views/*
+!src/assets/views/.gitkeep

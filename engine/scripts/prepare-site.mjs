@@ -27,6 +27,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const REPO = path.resolve(ROOT, '..');
 const ART = path.join(ROOT, 'src/assets/artwork');
 const INSTALLS = path.join(ROOT, 'src/assets/installs');
+const VIEWS = path.join(ROOT, 'src/assets/views');
 const DATA = path.join(ROOT, 'src/data');
 const PUB = path.join(ROOT, 'public');
 const argSite = (() => { const i = process.argv.indexOf('--site'); return i > -1 ? process.argv[i + 1] : undefined; })();
@@ -97,6 +98,24 @@ await fs.writeFile(path.join(TMP, '.gitkeep'), '');
 await fs.rm(ART, { recursive: true, force: true });
 await fs.rename(TMP, ART);
 
+// Other views of a work (detail, side, back, installed): their own folder, so they are never counted as works.
+await fs.rm(VIEWS, { recursive: true, force: true });
+await fs.mkdir(VIEWS, { recursive: true });
+await fs.writeFile(path.join(VIEWS, '.gitkeep'), '');
+const viewsFor = {};
+const vqueue = data.works.filter((w) => fileFor[w.id] && Array.isArray(w.views)).flatMap((w) => w.views.filter((v) => v && v.img).slice(0, 4).map((v, i) => ({ w, v, i })));
+async function vworker() {
+  for (let j = vqueue.shift(); j; j = vqueue.shift()) {
+    const r = await fetch(new URL(j.v.img, studioUrl + '/').href);
+    if (!r.ok) die(`couldn't download a view of "${j.w.title}" (${r.status})`);
+    const ext = { 'image/png': 'png', 'image/webp': 'webp' }[r.headers.get('content-type')] || 'jpg';
+    const filename = `${j.w.id}-${j.i + 1}.${ext}`;
+    await fs.writeFile(path.join(VIEWS, filename), Buffer.from(await r.arrayBuffer()));
+    (viewsFor[j.w.id] ||= [])[j.i] = { filename, label: j.v.label || '' };
+  }
+}
+await Promise.all(Array.from({ length: 6 }, vworker));
+
 /* 3b. Works + series in the engine's shape */
 const works = data.works.filter((w) => fileFor[w.id]).map((w) => ({
   title: w.title,
@@ -110,6 +129,7 @@ const works = data.works.filter((w) => fileFor[w.id]).map((w) => ({
   description: w.desc || '',
   series: w.series || '',
   seriesSlug: w.series ? slugify(w.series) : '',
+  ...(viewsFor[w.id] ? { views: viewsFor[w.id].filter(Boolean) } : {}),
 }));
 const series = (data.series || []).map((s) => ({
   slug: slugify(s.title),

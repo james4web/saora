@@ -77,6 +77,12 @@ export function cleanWorks(list, site) {
     const orig = str(w.orig, 300);
     const thumb = str(w.thumb, 300);
     for (const u of [img, orig, thumb]) if (u && !u.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
+    // Other views of the same work (detail, side, back, installed): up to four, each its own uploaded photo.
+    const views = (Array.isArray(w.views) ? w.views : []).slice(0, 4).map((v) => ({
+      img: str(v?.img, 300),
+      label: ['detail', 'side', 'back', 'installed'].includes(v?.label) ? v.label : '',
+    })).filter((v) => v.img);
+    for (const v of views) if (!v.img.startsWith(`/api/photo/${site}/`)) throw new Error('photos must be uploaded to this studio');
     const y = w.year === '' || w.year == null ? null : parseInt(w.year, 10);
     return {
       id,
@@ -85,6 +91,7 @@ export function cleanWorks(list, site) {
       orig: orig || img,
       thumb,
       crop: cleanCrop(w.crop),
+      views,
       year: Number.isFinite(y) ? y : null,
       medium: str(w.medium, 200),
       size: str(w.size, 100),
