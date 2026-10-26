@@ -19,6 +19,7 @@ export function getStaticPaths() {
  */
 import Base from '../layouts/Base.astro';
 import WorkCard from '../components/WorkCard.astro';
+import WorkViews from '../components/WorkViews.astro';
 import config from '../data/site.config.json';
 import { getArtworks } from '../data/artworks';
 import tokensCss from '../styles/tokens.css?raw';
@@ -28,11 +29,12 @@ const theme = config.theme as Record<string, unknown>;
 const demoPanel = theme.demoPanel === true;
 const demoUrl = (config as { url?: string }).url ?? 'https://saora-collection.netlify.app';
 const CANONICAL = 'https://saora.co/design-system/';
-const VERSION = '2.1';
+const VERSION = '2.2';
 const UPDATED = 'October 2026';
 
 const works = await getArtworks();
 const sampleA = works.find((w) => w.status === 'available') ?? works[0]!;
+const withViews = works.find((w) => w.views.length > 0);
 const sampleB = works.find((w) => w.status === 'sold' && w.slug !== sampleA.slug)
   ?? works.find((w) => w.slug !== sampleA.slug) ?? works[0]!;
 
@@ -158,6 +160,7 @@ const VOICE = [
 ];
 
 const CHANGELOG = [
+  { v: '2.2', d: 'Oct 2026', t: 'Other views of a work: up to four labelled views (detail, side, back, installed) per work, shown as thumbnails and in the full-screen viewer. Press became one shared component on every template. Prices in euros, pounds or dollars.' },
   { v: '2.1', d: 'Oct 2026', t: 'Principles, component states, live accessibility checks, motion, layout and usage documented. Form fields and the send button became shared primitives. Errors got their own colour, separate from focus. Limestone’s muted ink darkened to pass AA everywhere. Folio template added.' },
   { v: '2.0', d: 'Sep 2026', t: 'One engine for every Saora site. Looks and content come from Saora Studio, so a template is a setting, not a copy of the code.' },
   { v: '1.1', d: 'Aug 2026', t: 'The design system published as a live page.' },
@@ -170,12 +173,13 @@ const SHEET_MAP = [
   { col: 'Year', field: 'year', surfaces: 'Caption meta line · JSON-LD dateCreated' },
   { col: 'Medium', field: 'medium', surfaces: 'Caption and work page details · image alt text · JSON-LD artMedium' },
   { col: 'Dimensions', field: 'dimensions', surfaces: 'Work page details' },
-  { col: 'Price', field: 'price', surfaces: 'Price line. Blank renders "Price on application"' },
+  { col: 'Price', field: 'price', surfaces: 'Price line, in the site’s currency (euros, pounds or dollars). Blank renders "Price on application"' },
   { col: 'Status', field: 'status', surfaces: 'Sold dot on cards · price line logic (available, sold, poa, nfs)' },
   { col: 'Series', field: 'series', surfaces: 'Series grouping and pages · prev/next stays inside the series' },
   { col: 'Description', field: 'description', surfaces: 'Work page text · meta description' },
   { col: 'Order', field: 'order', surfaces: 'Sort position within its series' },
   { col: 'Image file', field: 'image', surfaces: '4 widths (480 to 1600) and modern formats at build · og:image · lightbox' },
+  { col: 'Other views', field: 'views', surfaces: 'Up to four per work, labelled detail, side, back or installed · thumbnails on the work page · lightbox · their own alt text' },
 ];
 
 const AUTOMATED = [
@@ -398,6 +402,15 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
             <div class="sg-state"><button class="contact__submit" type="button" disabled>Sending…</button><p class="sg-state-label">Sending</p></div>
           </div>
 
+          {withViews && (
+            <>
+              <p class="sg-caption">WorkViews. The whole work first, then its other views; the pressed one is on screen:</p>
+              <div class="sg-views">
+                <WorkViews image={withViews.image} views={withViews.views} />
+                <p class="sg-state-label">{withViews.title} · {withViews.views.length + 1} views</p>
+              </div>
+            </>
+          )}
           <p class="sg-caption">Work status, and where it shows:</p>
           <div class="sg-table-wrap">
             <table class="sg-table">
@@ -457,7 +470,7 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
           <div class="sg-auto-row"><p class="sg-auto-what">Skip link</p><p class="sg-auto-how">The first tab stop jumps past the navigation to the main content.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Reduced motion</p><p class="sg-auto-how">With <code>prefers-reduced-motion</code> set, smooth scrolling, reveals and page morphs are switched off and content is simply there.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Forms</p><p class="sg-auto-how">Every field has a visible label. Errors have their own colour, separate from the focus accent, a heavier underline and a written message, are announced politely and set <code>aria-invalid</code>.</p></div>
-          <div class="sg-auto-row"><p class="sg-auto-what">Images</p><p class="sg-auto-how">Alt text is generated from title, year and medium, so no artwork ships without a description.</p></div>
+          <div class="sg-auto-row"><p class="sg-auto-what">Images</p><p class="sg-auto-how">Alt text is generated from title, year and medium, so no artwork ships without a description. Other views get their own, such as “Detail: Summer, 2024, oil on canvas”, and their thumbnails are labelled buttons.</p></div>
           <div class="sg-auto-row"><p class="sg-auto-what">Status</p><p class="sg-auto-how">Sold is a dot and a word. Navigation marks the current page with an underline as well as a colour change.</p></div>
         </div>
       </section>
@@ -703,6 +716,12 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
       demo.classList.add('is-run');
     });
   }
+  // The WorkViews specimen has no viewer behind it here: just move the pressed state.
+  document.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest?.<HTMLElement>('.sg-views [data-view-thumb]');
+    if (!b) return;
+    b.parentElement!.querySelectorAll('[data-view-thumb]').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  });
   document.addEventListener('astro:page-load', init);
 </script>
 
@@ -987,6 +1006,8 @@ const num = (s: string) => String(SECTIONS.indexOf(s) + 1).padStart(2, '0');
     border-top: 1px dashed var(--line);
   }
   .sg-states-btn .sg-state-label { border-top: 0; }
+  .sg-views :global(.views) { justify-content: flex-start; margin-top: 0; }
+  .sg-views .sg-state-label { border-top: 0; }
   .sg-focus-demo { outline: 2px solid var(--accent); outline-offset: 3px; }
 
   /* Tables */
