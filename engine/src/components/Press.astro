@@ -1,0 +1,108 @@
+---
+/**
+ * Texts about the work: the artist's own list from the Studio, or press set up by Saora before that.
+ * Used on the About page of the multi-page layouts and on the home page of the one-page layouts,
+ * so every template carries the same content. `gutter` adds the page-edge padding a home-page
+ * section needs (the About page already supplies its own).
+ */
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+
+interface Props {
+  gutter?: boolean;
+}
+const { gutter = false } = Astro.props;
+
+const cfg = config as Record<string, unknown>;
+const texts = (cfg.texts ?? []) as { title: string; author: string; publication: string; year: number | null; link: string }[];
+const press = texts.map((x) => ({
+  year: x.year ?? 0,
+  outlet: [x.author, x.publication].filter(Boolean).join(', '),
+  title: x.title,
+  url: x.link || undefined,
+}));
+const pressHeading = cfg.textsByArtist ? t.texts : t.press;
+---
+
+{
+  press.length > 0 && (
+    <section class:list={['press', { 'press--gutter': gutter }]} id={gutter ? 'press' : undefined}>
+      <header class="press__head reveal">
+        <h2 class="eyebrow">{pressHeading}</h2>
+      </header>
+      <ul class="press__list">
+        {press
+          .slice()
+          .sort((a, b) => b.year - a.year)
+          .map((p) => (
+            <li class="press__row reveal">
+              <span class="press__year">{p.year}</span>
+              <span class="press__main">
+                <span class="press__title">
+                  {p.url ? <a href={p.url} rel="noopener">{p.title} ↗</a> : p.title}
+                </span>
+                <span class="press__outlet">{p.outlet}</span>
+              </span>
+            </li>
+          ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .press {
+    padding-top: var(--space-section);
+  }
+
+  .press--gutter {
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+
+  .press__head {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .press__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .press__row {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .press__year {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .press__main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .press__title {
+    font-weight: 500;
+  }
+
+  .press__title a:hover {
+    color: var(--accent);
+  }
+
+  .press__outlet {
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+  }
+</style>

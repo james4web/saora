@@ -1,5 +1,5 @@
 {
-  "_about": "Public demo of the Classic layout (id "book") (art-world conventions). Invented artist Lena Vogt, public-domain Schiele paintings; hero = AI-generated empty gallery wall with the real painting composited in, credited as an illustration. Seeded from tools/fixtures/demo-book.json with tools/seed-fixture.mjs.",
+  "_about": "Public demo of the Classic layout (id book) (art-world conventions). Invented artist Lena Vogt, public-domain Schiele paintings; hero = AI-generated empty gallery wall with the real painting composited in, credited as an illustration. Seeded from tools/fixtures/demo-book.json with tools/seed-fixture.mjs.",
   "studio": "demo-book",
   "url": "https://saora-demo-book.netlify.app",
   "layout": "book",

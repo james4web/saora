@@ -7,6 +7,7 @@ import Hero from './Hero.astro';
 import WorkGrid from './WorkGrid.astro';
 import About from './About.astro';
 import Exhibitions from './Exhibitions.astro';
+import Press from './Press.astro';
 import ContactForm from './ContactForm.astro';
 import { layout } from '../layout';
 
@@ -18,5 +19,6 @@ const sidebar = layout.nav === 'rail';
   <WorkGrid featureFirst={sidebar} />
   <About />
   <Exhibitions />
+  <Press gutter />
   <ContactForm />
 </main>

@@ -16,5 +16,17 @@
     "show": true,
     "label": "Made with Saora",
     "url": "https://saora.co"
-  }
+  },
+  "press": [
+    {
+      "year": 2026,
+      "outlet": "The Figurative Review",
+      "title": "Vivienne Marsh and the weight of stillness"
+    },
+    {
+      "year": 2024,
+      "outlet": "Studio International",
+      "title": "Interiors, held still: new paintings by Vivienne Marsh"
+    }
+  ]
 }

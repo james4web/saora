@@ -16,8 +16,8 @@ export default async (req) => {
   if (req.method === 'GET') {
     if (!doc) return json({ error: 'no-studio' }, 404);
     // The artist record is the source of truth for the site's address and language (Saora sets both).
-    const { lang, url } = await siteSettings(site);
-    return json({ ...doc, rev: doc.rev || 1, siteUrl: url || doc.siteUrl || '', siteLang: lang === 'es' ? 'es' : 'en' });
+    const { lang, url, currency } = await siteSettings(site);
+    return json({ ...doc, rev: doc.rev || 1, siteUrl: url || doc.siteUrl || '', siteLang: lang === 'es' ? 'es' : 'en', siteCurrency: ['EUR', 'GBP', 'USD'].includes(currency) ? currency : 'EUR' });
   }
   if (req.method !== 'PUT') return json({ error: 'method' }, 405);
 

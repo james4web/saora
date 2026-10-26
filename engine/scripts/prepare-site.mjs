@@ -44,7 +44,10 @@ const PAL = {
 const PAIRS = ['white-cube', 'print-room', 'reading-room', 'catalogue'];
 
 const slugify = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-const euro = (n) => (n > 0 ? `€${n.toLocaleString('en-US')}` : '');
+// The currency an artist prices in (per site; euros unless the settings file says otherwise).
+const SYMBOL = { EUR: '€', GBP: '£', USD: '$' };
+let symbol = '€';
+const euro = (n) => (n > 0 ? `${symbol}${n.toLocaleString('en-US')}` : '');
 const json = (v) => JSON.stringify(v, null, 2) + '\n';
 
 /* 1. Settings */
@@ -59,6 +62,9 @@ const sizeMode = conf.dimensions || 'as-typed';
 if (!SIZE_MODES.includes(sizeMode)) die(`dimensions must be one of ${SIZE_MODES.join(', ')}`);
 const enquireOnly = conf.prices === 'enquire'; // gallery-represented artists often show no prices
 const lang = conf.language === 'es' ? 'es' : 'en';
+const currency = conf.currency || 'EUR';
+if (!SYMBOL[currency]) die(`currency must be one of ${Object.keys(SYMBOL).join(', ')}`);
+symbol = SYMBOL[currency];
 
 /* 2. What the artist published */
 let data;

@@ -16,6 +16,7 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function cur() { return window.SaoraI18n ? SaoraI18n.symbol() : '€'; }
   function eur(n) { return window.SaoraI18n ? SaoraI18n.money(n) : '€' + Number(n || 0).toLocaleString('en-IE', { maximumFractionDigits: 0 }); }
   function num(v) { return Number(String(v).replace(/[^\d.]/g, '')) || 0; }
   function byId(id) { for (var i = 0; i < S.works.length; i++) if (S.works[i].id === id) return S.works[i]; return null; }
@@ -338,7 +339,7 @@
       '<p class="ab-hint" id="stNote">' + saleNote(x) + '</p></div>' +
       '<div class="ab2-grid">' +
       '<div class="ab2-f" id="priceF"' + (x.nfs ? ' hidden' : '') + '><label for="f-price">Price</label><div class="money' + (live && live.price !== x.price ? ' changed' : '') + '" id="moneyWrap">' +
-      '<div class="box"><span class="cur" aria-hidden="true">€</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
+      '<div class="box"><span class="cur" aria-hidden="true">' + cur() + '</span><input id="f-price" data-f="price" inputmode="decimal" aria-describedby="f-was" value="' + esc(Number(x.price || 0).toLocaleString('en-IE')) + '"></div>' +
       '<span class="was" id="f-was">' + wasLine(x) + '</span></div></div>' +
       fld('Edition <span class="ab2-opt">prints only</span>', '<input class="ab-field" id="f-edition" data-f="edition" value="' + esc(x.edition || '') + '" placeholder="1/20">', 'f-edition') +
       '</div></section>' +
@@ -529,7 +530,7 @@
       '<div class="draftcard"><span class="mini"><img src="' + esc(add.url) + '" alt=""></span><div><span class="micro tag-draft">Draft</span><div class="n">Not on your site until<br>you publish.</div></div></div>' +
       '<h1 style="margin-top:34px">Name it and price it</h1>' + langNudge() +
       '<div class="bigfields"><div class="bigfield"><label class="micro" for="aTitle">Title</label><input class="t" id="aTitle" placeholder="Untitled" autocomplete="off" value="' + esc(add.title || '') + '"></div>' +
-      '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">€</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div></div>' +
+      '<div class="bigfield"><label class="micro" for="aPrice">Price</label><div class="pricebox"><span aria-hidden="true">' + cur() + '</span><input id="aPrice" inputmode="decimal" placeholder="0" value="' + esc(add.price || '') + '"></div></div></div>' +
       '<section class="add-more" aria-labelledby="aMoreH"><div class="more-head"><h2 class="micro" id="aMoreH">More details</h2><p>Optional. Add them now or any time later.</p></div>' +
       '<div class="fields">' +
       row('Year', '<input id="a-year" data-a="year" inputmode="numeric" autocomplete="off" value="' + esc(add.year || '') + '">', 'a-year') +
@@ -1123,7 +1124,7 @@
     var head = 'font-family:' + P.head + ';font-weight:' + P.w;
     var rule = 'color-mix(in srgb, ' + C.ink + ' 14%, transparent)';
     // Prices as the site shows them (the site's format, not the Studio's).
-    var price = function (x) { return x.sold ? '<span class="sd" style="background:' + C.accent + '"></span>' + W.sold : x.nfs ? '' : '€' + Number(x.price || 0).toLocaleString('en-US'); };
+    var price = function (x) { return x.sold ? '<span class="sd" style="background:' + C.accent + '"></span>' + W.sold : x.nfs ? '' : cur() + Number(x.price || 0).toLocaleString('en-US'); };
     return '<div class="pv-site ' + (cls || '') + '" translate="no" style="background:' + C.bg + ';color:' + C.ink + ';font-family:' + P.body + ';--rule:' + rule + ';--muted:' + C.muted + ';--acc:' + C.accent + '">' +
       '<div class="pv-nav"><span class="n" style="' + head + '">' + esc(S.artistFull || S.artist) + '</span>' +
       '<span class="l"><span class="on">' + W.works + '</span><span>' + W.exhibitions + '</span><span>' + W.about + '</span><span>' + W.contact + '</span></span></div>' +
@@ -1302,7 +1303,7 @@
     pub = 'publishing'; renderPubbar();
     store.publish().then(function (fresh) {
       pubSlow = !!fresh._slow; delete fresh._slow;
-      S = fresh; pub = 'published'; route();
+      S = fresh; useCurrency(); pub = 'published'; route();
       clearTimeout(pubT);
       pubT = setTimeout(function () {
         var bar = $('#pubbar'); bar.classList.add('leaving');
@@ -1335,7 +1336,8 @@
 
   /* ---------- boot ---------- */
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  function reload() { return store.load().then(function (s) { S = s; route(); }); }
+  function useCurrency() { if (window.SaoraI18n) SaoraI18n.currency = (S && S.siteCurrency) || 'EUR'; }
+  function reload() { return store.load().then(function (s) { S = s; useCurrency(); route(); }); }
   var mq = matchMedia('(min-width: 1080px)'), wasDesk = mq.matches;
   addEventListener('resize', function () { if (mq.matches !== wasDesk) { wasDesk = mq.matches; route(); } });
   // EN · ES: remembered on this device and in the artist's studio, then the Studio redraws in that language.
@@ -1351,6 +1353,7 @@
   });
   store.load().then(function (s) {
     S = s;
+    useCurrency();
     // A studio remembers its artist's language: on a new device, switch to it.
     if (store.live && S.uiLang && S.uiLang !== SaoraI18n.lang) { SaoraI18n.set(S.uiLang); return; }
     // (Only a tap on EN · ES saves a language to the studio. Until then each device follows its phone, so whoever

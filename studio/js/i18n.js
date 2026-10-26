@@ -260,12 +260,14 @@
   window.SaoraI18n = {
     get lang() { return lang; },
     t: tr,
-    /* €1,650 in English, 1.650 € in Spanish. */
+    /* The site's currency (set by the app once the studio loads). €1,650 in English, 1.650 € in Spanish. */
+    currency: 'EUR',
+    symbol: function () { return { EUR: '€', GBP: '£', USD: '$' }[this.currency] || '€'; },
     money: function (v) {
-      var x = Number(v || 0);
+      var x = Number(v || 0), sym = this.symbol();
       return lang === 'es'
-        ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(x) + ' €'
-        : '€' + x.toLocaleString('en-IE', { maximumFractionDigits: 0 });
+        ? new Intl.NumberFormat('es-ES', { maximumFractionDigits: 0, useGrouping: 'always' }).format(x) + ' ' + sym
+        : sym + x.toLocaleString('en-IE', { maximumFractionDigits: 0 });
     },
     /* Switch language: remembered on this device (and in the artist's studio, by the app), then redraw. */
     set: function (l, noReload) {
