@@ -10,10 +10,35 @@ function viewCount(): number {
   return document.querySelectorAll('[data-lb-view]').length;
 }
 
+/* Start loading every view (they are lazy by default) the first time someone shows interest. */
+let warmed = false;
+function warmViews(): void {
+  if (warmed) return;
+  warmed = true;
+  document.querySelectorAll<HTMLImageElement>('.detail__zoom[data-view] img, [data-lb-view]').forEach((im) => { im.loading = 'eager'; });
+}
+
+/* Keep the current view on screen until the next one has loaded, so switching never shows a blank. */
+let pending = 0;
 function showView(i: number): void {
   const n = viewCount();
   if (n < 2) return;
   const k = ((i % n) + n) % n;
+  warmViews();
+  const img = document.querySelector<HTMLImageElement>(`.detail__zoom[data-view="${k}"] img`);
+  if (img && !img.complete) {
+    const ticket = ++pending;
+    const go = () => { if (ticket === pending) applyView(k); };
+    img.addEventListener('load', go, { once: true });
+    img.addEventListener('error', go, { once: true });
+    setTimeout(go, 4000);
+    return;
+  }
+  pending++;
+  applyView(k);
+}
+
+function applyView(k: number): void {
   document.querySelectorAll<HTMLElement>('.detail__zoom[data-view]').forEach((b) => { b.hidden = b.dataset.view !== String(k); });
   document.querySelectorAll<HTMLElement>('[data-view-thumb]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.viewThumb === String(k) ? 'true' : 'false'));
   document.querySelectorAll<HTMLElement>('[data-lb-view]').forEach((im) => { im.hidden = im.dataset.lbView !== String(k); });
@@ -25,6 +50,12 @@ function currentView(): number {
 }
 
 export function initLightbox(): void {
+  const warmOn = (e: Event) => { if ((e.target as Element).closest?.('[data-view-thumb], [data-lightbox-open]')) warmViews(); };
+  document.addEventListener('pointerover', warmOn);
+  document.addEventListener('focusin', warmOn);
+  document.addEventListener('touchstart', warmOn, { passive: true });
+  document.addEventListener('astro:page-load', () => { warmed = false; });
+
   document.addEventListener('click', (e) => {
     const el = e.target as Element;
 
