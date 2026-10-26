@@ -219,8 +219,9 @@ export function publicShape(doc) {
     custom: doc.custom || null,
     about: aboutOf(doc),
     series,
-    works: works.map(({ id, title, img, year, medium, size, edition, price, series, desc, sold, nfs }) => ({
+    works: works.map(({ id, title, img, year, medium, size, edition, price, series, desc, sold, nfs, views }) => ({
       id, title, img, year, medium, size, edition: edition || '', price, series, desc, sold, nfs: !!nfs,
+      ...(views && views.length ? { views } : {}),
     })),
   };
 }
