@@ -307,9 +307,13 @@
   .tpl-intro .head { max-width: 680px; }
   .tpl-tag { font-size: 15px; font-weight: 500; color: var(--accent); }
   .tpl-side { display: flex; flex-direction: column; gap: 10px; max-width: 380px; font-size: 15px; color: var(--muted); }
-  .tpl-pick { display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: center; }
-  .tpl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .tpl-group > span { font-size: 12px; color: var(--muted); margin-right: 6px; }
+  .tpl-pick { display: flex; flex-direction: column; gap: 20px; }
+  .tpl-tabs { display: flex; gap: 32px; border-bottom: 1px solid var(--rule); }
+  .tpl-tabs button { font: 500 16px var(--sans); color: var(--muted); background: none; border: 0; padding: 12px 0 14px; margin-bottom: -1px; border-bottom: 2px solid transparent; cursor: pointer; transition: color .2s, border-color .2s; }
+  .tpl-tabs button:hover { color: var(--ink); }
+  .tpl-tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+  .tpl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+  .tpl-for { font-size: 15px; color: var(--muted); flex: 1 1 320px; max-width: 520px; order: 2; }
   .pills { display: flex; gap: 8px; }
   .pill { font: 500 14px var(--sans); min-height: 44px; padding: 0 20px; border-radius: 999px; cursor: pointer; border: 1px solid var(--input); background: #fff; color: var(--ink); transition: border-color .2s, background .2s, color .2s; }
   .pill:hover { border-color: var(--ink); }
@@ -337,9 +341,10 @@
   .browser-view img { width: 100%; height: auto; }
   .tpl-note { text-align: center; font-family: var(--serif); font-size: 18px; color: var(--muted); max-width: 640px; margin: 0 auto; }
   @media (max-width: 900px) {
-    .tpl-pick { flex-direction: column; align-items: stretch; gap: 18px; }
-    .tpl-group { flex-direction: column; align-items: stretch; gap: 8px; min-width: 0; }
-    .tpl-group > span { margin: 0; }
+    .tpl-tabs { gap: 0; }
+    .tpl-tabs button { flex: 1 1 0; font-size: 15px; }
+    .tpl-group { flex-direction: column; align-items: stretch; gap: 12px; min-width: 0; }
+    .tpl-for { order: 0; flex: none; font-size: 14px; }
     /* each row may scroll sideways if the pills outgrow a narrow phone */
     .pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-width: 0; padding: 2px 0 4px; }
     .pills::-webkit-scrollbar { display: none; }
@@ -690,16 +695,20 @@
         </div>
       </div>
       <div class="tpl-pick rv">
-        <div class="tpl-group" role="group" aria-label="Organised in series">
-          <span>Organised in series</span>
+        <div class="tpl-tabs" role="tablist" aria-label="How your site is organised">
+          <button type="button" role="tab" id="tab-series" aria-controls="grp-series" aria-selected="true" data-group="series">Organised in series</button>
+          <button type="button" role="tab" id="tab-one" aria-controls="grp-one" aria-selected="false" tabindex="-1" data-group="one">One page</button>
+        </div>
+        <div class="tpl-group" role="tabpanel" id="grp-series" aria-labelledby="tab-series">
+          <p class="tpl-for">For several bodies of work. Each series gets its own page.</p>
           <div class="pills">
             <button type="button" class="pill" data-tpl="collection" aria-pressed="false">Collection</button>
             <button type="button" class="pill" data-tpl="classic" aria-pressed="true">Classic</button>
             <button type="button" class="pill" data-tpl="folio" aria-pressed="false">Folio</button>
           </div>
         </div>
-        <div class="tpl-group" role="group" aria-label="One page">
-          <span>One page</span>
+        <div class="tpl-group" role="tabpanel" id="grp-one" aria-labelledby="tab-one" hidden>
+          <p class="tpl-for">Everything on a single scroll. For a focused body of work, or when you’re starting out.</p>
           <div class="pills">
             <button type="button" class="pill" data-tpl="editorial" aria-pressed="false">Editorial</button>
             <button type="button" class="pill" data-tpl="gallery" aria-pressed="false">Gallery</button>
@@ -709,7 +718,6 @@
       <div class="tpl-view rv">
         <div class="tpl-info" aria-live="polite">
           <div>
-            <span class="g" data-bind="group">Organised in series</span>
             <p class="nm" data-bind="name">Classic</p>
             <p class="ds" data-bind="desc">The art-world standard, built around gallery captions and a catalogue.</p>
             <ul class="tpl-feat" data-bind="feat"><li>An installation view of your latest show opens the home page, or your newest work if you don’t have one</li><li>Full gallery captions on every work: title, year, medium and size</li><li>A works index by series, with your first series shown as a catalogue</li><li>Exhibitions, texts and your CV right on the home page</li></ul>
@@ -1109,6 +1117,8 @@
     'The process': 'El proceso',
     'Every template includes': 'Todas las plantillas incluyen',
     'A page for each work with its price (in euros, pounds or dollars) or “Price on application” and an Enquire button, the red dot for sold works, your biography, exhibitions, press and a CV to download, Saora Studio, curated fonts and palettes, a contact form to your email, and English or Spanish.': 'Una página por obra con su precio (en euros, libras o dólares) o «Precio a consultar» y un botón para consultar, el punto rojo de obra vendida, tu biografía, exposiciones, prensa y un CV para descargar, Saora Studio, tipografías y paletas seleccionadas, un formulario de contacto a tu correo, y español o inglés.',
+    'For several bodies of work. Each series gets its own page.': 'Para varios cuerpos de obra. Cada serie tiene su propia página.',
+    'Everything on a single scroll. For a focused body of work, or when you’re starting out.': 'Todo en un único desplazamiento. Para un cuerpo de obra concreto, o si estás empezando.',
     'Mark sold': 'Marcar vendida', 'Title': 'Título', 'Price': 'Precio', 'Publish': 'Publicar', 'Cancel': 'Cancelar', 'New work': 'Obra nueva',
     'Your upload': 'Lo que subes', 'What visitors get': 'Lo que reciben tus visitas', 'Builder': 'Editor', 'Code': 'Código', 'Developer': 'Desarrollador'
   };
@@ -1175,6 +1185,7 @@
   function showTpl(key) {
     current = key;
     var t = TPL[key], nm = pick(t.name, LANG);
+    lastIn[t.group] = key;
     document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.dataset.tpl === key ? 'true' : 'false');
       b.textContent = pick(TPL[b.dataset.tpl].name, LANG);
@@ -1209,6 +1220,28 @@
   document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
     b.addEventListener('click', function () { showTpl(b.dataset.tpl); });
   });
+  /* ---------- series / one page tabs ---------- */
+  var lastIn = { series: 'classic', one: 'editorial' };
+  var tabs = [].slice.call(document.querySelectorAll('.tpl-tabs [role="tab"]'));
+  function showGroup(g, focus) {
+    tabs.forEach(function (tb) {
+      var on = tb.dataset.group === g;
+      tb.setAttribute('aria-selected', on ? 'true' : 'false');
+      tb.tabIndex = on ? 0 : -1;
+      document.getElementById(tb.getAttribute('aria-controls')).hidden = !on;
+      if (on && focus) tb.focus();
+    });
+    if (TPL[current].group !== g) showTpl(lastIn[g]);
+  }
+  tabs.forEach(function (tb, i) {
+    tb.addEventListener('click', function () { showGroup(tb.dataset.group); });
+    tb.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      showGroup(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.group, true);
+    });
+  });
+
   // fetch a preview the moment someone shows intent, so the switch feels instant
   document.querySelectorAll('.pill[data-tpl]').forEach(function (b) {
     var warm = function () { var i = new Image(); i.src = shotFor(TPL[b.dataset.tpl]); };
