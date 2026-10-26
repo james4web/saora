@@ -3,7 +3,7 @@
  * Set up a new artist site in one go (or adopt an existing Netlify site onto the engine).
  *
  *   node tools/new-site.mjs --id jane-doe --name "Jane Doe" --email jane@example.com \
- *        [--layout collection|editorial|grid|sidebar] (see engine/src/layout-traits.mjs) [--language en|es] [--tagline "…"] [--location "…"] \
+ *        [--layout collection|editorial|grid|sidebar] (see engine/src/layout-traits.mjs) [--language en|es] [--dimensions cm-in|in-cm|cm|in|as-typed] [--currency EUR|GBP|USD] [--tagline "…"] [--location "…"] \
  *        [--url https://janedoe.com] [--robots noindex] [--netlify <existing site id>] [--no-link]
  *
  * What it does (each step is skipped if already done, so it's safe to run again):
@@ -35,6 +35,9 @@ if (!conf) {
     netlify: a.netlify || '',
     layout: a.layout || 'collection',
     language: a.language || 'en',
+    // New sites write sizes the gallery way: 160 × 130 cm (63 × 51 ⅛ in.). US artists: --dimensions in-cm.
+    dimensions: ['as-typed', 'cm', 'cm-in', 'in-cm', 'in'].includes(a.dimensions) ? a.dimensions : 'cm-in',
+    currency: ['EUR', 'GBP', 'USD'].includes(a.currency) ? a.currency : 'EUR',
     robots: a.robots === 'noindex' ? 'noindex' : 'index',
     artist: { name: a.name, tagline: a.tagline || '', location: a.location || '' },
     credit: { show: true, label: 'Made with Saora', url: 'https://saora.co' },
