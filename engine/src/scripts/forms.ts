@@ -24,7 +24,43 @@ const MSG =
 
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
+const ML =
+  lang === 'es'
+    ? { consent: 'Marca la casilla para unirte', error: 'No se pudo enviar. Inténtalo de nuevo.', sending: 'Enviando…' }
+    : { consent: 'Tick the box to join', error: "Couldn't sign you up. Please try again.", sending: 'Sending…' };
+
+/* Mailing list sign-up: posts to the Saora Studio, which keeps the list for the artist. */
+function initSignup(): void {
+  document.addEventListener('submit', (e) => {
+    const form = (e.target as Element).closest?.('form[data-signup]') as HTMLFormElement | null;
+    if (!form) return;
+    e.preventDefault();
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const consent = form.elements.namedItem('consent') as HTMLInputElement;
+    const say = (id: string, msg: string) => { const el = form.querySelector(`[data-error-for="${id}"]`); if (el) el.textContent = msg; };
+    const bad = !email.value.trim() ? MSG.required : !EMAIL.test(email.value.trim()) ? MSG.email : '';
+    say('ml-email', bad); email.setAttribute('aria-invalid', bad ? 'true' : 'false');
+    const noTick = consent.checked ? '' : ML.consent;
+    say('ml-consent', noTick); consent.setAttribute('aria-invalid', noTick ? 'true' : 'false');
+    if (bad) { email.focus(); return; }
+    if (noTick) { consent.focus(); return; }
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const label = btn?.textContent ?? '';
+    if (btn) { btn.disabled = true; btn.textContent = ML.sending; }
+    const body = new URLSearchParams({ site: form.dataset.site || '', email: email.value.trim(), consent: 'yes', website: (form.elements.namedItem('website') as HTMLInputElement)?.value || '' });
+    fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body.toString() })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); })
+      .then(() => {
+        form.hidden = true;
+        const done = form.parentElement?.querySelector<HTMLElement>('[data-signup-done]');
+        if (done) { done.hidden = false; done.focus(); }
+      })
+      .catch(() => { if (btn) { btn.disabled = false; btn.textContent = label; } say('ml-consent', ML.error); });
+  });
+}
+
 export function initContactForm(): void {
+  initSignup();
   document.addEventListener('submit', (e) => {
     const form = (e.target as Element).closest?.('form[data-contact]') as HTMLFormElement | null;
     if (!form) return;

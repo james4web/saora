@@ -35,6 +35,12 @@
     } catch (e) { return k; }
   })();
   var LIVE = !!(API_KEY || SIGNIN);
+  // Sample sign-ups for the demo (kept for this visit only).
+  var DEMO_SIGNUPS = [
+    { email: 'anna.berg@example.com', at: '2026-10-24T10:12:00Z' },
+    { email: 'tom.collector@example.com', at: '2026-10-19T18:40:00Z' },
+    { email: 'gallery.nord@example.com', at: '2026-10-02T09:05:00Z' }
+  ];
   function api(method, path, body, type) {
     var h = API_KEY ? { Authorization: 'Bearer ' + API_KEY } : {};
     if (body !== undefined) h['Content-Type'] = type || 'application/json';
@@ -72,11 +78,11 @@
   /* The site's words the artist edits on the About tab. Name and design stay with Saora.
      The art-world extras (born and based, galleries, CV, installation views, texts) are optional. */
   var ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions',
-    'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts'];
+    'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts', 'signup', 'signupLink'];
   var LISTS = ['exhibitions', 'representation', 'installs', 'texts'];
   function aboutOf(s) {
     var o = {};
-    ABOUT.forEach(function (k) { o[k] = LISTS.indexOf(k) >= 0 ? (s[k] || []) : k === 'courtesy' ? !!s[k] : (s[k] || ''); });
+    ABOUT.forEach(function (k) { o[k] = LISTS.indexOf(k) >= 0 ? (s[k] || []) : k === 'courtesy' || k === 'signup' ? !!s[k] : (s[k] || ''); });
     return o;
   }
 
@@ -230,6 +236,7 @@
     if (s.live.appearance.pair !== s.appearance.pair || s.live.appearance.pal !== s.appearance.pal) out.push('new appearance');
     var la = s.live.about || {}, na = aboutOf(s);
     if (JSON.stringify(la.exhibitions || []) !== JSON.stringify(na.exhibitions)) out.push('exhibitions updated');
+    if (String(!!la.signup) + (la.signupLink || '') !== String(!!na.signup) + (na.signupLink || '')) out.push('mailing list updated');
     if (['statement', 'bio', 'availability', 'email', 'instagram', 'born', 'based', 'courtesy', 'cv'].some(function (k) { return String(la[k] || '') !== String(na[k] || ''); })) out.push('About edited');
     if (JSON.stringify(la.representation || []) !== JSON.stringify(na.representation)) out.push('galleries updated');
     if (JSON.stringify(la.installs || []) !== JSON.stringify(na.installs)) out.push('installation views updated');
@@ -281,6 +288,23 @@
     ABOUT: ABOUT,
     /* The artist's Studio language, kept in their studio so it follows them to every device. */
     setUiLang: function (l) { var s = ensure(); if (l !== 'en' && l !== 'es') return ok(); s.uiLang = l; return persist(); },
+    /* Mailing list sign-ups. Saora keeps the list; the artist emails it from their own tool. */
+    signups: function () {
+      if (LIVE) return api('GET', '/api/signup').then(function (d) { return d.list || []; });
+      return Promise.resolve(DEMO_SIGNUPS.slice());
+    },
+    signupsCsv: function () {
+      if (LIVE) {
+        return fetch('/api/signup?format=csv', { headers: { Authorization: 'Bearer ' + API_KEY }, cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('http-' + r.status); return r.text(); });
+      }
+      return this.signups().then(function (l) { return 'email,signed_up\n' + l.map(function (x) { return x.email + ',' + x.at.slice(0, 10); }).join('\n') + '\n'; });
+    },
+    removeSignup: function (email) {
+      if (LIVE) return api('DELETE', '/api/signup?email=' + encodeURIComponent(email));
+      DEMO_SIGNUPS = DEMO_SIGNUPS.filter(function (x) { return x.email !== email; });
+      return Promise.resolve({ ok: true });
+    },
     updateAbout: function (patch) {
       var s = ensure();
       Object.keys(patch).forEach(function (k) { if (ABOUT.indexOf(k) >= 0) s[k] = clone(patch[k]); });

@@ -122,11 +122,11 @@ function cleanCrop(c) {
     The art-world conventions (born and based, representation, CV, installation views, texts) are all
     optional; the site leaves out whatever is empty. */
 export const ABOUT = ['statement', 'bio', 'availability', 'email', 'instagram', 'exhibitions',
-  'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts'];
+  'born', 'based', 'representation', 'courtesy', 'cv', 'installs', 'texts', 'signup', 'signupLink'];
 const LISTS = ['exhibitions', 'representation', 'installs', 'texts'];
 export function aboutOf(doc) {
   const o = {};
-  for (const k of ABOUT) o[k] = LISTS.includes(k) ? (Array.isArray(doc[k]) ? doc[k] : []) : k === 'courtesy' ? !!doc[k] : (doc[k] || '');
+  for (const k of ABOUT) o[k] = LISTS.includes(k) ? (Array.isArray(doc[k]) ? doc[k] : []) : k === 'courtesy' || k === 'signup' ? !!doc[k] : (doc[k] || '');
   return o;
 }
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -167,6 +167,9 @@ export function cleanAbout(a, prev = {}, site = '') {
     })).filter((r) => r.gallery),
     courtesy: !!a.courtesy,
     cv: ownFile(a.cv, site, 'pdf'),
+    // Mailing list: show a sign-up on the site, or send visitors to the artist's own tool's sign-up page.
+    signup: !!a.signup,
+    signupLink: url(a.signupLink),
     installs: (Array.isArray(a.installs) ? a.installs.slice(0, 60) : []).map((v) => ({
       id: str(v?.id, 40).toLowerCase().replace(/[^a-z0-9-]/g, ''),
       img: ownFile(v?.img, site, 'jpg|png|webp'),

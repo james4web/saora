@@ -2,6 +2,7 @@
 import '../styles/form.css';
 import config from '../data/site.config.json';
 import { t } from '../i18n';
+import MailingList from './MailingList.astro';
 const { name } = config.artist;
 ---
 
@@ -52,6 +53,7 @@ const { name } = config.artist;
       </p>
     </div>
   </div>
+  <MailingList />
 </section>
 
 <style>

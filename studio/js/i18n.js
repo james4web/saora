@@ -30,6 +30,21 @@
     // drawer
     'Changes are kept as you go. Nothing goes live until you publish.': 'Los cambios se guardan sobre la marcha. Nada se publica hasta que pulses Publicar.',
     'Close': 'Cerrar', 'Adjust crop': 'Ajustar recorte', 'Replace photo': 'Cambiar foto',
+    // mailing list
+    'Mailing list': 'Lista de correo', 'People who want to hear about new work and shows. The list is yours.': 'Personas que quieren saber de tu obra nueva y tus exposiciones. La lista es tuya.',
+    'A short sign-up on your site. Download the list any time and email it from Mailchimp, Substack, MailerLite or your own email.': 'Un pequeño formulario de suscripción en tu web. Descarga la lista cuando quieras y escríbeles desde Mailchimp, Substack, MailerLite o tu propio correo.',
+    'Near your contact form': 'Junto a tu formulario de contacto', 'Off': 'Desactivada',
+    'Sign-up on your site': 'Suscripción en tu web', 'An email box and a consent tick box, near your contact form.': 'Un campo de correo y una casilla de consentimiento, junto a tu formulario de contacto.',
+    'Already use a mailing list tool?': '¿Ya usas una herramienta de listas de correo?', 'optional': 'opcional',
+    'Paste its sign-up page and visitors go there instead. Leave it empty and we keep the list for you.': 'Pega su página de suscripción y las visitas irán allí. Déjalo vacío y guardamos la lista por ti.',
+    'Loading your list…': 'Cargando tu lista…', 'No one has signed up yet.': 'Todavía no se ha suscrito nadie.',
+    'Download list (CSV)': 'Descargar lista (CSV)', 'Showing the newest 50. The download has everyone.': 'Se muestran las 50 más recientes. La descarga incluye a todas.',
+    'If someone asks to be taken off your list, remove them here and in any tool you copied the list into.': 'Si alguien pide salir de tu lista, quítalo aquí y en cualquier herramienta a la que copiaste la lista.',
+    'The sign-up goes on your site when you publish.': 'La suscripción aparecerá en tu web cuando publiques.',
+    'The sign-up comes off your site when you publish. Your list is kept.': 'La suscripción desaparecerá de tu web cuando publiques. Tu lista se conserva.',
+    'Removed from your list.': 'Quitado de tu lista.', 'The download didn’t work. Check your connection and try again.': 'La descarga no ha funcionado. Revisa tu conexión e inténtalo de nuevo.',
+    'Your list couldn’t load. Check your connection and try again.': 'No se ha podido cargar tu lista. Revisa tu conexión e inténtalo de nuevo.',
+    'That didn’t work. Check your connection and try again.': 'No ha funcionado. Revisa tu conexión e inténtalo de nuevo.',
     // other views of a work
     'Other views': 'Otras vistas', 'A detail, the side, the back or the work on a wall. Up to four.': 'Un detalle, el lateral, el reverso o la obra colgada. Hasta cuatro.',
     'Add a view': 'Añadir una vista', 'Earlier': 'Antes', 'Uploading the view…': 'Subiendo la vista…',
@@ -149,7 +164,7 @@
     'Couldn’t publish just now. Your changes are safe; try again in a minute.': 'No se ha podido publicar ahora. Tus cambios están a salvo; inténtalo en un minuto.',
     'Preview · how your site will look': 'Vista previa · así se verá tu web', 'Close preview': 'Cerrar vista previa',
     'a minute or two': 'uno o dos minutos', 'about a minute': 'un minuto', 'new hanging order': 'nuevo orden', 'new appearance': 'aspecto nuevo',
-    'exhibitions updated': 'exposiciones actualizadas', 'About edited': 'textos editados',
+    'exhibitions updated': 'exposiciones actualizadas', 'About edited': 'textos editados', 'mailing list updated': 'lista de correo actualizada',
     'New look': 'Aspecto nuevo', 'On your site now': 'En tu web ahora', 'Keep live look': 'Mantener el aspecto actual', 'Back to the look on your site.': 'De vuelta al aspecto de tu web.',
     'galleries updated': 'galerías actualizadas', 'installation views updated': 'vistas de instalación actualizadas', 'texts updated': 'textos actualizados',
     'Couldn’t save that change. Check your connection and try again.': 'No se ha podido guardar el cambio. Revisa la conexión y vuelve a intentarlo.',
@@ -171,6 +186,8 @@
   /* ---------- phrases with a number or a name in them ---------- */
   var n = function (k, one, many) { return k + ' ' + (+k === 1 ? one : many); };
   var RX = [
+    [/^(\d+) (person|people)$/, function (m) { return n(m[1], 'persona', 'personas'); }],
+    [/^Remove (.+@.+)$/, function (m) { return 'Quitar ' + m[1]; }],
     [/^Label for view (\d+)$/, function (m) { return 'Etiqueta de la vista ' + m[1]; }],
     [/^Move view (\d+) earlier$/, function (m) { return 'Mover la vista ' + m[1] + ' antes'; }],
     [/^Remove view (\d+)$/, function (m) { return 'Quitar la vista ' + m[1]; }],

@@ -895,7 +895,8 @@
     { id: 'intro', title: 'Introduction', sub: 'The first words visitors read, in your own voice.', rows: ['statement', 'bio'] },
     { id: 'details', title: 'Details', sub: 'Short facts that sit around your name, and where enquiries go.', rows: ['born', 'availability', 'contact'] },
     { id: 'record', title: 'Record', sub: 'Where your work has been shown and who looks after it.', rows: ['exhibitions', 'representation', 'cv'] },
-    { id: 'press', title: 'Press and photos', sub: 'What others have written, and your work seen on real walls.', rows: ['installs', 'texts'] }
+    { id: 'press', title: 'Press and photos', sub: 'What others have written, and your work seen on real walls.', rows: ['installs', 'texts'] },
+    { id: 'audience', title: 'Mailing list', sub: 'People who want to hear about new work and shows. The list is yours.', rows: ['signup'] }
   ];
   var AB_ROWS = {
     statement: ['Statement', 'One sentence about what you make. It sits under your name.', 'Homepage'],
@@ -907,6 +908,7 @@
     representation: ['Representation', 'Galleries that represent you. Your site then says “Represented by”.', 'Footer'],
     cv: ['CV', 'Your full CV as a PDF, linked next to your exhibitions.', 'Next to exhibitions'],
     installs: ['Installation views', 'Photos of your work hanging in a show. Real shows only.', 'Classic homepage'],
+    signup: ['Mailing list', 'A short sign-up on your site. Download the list any time and email it from Mailchimp, Substack, MailerLite or your own email.', 'Near your contact form'],
     texts: ['Texts', 'Essays, reviews and press about your work.', 'About page']
   };
   // Quick-add phrases, in the site's language (they end up on the site).
@@ -936,6 +938,7 @@
       case 'cv': return S.cv ? '' : 'Empty';
       case 'installs': return n(itemsOf('installs').length) || 'Empty';
       case 'texts': return n(itemsOf('texts').length) || 'Empty';
+      case 'signup': return S.signup ? '' : 'Off';
     }
     return '';
   }
@@ -974,7 +977,12 @@
         '<button type="button" class="switch" role="switch" id="abCourtesy" aria-checked="' + !!S.courtesy + '" aria-label="Courtesy line"><span class="track"><span class="knob"></span></span></button></div>',
       cv: '<div id="abCv"></div>',
       installs: '<div class="ex-list" id="installsList"></div>' + addBtn('abAddInst', 'Add a photo'),
-      texts: '<div class="ex-list" id="textsList"></div>' + addBtn('abAddText', 'Add a text')
+      texts: '<div class="ex-list" id="textsList"></div>' + addBtn('abAddText', 'Add a text'),
+      signup: '<div class="soldrow"><div><div class="h">Sign-up on your site</div><div class="n">An email box and a consent tick box, near your contact form.</div></div>' +
+        '<button type="button" class="switch" role="switch" id="abSignup" aria-checked="' + !!S.signup + '" aria-label="Sign-up on your site"><span class="track"><span class="knob"></span></span></button></div>' +
+        fld('Already use a mailing list tool? <span class="ab2-opt">optional</span>', '<input class="ab-field" id="abSignupLink" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://yourname.substack.com" aria-describedby="abSignupLinkH" value="' + esc(S.signupLink || '') + '">', 'abSignupLink') +
+        '<p class="ab-hint" id="abSignupLinkH">Paste its sign-up page and visitors go there instead. Leave it empty and we keep the list for you.</p>' +
+        '<div id="abSignups"></div>'
     };
     main.innerHTML =
       '<div class="ab2"><div class="head ab2-head"><span class="micro">Your words on your site</span><h1>About</h1>' +
@@ -1076,6 +1084,43 @@
     });
     var ct = $('#abCourtesy');
     ct.addEventListener('click', function () { var on = ct.getAttribute('aria-checked') !== 'true'; ct.setAttribute('aria-checked', String(on)); saveAbout({ courtesy: on }); });
+    var su = $('#abSignup');
+    su.addEventListener('click', function () {
+      var on = su.getAttribute('aria-checked') !== 'true'; su.setAttribute('aria-checked', String(on)); saveAbout({ signup: on });
+      toast(on ? 'The sign-up goes on your site when you publish.' : 'The sign-up comes off your site when you publish. Your list is kept.');
+    });
+    var sl = $('#abSignupLink');
+    sl.addEventListener('change', function () { saveAbout({ signupLink: sl.value.trim() }); });
+    drawSignups();
+  }
+  /* The people who signed up on the site, with a download for any mailing tool. */
+  function drawSignups() {
+    var box = $('#abSignups'); if (!box) return;
+    box.innerHTML = '<p class="ab-hint">Loading your list…</p>';
+    store.signups().then(function (list) {
+      if (!list.length) { box.innerHTML = '<div class="ab2-empty"><span>No one has signed up yet.</span></div>'; return; }
+      var day = function (iso) { return new Date(iso).toLocaleDateString(SaoraI18n.lang === 'es' ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+      box.innerHTML = '<div class="ml-head"><span class="ml-n">' + list.length + (list.length === 1 ? ' person' : ' people') + '</span>' +
+        '<button type="button" class="btn outline" id="abSignupCsv">Download list (CSV)</button></div>' +
+        '<ul class="ml-list">' + list.slice(0, 50).map(function (x) {
+          return '<li><span class="e" translate="no">' + esc(x.email) + '</span><span class="d">' + day(x.at) + '</span>' +
+            '<button type="button" class="textbtn danger" data-unsub="' + esc(x.email) + '" aria-label="Remove ' + esc(x.email) + '">Remove</button></li>';
+        }).join('') + '</ul>' +
+        (list.length > 50 ? '<p class="ab-hint">Showing the newest 50. The download has everyone.</p>' : '') +
+        '<p class="ab-hint">If someone asks to be taken off your list, remove them here and in any tool you copied the list into.</p>';
+      $('#abSignupCsv').addEventListener('click', function () {
+        store.signupsCsv().then(function (csv) {
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+          a.download = 'mailing-list.csv'; document.body.appendChild(a); a.click(); a.remove();
+        }, function () { toast('The download didn’t work. Check your connection and try again.'); });
+      });
+      $$('[data-unsub]', box).forEach(function (b) {
+        b.addEventListener('click', function () {
+          store.removeSignup(b.dataset.unsub).then(function () { toast('Removed from your list.'); drawSignups(); }, function () { toast('That didn’t work. Check your connection and try again.'); });
+        });
+      });
+    }, function () { box.innerHTML = '<p class="ab-hint">Your list couldn’t load. Check your connection and try again.</p>'; });
   }
   /* Keep the "Reads as" lines, the paragraph count and the side menu in step with what's typed. */
   function abLive(k) {

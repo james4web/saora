@@ -1,0 +1,130 @@
+---
+/**
+ * Mailing list sign-up, under the contact form on every template. Off unless the artist switches it on
+ * in the Studio. Either posts to the Saora Studio (which keeps the list for the artist to download), or,
+ * if the artist already uses a mailing tool, links to that tool's own sign-up page instead.
+ * Uses the shared form primitives (form.css), so it looks and behaves like the contact form.
+ */
+import '../styles/form.css';
+import config from '../data/site.config.json';
+import { t } from '../i18n';
+
+const s = (config as Record<string, unknown>).signup as { link?: string; endpoint?: string; site?: string } | undefined;
+const name = config.artist.name.split(' ')[0]!;
+---
+
+{
+  s && (
+    <section class="ml" id="mailing-list" aria-labelledby="ml-h">
+      <div class="ml__copy reveal">
+        <h2 class="ml__title" id="ml-h">{t.mlTitle}</h2>
+        <p class="ml__sub">{t.mlSub(name)}</p>
+      </div>
+      <div class="ml__act reveal">
+        {
+          s.link ? (
+            <a class="contact__submit ml__link" href={s.link} rel="noopener" target="_blank">{t.mlJoin} ↗</a>
+          ) : (
+            <form class="ml__form" data-signup action={s.endpoint} data-site={s.site} method="post" novalidate data-astro-reload>
+              <p class="ml__hp" hidden><label>Leave this empty: <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+              <div class="field">
+                <label for="ml-email">{t.email}</label>
+                <input id="ml-email" name="email" type="email" autocomplete="email" required aria-describedby="ml-email-e" />
+                <span class="field__error" id="ml-email-e" data-error-for="ml-email" aria-live="polite"></span>
+              </div>
+              <div class="ml__consent">
+                <input id="ml-consent" name="consent" type="checkbox" value="yes" required aria-describedby="ml-consent-e" />
+                <label for="ml-consent">{t.mlConsent(name)}</label>
+              </div>
+              <span class="field__error" id="ml-consent-e" data-error-for="ml-consent" aria-live="polite"></span>
+              <button class="contact__submit" type="submit">{t.mlJoin}</button>
+            </form>
+            <p class="ml__done" data-signup-done hidden tabindex="-1">{t.mlDone}</p>
+          )
+        }
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .ml {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .ml__copy {
+    grid-column: 1 / 6;
+  }
+
+  .ml__act {
+    grid-column: 7 / 13;
+  }
+
+  .ml__title {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    font-size: var(--text-2);
+    line-height: 1.2;
+    margin: 0 0 var(--space-2);
+  }
+
+  .ml__sub {
+    color: var(--ink-muted);
+    max-width: 36ch;
+    margin: 0;
+  }
+
+  .ml__consent {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-2);
+    align-items: start;
+    font-size: var(--text--1);
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .ml__consent input {
+    width: 18px;
+    height: 18px;
+    margin: 2px 0 0;
+    accent-color: var(--ink);
+  }
+
+  .ml__form .contact__submit {
+    margin-top: var(--space-3);
+  }
+
+  .ml__link {
+    display: inline-block;
+    text-decoration: none;
+  }
+
+  .ml__done {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-1);
+    margin: 0;
+  }
+
+  .ml__done:focus {
+    outline: none;
+  }
+
+  @media (max-width: 860px) {
+    .ml {
+      display: block;
+    }
+
+    .ml__copy {
+      margin-bottom: var(--space-4);
+    }
+  }
+</style>

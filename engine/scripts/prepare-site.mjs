@@ -222,6 +222,8 @@ const site = {
   representation,
   courtesy,
   cv,
+  // Mailing list: the artist's own tool's sign-up page, or the Studio keeps the list.
+  ...(about.signup ? { signup: about.signupLink ? { link: about.signupLink } : { endpoint: `${studioUrl}/api/signup`, site: studioId } } : {}),
   texts,
   textsByArtist: !!(about.texts && about.texts.length),
 };

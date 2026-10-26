@@ -765,3 +765,11 @@ textarea.ab-field { min-height: 3.2em; overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Mailing list */
+.ml-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 18px 0 8px; }
+.ml-n { font-size: 15px; }
+.ml-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.ml-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.ml-list .e { overflow-wrap: anywhere; }
+.ml-list .d { color: var(--muted); font-size: 13px; white-space: nowrap; }
